@@ -1119,6 +1119,11 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
 }
 .scene-banner { padding: 10px 14px 12px; border-radius: 16px; background: radial-gradient(ellipse at center, rgba(8,6,12,.86) 0%, rgba(8,6,12,.62) 60%, transparent 100%); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 
+.status-chip.st-culmine { background: linear-gradient(90deg, rgba(224,82,151,.45), rgba(142,92,230,.4)); border-color: rgba(255,150,210,.75); color: #fff0f8; font-weight: 700; animation: culPulse 1.4s ease-in-out infinite; }
+@keyframes culPulse { 0%,100% { box-shadow: 0 0 0 rgba(255,110,200,0); } 50% { box-shadow: 0 0 12px rgba(255,110,200,.65); } }
+.combat-cat-btn.cat-climax { border-color: rgba(255,130,200,.8); background: linear-gradient(145deg, rgba(120,24,80,.75), rgba(40,14,40,.95)); box-shadow: 0 0 16px rgba(255,110,200,.35); }
+.combat-cat-btn.cat-climax .cat-desc { color: #ffc6e6; font-weight: 600; }
+
 </style>
 </head>
 <body data-scene="notte">
@@ -1393,7 +1398,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
   const STAT_LABELS = [
     ['HP','Salute','Quanti danni reggi prima di cadere.'],
     ['MP','Mana','Energia per incantesimi e mosse speciali.'],
-    ['Libido_max','Libido','Quanta eccitazione sopporti: se si riempie, perdi lo scontro.'],
+    ['Libido_max','Libido','Quanta eccitazione sopporti. Quando raggiunge il massimo entri nello stato Al Culmine: perdi lo scontro solo se il nemico riesce poi a farti venire (e vale lo stesso per i nemici).'],
     ['Erotic_PWR','Erotic Power (EP)','Potenza delle mosse erotiche e BDSM: più è alto, più in fretta porti i nemici al culmine e riesci a sedurre.'],
     ['ATK','Attacco','Danno dei colpi fisici.'],
     ['DEF','Difesa','Riduce i danni fisici subiti.'],
@@ -2284,6 +2289,8 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     const chips = [];
     if (e.debolezze.length) chips.push('<span class="status-chip st-weak">Debole: ' + escapeHtml(e.debolezze.join(', ')) + '</span>');
     if (e.prepared) chips.push('<span class="status-chip st-active">Corpo preparato</span>');
+    if (e.culmine) chips.push('<span class="status-chip st-culmine">Al Culmine! Falla venire</span>');
+    if (c.playerCulmine) chips.push('<span class="status-chip st-culmine">Tu: Al Culmine!</span>');
     for (const st of e.statuses) {
       chips.push('<span class="status-chip st-active">' + escapeHtml(st.nome) + ' (' + st.turni + 't)</span>');
     }
@@ -2338,9 +2345,10 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       for (const cat of STORY.schema_ui.menu_combattimento_livello_1) {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'combat-cat-btn' + (cat.id === 'arrenditi' ? ' cat-surrender' : '');
+        const climaxCat = c.enemy.culmine && (cat.id === 'mosse_erotiche' || cat.id === 'azioni_bdsm');
+        b.className = 'combat-cat-btn' + (cat.id === 'arrenditi' ? ' cat-surrender' : '') + (climaxCat ? ' cat-climax' : '');
         b.dataset.combatCat = cat.id;
-        b.innerHTML = (CAT_ICONS[cat.id] || '') + '<span class="cat-txt"><span class="cat-name">' + escapeHtml(cat.etichetta) + '</span><span class="cat-desc">' + escapeHtml(CAT_DESC[cat.id] || '') + '</span></span>';
+        b.innerHTML = (CAT_ICONS[cat.id] || '') + '<span class="cat-txt"><span class="cat-name">' + escapeHtml(cat.etichetta) + '</span><span class="cat-desc">' + escapeHtml(climaxCat ? 'Falla venire! Colpo di grazia erotico' : (CAT_DESC[cat.id] || '')) + '</span></span>';
         b.addEventListener('click', () => {
           state.combat.submenu = cat.id;
           renderCombatUi();
@@ -2352,6 +2360,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     }
 
     const moves = getCombatSubmenuItems(c.submenu);
+    if (c.enemy.culmine) moves.forEach(m => { if (m.actionType === 'move' && isEroticMove(m)) m.micro_riassunto = 'Falla venire! · ' + m.micro_riassunto; });
     moves.forEach((m, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -2480,12 +2489,233 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     return [];
   }
 
+  const POOLS = {
+    mv_colpo_rapido: [
+      'Scatti di lato e la lama saetta bassa, mordendo il fianco di {N} prima che riesca a girarsi.',
+      'Un affondo corto e asciutto: il colpo centra la spalla di {N} e le strappa il fiato.',
+      'Fingi un passo indietro, poi rientri di colpo e la colpisci al costato con tutto il peso del corpo.',
+      'Il tuo colpo parte dal basso, rapido come uno schiocco, e la costringe a piegarsi in avanti.'
+    ],
+    mv_frustata_rovi: [
+      'Il Frustino dei Rovi fischia nell\'aria e schiocca sulla coscia di {N}, lasciando una riga rossa perfetta.',
+      'Fai roteare il frustino e lo lasci calare sul suo polso: l\'arma le scivola quasi di mano.',
+      'Due schiocchi secchi, uno per fianco: {N} sussulta e stringe i denti per non gemere.'
+    ],
+    mv_carezza_provocante: [
+      'Le scivoli alle spalle e fai correre le dita lungo la curva del collo, lentissimo, fino alla clavicola.',
+      'La tua mano trova il bordo del corsetto e lo segue con calma insolente, sfiorando la pelle nuda sotto.',
+      'Le soffi sull\'orecchio mentre il palmo le scende lungo la schiena: la senti tremare contro di te.',
+      'Le prendi il polso, lo porti alle labbra e lo baci piano, guardandola dritto negli occhi.',
+      'Ti avvicini fino a sfiorarle la bocca senza baciarla, e le dita disegnano cerchi lenti sul suo ventre.'
+    ],
+    mv_bacio_collo: [
+      'Affondi i denti con dolcezza alla base del suo collo e poi lecchi il segno lasciato: il respiro le si spezza.',
+      'La tiri a te per i capelli e le baci il collo con fame, scendendo fino alla spalla.',
+      'Un morso leggero sotto l\'orecchio, poi un bacio lungo e umido: {N} inarca la schiena senza volerlo.'
+    ],
+    mv_presa_polsi: [
+      'Le afferri entrambi i polsi e li incroci dietro la schiena, stringendo finché non smette di divincolarsi.',
+      'Con un giro di corda rapido le leghi i polsi insieme e tiri: {N} perde l\'equilibrio e finisce contro di te.',
+      'Le catturi un braccio, poi l\'altro, e glieli blocchi sopra la testa contro la roccia.'
+    ],
+    mv_spinta_dominante: [
+      'Le afferri il mento con due dita e la costringi ad alzare lo sguardo su di te, poi la spingi in ginocchio.',
+      'La mano ti si chiude sulla sua nuca e la pieghi in avanti con calma assoluta, finché la fronte non sfiora l\'erba.',
+      'La schiacci contro il tronco con tutto il tuo peso, un ginocchio tra le sue cosce, e le tieni la gola sotto il palmo.',
+      'Le giri un braccio dietro la schiena e le sussurri all\'orecchio chi comanda adesso, mentre lei scivola a terra.'
+    ],
+    mv_catene_eteree: [
+      'Dal Grimorio sbocciano anelli di luce eterea che si avvolgono nell\'aria e si stringono attorno ai suoi polsi e alle caviglie.',
+      'Tracci una runa con due dita: catene di luce azzurra emergono dal nulla e si serrano sui fianchi di {N} con un tintinnio cristallino.',
+      'Le pagine frusciano e una spirale di maglie luminose si chiude su {N}, sollevandola di un palmo da terra.'
+    ],
+    mv_sguardo_padrone: [
+      'Fissi {N} negli occhi e lasci che il Grimorio presti la sua voce alla tua: lo sguardo le pesa addosso come una mano.',
+      'I tuoi occhi si accendono d\'oro per un istante: {N} abbassa lo sguardo senza sapere perché.',
+      'Una pressione invisibile parte dal tuo sguardo e le piega le ginocchia, come un ordine che non serve pronunciare.'
+    ],
+    mv_nebbia_rosa: [
+      'Soffi sulla pagina aperta e una nebbia rosata, dolce di rose e muschio, avvolge {N} fino alle spalle.',
+      'Una nuvola tiepida color petalo si solleva dal Grimorio e le scivola tra le labbra socchiuse.',
+      'L\'aria si fa densa e profumata: {N} respira la Nebbia di Rosa e le guance le si tingono di rosso.'
+    ],
+    weak: [
+      'È il suo punto debole e lo sa benissimo.',
+      'Colpisci esattamente dove la sua guardia non arriva.',
+      'Lyra lo aveva detto: su questo non regge.',
+      'La sua difesa si apre proprio lì, e tu ci entri.',
+      'Il colpo va a segno dove fa più male.',
+      'Si vede subito: questo la scuote più di tutto il resto.'
+    ],
+    resist: [
+      'Ma lei lo assorbe meglio di quanto ti aspettassi.',
+      'La sua pelle sembra fatta apposta per reggere questo.',
+      'Incassa senza scomporsi troppo.',
+      'Su di lei questo effetto scivola quasi via.',
+      'Stringe i denti e lo sopporta.'
+    ],
+    react_normal: [
+      '«Tutto qui?» ansima {N}, ma la voce le trema appena.',
+      '{N} arretra di mezzo passo e si morde il labbro: «Non male... per un principiante.»',
+      '«Me la paghi,» sibila {N}, scostandosi i capelli dal viso.',
+      '{N} si rimette in guardia ridendo piano: «Adesso comincio a divertirmi.»',
+      'Per un istante {N} resta senza parole, poi scuote la testa come per schiarirsela.',
+      '«Sei più audace di quanto sembri,» mormora {N}, con uno sguardo nuovo.'
+    ],
+    react_vexa: [
+      '«Nessuno mi ha mai messa così alle strette sul mio sentiero,» ringhia Vexa, stringendo il frustino.',
+      'Vexa sputa un filo d\'erba e ti punta contro il mento: «Bada, che i rovi pungono anche chi li calpesta.»',
+      '«Ancora una così e ti lascio il pedaggio gratis,» ride Vexa, ma è una risata corta.'
+    ],
+    react_nyxia: [
+      'Le ali di Nyxia vibrano nervose: «Un mortale che osa toccarmi così... interessante.»',
+      'La coda di Nyxia frusta l\'aria dietro di lei: «Ti ricorderò, quando ti avrò in ginocchio.»',
+      '«Hai un sapore di sfida che non sentivo da secoli,» sussurra Nyxia leccandosi le labbra.'
+    ],
+    react_legata: [
+      '{N} tira contro i vincoli fino a farsi sbiancare le nocche: «Slegami, maledizione!»',
+      'Legata com\'è, {N} può solo inarcarsi e guardarti con odio e qualcos\'altro.',
+      '«Vigliacco... affrontami senza queste catene,» ansima {N}, i polsi rossi.',
+      '{N} si dibatte, poi si immobilizza di colpo, il respiro corto: ha capito che non scappa.',
+      'Un gemito le sfugge mentre i legacci si stringono di un altro giro.'
+    ],
+    react_hot: [
+      '{N} ha le guance in fiamme e fatica a tenere lo sguardo fermo: «Smettila... o non rispondo di me.»',
+      'Le cosce di {N} si stringono d\'istinto e un sospiro le scappa dalle labbra.',
+      '«Non è giusto...» mormora {N}, la voce arrochita, «non così...»',
+      '{N} si passa la lingua sulle labbra secche, e per un attimo dimentica di attaccarti.',
+      'Il petto di {N} si solleva veloce, e la pelle le luccica di sudore sotto la luna.'
+    ],
+    react_lowhp: [
+      '{N} barcolla, un braccio stretto al fianco: «Non... ho ancora finito...»',
+      'Il respiro di {N} si fa rotto; ormai resta in piedi per puro orgoglio.',
+      '«Un altro colpo così e...» {N} non finisce la frase.',
+      '{N} si appoggia alla roccia, pallida, ma ti guarda ancora negli occhi.',
+      'Le gambe di {N} tremano: lo scontro è quasi deciso.'
+    ],
+    enemy_culmine: [
+      '{N} si ferma di colpo, le ginocchia che tremano: è sul bordo, ansima, ma è ancora in piedi. Basta una spinta.',
+      'Un gemito lungo le esce dalla gola e {N} si aggrappa a ciò che trova: è al culmine, sospesa sull\'orlo.',
+      '«No... non ancora...» geme {N}, tremando da capo a piedi, trattenendosi con tutte le forze.',
+      'Il corpo di {N} vibra come una corda tesa: un solo tocco ancora e crollerà.'
+    ],
+    enemy_climax: [
+      'È la spinta finale: {N} si inarca, un grido spezzato le sale dal petto e viene, scossa dai brividi, fino a cadere in ginocchio davanti a te. «Hai... vinto...» riesce solo a sussurrare.',
+      '{N} non regge più: ti si aggrappa alle spalle e si scioglie in un orgasmo lungo e tremante, poi si affloscia, arresa e senza fiato.',
+      'L\'ultimo tocco la spezza. {N} viene con un gemito roco, le gambe che cedono, e resta a terra ansante, completamente tua.'
+    ],
+    enemy_ko: [
+      '{N} barcolla all\'indietro e lascia cadere l\'arma sulla pietra: «Basta... mi arrendo,» sbuffa senza fiato.',
+      'L\'ultimo colpo le toglie le forze: {N} scivola a terra e alza una mano in segno di resa.',
+      '{N} crolla su un ginocchio, il respiro a pezzi: «Va bene... hai vinto tu.»'
+    ],
+    enemy_taunt: [
+      '«Non credere di cavartela così facilmente!» ti incalza {N}.',
+      '«Adesso tocca a me,» sorride {N}.',
+      '«Vediamo quanto reggi,» mormora {N}, divertita.',
+      '{N} ride piano: «Ti piace, vero?»',
+      '«In ginocchio, su,» ordina {N} senza alzare la voce.',
+      '«Sei già tutt{o/a} rossa in viso,» ti prende in giro {N}.',
+      '«Resisti, resisti... tanto cedi,» sussurra {N}.',
+      '«Questo è per prima,» sibila {N}.'
+    ],
+    enemy_bound: [
+      '{N} si divincola contro i vincoli senza riuscire a colpirti: «Toglili subito!»',
+      'I legacci tengono: {N} può solo fulminarti con lo sguardo e ringhiare.',
+      '{N} prova a liberarsi con uno strattone, ma le catene non cedono di un dito.',
+      'Immobilizzata, {N} ti sputa addosso solo parole: «Quando mi libero, sei mi{o/a}.»',
+      '{N} tira, si contorce, poi si arrende per un respiro, ansimando.'
+    ],
+    player_culmine: [
+      'Il calore ti sale fino alla gola: sei al culmine, sul filo. Ancora in piedi, ma un solo tocco di troppo e cederai.',
+      'Le gambe ti tremano e ogni respiro è un gemito trattenuto: sei al culmine. Resisti, o finiscila in fretta.',
+      'Sei sull\'orlo del piacere, la vista annebbiata. Stringi i pugni: non ancora.'
+    ],
+    player_climax: [
+      '{N} sa esattamente cosa fare: un ultimo tocco e non resisti più. Vieni con un gemito spezzato, le gambe che cedono, e finisci in ginocchio ai suoi piedi. «Brav{o/a},» sussurra lei, trionfante.',
+      'È troppo: {N} ti spinge oltre il bordo e il piacere ti travolge. Quando riapri gli occhi sei a terra, tremante, e lei ti sorride dall\'alto.'
+    ],
+    player_ko: [
+      'Le forze ti abbandonano e cadi in ginocchio sulla roccia fredda. {N} ti blocca la spalla: «Lo scontro finisce qui.»',
+      'Il mondo ti gira attorno e crolli a terra. {N} ti si siede accanto, soddisfatta.'
+    ],
+    lyra: [
+      'Lyra ti ronza accanto all\'orecchio: «Così! Ancora!»',
+      '«Attent{o/a} al suo prossimo colpo,» avverte Lyra dall\'alto.',
+      'Lyra batte le mani: «Questa mi è piaciuta.»',
+      '«Respira, non farti prendere dalla fretta,» sussurra Lyra.',
+      'La luce ambrata di Lyra si accende più forte sopra di te.',
+      '«Guardala, sta cedendo,» ridacchia Lyra.',
+      '«Usa le sue debolezze, non la forza bruta,» ti ricorda Lyra.',
+      'Lyra ti sfreccia davanti agli occhi: «Non distrarti proprio adesso!»'
+    ],
+    guard: [
+      'Ti chiudi in guardia e lasci che il Grimorio ti scaldi il palmo: il respiro torna regolare.',
+      'Arretri di un passo, stringi il Grimorio al petto e ritrovi il tuo centro.',
+      'Chiudi gli occhi per un solo respiro profondo: il calore nelle vene si placa un poco.',
+      'Alzi la guardia e lasci che la luce di Lyra ti avvolga le spalle come un mantello fresco.'
+    ],
+    surrender: [
+      'Abbassi le braccia e lasci scivolare il respiro. {N} ti blocca subito i polsi: «Saggia resa. Adesso giochi secondo le mie regole.»',
+      'Getti il Grimorio sull\'erba e ti inginocchi. {N} ti solleva il mento con un sorriso predatorio.'
+    ],
+    bound_escape: [
+      'Le corde ai polsi ti frenano lo slancio, ma le strappi con uno strattone secco.',
+      'Ti liberi dal cappio con una torsione del polso e torni padron{e/a} dei tuoi movimenti.',
+      'Con i denti e un po\' di rabbia ti sfili dal nodo che ti stringeva.'
+    ]
+  };
+
+  function pickLine(key, N) {
+    const c = state.combat;
+    c.used = c.used || {};
+    c.last = c.last || {};
+    const pool = POOLS[key] || [];
+    if (!pool.length) return '';
+    const used = c.used[key] || (c.used[key] = []);
+    let cand = pool.filter(l => !used.includes(l) && l !== c.last[key]);
+    if (!cand.length) {
+      c.used[key] = [];
+      cand = pool.filter(l => l !== c.last[key]);
+      if (!cand.length) cand = pool;
+    }
+    const l = cand[Math.floor(Math.random() * cand.length)];
+    c.used[key].push(l);
+    c.last[key] = l;
+    return resolveGender(l.replace(/\{N\}/g, N || ''));
+  }
+
+  function isEroticMove(m) {
+    return m.categoria === 'mosse_erotiche' || m.categoria === 'azioni_bdsm' || m.tipo === 'Piacere' || ['spinta_dominante', 'bacio_collo', 'carezza_provocante', 'presa_polsi', 'frustata_rovi'].includes(m.id);
+  }
+
+  function winCombat(c, def, lines, badges) {
+    c.ended = 'vittoria';
+    setTimeout(() => { fx('gold'); showToast('Vittoria!'); }, 60);
+    const rec = def.ricompense || {};
+    if (rec.xp) awardXp(rec.xp, badges);
+    if (rec.oro) {
+      state.stats.oro += rec.oro;
+      badges.push({ label: '+' + rec.oro + ' Oro', cls: 'eff-pos' });
+    }
+    if (rec.bottino) {
+      for (const it of rec.bottino) {
+        addItemToInventory(it);
+        badges.push({ label: 'Bottino: ' + it.nome, cls: 'eff-pos' });
+      }
+    }
+    appendFeed({ kind: 'combat', text: lines.join('\n'), badges }, true);
+    updateHud();
+    renderCombatUi();
+    autoSave();
+  }
+
   function executeCombatAction(move) {
     finishActiveTypewriter();
     const c = state.combat;
     const def = STORY.scontri_ch1[c.id];
     const e = c.enemy;
-    const shortName = e.nome.split(',')[0];
+    const N = e.nome.split(',')[0];
     c.submenu = null;
     c.playerDefending = false;
 
@@ -2493,10 +2723,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
 
     if (move.actionType === 'surrender') {
       c.ended = 'sconfitta';
-      appendFeed({
-        kind: 'combat',
-        text: 'Abbassi le braccia e lasci scivolare il respiro. ' + shortName + ' ti blocca subito i polsi con un sorriso predatorio.\n«Saggia resa,» sussurra vicino al tuo orecchio, «adesso giochi secondo le mie regole.»'
-      }, true);
+      appendFeed({ kind: 'combat', text: pickLine('surrender', N) }, true);
       updateHud();
       renderCombatUi();
       autoSave();
@@ -2508,7 +2735,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
 
     const playerBound = c.playerStatuses.find(s => s.nome === 'Legato');
     if (playerBound && move.actionType === 'move' && move.tipo === 'Fisico') {
-      lines.push('Le corde strette ai polsi ti frenano lo slancio, ma riesci comunque a strapparle di netto con uno strattone secco.');
+      lines.push(pickLine('bound_escape', N));
       playerBound.turni = 0;
     }
 
@@ -2516,8 +2743,15 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       c.playerDefending = true;
       const gain = Math.min(12, state.stats.mp_max - state.stats.mp);
       state.stats.mp += gain;
-      lines.push('Ti chiudi in guardia e lasci che il Grimorio ti scaldi il palmo. La luce ambrata di Lyra ti avvolge i fianchi: «Ottimo, respira e prepara il contrattacco!»');
+      const calm = Math.min(15, state.stats.libido);
+      state.stats.libido -= calm;
+      if (c.playerCulmine && state.stats.libido < state.stats.libido_max) {
+        c.playerCulmine = false;
+        badges.push({ label: 'Esci dal Culmine', cls: 'eff-pos' });
+      }
+      lines.push(pickLine('guard', N));
       badges.push({ label: '+' + gain + ' MP', cls: 'eff-pos' }, { label: 'Difesa attiva', cls: '' });
+      if (calm) badges.push({ label: '-' + calm + ' Libido', cls: 'eff-pos' });
     } else if (move.actionType === 'item') {
       const used = useConsumableInCombat(move.itemId, lines, badges);
       if (!used) { renderCombatUi(); return; }
@@ -2530,18 +2764,14 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       const isWeak = e.debolezze.includes(move.tipo);
       const isRes = e.resistenze.includes(move.tipo);
       const mult = isWeak ? 1.38 : isRes ? 0.72 : 1.0;
-
       const statBonus = move.tipo === 'Piacere'
         ? Math.round(state.stats.erotic_pwr * 0.65)
         : (move.categoria === 'magia' ? Math.round(state.stats.mag * 0.65) : Math.round(state.stats.atk * 0.65));
-
-      let hpDmg = move.potenza_hp > 0 ? Math.max(2, Math.round((move.potenza_hp + statBonus - Math.max(0, e.def - e.defDown) * 0.45) * mult)) : 0;
+      const hpDmg = move.potenza_hp > 0 ? Math.max(2, Math.round((move.potenza_hp + statBonus - Math.max(0, e.def - e.defDown) * 0.45) * mult)) : 0;
       let libDmg = move.potenza_libido > 0 ? Math.max(4, Math.round((move.potenza_libido + Math.round(state.stats.erotic_pwr * 0.45)) * mult)) : 0;
+      if (e.statuses.some(s => s.nome === 'Calore') && libDmg > 0) libDmg = Math.round(libDmg * 1.25);
 
-      if (e.statuses.some(s => s.nome === 'Calore') && libDmg > 0) {
-        libDmg = Math.round(libDmg * 1.25);
-      }
-
+      const wasCulmine = !!e.culmine;
       e.hp = Math.max(0, e.hp - hpDmg);
       e.libido = Math.min(e.libido_max, e.libido + libDmg);
 
@@ -2559,76 +2789,89 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
         else e.statuses.push({ nome: move.stato_applicato.nome, turni: move.stato_applicato.turni });
         badges.push({ label: move.stato_applicato.nome + ' (' + move.stato_applicato.turni + 't)', cls: 'eff-prig' });
       }
-
       if (hpDmg > 0) badges.push({ label: '-' + hpDmg + ' HP nemico', cls: 'eff-pos' });
       if (libDmg > 0) badges.push({ label: '+' + libDmg + ' Libido nemico', cls: 'eff-lib' });
       if (isWeak) badges.push({ label: 'Debolezza ' + move.tipo + '!', cls: '' });
 
-      lines.push(buildPlayerMoveNarrative(move, shortName, isWeak));
+      const key = 'mv_' + move.id;
+      let narr = POOLS[key] ? pickLine(key, N) : pickLine(move.categoria === 'magia' ? 'mv_catene_eteree' : 'mv_colpo_rapido', N);
+      if (isWeak) narr += ' ' + pickLine('weak', N);
+      else if (isRes) narr += ' ' + pickLine('resist', N);
+      lines.push(narr);
+
+      if (e.hp <= 0) {
+        lines.push(pickLine('enemy_ko', N));
+        return winCombat(c, def, lines, badges);
+      }
+      if (wasCulmine && isEroticMove(move)) {
+        lines.push(pickLine('enemy_climax', N));
+        badges.push({ label: N + ' viene: vittoria per piacere', cls: 'eff-lib' });
+        return winCombat(c, def, lines, badges);
+      }
+      if (e.libido >= e.libido_max && !e.culmine) {
+        e.culmine = true;
+        lines.push(pickLine('enemy_culmine', N));
+        badges.push({ label: 'Al Culmine!', cls: 'eff-lib' });
+      } else {
+        let rk = 'react_normal';
+        if (e.hp / e.hp_max < 0.35) rk = 'react_lowhp';
+        else if (e.libido / e.libido_max >= 0.6) rk = 'react_hot';
+        else if (e.statuses.some(s => s.nome === 'Legata')) rk = 'react_legata';
+        else if (c.id === 'scontro_bandita_rovi' && c.turn % 2 === 0) rk = 'react_vexa';
+        else if (c.id === 'scontro_succube_sbandata' && c.turn % 2 === 0) rk = 'react_nyxia';
+        if (!e.culmine) lines.push(pickLine(rk, N));
+      }
     }
 
-    if (e.hp <= 0 || e.libido >= e.libido_max) {
-      c.ended = 'vittoria';
-      setTimeout(() => { fx('gold'); showToast('Vittoria!'); }, 60);
-      const byLibido = e.libido >= e.libido_max;
-      lines.push(byLibido
-        ? shortName + ' cede di colpo con un gemito profondo, le ginocchia che tremano e la guardia completamente sciolta dal piacere. «Basta... hai vinto tu...» ansima, inerme davanti a te.'
-        : shortName + ' barcolla all\'indietro e lascia cadere l\'arma sulla pietra con un suono metallico. «Maledizione... mi hai messa al tappeto,» sbuffa a corto di fiato.');
-
-      const rec = def.ricompense || {};
-      if (rec.xp) awardXp(rec.xp, badges);
-      if (rec.oro) {
-        state.stats.oro += rec.oro;
-        badges.push({ label: '+' + rec.oro + ' Oro', cls: 'eff-pos' });
-      }
-      if (rec.bottino) {
-        for (const it of rec.bottino) {
-          addItemToInventory(it);
-          badges.push({ label: 'Bottino: ' + it.nome, cls: 'eff-pos' });
-        }
-      }
-
-      appendFeed({ kind: 'combat', text: lines.join('\n'), badges }, true);
-      updateHud();
-      renderCombatUi();
-      autoSave();
-      return;
-    }
-
+    // Enemy turn
     const enemyBound = e.statuses.find(s => s.nome === 'Legata');
     if (enemyBound && enemyBound.turni > 0) {
-      lines.push(shortName + ' si divincola contro i vincoli che le stringono i polsi senza riuscire a colpirti. «Toglili subito!» ringhia con il respiro affannoso.');
+      lines.push(pickLine('enemy_bound', N));
     } else {
-      const pool = [].concat(def.attacchi || [], def.mosse_erotiche || []);
-      const em = pool[c.turn % pool.length];
+      const eroticPool = (def.mosse_erotiche || []);
+      const pool = [].concat(def.attacchi || [], eroticPool);
+      let em = pool[c.turn % pool.length];
+      if (c.playerCulmine && eroticPool.length) em = eroticPool[c.turn % eroticPool.length];
+      const emErotic = eroticPool.includes(em) || em.tipo === 'Piacere';
+      if (c.playerCulmine && emErotic && !c.playerDefending) {
+        lines.push(em.descrizione);
+        lines.push(pickLine('player_climax', N));
+        c.ended = 'sconfitta';
+        badges.push({ label: 'Vieni: sconfitta per piacere', cls: 'eff-lib' });
+        appendFeed({ kind: 'combat', text: lines.join('\n'), badges }, true);
+        updateHud();
+        renderCombatUi();
+        autoSave();
+        return;
+      }
       const defMult = c.playerDefending ? 0.5 : 1.0;
       const pHpDmg = em.danni_hp ? Math.max(2, Math.round((em.danni_hp - state.stats.def * 0.25) * defMult)) : 0;
       const pLibDmg = em.danni_libido ? Math.max(3, Math.round(em.danni_libido * defMult)) : 0;
-
       state.stats.hp = Math.max(0, state.stats.hp - pHpDmg);
       state.stats.libido = Math.min(state.stats.libido_max, state.stats.libido + pLibDmg);
-
       if (pHpDmg > 0) badges.push({ label: '-' + pHpDmg + ' HP', cls: 'eff-neg' });
       if (pLibDmg > 0) badges.push({ label: '+' + pLibDmg + ' Libido', cls: 'eff-lib' });
-
       if (em.stato && c.turn % 2 === 0) {
         c.playerStatuses.push({ nome: em.stato.nome, turni: em.stato.turni });
         badges.push({ label: 'Subisci: ' + em.stato.nome, cls: 'eff-neg' });
       }
-
-      lines.push(em.descrizione + ' «Non credere di cavartela così facilmente!» ti incalza ' + shortName + '.');
+      lines.push(em.descrizione + ' ' + pickLine('enemy_taunt', N));
+      if (state.stats.libido >= state.stats.libido_max && !c.playerCulmine) {
+        c.playerCulmine = true;
+        lines.push(pickLine('player_culmine', N));
+        badges.push({ label: 'Sei Al Culmine!', cls: 'eff-lib' });
+      }
     }
+    if (c.turn % 2 === 1) lines.push(pickLine('lyra', N));
 
     e.statuses.forEach(s => { s.turni -= 1; });
     e.statuses = e.statuses.filter(s => s.turni > 0);
     c.playerStatuses.forEach(s => { s.turni -= 1; });
     c.playerStatuses = c.playerStatuses.filter(s => s.turni > 0);
 
-    if (state.stats.hp <= 0 || state.stats.libido >= state.stats.libido_max) {
+    if (state.stats.hp <= 0) {
       c.ended = 'sconfitta';
-      lines.push(state.stats.libido >= state.stats.libido_max
-        ? 'Il calore ti travolge le gambe e ti piega il respiro. ' + shortName + ' ti afferra il mento con aria trionfante: «Eccoti finalmente dove ti volevo.»'
-        : 'Le forze ti abbandonano e cadi in ginocchio sulla roccia fredda. ' + shortName + ' ti blocca la spalla: «Lo scontro finisce qui.»');
+      lines.push(pickLine('player_ko', N));
     } else {
       c.turn += 1;
     }
@@ -2637,20 +2880,6 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     updateHud();
     renderCombatUi();
     autoSave();
-  }
-
-  function buildPlayerMoveNarrative(move, shortName, isWeak) {
-    const weakNote = isWeak ? ' La colpisce proprio nel suo punto scoperto!' : '';
-    if (move.tipo === 'Vincolo') {
-      return 'Esegui ' + move.nome + ': stringi la presa con decisione intorno ai polsi di ' + shortName + ' e la costringi a cedere terreno.' + weakNote + ' «Ah— lascia la presa!» sibila lei, con la pelle già arrossata.';
-    }
-    if (move.tipo === 'Piacere') {
-      return 'Con ' + move.nome + ' scivoli dentro la guardia di ' + shortName + ', sfiorando i punti più sensibili con lentezza studiata.' + weakNote + ' Lei trattiene un gemito basso: «Smettila... non provare a distrarmi così...»';
-    }
-    if (move.categoria === 'magia') {
-      return 'Le pagine del Grimorio si accendono d\'ambra mentre lanci ' + move.nome + ' contro ' + shortName + '.' + weakNote + ' La scia di energia la avvolge facendola arretrare di un passo: «Che stregoneria è questa?!»';
-    }
-    return 'Scatti in avanti con ' + move.nome + ', colpendo ' + shortName + ' al fianco prima che possa parare.' + weakNote + ' Lei stringe i denti: «Colpo secco... ma non basta a piegarmi!»';
   }
 
   function useConsumableInCombat(itemId, lines, badges) {
@@ -3128,6 +3357,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     }
   }
 
+  window.__vc = { state: () => state };
   init();
 })();
 
