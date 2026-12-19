@@ -3451,128 +3451,128 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     // --- Vexa (Cap. 1 · Brigantessa) ---
     shibari_base: { nome: 'Shibari Rapido', categoria: 'azioni_bdsm', lv: 1, item: 'corda_canapa', itemNome: 'Corda di Canapa', sessione: 'Legatura Base',
       desc: 'Legature veloci che bloccano il nemico', mp: 6, tipo: 'Vincolo', hp: (lv) => 8 + lv * 2, lib: (lv) => 14 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 75 },
-      cost: { mp: 8, oro: 5, ob: 10, xp: 20, dom: 2 } },
+      cost: { mp: 16, oro: 25, ob: 10, xp: 20, dom: 2 } },
     colpo_giunture: { nome: 'Colpo alle Giunture', categoria: 'attacchi_fisici', lv: 1, sessione: 'Tecnica delle Giunture',
       desc: 'Colpo mirato che fiacca la guardia e fa danni fisici netti', mp: 4, tipo: 'Fisico', hp: (lv) => 16 + lv * 3, lib: () => 4, stato: { nome: 'Shock', turni: 1, probabilita: 35 },
-      cost: { mp: 6, oro: 6, ob: 10, xp: 20, dom: 2 } },
+      cost: { mp: 18, oro: 30, ob: 10, xp: 20, dom: 2 } },
     frustata_ritmica: { nome: 'Frustata Ritmica', categoria: 'azioni_bdsm', lv: 2, item: 'frustino_rovi', itemNome: 'Frustino dei Rovi', sessione: 'Disciplina del Frustino',
       desc: 'Colpi a ritmo che accendono la Libido e possono stordire', mp: 8, tipo: 'Piacere', hp: (lv) => 6 + lv * 2, lib: (lv) => 22 + lv * 3, stato: { nome: 'Shock', turni: 1, probabilita: 50 },
-      cost: { mp: 12, oro: 10, ob: 12, xp: 30, dom: 3 } },
+      cost: { mp: 22, oro: 50, obMin: 45, ob: 12, xp: 30, dom: 3 } },
     penetrazione_forza: { nome: 'Penetrazione di Forza', categoria: 'mosse_erotiche', lv: 2, sessione: 'Dominio Carnale',
       desc: 'Affondo dominante che accende subito la Libido e prepara il corpo', mp: 8, tipo: 'Piacere', hp: (lv) => 5 + lv, lib: (lv) => 26 + lv * 3, prepara: true,
-      cost: { mp: 10, oro: 12, ob: 12, xp: 30, dom: 3 } },
+      cost: { mp: 23, oro: 50, obMin: 45, ob: 12, xp: 30, dom: 3 } },
 
     // --- Nyxia (Cap. 1 · Succube) ---
     bordo_piacere: { nome: 'Bordo del Piacere', categoria: 'azioni_bdsm', lv: 2, ep: 10, sessione: 'Edging & Controllo',
       desc: 'Porta il nemico verso Al Culmine con danni minimi', mp: 10, tipo: 'Piacere', hp: () => 2, lib: (lv) => 30 + lv * 4, prepara: true,
-      cost: { mp: 14, oro: 12, ob: 15, xp: 40, dom: 4 } },
+      cost: { mp: 24, oro: 55, obMin: 50, ob: 15, xp: 40, dom: 4 } },
     sussurro_incatenante: { nome: 'Sussurro Incatenante', categoria: 'magia', lv: 1, sessione: 'Runa del Sussurro',
       desc: 'Incantesimo di vincolo che lega il bersaglio e alza la Libido', mp: 8, tipo: 'Vincolo', hp: (lv) => 6 + lv * 2, lib: (lv) => 18 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 70 },
-      cost: { mp: 10, oro: 8, ob: 10, xp: 24, dom: 2 } },
+      cost: { mp: 20, oro: 35, ob: 10, xp: 24, dom: 2 } },
     fisting_anale: { nome: 'Fisting Anale Profondo', categoria: 'mosse_erotiche', lv: 2, sessione: 'Apertura Profonda (Anale)',
       desc: 'Pratica estrema valida su entrambi i sessi: enorme picco di Libido', mp: 10, tipo: 'Piacere', hp: (lv) => 4 + lv, lib: (lv) => 32 + lv * 4, prepara: true,
-      cost: { mp: 12, oro: 14, ob: 14, xp: 35, dom: 4 } },
+      cost: { mp: 24, oro: 60, obMin: 50, ob: 14, xp: 35, dom: 4 } },
     schianto_libidinoso: { nome: 'Schianto Libidinoso', categoria: 'magia', lv: 3, sessione: 'Onda Scarlatta',
       desc: 'Scarica arcana che investe corpo e sensi insieme', mp: 12, tipo: 'Piacere', hp: (lv) => 12 + lv * 3, lib: (lv) => 28 + lv * 3,
-      cost: { mp: 16, oro: 16, ob: 15, xp: 45, dom: 3 } },
+      cost: { mp: 25, oro: 60, obMin: 50, ob: 15, xp: 45, dom: 3 } },
 
     // --- Dorian (Cap. 2 · Corriere Sottomesso) ---
     leva_polsi: { nome: 'Leva ai Polsi e Blocco', categoria: 'attacchi_fisici', lv: 2, sessione: 'Presa di Contenimento',
       desc: 'Blocco fisico secco che danneggia e immobilizza il bersaglio', mp: 5, tipo: 'Fisico', hp: (lv) => 15 + lv * 3, lib: (lv) => 8 + lv, stato: { nome: 'Legata', turni: 1, probabilita: 65 },
-      cost: { mp: 8, oro: 10, ob: 11, xp: 28, dom: 2 } },
+      cost: { mp: 26, oro: 60, obMin: 50, ob: 11, xp: 28, dom: 2 } },
     guinzaglio_corto: { nome: 'Trazione al Guinzaglio Corto', categoria: 'azioni_bdsm', lv: 2, sessione: 'Controllo al Guinzaglio',
       desc: 'Strattoni calibrati che spezzano il ritmo e accendono la resa', mp: 8, tipo: 'Vincolo', hp: (lv) => 8 + lv * 2, lib: (lv) => 20 + lv * 3, stato: { nome: 'Shock', turni: 1, probabilita: 55 },
-      cost: { mp: 10, oro: 12, ob: 12, xp: 32, dom: 3 } },
+      cost: { mp: 26, oro: 65, obMin: 50, ob: 12, xp: 32, dom: 3 } },
     affondo_anale: { nome: 'Affondo Anale Ritmico', categoria: 'mosse_erotiche', lv: 3, sessione: 'Ritmo Profondo (Anale)',
       desc: 'Penetrazione anale ritmica valida su entrambi i sessi: +++Libido', mp: 10, tipo: 'Piacere', hp: (lv) => 4 + lv, lib: (lv) => 30 + lv * 4, prepara: true,
-      cost: { mp: 12, oro: 15, ob: 14, xp: 40, dom: 3 } },
+      cost: { mp: 27, oro: 70, obMin: 55, ob: 14, xp: 40, dom: 3 } },
 
     // --- Seraphina (Cap. 2 · Sacerdotessa dei Rovi) ---
     doppia_penetrazione: { nome: 'Doppia Penetrazione Rituale', categoria: 'mosse_erotiche', lv: 3, targetGender: 'female', sessione: 'Rito della Doppia Presa',
       desc: 'Solo su avversarie donne: travolge i sensi con enorme Libido e Shock', mp: 12, tipo: 'Piacere', hp: (lv) => 6 + lv, lib: (lv) => 38 + lv * 4, prepara: true, stato: { nome: 'Shock', turni: 1, probabilita: 50 },
-      cost: { mp: 16, oro: 18, ob: 15, xp: 48, dom: 4 } },
+      cost: { mp: 30, oro: 85, obMin: 60, ob: 15, xp: 48, dom: 4 } },
     fisting_vaginale: { nome: 'Fisting Vaginale Profondo', categoria: 'mosse_erotiche', lv: 3, targetGender: 'female', sessione: 'Abisso Scarlatto (Vaginale)',
       desc: 'Solo su avversarie donne: spinge subito verso Al Culmine', mp: 11, tipo: 'Piacere', hp: (lv) => 3 + lv, lib: (lv) => 36 + lv * 4, prepara: true,
-      cost: { mp: 14, oro: 16, ob: 15, xp: 45, dom: 4 } },
+      cost: { mp: 30, oro: 85, obMin: 60, ob: 15, xp: 45, dom: 4 } },
     liane_cremisi: { nome: 'Liane Cremisi della Congrega', categoria: 'magia', lv: 3, sessione: 'Evocazione dei Rovi',
       desc: 'Rovi incantati che avvolgono, legano e stimolano il bersaglio', mp: 11, tipo: 'Vincolo', hp: (lv) => 11 + lv * 2, lib: (lv) => 22 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 75 },
-      cost: { mp: 14, oro: 15, ob: 13, xp: 42, dom: 3 } },
+      cost: { mp: 31, oro: 90, obMin: 60, ob: 13, xp: 42, dom: 3 } },
 
     // --- Tessa (Cap. 3 · Amazzone del Passo) ---
     presa_amazzonica: { nome: 'Presa Amazzonica a Terra', categoria: 'attacchi_fisici', lv: 3, sessione: 'Lotta a Terra',
       desc: 'Proiezione potente: alti danni fisici e bersaglio sbilanciato', mp: 6, tipo: 'Fisico', hp: (lv) => 20 + lv * 3, lib: (lv) => 10 + lv, stato: { nome: 'Shock', turni: 1, probabilita: 45 },
-      cost: { mp: 10, oro: 14, ob: 12, xp: 42, dom: 3 } },
+      cost: { mp: 31, oro: 90, obMin: 60, ob: 12, xp: 42, dom: 3 } },
     morso_sottomissione: { nome: 'Morso di Sottomissione', categoria: 'azioni_bdsm', lv: 3, sessione: 'Marchio sul Collo',
       desc: 'Blocco al collo e morso dominante: danni + Libido e corpo pronto', mp: 8, tipo: 'Piacere', hp: (lv) => 9 + lv * 2, lib: (lv) => 24 + lv * 3, prepara: true,
-      cost: { mp: 10, oro: 14, ob: 12, xp: 42, dom: 3 } },
+      cost: { mp: 32, oro: 95, obMin: 60, ob: 12, xp: 42, dom: 3 } },
     cavalcata_dominante: { nome: 'Cavalcata Dominante', categoria: 'mosse_erotiche', lv: 4, sessione: 'Ritmo dell\'Amazzone',
       desc: 'Ritmo serrato che prosciuga la resistenza e alza la Libido', mp: 11, tipo: 'Piacere', hp: (lv) => 7 + lv, lib: (lv) => 34 + lv * 4, prepara: true,
-      cost: { mp: 14, oro: 18, ob: 14, xp: 52, dom: 4 } },
+      cost: { mp: 32, oro: 95, obMin: 60, ob: 14, xp: 52, dom: 4 } },
 
     // --- Corvo di Ferro (Cap. 3 · Mercenario) ---
     spazzata_catena: { nome: 'Spazzata di Catena Pesante', categoria: 'attacchi_fisici', lv: 3, sessione: 'Maneggio della Catena',
       desc: 'Colpo ampio con catena d\'acciaio: alti danni fisici e stordimento', mp: 6, tipo: 'Fisico', hp: (lv) => 22 + lv * 3, lib: (lv) => 6, stato: { nome: 'Shock', turni: 1, probabilita: 55 },
-      cost: { mp: 10, oro: 15, ob: 12, xp: 44, dom: 3 } },
+      cost: { mp: 33, oro: 100, obMin: 60, ob: 12, xp: 44, dom: 3 } },
     gogna_campo: { nome: 'Blocco alla Gogna da Campo', categoria: 'azioni_bdsm', lv: 4, sessione: 'Vincolo di Ferro',
       desc: 'Blocca braccia e collo: lunga immobilizzazione e forte Libido', mp: 11, tipo: 'Vincolo', hp: (lv) => 10 + lv * 2, lib: (lv) => 24 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 82 },
-      cost: { mp: 14, oro: 18, ob: 14, xp: 52, dom: 4 } },
+      cost: { mp: 33, oro: 100, obMin: 60, ob: 14, xp: 52, dom: 4 } },
 
     // --- Capitana Kaelis (Cap. 3 · Capitana Amazzone) ---
     ginocchiata_spezzaguardia: { nome: 'Ginocchiata Spezzaguardia', categoria: 'attacchi_fisici', lv: 4, sessione: 'Rottura della Guardia',
       desc: 'Impatto devastante che sfonda la difesa nemica', mp: 7, tipo: 'Fisico', hp: (lv) => 25 + lv * 3, lib: (lv) => 8, stato: { nome: 'Shock', turni: 1, probabilita: 60 },
-      cost: { mp: 12, oro: 18, ob: 14, xp: 55, dom: 3 } },
+      cost: { mp: 34, oro: 105, obMin: 60, ob: 14, xp: 55, dom: 3 } },
     disciplina_croce: { nome: 'Disciplina della Croce', categoria: 'azioni_bdsm', lv: 4, sessione: 'Rituale della Croce',
       desc: 'Dominio inflessibile che lega e infiamma la Libido', mp: 12, tipo: 'Vincolo', hp: (lv) => 10 + lv * 2, lib: (lv) => 28 + lv * 4, stato: { nome: 'Legata', turni: 2, probabilita: 80 },
-      cost: { mp: 16, oro: 20, ob: 15, xp: 60, dom: 4 } },
+      cost: { mp: 34, oro: 105, obMin: 60, ob: 15, xp: 60, dom: 4 } },
     spinta_estrema: { nome: 'Spinta Estrema al Limite', categoria: 'mosse_erotiche', lv: 4, sessione: 'Soglia del Crollo',
       desc: 'Tecnica estrema su entrambi i sessi: spinge dritto verso Al Culmine', mp: 13, tipo: 'Piacere', hp: (lv) => 5 + lv, lib: (lv) => 38 + lv * 4, prepara: true,
-      cost: { mp: 16, oro: 22, ob: 16, xp: 64, dom: 4 } },
+      cost: { mp: 35, oro: 110, obMin: 60, ob: 16, xp: 64, dom: 4 } },
 
     // --- Carceriere Grimm (Cap. 3 · Carceriere del Ferro) ---
     manette_strette: { nome: 'Manette a Serraggio Rapido', categoria: 'azioni_bdsm', lv: 4, sessione: 'Serraggio d\'Acciaio',
       desc: 'Chiusura fulminea ai polsi: altissima probabilità di bloccare il nemico', mp: 10, tipo: 'Vincolo', hp: (lv) => 11 + lv * 2, lib: (lv) => 20 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 88 },
-      cost: { mp: 12, oro: 18, ob: 14, xp: 55, dom: 3 } },
+      cost: { mp: 35, oro: 110, obMin: 60, ob: 14, xp: 55, dom: 3 } },
     sigillo_obbedienza: { nome: 'Sigillo di Ferro dell\'Obbedienza', categoria: 'magia', lv: 4, sessione: 'Runa del Carceriere',
       desc: 'Marchio arcano che spezza la volontà e fa salire la Libido', mp: 13, tipo: 'Vincolo', hp: (lv) => 12 + lv * 2, lib: (lv) => 28 + lv * 3, prepara: true,
-      cost: { mp: 16, oro: 20, ob: 15, xp: 60, dom: 4 } },
+      cost: { mp: 36, oro: 115, obMin: 60, ob: 15, xp: 60, dom: 4 } },
 
     // --- Mirella (Cap. 4 · Domatrice di Vapore) ---
     getto_vapore_afrodisiaco: { nome: 'Getto di Vapore Afrodisiaco', categoria: 'magia', lv: 4, sessione: 'Distillazione del Vapore',
       desc: 'Nube calda alchemica che prepara subito il bersaglio e infiamma la Libido', mp: 12, tipo: 'Piacere', hp: (lv) => 8 + lv * 2, lib: (lv) => 32 + lv * 4, prepara: true,
-      cost: { mp: 14, oro: 20, ob: 14, xp: 60, dom: 3 } },
+      cost: { mp: 40, oro: 135, obMin: 70, ob: 14, xp: 60, dom: 3 } },
     corsetto_pressione: { nome: 'Corsetto a Pressione', categoria: 'azioni_bdsm', lv: 5, sessione: 'Costrizione Alchemica',
       desc: 'Vincolo stretto che toglie il fiato, lega e accelera la Libido', mp: 13, tipo: 'Vincolo', hp: (lv) => 12 + lv * 2, lib: (lv) => 28 + lv * 4, stato: { nome: 'Legata', turni: 2, probabilita: 85 },
-      cost: { mp: 16, oro: 22, ob: 15, xp: 68, dom: 4 } },
+      cost: { mp: 41, oro: 140, obMin: 70, ob: 15, xp: 68, dom: 4 } },
 
     // --- Serena (Cap. 4 · Novizia Alchimista) ---
     drenaggio_scarlatto: { nome: 'Drenaggio Scarlatto', categoria: 'magia', lv: 4, sessione: 'Circolo di Drenaggio',
       desc: 'Sottrae vigore al nemico alzandone la Libido e curando leggermente te', mp: 12, tipo: 'Piacere', hp: (lv) => 14 + lv * 2, lib: (lv) => 26 + lv * 3,
-      cost: { mp: 14, oro: 20, ob: 14, xp: 60, dom: 3 } },
+      cost: { mp: 42, oro: 150, obMin: 70, ob: 14, xp: 60, dom: 3 } },
     unguento_bruciante: { nome: 'Tocco d\'Unguento Bruciante', categoria: 'mosse_erotiche', lv: 5, sessione: 'Alchimia della Pelle',
       desc: 'Stimolazione alchemica sulla pelle nuda: +++Libido e corpo preparato', mp: 12, tipo: 'Piacere', hp: (lv) => 4 + lv, lib: (lv) => 36 + lv * 4, prepara: true,
-      cost: { mp: 14, oro: 20, ob: 15, xp: 65, dom: 3 } },
+      cost: { mp: 43, oro: 155, obMin: 70, ob: 15, xp: 65, dom: 3 } },
 
     // --- Vesperina (Cap. 4 · Gran Maestra Architetta) ---
     scarica_estim_maestra: { nome: 'Scarica E-Stim della Maestra', categoria: 'azioni_bdsm', lv: 5, sessione: 'Alta Tensione E-Stim',
       desc: 'Impulso elettrico calibrato: Shock assicurato e picco di Libido', mp: 14, tipo: 'Piacere', hp: (lv) => 12 + lv * 2, lib: (lv) => 36 + lv * 4, stato: { nome: 'Shock', turni: 1, probabilita: 75 },
-      cost: { mp: 18, oro: 25, ob: 16, xp: 75, dom: 4 } },
+      cost: { mp: 45, oro: 160, obMin: 70, ob: 16, xp: 75, dom: 4 } },
     estasi_forzata_alchemica: { nome: 'Impulso d\'Estasi Forzata', categoria: 'magia', lv: 5, sessione: 'Formula dell\'Estasi',
       desc: 'Incantesimo supremo dell\'Officina: spinge il bersaglio al culmine', mp: 16, tipo: 'Piacere', hp: (lv) => 10 + lv * 2, lib: (lv) => 42 + lv * 4, prepara: true,
-      cost: { mp: 20, oro: 28, ob: 18, xp: 85, dom: 5 } },
+      cost: { mp: 46, oro: 165, obMin: 70, ob: 18, xp: 85, dom: 5 } },
 
     // --- Pratiche apprese tramite storia (Cap. 2, 3, 4) ---
     sospensione_seta: { nome: 'Sospensione di Seta', categoria: 'azioni_bdsm', lv: 2, sessione: 'Sospensione di Seta',
       desc: 'Nodi in seta che immobilizzano con grazia e alzano la Libido', mp: 9, tipo: 'Vincolo', hp: (lv) => 8 + lv * 2, lib: (lv) => 24 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 78 },
-      cost: { mp: 12, oro: 12, ob: 12, xp: 35, dom: 3 } },
+      cost: { mp: 28, oro: 70, obMin: 55, ob: 12, xp: 35, dom: 3 } },
     sospensione_catene: { nome: 'Sospensione su Catene', categoria: 'azioni_bdsm', lv: 3, sessione: 'Sospensione su Catene',
       desc: 'Catene pesanti che bloccano il nemico e ne spezzano la resistenza', mp: 11, tipo: 'Vincolo', hp: (lv) => 12 + lv * 2, lib: (lv) => 26 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 82 },
-      cost: { mp: 14, oro: 16, ob: 14, xp: 45, dom: 4 } },
+      cost: { mp: 36, oro: 115, obMin: 60, ob: 14, xp: 45, dom: 4 } },
     e_stim_alchemico: { nome: 'Impulsi E-Stim Alchemici', categoria: 'azioni_bdsm', lv: 4, sessione: 'Impulsi E-Stim',
       desc: 'Scariche elettriche mirate: Shock e forte aumento di Libido', mp: 11, tipo: 'Piacere', hp: (lv) => 9 + lv * 2, lib: (lv) => 30 + lv * 4, prepara: true, stato: { nome: 'Shock', turni: 1, probabilita: 65 },
-      cost: { mp: 14, oro: 18, ob: 14, xp: 55, dom: 3 } },
+      cost: { mp: 47, oro: 175, obMin: 70, ob: 14, xp: 55, dom: 3 } },
     calibrazione_alchemica: { nome: 'Calibrazione E-Stim', categoria: 'magia', lv: 4, sessione: 'Calibrazione E-Stim',
       desc: 'Impulso arcano-alchemico preciso che prepara il corpo e alza la Libido', mp: 10, tipo: 'Piacere', hp: (lv) => 8 + lv * 2, lib: (lv) => 28 + lv * 4, prepara: true,
-      cost: { mp: 14, oro: 18, ob: 14, xp: 55, dom: 3 } }
+      cost: { mp: 48, oro: 180, obMin: 70, ob: 14, xp: 55, dom: 3 } }
   };
   const PRACTICES = LEARNABLE_MOVES_REGISTRY;
 
@@ -3874,16 +3874,20 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     };
   }
   function mgText(map, pid, nm) { return resolveGender((map[pid] || map._generic).replace(/\{P\}|\{N\}/g, nm)); }
-  function trainCostMiss(sid) {
+  function trainCostMiss(sid, pid) {
     const c = getTrainCost(sid); const miss = [];
     if (state.stats.mp < c.mp) miss.push(c.mp + ' MP');
     if (state.stats.oro < c.oro) miss.push(c.oro + ' Oro');
+    if (c.obMin && pid) {
+      const p = state.prigioniere_covo.find(x => x.id === pid) || state.prigioniere_al_seguito.find(x => x.id === pid);
+      if (p && (p.obbedienza || 0) < c.obMin) miss.push('Obb. ' + c.obMin + '%');
+    }
     return miss;
   }
   function startTraining(pid, sid) {
     const p = state.prigioniere_covo.find(x => x.id === pid);
     const mg = getMinigame(sid);
-    if (!p || !mg || trainCheck(sid).length || trainCostMiss(sid).length) return;
+    if (!p || !mg || trainCheck(sid).length || trainCostMiss(sid, pid).length) return;
     const c = getTrainCost(sid);
     state.stats.mp -= c.mp; state.stats.oro -= c.oro;
     state.activeTraining = { pid, sid, phase: 0, sint: 0, mp: c.mp, oro: c.oro };
@@ -4047,12 +4051,12 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
         const catMoves = catalogForPrisoner(pid);
         row.innerHTML = '<div class="train-list">' + catMoves.map(sid => {
           const pr = PRACTICES[sid];
-          const miss = trainCheck(sid).concat(trainCostMiss(sid));
+          const miss = trainCheck(sid).concat(trainCostMiss(sid, pid));
           const cst = getTrainCost(sid);
           const did = done.includes(pid + ':' + sid) || (state.pratiche_apprese || []).some(x => x.id === sid);
           const catTag = CAT_LABELS[pr.categoria || 'azioni_bdsm'] || 'BDSM';
           const genTag = pr.targetGender === 'female' ? ' · Solo donne' : '';
-          const req = 'Liv. ' + pr.lv + (pr.item ? ' · ' + pr.itemNome : '') + (pr.ep ? ' · EP ≥ ' + pr.ep : '');
+          const req = 'Liv. ' + pr.lv + (pr.item ? ' · ' + pr.itemNome : '') + (pr.ep ? ' · EP ≥ ' + pr.ep : '') + (cst.obMin ? ' · Obb. ≥ ' + cst.obMin + '%' : '');
           const sub = did ? 'Mossa già appresa (' + catTag + ')' : miss.length ? 'Manca: ' + miss.join(', ') : 'Minigioco in 3 fasi · Sblocca «' + pr.nome + '» in ' + catTag;
           return '<button type="button" class="train-opt" data-train-s="' + sid + '"' + (did || miss.length ? ' disabled' : '') + '><b>' + escapeHtml(pr.sessione) + ' · ' + escapeHtml(catTag) + genTag + '</b><span>Richiede: ' + escapeHtml(req) + '</span><span>Costo: ' + cst.mp + ' MP + ' + cst.oro + ' Oro</span><span>' + escapeHtml(sub) + '</span></button>';
         }).join('') + '<button type="button" class="btn-sm" data-train-back="1">Annulla</button></div>';
