@@ -1143,6 +1143,15 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
 .train-opt span { font-size: 11px; color: var(--text-muted); }
 .train-opt:disabled { opacity: .5; cursor: not-allowed; }
 
+.esito-box { margin-top: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(217,181,116,.28); background: linear-gradient(160deg, rgba(40,22,30,.75), rgba(14,11,18,.85)); display: flex; flex-direction: column; gap: 6px; }
+.esito-title { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-bright); }
+.esito-row { display: flex; flex-direction: column; gap: 1px; padding-left: 9px; border-left: 2px solid; }
+.esito-k { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.esito-v { font-size: 13px; line-height: 1.4; color: var(--text-ivory); }
+.es-g { border-color: #6fcf8f; } .es-g .esito-k { color: #8fe0a8; }
+.es-p { border-color: #e06a6a; } .es-p .esito-k { color: #f09a9a; }
+.es-e { border-color: #c77dff; } .es-e .esito-k { color: #d9a8ff; }
+
 </style>
 </head>
 <body data-scene="notte">
@@ -1766,7 +1775,9 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
         prose.innerHTML = fullHtml;
       }
 
-      if (entry.badges && entry.badges.length > 0) {
+      const esito = entry.kind === 'outcome' && entry.badges && entry.badges.length && !entry.badges.some(b => /Sospetto/.test(b.label)) ? buildEsito(entry.badges) : null;
+      if (esito) card.appendChild(esito);
+      else if (entry.badges && entry.badges.length > 0) {
         const bRow = document.createElement('div');
         bRow.className = 'effect-badges';
         for (const b of entry.badges) {
@@ -1781,6 +1792,36 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     }
   }
 
+  function esitoLabel(l) {
+    let m;
+    if (/^Riposo completo/.test(l)) return 'Salute e Mana al massimo';
+    if ((m = l.match(/^Lyra ([+-]\d+) Fiducia$/))) return m[1] + ' Fiducia di Lyra';
+    if ((m = l.match(/^([+-]\d+) HP$/))) return m[1].replace('-', '−') + ' Salute';
+    if ((m = l.match(/^([+-]\d+) MP$/))) return m[1].replace('-', '−') + ' Mana';
+    if ((m = l.match(/^(-\d+) Oro$/))) return m[1].replace('-', '−') + ' Oro';
+    if ((m = l.match(/^\+(\d+) Dom$/))) return 'Inclinazione verso Dominazione (+' + m[1] + ' Dom)';
+    if ((m = l.match(/^-(\d+) Sub$/))) return 'Inclinazione verso Sottomissione (−' + m[1] + ' Sub)';
+    if (/^Usato: /.test(l)) return 'usato 1 ' + l.slice(7);
+    if (/^Oggetto: /.test(l)) return 'Ottenuto: ' + l.slice(9);
+    if (/^Livello \d+!$/.test(l)) return 'Sali al ' + l.replace('!', '') + '!';
+    if (/sistemat[ae] nel Covo$/.test(l)) return l + ' (nessun rallentamento in viaggio)';
+    return l;
+  }
+  function buildEsito(badges) {
+    const g = [], p = [], e = [];
+    badges.forEach(b => {
+      const l = b.label;
+      if (b.cls === 'eff-neg') p.push(esitoLabel(l));
+      else if (/Dom\)|Sub\)|Dom$|Sub$|Covo|Libido$|Prigioniera|Obbedienza/.test(l) && !/^Pratica/.test(l)) e.push(esitoLabel(l));
+      else if (b.cls === 'eff-pos' || b.cls === 'eff-prig' || l === 'Libido placata') g.push(esitoLabel(l));
+      else e.push(esitoLabel(l));
+    });
+    const box = document.createElement('div');
+    box.className = 'esito-box';
+    const row = (cls, title, arr) => arr.length ? '<div class="esito-row ' + cls + '"><span class="esito-k">' + title + '</span><span class="esito-v">' + arr.map(escapeHtml).join(' · ') + '</span></div>' : '';
+    box.innerHTML = '<div class="esito-title">Esito della scena</div>' + row('es-g', 'Guadagnato / Recuperato', g) + row('es-p', 'Speso / Perso', p) + row('es-e', 'Effetto su di te e sulle scelte', e);
+    return box;
+  }
   function appendFeed(entry, animate) {
     if ((entry.kind === 'story' || entry.kind === 'outcome' || entry.kind === 'combat') && entry.text && entry.text.length > 60) {
       const dup = state.feedLog.some(f => f.text === entry.text);
@@ -2087,6 +2128,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       'Riattraversi la Piazza mentre un bardo stonato attacca una ballata sul collare spezzato.'
     ],
     ch1_valcorvo_locanda: [
+      'Riscendi nella sala della Locanda della Catena d\'Oro: ora puoi riposare, parlare ancora o tornare in Piazza.',
       'Rientri nella sala della Catena d\'Oro: Ottavia alza gli occhi dal bancone e ti riserva un mezzo sorriso.',
       'Il calore del camino della locanda ti riaccoglie insieme al profumo di vino speziato.',
       'Torni in locanda: ai tavoli si gioca a dadi e qualcuno bestemmia ridendo.',
