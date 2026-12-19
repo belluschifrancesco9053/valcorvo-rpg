@@ -1136,6 +1136,13 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
 .btn-release-ok { border-color: rgba(212,63,99,.6); color: #ffb8c8; background: rgba(120,20,50,.5); }
 .release-q { font-size: 12px; color: var(--text-ivory); }
 
+.btn-train { border-color: rgba(224,82,151,.55); color: #ffc6e6; background: rgba(120,24,80,.35); }
+.train-list { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.train-opt { text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(224,82,151,.4); background: rgba(60,18,48,.6); color: var(--text-ivory); cursor: pointer; }
+.train-opt b { font-size: 12.5px; color: var(--gold-bright); }
+.train-opt span { font-size: 11px; color: var(--text-muted); }
+.train-opt:disabled { opacity: .5; cursor: not-allowed; }
+
 </style>
 </head>
 <body data-scene="notte">
@@ -1775,6 +1782,18 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
   }
 
   function appendFeed(entry, animate) {
+    if ((entry.kind === 'story' || entry.kind === 'outcome' || entry.kind === 'combat') && entry.text && entry.text.length > 60) {
+      const dup = state.feedLog.some(f => f.text === entry.text);
+      if (dup) {
+        if (entry.kind === 'outcome') {
+          entry = Object.assign({}, entry, { text: pickFresh(REPEAT_SHORT) || '' });
+        } else if (entry.badges && entry.badges.length) {
+          entry = Object.assign({}, entry, { text: '' });
+        } else {
+          return;
+        }
+      }
+    }
     state.feedLog.push(entry);
     if (animate !== false) badgeFx(entry.badges);
     renderFeedEntry(entry, animate !== false);
@@ -2058,6 +2077,62 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     if (gold) { fx('gold'); showToast(gold.label); }
   }
 
+  const REVISIT = {
+    ch1_valcorvo_piazza: [
+      'Rientri nella Piazza di Valcorvo: il brusio serale scorre tra le lanterne mentre scegli la prossima meta.',
+      'Torni tra le arcate della Piazza, con il selciato lucido sotto i passi e le botteghe ancora accese.',
+      'Di nuovo in Piazza: un venditore di castagne ti riconosce e ti fa un cenno col mento.',
+      'La fontana al centro della Piazza gorgoglia come prima; Lyra si posa un attimo sul bordo e ti aspetta.',
+      'Il vento porta in Piazza odore di pane e di ferro caldo: il Borgo non dorme mai davvero.',
+      'Riattraversi la Piazza mentre un bardo stonato attacca una ballata sul collare spezzato.'
+    ],
+    ch1_valcorvo_locanda: [
+      'Rientri nella sala della Catena d\'Oro: Ottavia alza gli occhi dal bancone e ti riserva un mezzo sorriso.',
+      'Il calore del camino della locanda ti riaccoglie insieme al profumo di vino speziato.',
+      'Torni in locanda: ai tavoli si gioca a dadi e qualcuno bestemmia ridendo.',
+      'La Catena d\'Oro è più affollata di prima, ma il tuo angolo vicino al fuoco è ancora libero.'
+    ],
+    ch1_valcorvo_alambicco: [
+      'La campanella dell\'Alambicco tintinna di nuovo: Maestra Isadora non alza nemmeno lo sguardo dagli alambicchi.',
+      'Rientri nella bottega tra vapori viola e barattoli etichettati a mano.',
+      'Isadora ti accoglie con un sopracciglio alzato: «Già di ritorno? Allora hai bisogno di me.»'
+    ],
+    ch1_valcorvo_bacheca: [
+      'Torni davanti alla Bacheca: qualcuno ha aggiunto un nuovo foglio, inchiodato storto.',
+      'La Bacheca delle Taglie frusciante al vento: rileggi gli avvisi con occhio più esperto.',
+      'Di nuovo alla Bacheca, tra pergamene ingiallite e sigilli di cera rossa.'
+    ],
+    ch1_valcorvo_santuario: [
+      'Risali sotto il porticato del Santuario: l\'ombra dove stava la figura incappucciata ora è vuota.',
+      'Il Santuario è silenzioso; solo l\'architrave del collare spezzato ti osserva dall\'alto.',
+      'Torni al porticato: l\'incenso è quasi spento e le candele tremano.'
+    ],
+    ch1_valcorvo_covo_e_partenza: [
+      'Rientri nel Covo: la porta ferrata cigola e l\'odore di paglia e cuoio ti accoglie come casa.',
+      'Torni nel vicolo del Rifugio; la lanterna sopra la porta del Covo è ancora accesa.',
+      'Il Covo ti riaccoglie nel suo silenzio di pietra, con la porta per il Bosco socchiusa in fondo.'
+    ],
+    ch1_valcorvo_lyra_generic: []
+  };
+  const REPEAT_SHORT = [
+    'Ripeti il gesto di prima, con più sicurezza.',
+    'Lo rifai: stavolta ti viene più naturale.',
+    'Di nuovo, come poco fa.',
+    'Ripeti la scelta; l\'esito è quello che ti aspetti.',
+    'Ancora una volta, senza esitare.'
+  ];
+  function pickFresh(pool) {
+    const seen = new Set((state.feedLog || []).map(f => f.text));
+    return pool.map(l => resolveGender(l)).find(l => !seen.has(l)) || '';
+  }
+  function revisitLine(node) {
+    const pool = REVISIT[node.id] || [];
+    const l = pickFresh(pool);
+    if (l) return l;
+    const n = (state.revisitN = (state.revisitN || 0) + 1);
+    return 'Di nuovo qui (' + n + '): ' + (node.luogo || '');
+  }
+
   function enterNode(nodeId) {
     const node = NODES_BY_ID[nodeId];
     if (!node) {
@@ -2069,7 +2144,8 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     state.tratto_corrente = node.tratto || state.tratto_corrente;
     state.ora = node.ora || state.ora;
 
-    if (!state.visitedNodes.includes(node.id)) {
+    const firstVisit = !state.visitedNodes.includes(node.id);
+    if (firstVisit) {
       state.visitedNodes.push(node.id);
       if (node.cronaca_voce) {
         state.cronaca.push({
@@ -2084,7 +2160,8 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     setScene(sceneFor(node));
     if (node.luogo !== lastSceneLabel) { showBanner(node.luogo, node.tratto); lastSceneLabel = node.luogo; }
     appendFeed({ kind: 'divider', label: node.luogo + ' · ' + node.tratto }, false);
-    appendFeed({ kind: 'story', text: pickGendered(node, 'testo') }, true);
+    if (firstVisit) appendFeed({ kind: 'story', text: pickGendered(node, 'testo') }, true);
+    else appendFeed({ kind: 'story', text: revisitLine(node) }, true);
     guardWarning(node);
 
     updateHud();
@@ -2186,7 +2263,11 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     }
 
     const nextId = choice.next_node || choice.nodo_destinazione || choice.prossimo_nodo;
-    if (nextId && NODES_BY_ID[nextId]) {
+    if (nextId && nextId === state.currentNodeId) {
+      renderNodeChoices(NODES_BY_ID[nextId]);
+      scrollFeedToBottom();
+      autoSave();
+    } else if (nextId && NODES_BY_ID[nextId]) {
       enterNode(nextId);
     } else {
       renderNodeChoices(NODES_BY_ID[state.currentNodeId]);
@@ -2446,6 +2527,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
         disabled: mp < (m.costo_mp || 0),
         actionType: 'move'
       }));
+      practiceMoves().forEach(m => list.push(m));
       const e = state.combat.enemy;
       const bonusReady = e.prepared || e.statuses.some(s => s.nome === 'Legata');
       list.push({
@@ -2551,6 +2633,24 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       'Soffi sulla pagina aperta e una nebbia rosata, dolce di rose e muschio, avvolge {N} fino alle spalle.',
       'Una nuvola tiepida color petalo si solleva dal Grimorio e le scivola tra le labbra socchiuse.',
       'L\'aria si fa densa e profumata: {N} respira la Nebbia di Rosa e le guance le si tingono di rosso.'
+    ],
+    mv_pr_shibari_base: [
+      'La canapa ti scorre tra le dita come un serpente: in tre giri stretti blocchi le braccia di {N} contro il busto.',
+      'Un nodo scorsoio, un passaggio sotto l\'ascella, un secondo giro: {N} si ritrova impacchettata prima di capire cosa succede.',
+      'Le avvolgi la corda attorno alle cosce e tiri: {N} perde l\'equilibrio e cade seduta, legata stretta.',
+      'Con una legatura a farfalla le chiudi i polsi dietro la nuca, e la corda le disegna il corpo come un ricamo.'
+    ],
+    mv_pr_frustata_ritmica: [
+      'Il frustino prende un ritmo lento e implacabile, uno-due, uno-due, e {N} comincia a tremare a tempo.',
+      'Tre colpi rapidi e uno lungo: il ritmo le entra sotto la pelle e le annebbia lo sguardo.',
+      'Alterni schiocchi e carezze col cuoio, e {N} non sa più se difendersi o chiedere ancora.',
+      'Il frustino danza sulle sue cosce con una cadenza da tamburo di guerra, e lei ansima a ogni battito.'
+    ],
+    mv_pr_bordo_piacere: [
+      'La tocchi dove serve e ti fermi un istante prima: {N} geme di frustrazione, sempre più vicina al bordo.',
+      'Le mani lente, poi ferme, poi di nuovo lente: la stai portando esattamente dove vuoi tu.',
+      'Le sussurri di non osare venire, e intanto la spingi sempre più su, un respiro alla volta.',
+      'La tieni sospesa sul filo con una precisione crudele, e il corpo di {N} comincia a cedere.'
     ],
     weak: [
       'È il suo punto debole e lo sa benissimo.',
@@ -2837,7 +2937,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     }
 
     // Enemy turn
-    const enemyBound = e.statuses.find(s => s.nome === 'Legata');
+    const enemyBound = e.statuses.find(s => s.nome === 'Legata' || s.nome === 'Shock');
     if (enemyBound && enemyBound.turni > 0) {
       lines.push(pickLine('enemy_bound', N));
     } else {
@@ -3012,9 +3112,8 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
   function guardWarning(node) {
     const n = followersN();
     if (!n || !PUBLIC_ZONE.test(node.luogo || '')) return;
-    state.guardIdx = ((state.guardIdx || 0) + 1) % GUARD_LINES.length;
     const lvl = n >= 2 ? 'Alto' : 'Medio';
-    appendFeed({ kind: 'outcome', text: GUARD_LINES[state.guardIdx], badges: [{ label: 'Sospetto Guardie: ' + lvl, cls: 'eff-neg' }] }, true);
+    appendFeed({ kind: 'outcome', text: pickFresh(GUARD_LINES), badges: [{ label: 'Sospetto Guardie: ' + lvl, cls: 'eff-neg' }] }, true);
   }
   function releasePrisoner(id) {
     let p = null, where = '';
@@ -3036,6 +3135,101 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     renderDrawerPrigioniere();
   }
 
+  const PRACTICES = {
+    shibari_base: { nome: 'Shibari Rapido', lv: 1, item: 'corda_canapa', itemNome: 'Corda di Canapa', sessione: 'Legatura Base',
+      desc: 'Legature veloci che bloccano il nemico', mp: 6, tipo: 'Vincolo', hp: (lv) => 8 + lv * 2, lib: (lv) => 14 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 75 } },
+    frustata_ritmica: { nome: 'Frustata Ritmica', lv: 2, item: 'frustino_rovi', itemNome: 'Frustino dei Rovi', sessione: 'Disciplina del Frustino',
+      desc: 'Colpi a ritmo che accendono la Libido e possono stordire', mp: 8, tipo: 'Piacere', hp: (lv) => 6 + lv * 2, lib: (lv) => 22 + lv * 3, stato: { nome: 'Shock', turni: 1, probabilita: 50 } },
+    bordo_piacere: { nome: 'Bordo del Piacere', lv: 3, ep: 12, sessione: 'Edging & Controllo',
+      desc: 'Porta il nemico verso Al Culmine con danni minimi', mp: 10, tipo: 'Piacere', hp: () => 2, lib: (lv) => 30 + lv * 4, prepara: true }
+  };
+  const TRAIN_ORDER = ['shibari_base', 'frustata_ritmica', 'bordo_piacere'];
+  const TRAIN_TIER = {
+    prig_bandita: {
+      Riluttante: 'Vexa sbuffa e ti guarda storto, i polsi già tesi per protesta: «Fa\' pure, tanto non mi piegherai.»',
+      Docile: 'Vexa si mette in posizione senza che tu lo chieda, mordendosi il labbro: «Va bene... fammi vedere cosa hai in mente.»',
+      Devota: 'Vexa si inginocchia da sola sulla paglia e abbassa lo sguardo: «Sono pronta, quando vuoi tu.»'
+    },
+    prig_succube: {
+      Riluttante: 'Nyxia ti osserva con le ali strette e un sorriso di sfida: «Un mortale che vuole addestrare me? Divertente.»',
+      Docile: 'La coda di Nyxia ti sfiora la caviglia quasi con affetto: «Mi sto abituando alle tue regole...»',
+      Devota: 'Nyxia piega le ali e china le corna davanti a te: «Comanda. La tua voce mi basta.»'
+    },
+    _generic: {
+      Riluttante: '{P} resta rigida e diffidente, ma non oppone più resistenza.',
+      Docile: '{P} ti guarda in attesa, ormai abituata alle tue sessioni.',
+      Devota: '{P} ti porge i polsi da sola, con un sorriso quieto.'
+    }
+  };
+  const TRAIN_CORE = {
+    prig_bandita: {
+      shibari_base: 'Fai passare la canapa attorno al busto di Vexa in un reticolo stretto, nodo dopo nodo, finché il suo respiro si adegua al ritmo della corda. «Non è male,» ammette alla fine, arrossendo.',
+      frustata_ritmica: 'Il Frustino dei Rovi, la sua vecchia arma, ora canta sulle sue cosce a tempo lento e regolare. Vexa conta ad alta voce ogni colpo, e la voce le si spezza verso la fine.',
+      bordo_piacere: 'La porti sull\'orlo più e più volte, fermandoti sempre un istante prima. Vexa implora, poi smette di implorare e aspetta soltanto il tuo permesso.'
+    },
+    prig_succube: {
+      shibari_base: 'Leghi le ali di Nyxia alla schiena con una corda sottile e precisa: la succube prova a scrollarle una volta, poi si abbandona alla stretta con un sospiro sorpreso.',
+      frustata_ritmica: 'Il frustino segue la linea della sua coda, un colpo secco dopo l\'altro: Nyxia ride, poi geme, poi si morde la lingua per non supplicarti.',
+      bordo_piacere: 'Con una succube il gioco è più lungo: la tieni al limite finché i suoi occhi diventano due braci. «Nessuno... mi aveva mai fermata così,» ansima.'
+    },
+    _generic: {
+      shibari_base: 'Leghi {P} con una legatura rapida e ordinata, correggendo ogni nodo con calma.',
+      frustata_ritmica: 'Il frustino scandisce un ritmo lento sulla pelle di {P}, e lei impara a seguirlo.',
+      bordo_piacere: 'Porti {P} sull\'orlo e la trattieni lì, insegnandole ad aspettare il tuo permesso.'
+    }
+  };
+  function obTier(p) { return p.obbedienza >= 80 ? 'Devota' : p.obbedienza >= 50 ? 'Docile' : 'Riluttante'; }
+  function trainCheck(sid) {
+    const pr = PRACTICES[sid];
+    const miss = [];
+    if (state.stats.lv < pr.lv) miss.push('Liv. ' + pr.lv);
+    if (pr.item && !getItem(pr.item)) miss.push(pr.itemNome);
+    if (pr.ep && effEP() < pr.ep) miss.push('EP ≥ ' + pr.ep);
+    return miss;
+  }
+  function trainPrisoner(pid, sid) {
+    const p = state.prigioniere_covo.find(x => x.id === pid);
+    const pr = PRACTICES[sid];
+    if (!p || !pr || trainCheck(sid).length) return;
+    state.addestramenti = state.addestramenti || [];
+    const key = pid + ':' + sid;
+    if (state.addestramenti.includes(key)) return;
+    state.addestramenti.push(key);
+    const tier = obTier(p);
+    const nm = p.nome.split(' ')[0];
+    const tl = (TRAIN_TIER[pid] || TRAIN_TIER._generic)[tier].replace(/\{P\}/g, nm);
+    const cl = (TRAIN_CORE[pid] || TRAIN_CORE._generic)[sid].replace(/\{P\}/g, nm);
+    p.obbedienza = Math.min(100, (p.obbedienza || 0) + 15);
+    p.stato = 'Nel Covo · ' + obTier(p);
+    const badges = [{ label: nm + ' Obbedienza +15% (' + obTier(p) + ')', cls: 'eff-prig' }];
+    state.stats.dom_sub = clamp(state.stats.dom_sub + 3, -50, 50);
+    badges.push({ label: '+3 Dom', cls: '' });
+    awardXp(10 + pr.lv * 5, badges);
+    if (!state.pratiche_apprese.some(x => x.id === sid)) {
+      state.pratiche_apprese.push({ id: sid, nome: pr.nome, grado: pr.lv });
+      badges.push({ label: 'Pratica appresa: ' + pr.nome, cls: 'eff-prig' });
+    }
+    appendFeed({ kind: 'divider', label: 'Addestramento · ' + nm + ' · ' + pr.sessione }, false);
+    appendFeed({ kind: 'outcome', text: resolveGender(tl + '\n' + cl), badges }, true);
+    state.cronaca.push({ nodo: state.currentNodeId, luogo: 'Covo', tratto: 'Addestramento', voce: 'Sessione «' + pr.sessione + '» con ' + nm + ' (' + obTier(p) + ').' });
+    updateHud();
+    autoSave();
+    renderDrawerPrigioniere();
+  }
+  function practiceMoves() {
+    const lv = state.stats.lv;
+    return (state.pratiche_apprese || []).filter(x => PRACTICES[x.id]).map(x => {
+      const pr = PRACTICES[x.id];
+      const missItem = pr.item && !getItem(pr.item);
+      const m = { id: 'pr_' + x.id, categoria: 'azioni_bdsm', nome: pr.nome + ' (Pratica)', tipo: pr.tipo, costo_mp: pr.mp,
+        potenza_hp: pr.hp(lv), potenza_libido: pr.lib(lv), precisione: 88, actionType: 'move', prepara_corpo: !!pr.prepara };
+      if (pr.stato) m.stato_applicato = Object.assign({}, pr.stato, { probabilita: Math.min(95, pr.stato.probabilita + lv * 3) });
+      m.disabled = missItem || state.stats.mp < pr.mp;
+      m.micro_riassunto = missItem ? 'Richiede: ' + pr.itemNome + ' nella Borsa' : pr.mp + ' MP · ' + pr.desc + ' (scala su livello ed EP)';
+      return m;
+    });
+  }
+
   function renderPrisonerCard(p) {
     return (
       '<div class="drawer-card">' +
@@ -3051,7 +3245,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
           '<div class="prig-stat-box"><span>Obbedienza</span><b>' + p.obbedienza + '%</b></div>' +
         '</div>' +
         '<div class="drawer-card-sub" style="font-style:italic">' + escapeHtml(p.note) + '</div>' +
-        '<div class="release-row" data-release-row="' + escapeHtml(p.id) + '"><button type="button" class="btn-sm btn-release" data-release="' + escapeHtml(p.id) + '">Libera</button></div>' +
+        '<div class="release-row" data-release-row="' + escapeHtml(p.id) + '"><button type="button" class="btn-sm btn-release" data-release="' + escapeHtml(p.id) + '">Libera</button>' + (state.prigioniere_covo.some(x => x.id === p.id) ? '<button type="button" class="btn-sm btn-train" data-train="' + escapeHtml(p.id) + '">Addestra</button>' : '') + '</div>' +
       '</div>'
     );
   }
@@ -3074,6 +3268,28 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     html += '<div class="drawer-section-lbl">Sistemate nel Covo (' + covoN + ')</div>';
     html += covoN ? state.prigioniere_covo.map(renderPrisonerCard).join('') : '<div class="drawer-empty">Il Covo è ancora vuoto.</div>';
     elDrawerBody.innerHTML = html;
+    elDrawerBody.querySelectorAll('[data-train]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.train;
+        const row = btn.parentElement;
+        if (state.currentNodeId !== 'ch1_valcorvo_covo_e_partenza' || state.combat) {
+          row.innerHTML = '<span class="release-q">Torna al Covo (Vicolo del Rifugio) per addestrare.</span><button type="button" class="btn-sm" data-train-back="1">Ok</button>';
+          row.querySelector('[data-train-back]').addEventListener('click', () => renderDrawerPrigioniere());
+          return;
+        }
+        const done = state.addestramenti || [];
+        row.innerHTML = '<div class="train-list">' + TRAIN_ORDER.map(sid => {
+          const pr = PRACTICES[sid];
+          const miss = trainCheck(sid);
+          const did = done.includes(pid + ':' + sid);
+          const req = 'Liv. ' + pr.lv + (pr.item ? ' · ' + pr.itemNome : '') + (pr.ep ? ' · EP ≥ ' + pr.ep : '');
+          const sub = did ? 'Sessione già svolta con lei' : miss.length ? 'Manca: ' + miss.join(', ') : 'Sblocca: ' + pr.nome + ' · +Obbedienza, +XP, +Dom';
+          return '<button type="button" class="train-opt" data-train-s="' + sid + '"' + (did || miss.length ? ' disabled' : '') + '><b>' + pr.sessione + '</b><span>Richiede: ' + req + '</span><span>' + sub + '</span></button>';
+        }).join('') + '<button type="button" class="btn-sm" data-train-back="1">Annulla</button></div>';
+        row.querySelectorAll('[data-train-s]').forEach(b => b.addEventListener('click', () => trainPrisoner(pid, b.dataset.trainS)));
+        row.querySelector('[data-train-back]').addEventListener('click', () => renderDrawerPrigioniere());
+      });
+    });
     elDrawerBody.querySelectorAll('[data-release]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.release;
@@ -3430,7 +3646,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     }
   }
 
-  window.__vc = { state: () => state };
+  window.__vc = { state: () => state, startCombat: (id) => startCombat(id, null) };
   init();
 })();
 
