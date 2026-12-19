@@ -2244,10 +2244,27 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     elChoices.innerHTML = '';
 
     const visibleChoices = [];
-    for (const c of (node.scelte || [])) {
-      const res = checkConditions(c.condizioni);
+    const COVO = 'ch1_valcorvo_covo_e_partenza';
+    const st = state.stats;
+    const hasCovo = hasFlag('covo_attivo_con_prigioniera') || state.visitedNodes.includes(COVO) || state.prigioniere_covo.length > 0;
+    const fullForce = st.hp >= st.hp_max && st.mp >= st.mp_max && st.libido <= 0;
+    let scelte = (node.scelte || []).slice();
+    if (node.id === 'ch1_valcorvo_locanda') {
+      if (hasCovo) scelte = scelte.filter(c => c.id !== 'loc_riposa');
+      else if (hasFlag('stanza_locanda_presa')) scelte = scelte.map(c => c.id !== 'loc_riposa' ? c : Object.assign({}, c, {
+        etichetta: 'Risali nella stanza numero tre e riposa (già pagata)', sottotitolo: 'La chiave è tua: ripristina Salute e Mana, senza pagare di nuovo',
+        condizioni: null, effetti: { riposo_completo: true }, esito: 'Giri la chiave d\'ottone che Ottavia ti ha già consegnato e ti lasci cadere sul materasso: qualche ora di sonno e sei di nuovo in forze.' }));
+    }
+    if (node.id === COVO) {
+      scelte.splice(Math.max(0, scelte.length - 1), 0, { id: 'covo_riposa', etichetta: 'Riposa nel tuo Covo (Gratis)', sottotitolo: 'Ripristina Salute, Mana e placa la Libido',
+        esito: 'Sprangi la porta ferrata e ti stendi sul giaciglio asciutto del tuo rifugio: nel silenzio del vicolo il corpo si scioglie, il respiro rallenta e quando riapri gli occhi sei di nuovo padron{e/a} delle tue forze.',
+        effetti: { riposo_completo: true, libido: -100 }, next_node: COVO });
+    }
+    for (const c of scelte) {
+      let res = checkConditions(c.condizioni);
+      if ((c.id === 'loc_riposa' || c.id === 'covo_riposa') && res.ok && fullForce) res = { ok: false, hiddenByVieta: false, badges: [], missing: [], note: 'Sei già al massimo delle forze' };
       if (res.hiddenByVieta) continue;
-      if (!res.ok && !c.mostra_se_bloccata) continue;
+      if (!res.ok && !c.mostra_se_bloccata && !res.note) continue;
       visibleChoices.push({ choice: c, condRes: res });
     }
 
@@ -2267,6 +2284,8 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       let badgesHtml = '';
       if (condRes.ok && condRes.badges.length > 0) {
         badgesHtml = '<div class="choice-cond-row">' + condRes.badges.map(b => '<span class="cond-pill ' + b.cls + '">' + escapeHtml(b.label) + '</span>').join('') + '</div>';
+      } else if (condRes.note) {
+        badgesHtml = '<div class="choice-cond-row"><span class="cond-pill">' + escapeHtml(condRes.note) + '</span></div>';
       } else if (!condRes.ok && condRes.missing.length > 0) {
         badgesHtml = '<div class="choice-cond-row">' + condRes.missing.map(m => '<span class="cond-pill">Richiede: ' + escapeHtml(m) + '</span>').join('') + '</div>';
       }
