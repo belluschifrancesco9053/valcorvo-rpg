@@ -43,11 +43,55 @@
       "nodes": 28,
       "choices": 82,
       "combats": 4
+    },
+    {
+      "num": 5,
+      "id": "ch5",
+      "titolo": "Capitolo 5 — Le Mura della Cittadella",
+      "startNode": "ch5_cittadella_inizio",
+      "endNode": "ch5_fine_capitolo",
+      "file": "chapters/ch5.json",
+      "nodes": 28,
+      "choices": 73,
+      "combats": 4
+    },
+    {
+      "num": 6,
+      "id": "ch6",
+      "titolo": "Capitolo 6 — I Sotterranei del Segnalibro",
+      "startNode": "ch6_inizio",
+      "endNode": "ch6_fine_capitolo",
+      "file": "chapters/ch6.json",
+      "nodes": 28,
+      "choices": 73,
+      "combats": 4
+    },
+    {
+      "num": 7,
+      "id": "ch7",
+      "titolo": "Capitolo 7 — La Torre Scarlatta",
+      "startNode": "ch7_inizio",
+      "endNode": "ch7_fine_capitolo",
+      "file": "chapters/ch7.json",
+      "nodes": 28,
+      "choices": 74,
+      "combats": 4
+    },
+    {
+      "num": 8,
+      "id": "ch8",
+      "titolo": "Capitolo 8 — Il Trono di Valcorvo",
+      "startNode": "ch8_inizio",
+      "endNode": "ch8_fine_capitolo",
+      "file": "chapters/ch8.json",
+      "nodes": 28,
+      "choices": 72,
+      "combats": 4
     }
   ],
   "totals": {
-    "nodes": 108,
-    "choices": 303,
-    "combats": 14
+    "nodes": 220,
+    "choices": 595,
+    "combats": 30
   }
 }

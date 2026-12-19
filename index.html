@@ -1500,7 +1500,11 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     { num: 1, id: 'ch1', label: 'Cap. 1', titolo: 'Le Colline, la Forra e il Borgo di Valcorvo', startNode: 'ch1_prologo_01', endNode: 'ch1_fine_capitolo', file: 'chapters/ch1.json' },
     { num: 2, id: 'ch2', label: 'Cap. 2', titolo: 'Il Bosco di Rovi', startNode: 'ch2_partenza_bosco', endNode: 'ch2_fine_capitolo', file: 'chapters/ch2.json' },
     { num: 3, id: 'ch3', label: 'Cap. 3', titolo: 'Il Passo delle Catene', startNode: 'ch3_ritorno_borgo', endNode: 'ch3_fine_capitolo', file: 'chapters/ch3.json' },
-    { num: 4, id: 'ch4', label: 'Cap. 4', titolo: "L'Officina degli Alchimisti", startNode: 'ch4_ritorno_borgo', endNode: 'ch4_fine_capitolo', file: 'chapters/ch4.json' }
+    { num: 4, id: 'ch4', label: 'Cap. 4', titolo: "L'Officina degli Alchimisti", startNode: 'ch4_ritorno_borgo', endNode: 'ch4_fine_capitolo', file: 'chapters/ch4.json' },
+    { num: 5, id: 'ch5', label: 'Cap. 5', titolo: 'Le Mura della Cittadella', startNode: 'ch5_cittadella_inizio', endNode: 'ch5_fine_capitolo', file: 'chapters/ch5.json' },
+    { num: 6, id: 'ch6', label: 'Cap. 6', titolo: 'I Sotterranei del Segnalibro', startNode: 'ch6_inizio', endNode: 'ch6_fine_capitolo', file: 'chapters/ch6.json' },
+    { num: 7, id: 'ch7', label: 'Cap. 7', titolo: 'La Torre Scarlatta', startNode: 'ch7_inizio', endNode: 'ch7_fine_capitolo', file: 'chapters/ch7.json' },
+    { num: 8, id: 'ch8', label: 'Cap. 8', titolo: 'Il Trono di Valcorvo', startNode: 'ch8_inizio', endNode: 'ch8_fine_capitolo', file: 'chapters/ch8.json' }
   ];
   const PLAYER_COVO_NODES = new Set([
     'ch1_valcorvo_covo_e_partenza',
@@ -1510,7 +1514,16 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     'ch3_covo_ampliamento',
     'ch3_rientro_valcorvo',
     'ch4_covo_preparazione',
-    'ch4_covo_laboratorio'
+    'ch4_covo_laboratorio',
+    'ch5_covo_preparazione',
+    'ch5_covo_finale',
+    'ch6_covo_hub',
+    'ch6_covo_maniero',
+    'ch6_covo_finale',
+    'ch7_covo_preparazione',
+    'ch7_covo_finale',
+    'ch8_consiglio_rifugio',
+    'ch8_palazzo_dominio'
   ]);
   const CAT_LABELS = {
     attacchi_fisici: 'Attacchi Fisici',
@@ -1616,6 +1629,17 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     if (!data || !Array.isArray(data.nodi)) return;
     LOADED_CHAPTERS[chNum] = data;
     CHAPTER_NODES[chNum] = data.nodi;
+    const existingMeta = CHAPTERS_META.find(c => c.num === chNum);
+    const metaTitle = (data.meta && data.meta.titolo) ? data.meta.titolo.replace(/^Capitolo\s+\d+\s*[—–-]\s*/i, '') : ('Capitolo ' + chNum);
+    const startId = (data.meta && data.meta.nodo_iniziale) || (data.nodi[0] && data.nodi[0].id) || ('ch' + chNum + '_inizio');
+    const endId = (data.nodi[data.nodi.length - 1] && data.nodi[data.nodi.length - 1].id) || ('ch' + chNum + '_fine_capitolo');
+    if (existingMeta) {
+      if (data.meta && data.meta.titolo && chNum >= 5) existingMeta.titolo = metaTitle;
+      existingMeta.startNode = startId;
+      existingMeta.endNode = endId;
+    } else {
+      CHAPTERS_META.push({ num: chNum, id: 'ch' + chNum, label: 'Cap. ' + chNum, titolo: metaTitle, startNode: startId, endNode: endId, file: 'chapters/ch' + chNum + '.json' });
+    }
     if (chNum === 1 || !STORY) STORY = data;
     for (const n of data.nodi) {
       NODES_BY_ID[n.id] = n;
@@ -2315,6 +2339,15 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       if (nodeId === 'ch5_cittadella_inizio') {
         showBanner('Capitolo 4 Completato', 'La Cittadella Scarlatta arriverà nel Capitolo 5');
         showToast('Capitolo 4 completato! Il tuo salvataggio è pronto per il Capitolo 5.');
+        if (NODES_BY_ID[state.currentNodeId]) renderNodeChoices(NODES_BY_ID[state.currentNodeId]);
+        autoSave();
+        return;
+      }
+      if (nodeId === 'ch9_atto2_inizio') {
+        showBanner('Atto 1 Completato!', 'Le Terre d\'Ebano ti attendono nel Capitolo 9 (Atto 2)');
+        showToast('Atto 1 completato! Il tuo salvataggio è pronto per il Capitolo 9 (Atto 2).');
+        if (NODES_BY_ID[state.currentNodeId]) renderNodeChoices(NODES_BY_ID[state.currentNodeId]);
+        autoSave();
         return;
       }
       showToast('Nodo mancante: ' + nodeId);
@@ -3330,6 +3363,67 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       e.libido = Math.min(e.libido_max, e.libido + 18);
       lines.push('Versi l\'' + it.nome + ' sulle mani e lo passi lungo le spalle di ' + shortName + ': la sua pelle diventa calda e scivolosa in un istante.');
       badges.push({ label: 'Corpo preparato', cls: 'eff-lib' }, { label: '+18 Libido nemico', cls: 'eff-lib' });
+    } else if (itemId === 'olio_belladonna_scarlatta') {
+      e.prepared = true;
+      e.libido = Math.min(e.libido_max, e.libido + 42);
+      lines.push('Spalmi l\'' + it.nome + ' sulla pelle di ' + shortName + ': una vampa scura le incendia i nervi e la lascia subito esposta.');
+      badges.push({ label: 'Corpo preparato', cls: 'eff-lib' }, { label: '+42 Libido nemico', cls: 'eff-lib' });
+    } else if (itemId === 'balsamo_ferro_scarlatto') {
+      const healHp = Math.min(65, state.stats.hp_max - state.stats.hp);
+      state.stats.hp += healHp;
+      state.combat.playerStatuses = (state.combat.playerStatuses || []).filter(st => !/Legat/i.test(st.nome));
+      lines.push('Stendi il ' + it.nome + ' sulle ferite: il dolore si placa e ti sciogli subito da ogni vincolo.');
+      badges.push({ label: '+' + healHp + ' HP', cls: 'eff-pos' }, { label: 'Vincoli rimossi', cls: 'eff-pos' });
+    } else if (itemId === 'elisir_scarlatto_puro') {
+      const healHp = Math.min(80, state.stats.hp_max - state.stats.hp);
+      const healMp = Math.min(35, state.stats.mp_max - state.stats.mp);
+      state.stats.hp += healHp;
+      state.stats.mp += healMp;
+      lines.push('Bevi l\'' + it.nome + ' dei Custodi: forza e lucidità tornano a scorrere in un solo sorso.');
+      badges.push({ label: '+' + healHp + ' HP', cls: 'eff-pos' }, { label: '+' + healMp + ' MP', cls: 'eff-pos' });
+    } else if (itemId === 'unguento_seta_scura') {
+      e.prepared = true;
+      e.libido = Math.min(e.libido_max, e.libido + 38);
+      lines.push('Passi l\'' + it.nome + ' sui fianchi di ' + shortName + ': il corpo scivola caldo sotto le dita, già pronto al culmine.');
+      badges.push({ label: 'Corpo preparato', cls: 'eff-lib' }, { label: '+38 Libido nemico', cls: 'eff-lib' });
+    } else if (itemId === 'tonico_lucidita_ch6') {
+      const healHp = Math.min(30, state.stats.hp_max - state.stats.hp);
+      state.stats.hp += healHp;
+      state.stats.libido = Math.max(0, state.stats.libido - 35);
+      lines.push('Ingoi il ' + it.nome + ': una scossa fredda schiarisce i sensi e ti rimette in pieno controllo.');
+      badges.push({ label: '-35 Libido', cls: 'eff-pos' }, { label: '+' + healHp + ' HP', cls: 'eff-pos' });
+    } else if (itemId === 'fiala_nebbia_quieta') {
+      e.libido = Math.min(e.libido_max, e.libido + 24);
+      e.statuses = e.statuses || [];
+      e.statuses.push({ nome: 'Shock', turni: 1 });
+      lines.push('Spezzi la ' + it.nome + ': una nebbia pallida e densa smorza i riflessi di ' + shortName + ' e ne apre la guardia.');
+      badges.push({ label: 'Shock (1 turno)', cls: 'eff-pos' }, { label: '+24 Libido nemico', cls: 'eff-lib' });
+    } else if (itemId === 'olio_caldissimo_torre') {
+      e.prepared = true;
+      e.libido = Math.min(e.libido_max, e.libido + 38);
+      lines.push('Spargi l\'' + it.nome + ' sulla pelle di ' + shortName + ': un calore scarlatto le accende i nervi e prepara il corpo all\'istante.');
+      badges.push({ label: 'Corpo preparato', cls: 'eff-lib' }, { label: '+38 Libido nemico', cls: 'eff-lib' });
+    } else if (itemId === 'elisir_supremo_corona') {
+      const healHp = state.stats.hp_max - state.stats.hp;
+      const healMp = state.stats.mp_max - state.stats.mp;
+      state.stats.hp = state.stats.hp_max;
+      state.stats.mp = state.stats.mp_max;
+      lines.push('Stappi l\'' + it.nome + ' di Isadora: un\'onda d\'oro puro ti ricarica completamente corpo e spirito.');
+      badges.push({ label: '+' + healHp + ' HP (Max)', cls: 'eff-pos' }, { label: '+' + healMp + ' MP (Max)', cls: 'eff-pos' });
+    } else if (itemId === 'elisir_scarlatto_supremo') {
+      const healHp = Math.min(Math.round(state.stats.hp_max * 0.75), state.stats.hp_max - state.stats.hp);
+      const healMp = Math.min(Math.round(state.stats.mp_max * 0.75), state.stats.mp_max - state.stats.mp);
+      state.stats.hp += healHp;
+      state.stats.mp += healMp;
+      lines.push('Bevi l\'' + it.nome + ' in un sorso: il sangue riprende vigore e il mana rifluisce con forza nelle vene.');
+      badges.push({ label: '+' + healHp + ' HP', cls: 'eff-pos' }, { label: '+' + healMp + ' MP', cls: 'eff-pos' });
+    } else if (itemId === 'tonico_ambra_reale') {
+      const healHp = Math.min(90, state.stats.hp_max - state.stats.hp);
+      const healMp = Math.min(45, state.stats.mp_max - state.stats.mp);
+      state.stats.hp += healHp;
+      state.stats.mp += healMp;
+      lines.push('Sorseggi il ' + it.nome + ': un calore limpido scioglie la stanchezza nei muscoli e ti ridà slancio.');
+      badges.push({ label: '+' + healHp + ' HP', cls: 'eff-pos' }, { label: '+' + healMp + ' MP', cls: 'eff-pos' });
     } else {
       lines.push('Usi ' + it.nome + ' al momento giusto.');
     }
@@ -3572,7 +3666,71 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       cost: { mp: 47, oro: 175, obMin: 70, ob: 14, xp: 55, dom: 3 } },
     calibrazione_alchemica: { nome: 'Calibrazione E-Stim', categoria: 'magia', lv: 4, sessione: 'Calibrazione E-Stim',
       desc: 'Impulso arcano-alchemico preciso che prepara il corpo e alza la Libido', mp: 10, tipo: 'Piacere', hp: (lv) => 8 + lv * 2, lib: (lv) => 28 + lv * 4, prepara: true,
-      cost: { mp: 48, oro: 180, obMin: 70, ob: 14, xp: 55, dom: 3 } }
+      cost: { mp: 48, oro: 180, obMin: 70, ob: 14, xp: 55, dom: 3 } },
+
+    // --- Capitana Sabina dei Bastioni (Cap. 5 · Mura della Cittadella) ---
+    presa_dei_bastioni: { nome: 'Presa dei Bastioni', categoria: 'attacchi_fisici', lv: 5, sessione: 'Tecnica d\'Assalto dei Bastioni',
+      desc: 'Colpo militare ravvicinato che spezza la postura e può bloccare il bersaglio', mp: 11, tipo: 'Fisico', hp: (lv) => 22 + lv * 3, lib: (lv) => 12 + lv * 2, stato: { nome: 'Legata', turni: 1, probabilita: 70 },
+      cost: { mp: 42, oro: 145, obMin: 70, ob: 12, xp: 75, dom: 4 } },
+    frusta_scarlatta_bastioni: { nome: 'Frusta della Guardia Scarlatta', categoria: 'azioni_bdsm', lv: 6, sessione: 'Disciplina della Guardia Scarlatta',
+      desc: 'Frustata secca da ufficiale scarlatto: forte Libido e alta probabilità di Shock', mp: 13, tipo: 'Piacere', hp: (lv) => 14 + lv * 2, lib: (lv) => 34 + lv * 4, stato: { nome: 'Shock', turni: 1, probabilita: 75 },
+      cost: { mp: 44, oro: 155, obMin: 70, ob: 13, xp: 80, dom: 4 } },
+
+    // --- Carceriere Torvus, il Mastino di Ferro (Cap. 5 · Quartiere delle Torri) ---
+    morsa_del_mastino: { nome: 'Morsa del Mastino', categoria: 'azioni_bdsm', lv: 6, sessione: 'Catena del Mastino',
+      desc: 'Serrata al collare e ai polsi con catena corta: immobilizza a lungo e alza la Libido', mp: 13, tipo: 'Vincolo', hp: (lv) => 16 + lv * 2, lib: (lv) => 30 + lv * 4, stato: { nome: 'Legata', turni: 2, probabilita: 85 },
+      cost: { mp: 45, oro: 165, obMin: 70, ob: 13, xp: 82, dom: 4 } },
+    affondo_del_carceriere: { nome: 'Affondo del Carceriere', categoria: 'mosse_erotiche', lv: 6, sessione: 'Dominio del Ceppo',
+      desc: 'Affondo potente e implacabile imparato nelle Torri: +++Libido e corpo preparato', mp: 14, tipo: 'Piacere', hp: (lv) => 10 + lv * 2, lib: (lv) => 40 + lv * 4, prepara: true,
+      cost: { mp: 46, oro: 170, obMin: 72, ob: 14, xp: 85, dom: 4 } },
+
+    // --- Sorella Valeria, Archivista Inquisitrice (Cap. 6 · Sotterranei del Segnalibro) ---
+    sigillo_silenzio_carnale: { nome: 'Sigillo del Silenzio Carnale', categoria: 'magia', lv: 6, sessione: 'Runa del Silenzio Carnale',
+      desc: 'Incantesimo dell\'Archivio che ammutolisce e vincola il bersaglio accendendone i sensi', mp: 14, tipo: 'Vincolo', hp: (lv) => 14 + lv * 2, lib: (lv) => 34 + lv * 4, stato: { nome: 'Legata', turni: 2, probabilita: 84 },
+      cost: { mp: 46, oro: 175, obMin: 72, ob: 14, xp: 88, dom: 4 } },
+    lettura_punti_sensibili: { nome: 'Lettura dei Punti Sensibili', categoria: 'mosse_erotiche', lv: 6, sessione: 'Mappa dei Punti Sensibili',
+      desc: 'Tocco chirurgico sui nervi più esposti: picco altissimo di Libido e corpo preparato', mp: 14, tipo: 'Piacere', hp: (lv) => 6 + lv * 2, lib: (lv) => 44 + lv * 4, prepara: true,
+      cost: { mp: 48, oro: 185, obMin: 74, ob: 15, xp: 92, dom: 5 } },
+
+    // --- Mastro Torvald, Boia delle Segrete (Cap. 6 · Ponte delle Segrete) ---
+    morsa_delle_segrete: { nome: 'Morsa delle Segrete', categoria: 'azioni_bdsm', lv: 7, sessione: 'Cinghie delle Segrete',
+      desc: 'Imbracatura pesante da segreta: blocco prolungato e forte pressione sensoriale', mp: 15, tipo: 'Vincolo', hp: (lv) => 18 + lv * 3, lib: (lv) => 34 + lv * 4, stato: { nome: 'Legata', turni: 2, probabilita: 86 },
+      cost: { mp: 49, oro: 190, obMin: 74, ob: 14, xp: 95, dom: 5 } },
+    spinta_della_ruota: { nome: 'Spinta della Ruota', categoria: 'attacchi_fisici', lv: 7, sessione: 'Forza della Ruota',
+      desc: 'Impatto travolgente da gigante delle segrete: danno fisico massiccio e Shock', mp: 14, tipo: 'Fisico', hp: (lv) => 28 + lv * 4, lib: (lv) => 18 + lv * 2, stato: { nome: 'Shock', turni: 1, probabilita: 72 },
+      cost: { mp: 50, oro: 195, obMin: 75, ob: 15, xp: 98, dom: 5 } },
+
+    // --- Ser Darius, Cavaliere del Giogo (Cap. 7 · Torre Scarlatta) ---
+    colpo_del_giogo: { nome: 'Colpo del Giogo', categoria: 'attacchi_fisici', lv: 6, sessione: 'Percossa del Giogo d\'Ebano',
+      desc: 'Colpo pesante da cavaliere che sfonda la guardia e stordisce l\'avversario', mp: 13, tipo: 'Fisico', hp: (lv) => 26 + lv * 4, lib: (lv) => 14 + lv * 2, stato: { nome: 'Shock', turni: 1, probabilita: 70 },
+      cost: { mp: 48, oro: 190, obMin: 70, ob: 12, xp: 90, dom: 4 } },
+    serrata_del_giogo: { nome: 'Serrata del Giogo', categoria: 'azioni_bdsm', lv: 7, sessione: 'Blocco al Giogo d\'Ebano',
+      desc: 'Serrata ferrea a polsi e collo: immobilizza con forza e fa salire la Libido', mp: 15, tipo: 'Vincolo', hp: (lv) => 16 + lv * 3, lib: (lv) => 34 + lv * 4, stato: { nome: 'Legata', turni: 2, probabilita: 88 },
+      cost: { mp: 52, oro: 210, obMin: 72, ob: 14, xp: 100, dom: 5 } },
+
+    // --- Lady Carmilla, Priora della Torre Scarlatta (Cap. 7) ---
+    estasi_profonda_scarlatta: { nome: 'Estasi Profonda della Priora', categoria: 'mosse_erotiche', lv: 7, sessione: 'Rito Scarlatto dell\'Alcova',
+      desc: 'Stimolazione profonda e implacabile appresa nella Torre: +++Libido e corpo preparato', mp: 16, tipo: 'Piacere', hp: (lv) => 8 + lv * 2, lib: (lv) => 46 + lv * 4, prepara: true,
+      cost: { mp: 54, oro: 220, obMin: 74, ob: 15, xp: 110, dom: 5 } },
+    decreto_scarlatto: { nome: 'Decreto Scarlatto', categoria: 'magia', lv: 7, sessione: 'Sillaba del Decreto Scarlatto',
+      desc: 'Comando arcano della Priora: vincola il bersaglio e lo investe di desiderio', mp: 17, tipo: 'Vincolo', hp: (lv) => 18 + lv * 3, lib: (lv) => 38 + lv * 4, stato: { nome: 'Legata', turni: 2, probabilita: 85 },
+      cost: { mp: 55, oro: 230, obMin: 75, ob: 15, xp: 115, dom: 5 } },
+
+    // --- Lord Alastair, Campione del Trono (Cap. 8 · Trono di Valcorvo) ---
+    fendente_campione: { nome: 'Fendente del Campione', categoria: 'attacchi_fisici', lv: 8, sessione: 'Scherma del Campione d\'Argento',
+      desc: 'Colpo sovrano ad altissimo danno fisico capace di spezzare qualsiasi difesa', mp: 15, tipo: 'Fisico', hp: (lv) => 32 + lv * 4, lib: (lv) => 16 + lv * 2, stato: { nome: 'Shock', turni: 1, probabilita: 75 },
+      cost: { mp: 56, oro: 240, obMin: 75, ob: 14, xp: 125, dom: 5 } },
+    doppia_presa_argento: { nome: 'Doppia Presa d\'Argento', categoria: 'azioni_bdsm', lv: 8, sessione: 'Catene del Campione',
+      desc: 'Avvolge il bersaglio in maglie d\'argento strette: vincolo quasi certo e corpo pronto', mp: 16, tipo: 'Vincolo', hp: (lv) => 18 + lv * 3, lib: (lv) => 40 + lv * 4, prepara: true, stato: { nome: 'Legata', turni: 2, probabilita: 90 },
+      cost: { mp: 58, oro: 250, obMin: 76, ob: 15, xp: 130, dom: 5 } },
+
+    // --- Morwen, Regina delle Catene (Cap. 8 · Figura Leggendaria) ---
+    estasi_corona_scarlatta: { nome: 'Estasi della Corona Scarlatta', categoria: 'mosse_erotiche', lv: 9, sessione: 'Estasi della Regina',
+      desc: 'Tecnica erotica suprema della Corona: spinge qualsiasi avversario dritto al culmine', mp: 18, tipo: 'Piacere', hp: (lv) => 10 + lv * 2, lib: (lv) => 52 + lv * 5, prepara: true,
+      cost: { mp: 60, oro: 270, obMin: 78, ob: 16, xp: 145, dom: 6 } },
+    decreto_trono_catene: { nome: 'Decreto del Trono di Catene', categoria: 'magia', lv: 9, sessione: 'Sigillo del Trono di Valcorvo',
+      desc: 'Incantesimo supremo di dominio assoluto: vincola, prepara e travolge i sensi', mp: 20, tipo: 'Vincolo', hp: (lv) => 24 + lv * 4, lib: (lv) => 48 + lv * 5, prepara: true, stato: { nome: 'Legata', turni: 2, probabilita: 92 },
+      cost: { mp: 62, oro: 280, obMin: 80, ob: 18, xp: 160, dom: 6 } }
   };
   const PRACTICES = LEARNABLE_MOVES_REGISTRY;
 
@@ -3588,6 +3746,14 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     prig_mirella: ['getto_vapore_afrodisiaco', 'corsetto_pressione'],
     prig_serena: ['drenaggio_scarlatto', 'unguento_bruciante'],
     prig_vesperina: ['scarica_estim_maestra', 'estasi_forzata_alchemica'],
+    prig_valeria_bastioni: ['presa_dei_bastioni', 'frusta_scarlatta_bastioni'],
+    prig_torvus_mastino: ['morsa_del_mastino', 'affondo_del_carceriere'],
+    prig_valeria_archivista: ['sigillo_silenzio_carnale', 'lettura_punti_sensibili'],
+    prig_torvald_boia: ['morsa_delle_segrete', 'spinta_della_ruota'],
+    prig_darius_boia: ['colpo_del_giogo', 'serrata_del_giogo'],
+    prig_carmilla_scarlatta: ['estasi_profonda_scarlatta', 'decreto_scarlatto'],
+    prig_alastair_campione: ['fendente_campione', 'doppia_presa_argento'],
+    prig_morwen: ['estasi_corona_scarlatta', 'decreto_trono_catene'],
     _default: ['shibari_base', 'frustata_ritmica', 'bordo_piacere']
   };
   function catalogForPrisoner(pid) {
@@ -3603,6 +3769,46 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       Riluttante: 'Nyxia ti osserva con le ali strette e un sorriso di sfida: «Un mortale che vuole addestrare me? Divertente.»',
       Docile: 'La coda di Nyxia ti sfiora la caviglia quasi con affetto: «Mi sto abituando alle tue regole...»',
       Devota: 'Nyxia piega le ali e china le corna davanti a te: «Comanda. La tua voce mi basta.»'
+    },
+    prig_valeria_bastioni: {
+      Riluttante: 'Capitana Sabina raddrizza le spalle da soldato con il mento alto: «Se vuoi comandarmi, dimostra di saperlo fare.»',
+      Docile: 'Sabina ti porge il guinzaglio agganciato al collare con respiro caldo: «Agli ordini, stavolta senza proteste.»',
+      Devota: 'La Capitana dei Bastioni si mette sull\'attenti e poi in ginocchio davanti a te: «Ogni mia mossa adesso è tua.»'
+    },
+    prig_torvus_mastino: {
+      Riluttante: 'Torvus tende la catena corta con un ringhio basso: «Vediamo quanto reggi la mia forza.»',
+      Docile: 'Il Mastino di Ferro abbassa la testa massiccia e ti lascia stringere il collare: «Dì una parola e obbedisco.»',
+      Devota: 'Torvus si accuccia calmo ai tuoi piedi come un mastino finalmente domato: «Nessuno mi ha mai tenuto così bene.»'
+    },
+    prig_valeria_archivista: {
+      Riluttante: 'Sorella Valeria aggiusta gli occhiali scuri con calma fredda: «Ogni tecnica ha una formula. Vediamo se la capisci.»',
+      Docile: 'Valeria chiude il registro dell\'Archivio e ti porge i polsi sottili: «Mostrami la lezione di oggi.»',
+      Devota: 'L\'Archivista abbassa lo sguardo con un brivido silenzioso: «Scrivi tu la prossima regola sulla mia pelle.»'
+    },
+    prig_torvald_boia: {
+      Riluttante: 'Mastro Torvald incrocia le braccia enormi con un sorriso greve: «Pochi reggono le cinghie delle segrete.»',
+      Docile: 'Il colosso ti porge le cinghie di cuoio spesso con docilità sorprendente: «Guida tu la presa.»',
+      Devota: 'Mastro Torvald piega le ginocchia pesanti sul pavimento del Rifugio: «La mia forza serve soltanto te.»'
+    },
+    prig_darius_boia: {
+      Riluttante: 'Ser Darius tiene le spalle rigide sotto il giogo d\'ebano, ma non distoglie lo sguardo: «Mettimi alla prova, allora.»',
+      Docile: 'Ser Darius poggia il giogo sulle proprie spalle con disciplina silenziosa: «Dimmi il ritmo e lo seguirò.»',
+      Devota: 'Il Cavaliere del Giogo si inginocchia di fronte a te con voce calma: «La mia forza e le mie catene sono tue.»'
+    },
+    prig_carmilla_scarlatta: {
+      Riluttante: 'Lady Carmilla incrocia le dita sottili con un mezzo sorriso orgoglioso: «Vediamo se sai reggere la mia lezione.»',
+      Docile: 'La Priora scioglie il mantello scarlatto e abbassa il mento: «Insegnami dove vuoi che arrivi il mio controllo.»',
+      Devota: 'Lady Carmilla ti sfiora il polso e sussurra: «Nessuna runa della Torre vale quanto la tua voce.»'
+    },
+    prig_alastair_campione: {
+      Riluttante: 'Lord Alastair fa tintinnare le maglie d\'argento con fierezza trattenuta: «Mostrami se meriti la mia lama.»',
+      Docile: 'Il Campione d\'Argento abbassa la guardia e ti porge le catene: «Al tuo comando, senza esitazione.»',
+      Devota: 'Lord Alastair piega un ginocchio davanti a te: «Il Trono ha un solo padrone adesso. Guidami.»'
+    },
+    prig_morwen: {
+      Riluttante: 'Morwen ti osserva con occhi scarlatti carichi di fuoco: «Credi davvero di poter addestrare la Regina delle Catene?»',
+      Docile: 'Morwen lascia cadere il velo regale e sorride piano: «Con te posso finalmente smettere di reggere il mondo da sola.»',
+      Devota: 'La Regina delle Catene poggia la guancia sul tuo ginocchio con respiro caldo: «Comanda. Ogni mio segreto è tuo.»'
     },
     _generic: {
       Riluttante: '{P} resta rigida e diffidente, ma non oppone più resistenza.',
