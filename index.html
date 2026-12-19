@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#08070c" />
-  <title>Valcorvo · RPG BDSM — Prologo &amp; Capitolo I</title>
+  <title>Valcorvo · RPG BDSM</title>
   <style>
 /* ==========================================================================
    VALCORVO · DARK FANTASY 2027 — VERTICAL MOBILE-FIRST UI
@@ -427,6 +427,18 @@ html, body {
   align-items: center;
   gap: 5px;
   min-width: 0;
+}
+.hud-chapter-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #f6b6d3;
+  background: rgba(224, 82, 151, 0.16);
+  border: 1px solid rgba(224, 82, 151, 0.42);
+  padding: 1px 6px;
+  border-radius: 99px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
 }
 .hud-location {
   font-size: 11px;
@@ -1031,8 +1043,9 @@ html, body {
 .toast { position: fixed; top: 114px; left: 50%; transform: translateX(-50%); z-index: 90; pointer-events: none; padding: 9px 16px; border-radius: 99px; background: rgba(24, 18, 34, 0.96); border: 1px solid rgba(217, 181, 116, 0.45); color: var(--gold-bright); font-size: 12.5px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.6); white-space: nowrap; }
 @media (max-width: 375px) {
   .top-bar { padding: 7px 7px 6px; gap: 5px; }
-  .hud-meta-pill { max-width: 96px; font-size: 9.5px; }
-  .hud-location { max-width: 122px; font-size: 10.5px; }
+  .hud-meta-pill { max-width: 82px; font-size: 9.2px; }
+  .hud-chapter-pill { font-size: 8.8px; padding: 1px 5px; }
+  .hud-location { max-width: 90px; font-size: 10px; }
   .stat-num { font-size: 10px; }
   .nav-pill { font-size: 9.2px; gap: 2px; padding: 5px 1px; }
   .ic-nav { width: 11.5px; height: 11.5px; }
@@ -1271,6 +1284,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
           <span id="hud-meta" class="hud-meta-pill">Uomo · Lama d'Ombra</span>
         </div>
         <div class="id-right">
+          <span id="hud-chapter" class="hud-chapter-pill">Cap. 1</span>
           <span id="hud-location" class="hud-location">Colline di Valcorvo</span>
           <span id="hud-time-icon" class="hud-time" title="Notte">
             <svg class="ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -1351,7 +1365,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
           <svg class="ic-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l7 4v6c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-4z"/></svg>
           <span>Stato</span>
         </button>
-        <button type="button" class="nav-pill" data-drawer="mappa" title="Mappa del Capitolo 1">
+        <button type="button" class="nav-pill" data-drawer="mappa" title="Mappa del Capitolo">
           <svg class="ic-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/></svg>
           <span>Mappa</span>
         </button>
@@ -1394,7 +1408,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
   <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div id="toast" class="toast hidden" role="status"></div>
 
-  <script id="embedded-story-data" type="application/json">{"meta":{"titolo":"Valcorvo · RPG BDSM — Prologo e Capitolo 1","versione_schema":"web-v1.0","autore_narrativo":"Valcorvo · RPG BDSM (Game Master)","destinatario_sviluppo":"Freya · Sviluppo (Web App Verticale)","capitolo":"Prologo + Capitolo 1: Le Colline, la Forra e il Borgo di Valcorvo","nodo_iniziale":"ch1_prologo_01","lingua":"it-IT","regole_genere":{"valori_supportati":["uomo","donna"],"segnaposto":{"{o/a}":{"uomo":"o","donna":"a"},"{e/a}":{"uomo":"e","donna":"a"},"{un/una}":{"uomo":"un","donna":"una"},"{il/la}":{"uomo":"il","donna":"la"},"{lui/lei}":{"uomo":"lui","donna":"lei"},"{Signore/Signora}":{"uomo":"Signore","donna":"Signora"}},"regola_varianti":"Se un nodo o una scelta possiede testo_uomo/testo_donna o esito_uomo/esito_donna, la UI usa direttamente la variante corrispondente al genere del PG (100% autosufficiente). Altrimenti risolve i segnaposto sul campo testo/esito."}},"schema_ui":{"layout_verticale":{"descrizione":"Web app mobile-first verticale a 3 fasce fisse, pensata per riprodurre fedelmente il ritmo e la leggibilità della chat reale di Valcorvo.","fascia_1_top_bar":{"posizione":"sticky top","elementi":["Nome PG + Luogo/Tratto corrente (es. Tratto 2/3 — Cengia della Forra) + Icona Giorno/Notte","Barre compatte in una riga: HP, MP, Libido, Bilancia Dom/Sub, Oro","Pillole rapide apribili in drawer/modale: Cronaca | Prigioniere (N) | Borsa | Stato | Mappa"]},"fascia_2_cronaca_centrale":{"posizione":"scroll verticale flessibile (chat log append-only)","comportamento":["Ogni nodo raggiunto si APPEND al fondo della cronaca, senza mai cancellare i turni precedenti.","Ogni turno mostra un'intestazione sobria con luogo, tratto e fascia oraria.","La scelta cliccata dal giocatore appare come bolla evidenziata tra il testo del nodo e il suo esito.","Scroll automatico morbido verso il nuovo blocco, ma il giocatore può scorrere in alto per rileggere l'intera storia.","Il drawer 'Cronaca' elenca in ordine cronologico tutte le voci brevi 'cronaca_voce' raccolte."]},"fascia_3_bottom_panel":{"posizione":"sticky bottom","comportamento":["Mostra SOLO le scelte vive del nodo attivo (3–5 pulsanti chiari, zero tasti generici fissi come AVANZA o ESPLORA).","Le scelte con campo 'condizioni' mostrano un piccolo badge leggibile se sbloccate (es. 'Prigioniera al seguito', 'Usa Corda di Canapa', 'Agilità') oppure restano nascoste se non soddisfatte (o mostrate bloccate con requisito esplicito se 'mostra_se_bloccata: true').","In combattimento il Bottom Panel passa al Menu §33 a 2 livelli: Livello 1 mostra le 6 categorie; cliccando una categoria si apre il Livello 2 con tutte le mosse/incantesimi/oggetti reali sbloccati, ciascuno con micro-riassunto nell'etichetta + pulsante '« Torna alle categorie'. Aprire o chiudere un sottomenu NON consuma il turno."]}},"drawer_prigioniere":{"descrizione":"Mostra le prigioniere attualmente al seguito (max 2 in viaggio) e quelle sistemate nel Covo.","campi_scheda":["id","nome","archetipo","forza","magia","obbedienza","ruolo","stato","note"],"uso_in_scena":"Le scelte con condizioni.richiede_prigioniera leggono automaticamente prigioniere_al_seguito.length > 0 (o un id specifico con richiede_prigioniera_id)."},"motore_condizioni":{"campi_supportati":["richiede_prigioniera (boolean)","richiede_prigioniera_id (string)","richiede_oggetto (string: id oggetto in inventario)","richiede_stat ({ stat: string, min: number })","richiede_oro (number)","richiede_flag (string)","vieta_flag (string)","libido_min (number)"]},"motore_effetti":{"campi_supportati":["hp (delta)","mp (delta)","libido (delta)","dom_sub (delta)","oro (delta)","xp (delta)","lyra_fiducia (delta)","riposo_completo (boolean)","hp_percentuale (number: imposta HP a % di hp_max)","item_add ({ id, nome, quantita, tipo, descrizione })","item_remove (string: id oggetto)","flag_add (string)","prigioniera_add (oggetto prigioniera)","prigioniera_sposta_covo (boolean: sposta le prigioniere al seguito nel Covo)","pratica_add ({ id, nome, grado })","avvia_scontro (string: id in scontri_ch1)","scontro_bonus (object: es. { nemico_legato_turni: 2, nemico_hp_iniziale_delta: -16, nemico_libido_iniziale_delta: 20 })"]},"menu_combattimento_livello_1":[{"id":"attacchi_fisici","etichetta":"Attacchi Fisici"},{"id":"mosse_erotiche","etichetta":"Mosse Erotiche"},{"id":"azioni_bdsm","etichetta":"Azioni Sessuali & BDSM"},{"id":"magia","etichetta":"Magia"},{"id":"borsa_tattica","etichetta":"Borsa / Tattica"},{"id":"arrenditi","etichetta":"Arrenditi e subisci"}]},"stato_iniziale":{"nome_default":"Viandante","genere":"uomo","luogo_corrente":"Colline di Valcorvo","tratto_corrente":"Prologo","ora":"notte","stats":{"lv":1,"xp":0,"xp_prossimo_lv":120,"hp":100,"hp_max":100,"mp":50,"mp_max":50,"libido":0,"libido_max":100,"atk":10,"def":10,"mag":12,"res":10,"spd":11,"erotic_pwr":14,"dom_sub":0,"oro":35},"inventario":[{"id":"borsa_viaggio","nome":"Borsa da Viaggio","quantita":1,"tipo":"equipaggiamento","descrizione":"Bisaccia di cuoio leggero capace di tenere pozioni, corde e chiavi a portata di mano."},{"id":"pozione_cura_minore","nome":"Pozione di Cura Minore","quantita":1,"tipo":"consumabile","descrizione":"Ripristina 45 HP in combattimento o lungo la strada."},{"id":"corda_canapa","nome":"Corda di Canapa","quantita":1,"tipo":"attrezzo","descrizione":"Robusta corda intrecciata: utile per legare prigioniere, ancorare perni di trappole o calarsi."}],"mosse_base":[{"id":"colpo_rapido","categoria":"attacchi_fisici","nome":"Colpo Rapido","costo_mp":0,"tipo":"Fisico","micro_riassunto":"0 MP · Colpo secco, danni Fisici base","potenza_hp":14,"potenza_libido":0,"precisione":88},{"id":"presa_polsi","categoria":"azioni_bdsm","nome":"Presa di Vincolo","costo_mp":6,"tipo":"Vincolo","micro_riassunto":"6 MP · Danni Vincolo + alta chance di Legare","potenza_hp":10,"potenza_libido":12,"precisione":80,"stato_applicato":{"nome":"Legata","turni":2,"probabilita":75}},{"id":"carezza_provocante","categoria":"mosse_erotiche","nome":"Carezza Provocante","costo_mp":0,"tipo":"Piacere","micro_riassunto":"0 MP · ++Libido, prepara il corpo","potenza_hp":4,"potenza_libido":18,"precisione":88,"prepara_corpo":true}],"incantesimi_base":[{"id":"catene_eteree","categoria":"magia","nome":"Catene Eteree","costo_mp":10,"tipo":"Vincolo","micro_riassunto":"10 MP · Danni Vincolo + blocca il nemico (2t)","potenza_hp":18,"potenza_libido":14,"precisione":86,"stato_applicato":{"nome":"Legata","turni":2,"probabilita":85}},{"id":"sguardo_padrone","categoria":"magia","nome":"Sguardo del Padrone","costo_mp":8,"tipo":"Sacro","micro_riassunto":"8 MP · Danni Sacro/Mentale, abbassa DEF nemica","potenza_hp":20,"potenza_libido":10,"precisione":90},{"id":"nebbia_rosa","categoria":"magia","nome":"Nebbia di Rosa","costo_mp":9,"tipo":"Piacere","micro_riassunto":"9 MP · ++Libido ad area + Calore (2t)","potenza_hp":6,"potenza_libido":26,"precisione":88,"stato_applicato":{"nome":"Calore","turni":2,"probabilita":80}}],"prigioniere_al_seguito":[],"prigioniere_covo":[],"pratiche_apprese":[],"lyra":{"fiducia":15,"bilancia":0,"forma":"fata","colore_luce":"ambra"},"flag":[],"cronaca":[]},"scontri_ch1":{"scontro_bandita_rovi":{"id":"scontro_bandita_rovi","nome":"Vexa, Bandita dei Rovi","livello":2,"genere":"donna","descrizione":"Una brigantessa agile in corsetto di cuoio graffiato e stivali alti, frustino corto alla cintura e sorriso sfacciato.","hp_max":68,"libido_max":80,"atk":11,"def":8,"erotic_pwr":13,"spd":10,"debolezze":["Vincolo","Piacere"],"resistenze":["Fisico"],"attacchi":[{"nome":"Frustata di Cuoio","tipo":"Fisico","danni_hp":13,"danni_libido":8,"precisione":84,"descrizione":"Vexa schiocca il frustino corto mirando ai fianchi scoperti."},{"nome":"Nodo Rapido ai Polsi","tipo":"Vincolo","danni_hp":8,"danni_libido":10,"precisione":76,"stato":{"nome":"Legato","turni":1,"probabilita":65},"descrizione":"Fa scattare un cappio di corda per bloccarti le braccia."}],"mosse_erotiche":[{"nome":"Ginocchiata Provocante","tipo":"Piacere","danni_hp":5,"danni_libido":20,"precisione":84,"descrizione":"Ti stringe contro la roccia premendo la coscia calda tra le tue gambe."}],"ricompense":{"xp":55,"oro":28,"bottino":[{"id":"frustino_rovi","nome":"Frustino dei Rovi","quantita":1,"tipo":"attrezzo","descrizione":"Frustino corto di cuoio intrecciato: ottimo per punizioni secche e dominio."}]},"nodo_vittoria":"ch1_bandita_vittoria","nodo_sconfitta":"ch1_bandita_sconfitta"},"scontro_succube_sbandata":{"id":"scontro_succube_sbandata","nome":"Nyxia, Sentinella Succube Sbandata","livello":3,"genere":"donna","descrizione":"Una succube snella dalle corna nere lucide, ali membrane scure e lunga coda prensile che saetta nell'aria notturna.","hp_max":82,"libido_max":95,"atk":12,"def":9,"erotic_pwr":17,"spd":12,"debolezze":["Sacro","Vincolo"],"resistenze":["Piacere","Ombra"],"attacchi":[{"nome":"Frustata di Coda","tipo":"Ombra","danni_hp":14,"danni_libido":12,"precisione":85,"descrizione":"La coda prensile ti avvolge la vita e ti strattona verso di lei."},{"nome":"Artigli d'Ombra","tipo":"Fisico","danni_hp":16,"danni_libido":6,"precisione":82,"descrizione":"Un fendente veloce che strappa i lacci della tunica."}],"mosse_erotiche":[{"nome":"Respiro Scarlatto","tipo":"Piacere","danni_hp":4,"danni_libido":26,"precisione":86,"stato":{"nome":"Calore","turni":2,"probabilita":75},"descrizione":"Ti soffia sul collo un vapore caldo e dolce che fa pulsare la pelle."}],"ricompense":{"xp":80,"oro":42,"bottino":[{"id":"seta_succube","nome":"Seta di Succube","quantita":1,"tipo":"materiale","descrizione":"Drappo leggero e tiepido al tatto, molto richiesto all'Alambicco di Valcorvo."}]},"nodo_vittoria":"ch1_succube_vittoria","nodo_sconfitta":"ch1_succube_sconfitta"}},"nodi":[{"id":"ch1_prologo_01","capitolo":"Prologo","luogo":"Colline di Valcorvo","tratto":"Prologo — Il Collare Spezzato","ora":"notte","blocca_navigazione":true,"cronaca_voce":"Risveglio sulle Colline di Valcorvo con il collare spezzato e il Grimorio.","testo":"L'aria fredda della notte ti punge la gola prima ancora che tu apra gli occhi. Sei distes{o/a} sull'erba umida di una cresta che domina la valle: intorno al collo porti un mezzo anello d'acciaio liscio, spezzato di netto sul davanti come se qualcosa lo avesse strappato con forza. Accanto al tuo ginocchio riposa un volume rilegato in pelle nera con due fibbie d'ottone socchiuse — le pagine vibrano piano sotto la luce della luna, calde al tatto. Sotto di te, in fondo al pendio, brillano le lanterne rosse del Borgo di Valcorvo.","scelte":[{"id":"p1_apri_grimorio","etichetta":"Apri le fibbie del volume di pelle nera","sottotitolo":"Le pagine sembrano pulsare sotto le tue dita","esito":"Fai scattare la fibbia d'ottone. Appena la copertina si apre, una scia di scintille ambrate schizza fuori tra le pagine con un risolino acuto e irriverente.","effetti":{"flag_add":"aperto_grimorio"},"next_node":"ch1_prologo_02"},{"id":"p1_tocca_collare","etichetta":"Esamina il collare spezzato e poi scuoti il libro","sottotitolo":"Capisci cos'hai addosso prima di fare mosse azzardate","esito":"Passi le dita sull'acciaio tiepido: sul bordo interno è incisa una piccola bilancia. Appena sollevi il volume di pelle nera per pesarne il peso, la fibbia salta da sola e una nuvola di luce ambrata ti esplode davanti al naso.","effetti":{"flag_add":"esaminato_collare","lyra_fiducia":2},"next_node":"ch1_prologo_02"}]},{"id":"ch1_prologo_02","capitolo":"Prologo","luogo":"Colline di Valcorvo","tratto":"Prologo — Il Risveglio di Lyra","ora":"notte","blocca_navigazione":true,"cronaca_voce":"Incontro con Lyra, la fata del Grimorio.","testo":"Davanti al tuo viso volteggia una fata adulta grande poco più di una spanna, le ali semitrasparenti che diffondono una luce ambrata e gli occhi furbi che ti squadrano dalla testa ai piedi. Si sistema i capelli con un gesto teatrale, poi ti picchietta la fronte con l'indice. «Finalmente ti svegli. Cominciavo a pensare che il collare ti avesse spento anche il cervello.» Si siede a mezz'aria proprio sopra il libro aperto. «Io sono Lyra. Sono legata a quel Grimorio, e da stasera — visto che l'hai aperto tu — sono legata anche a te. Prima di scendere verso Valcorvo, dimmi una cosa semplice: che tipo di persona ho davanti? Chi comanda, chi si gode le corde, o chi sa fare entrambe le cose?»","scelte":[{"id":"p2_dom","etichetta":"«Qui comando io. E tu impari subito il tuo posto.»","sottotitolo":"Risposta ferma e dominante","esito":"La luce di Lyra vira per un attimo verso il rosa acceso. «Ooh, carattere. Vediamo quanto reggi quando smetti di parlare e inizi a usare le mani, mio {Signore/Signora}.»","effetti":{"dom_sub":12,"lyra_fiducia":3,"flag_add":"stile_dom"},"next_node":"ch1_prologo_03"},{"id":"p2_switch","etichetta":"«Dipende da chi ho davanti. So stringere un nodo e so portarlo.»","sottotitolo":"Risposta equilibrata e sicura","esito":"Lyra ridacchia posandosi sulla tua spalla con un piccolo sbuffo caldo. «Risposta furba. Qui a Valcorvo sopravvive meglio chi non si inchioda a un solo lato della bilancia.»","effetti":{"dom_sub":0,"lyra_fiducia":5,"flag_add":"stile_switch"},"next_node":"ch1_prologo_03"},{"id":"p2_sub","etichetta":"«Non mi dispiace cedere il controllo, se chi lo prende sa il fatto suo.»","sottotitolo":"Risposta provocante e sottomessa","esito":"Gli occhi di Lyra brillano di malizia pura. «Dillo un'altra volta e la prossima corda te la scelgo io. Ma stasera teniamoci svegli: la strada giù è piena di gente che non chiede permesso.»","effetti":{"dom_sub":-12,"lyra_fiducia":4,"flag_add":"stile_sub"},"next_node":"ch1_prologo_03"}]},{"id":"ch1_prologo_03","capitolo":"Capitolo 1","luogo":"Sentiero delle Colline","tratto":"Partenza — Cresta sopra Valcorvo","ora":"notte","blocca_navigazione":false,"cronaca_voce":"Controllo dell'equipaggiamento e partenza verso il Borgo di Valcorvo.","testo":"Ti alzi in piedi e controlli la bisaccia che avevi al fianco: dentro trovi una Pozione di Cura Minore, una Corda di Canapa ben arrotolata e trentacinque monete d'oro. Il Grimorio si chiude da solo e si aggancia alla tua cintura come se conoscesse già il suo posto. Lyra volteggia davanti al sentiero sterrato che scende tra rovi scuri e muretti di pietra verso le luci di Valcorvo. «Tre tratti di strada fino alle porte del Borgo» ti avvisa, e la sua luce sfiora un guizzo rosso. «E laggiù tra i cespugli si muove già qualcosa che non è il vento. Scendiamo?»","scelte":[{"id":"p3_scendi_deciso","etichetta":"Scendi decis{o/a} lungo il Sentiero dei Rovi","sottotitolo":"Passo spedito verso il primo tratto","esito":"Affronti la discesa a testa alta, la mano pronta sul Grimorio e la corda stretta al fianco.","effetti":{"flag_add":"discesa_iniziata"},"next_node":"ch1_tratto1_imboscata"},{"id":"p3_scendi_cauto","etichetta":"Avanza rasente ai muretti osservando i cespugli","sottotitolo":"Tieni d'occhio eventuali agguati","esito":"Ti abbassi lungo le pietre umide mentre Lyra abbassa il bagliore delle ali. Senti un tintinnio di fibbie dietro una curva di rovi prima ancora di girarla.","effetti":{"flag_add":"discesa_cauta","lyra_fiducia":2},"next_node":"ch1_tratto1_imboscata"}]},{"id":"ch1_tratto1_imboscata","capitolo":"Capitolo 1","luogo":"Sentiero dei Rovi","tratto":"Tratto 1/3 — Imboscata nei Rovi","ora":"notte","blocca_navigazione":true,"cronaca_voce":"Imboscata di Vexa, Bandita dei Rovi, lungo il primo tratto.","testo":"Appena superi un arco di rovi fitti, uno schiocco secco di cuoio taglia la notte. Una donna snella e muscolosa salta giù da un masso atterrando proprio al centro del sentiero: corsetto di pelle graffiata, stivali alti fino a metà coscia, frustino corto in mano e un sorriso sfacciato. «Che bel bocconcino fuori orario» dice Vexa, facendosi scivolare il frustino sul palmo. «Qui il pedaggio si paga in oro o in pelle, e a giudicare da quel mezzo collare sul collo… direi che ti sta già stretto.» Dietro di lei intravedi il suo piccolo bivacco con una pelliccia stesa sull'erba. Lyra ti sussurra all'orecchio: «È veloce ma soffre le legature. La metti a terra tu o le lasci fare il bello e il cattivo tempo?»","scelte":[{"id":"t1_combatti","etichetta":"Affronta Vexa in combattimento","sottotitolo":"Scontro diretto sul sentiero","esito":"Fai un passo avanti richiamando il calore del Grimorio. Vexa ghigna e alza il frustino: «Finalmente qualcuno che non corre!»","effetti":{"avvia_scontro":"scontro_bandita_rovi"},"next_node":null},{"id":"t1_intimidisci","etichetta":"Usa il Grimorio per intimidirla prima che colpisca","sottotitolo":"Sfrutta la tua presenza e cogli la bandita di sorpresa","condizioni":{"richiede_flag":"discesa_cauta"},"esito":"Avendola sentita prima, fai schioccare una scintilla violacea dal Grimorio proprio davanti ai suoi stivali. Vexa sussulta e arretra di un passo perdendo l'iniziativa: lo scontro parte con lei già sbilanciata!","effetti":{"avvia_scontro":"scontro_bandita_rovi","scontro_bonus":{"nemico_hp_iniziale_delta":-12,"nemico_libido_iniziale_delta":14}},"next_node":null},{"id":"t1_aggira","etichetta":"Lancia dieci monete tra i rovi e sgattaiola oltre","sottotitolo":"Evita lo scontro pagando il pedaggio","condizioni":{"richiede_oro":10},"esito":"Le monete rimbalzano sull'erba e Vexa scatta d'istinto per raccoglierle. Sfrutti quel secondo per sfilare oltre la curva mentre la bandita ti grida dietro una risata carica di promesse.","effetti":{"oro":-10,"flag_add":"bandita_evitata"},"next_node":"ch1_tratto2_bivio"}]},{"id":"ch1_bandita_vittoria","capitolo":"Capitolo 1","luogo":"Sentiero dei Rovi","tratto":"Tratto 1/3 — Post-vittoria su Vexa","ora":"notte","blocca_navigazione":true,"cronaca_voce":"Vittoria su Vexa la Bandita dei Rovi.","testo":"Vexa crolla sulle ginocchia accanto alla pelliccia del suo bivacco, il respiro corto, le guance accese e il frustino che le scivola dalle dita. Ti guarda dal basso con gli occhi lucidi e un misto di rabbia e resa. «D'accordo… hai vinto tu» ansima, tenendosi i polsi ancora caldi. Lyra ti sfiora la guancia con la punta dell'ala e ridacchia piano: «È robusta, conosce la zona e sa reggere una corda. Se la metti al guinzaglio e te la porti dietro, sulla strada verso Valcorvo potrebbe tornarti parecchio utile… oppure puoi godertela qui sulla sua pelliccia prima di decidere.»","scelte":[{"id":"bv_domina_subito","etichetta":"Domina e usa Vexa sulla pelliccia del suo bivacco","sottotitolo":"Riscuoti subito il tuo premio prima di decidere cosa farne","esito":"Afferri Vexa per il mento e la spingi indietro sulla sua stessa pelliccia mentre Lyra si accomoda su un ramo basso a guardare.","effetti":{"dom_sub":8,"flag_add":"bandita_dominata"},"next_node":"ch1_bandita_scena_hard"},{"id":"bv_cattura_seguito","etichetta":"Legale i polsi e portala con te al guinzaglio","sottotitolo":"Aggiungi Vexa alle prigioniere al seguito","esito":"Le fissi un nodo saldo ai polsi lasciandole un capo lungo in mano tua. Vexa sbuffa ma si alza in piedi docile: «E va bene, portami pure a spasso… vediamo dove arrivi.»","effetti":{"dom_sub":6,"flag_add":"ha_prig_bandita","prigioniera_add":{"id":"prig_bandita","nome":"Vexa la Bandita dei Rovi","archetipo":"Brigantessa","forza":16,"magia":6,"obbedienza":48,"ruolo":"forza / esca per trappole e lucchetti","stato":"Al seguito (al guinzaglio)","note":"Robusta e pratica di serrature e sentieri; protesta a parole ma obbedisce."}},"next_node":"ch1_tratto2_bivio"},{"id":"bv_lega_e_vai","etichetta":"Legala a un tronco, prendi l'oro e prosegui da sol{o/a}","sottotitolo":"Lasciala indietro e riprendi subito la marcia","esito":"Le annodi i polsi intorno a un ulivo nodoso con la sicurezza che si libererà all'alba, recuperi il suo borsello e riprendi la discesa verso il bivio.","effetti":{"oro":12,"flag_add":"bandita_lasciata"},"next_node":"ch1_tratto2_bivio"}]},{"id":"ch1_bandita_scena_hard","capitolo":"Capitolo 1","luogo":"Bivacco dei Rovi","tratto":"Tratto 1/3 — Sulla Pelliccia di Vexa","ora":"notte","blocca_navigazione":true,"cronaca_voce":"Scena di dominio su Vexa al bivacco nei rovi.","testo":"Stendi Vexa sulla pelliccia scura del suo bivacco, le sfili il corsetto slacciando i cordoni con calma e le tieni i polsi fermi sopra la testa con la sua stessa cinghia. La bandita rabbrividisce nel vento notturno, la pelle calda e i capezzoli duri, mentre il suo respiro si fa subito corto sotto il tuo peso.","testo_uomo":"Stendi Vexa di schiena sulla pelliccia del suo bivacco, le slacci il corsetto lasciandole il seno pieno scoperto nella luce della luna e le blocchi i polsi sopra la testa con la sua stessa cinghia di cuoio. Le apri le cosce con un ginocchio, ti sbottoni i pantaloni e le appoggi la punta dura e calda del cazzo contro le labbra umide della sua figa già lucida. Vexa stringe i denti con un gemito basso quando le affondi dentro lento, centimetro dopo centimetro, fino a sentire il suo bacino inarcarsi contro il tuo. Inizi a scoparla con colpi profondi e regolari sulla pelliccia, una mano a stringerle il fianco e l'altra a pizzicarle il capezzolo indurito finché le sue cosce non iniziano a tremare forte intorno alla tua vita.","testo_donna":"Stendi Vexa di schiena sulla pelliccia del suo bivacco, le slacci il corsetto scoprendole il seno pieno nella luce della luna e le blocchi i polsi sopra la testa con la sua stessa cinghia di cuoio. Ti sistemi a cavalcioni del suo petto facendole sentire il calore umido della tua figa premere sulle sue labbra socchiuse: Vexa trattiene il fiato un secondo e poi ubbidisce, iniziando a leccarti con foga mentre le tieni i capelli stretti tra le dita per dettare il ritmo. Quando la senti gemere contro le tue cosce, scivoli più in basso e le affondi due dita sicure nella figa già bagnata, sfregandole il clitoride col pollice fino a farla inarcare e tremare sotto la tua mano.","scelte":[{"id":"bsh_chiudi_e_porta","etichetta":"Portala al culmine, poi rimettila al guinzaglio con te","sottotitolo":"Soddisfa entrambi e aggiungi Vexa alle prigioniere al seguito","esito":"La fai venire con un brivido lungo e incontrollabile sulla pelliccia, poi le annodi una corda ai polsi e la tiri in piedi: ora cammina dietro di te con il fiato ancora rotto.","esito_uomo":"Acceleri le spinte tenendole i fianchi schiacciati sulla pelliccia finché Vexa non grida contro la tua spalla stringendoti il cazzo in un orgasmo caldo e serrato; un istante dopo vieni forte anche tu, scaricandoti a fondo mentre lei crolla ansimante sotto di te. Quando vi ricomponete, le fissi una corda ai polsi: Vexa ti guarda con le guance rosse ma non fiata e si mette al passo dietro di te.","esito_donna":"Le guidi il ritmo finché non vieni forte contro la sua bocca calda, poi raddoppi la pressione delle dita dentro la sua figa finché Vexa non schizza e si inarca con un gemito rotto sulla pelliccia. Quando riprendete fiato, le fissi una corda ai polsi: Vexa ti guarda con le guance rosse ma non protesta e si mette docile al passo dietro di te.","effetti":{"libido":-100,"dom_sub":8,"lyra_fiducia":3,"flag_add":"ha_prig_bandita","prigioniera_add":{"id":"prig_bandita","nome":"Vexa la Bandita dei Rovi","archetipo":"Brigantessa","forza":16,"magia":6,"obbedienza":62,"ruolo":"forza / esca per trappole e lucchetti","stato":"Al seguito (al guinzaglio)","note":"Domata sulla sua pelliccia; ti obbedisce con rispetto e malizia."}},"next_node":"ch1_tratto2_bivio"},{"id":"bsh_chiudi_e_lascia","etichetta":"Portala al culmine e lasciala sazia sul bivacco","sottotitolo":"Prosegui da sol{o/a} verso il bivio","esito":"La lasci crollare ansimante e svuotata sulla pelliccia, ti ricomponi gli abiti nel vento fresco e riprendi il sentiero verso Valcorvo.","esito_uomo":"Le dai gli ultimi colpi profondi fino a sentirla venire forte intorno al tuo cazzo, poi ti lasci andare anche tu in un climax caldo e pieno. Ti sfili lento, la lasci stesa e tremante sulla pelliccia e riprendi il sentiero verso il bivio con la testa leggera.","esito_donna":"La porti a un orgasmo tremante sotto le tue dita mentre vieni a tua volta contro le sue labbra calde. Ti ricomponi con calma lasciandola ansimante sulla pelliccia e riprendi il sentiero verso il bivio con la testa leggera.","effetti":{"libido":-100,"dom_sub":5,"flag_add":"bandita_lasciata"},"next_node":"ch1_tratto2_bivio"}]},{"id":"ch1_bandita_sconfitta","capitolo":"Capitolo 1","luogo":"Bivacco dei Rovi","tratto":"Tratto 1/3 — Sottomissione a Vexa","ora":"notte","blocca_navigazione":true,"cronaca_voce":"Sconfitta contro Vexa: la bandita riscuote il pedaggio sul sentiero.","testo":"Vexa ti fa perdere l'equilibrio con una spazzata secca e in due secondi ti ritrovi bloccat{o/a} sulla sua pelliccia, i polsi annodati dietro la schiena e il respiro caldo della bandita sul collo. «Te l'avevo detto che il pedaggio qui si paga» ridacchia lei, slacciandoti gli abiti con dita sfacciate mentre Lyra si copre gli occhi tra le dita sbirciando comunque.","testo_uomo":"Vexa ti fa crollare sulla pelliccia con una spazzata secca, ti lega i polsi dietro la schiena e si siede a cavalcioni del tuo bacino ridendo piano. Ti sbottona i pantaloni, ti afferra il cazzo già teso e lo stuzzica con la punta delle dita e col frustino di cuoio lungo la base finché non ansimi forte; poi ti si cala addosso lenta, avvolgendoti nella sua figa calda e stretta, dettando ogni movimento dall'alto e stringendoti il collo quando provi a spingere troppo presto. Ti munge senza pietà finché non vieni contro la sua volontà e la sua risata soddisfatta, poi ti scioglie il nodo con uno strattone e ti tira su un fianco.","testo_donna":"Vexa ti fa crollare sulla pelliccia con una spazzata secca, ti lega i polsi dietro la schiena e ti sfila i lacci degli abiti con una risata bassa e padrona. Ti blocca le cosce aperte tra le sue ginocchia, ti sfiora i capezzoli col manico liscio del frustino e poi affonda la bocca e le dita tra le tue gambe con una sicurezza spietata, fermandosi ogni volta che sei a un soffio dal cedere per farti supplicare. Solo quando sei tutta un tremito ti concede di venire forte sotto la sua lingua, poi ti scioglie i polsi con uno strattone e ti lascia riprendere fiato.","scelte":[{"id":"bs_rialzati","etichetta":"Rialzati, raccogli il Grimorio e prosegui verso il bivio","sottotitolo":"Vexa prende qualche moneta ma ti lascia passare","esito":"«Alla prossima, tesoro» ti saluta Vexa sventolando dieci monete dal tuo borsello prima di sparire tra i rovi. Ti sistemi gli abiti e riprendi il cammino verso il Tratto 2/3.","effetti":{"hp_percentuale":30,"libido":-100,"oro":-10,"dom_sub":-6,"flag_add":"sconfitto_da_bandita"},"next_node":"ch1_tratto2_bivio"}]},{"id":"ch1_tratto2_bivio","capitolo":"Capitolo 1","luogo":"Bivio della Forra","tratto":"Tratto 2/3 — Bivio della Forra","ora":"notte","blocca_navigazione":false,"cronaca_voce":"Arrivo al Bivio della Forra lungo la discesa verso Valcorvo.","testo":"La strada scende fino a uno slargo battuto dalla brezza notturna dove il sentiero si divide in due. A sinistra la strada maestra prosegue ampia e diretta verso le lanterne rosse delle Porte di Valcorvo. A destra invece si stacca una cengia rocciosa stretta che affaccia sulla Forra: da lì arriva il cigolio metallico di catene tese nel vento e, sotto un arco di pietra, brilla chiaramente il ferro di un forziere incatenato. Lyra si sporge a sbirciare con gli occhi accesi: «Laggiù c'è roba buona… e sento anche odore di zolfo dolce. Se devii alla Cengia della Forra, preparati.»","scelte":[{"id":"t2_devia_forra","etichetta":"Devia verso la Cengia della Forra","sottotitolo":"Indaga sul forziere incatenato e sulle catene nel vento","esito":"Imbocchi la cengia stretta costeggiando la parete di roccia mentre il vento fischia tra gli anelli di ferro.","next_node":"ch1_tratto2_forra_trappola"},{"id":"t2_strada_maestra","etichetta":"Resta sulla strada maestra verso le Porte di Valcorvo","sottotitolo":"Salta la deviazione e scendi dritto al Borgo","esito":"Scegli la via sicura e scendi lungo il selciato largo fino a distinguere le torri di guardia e le torce del cancello.","next_node":"ch1_tratto3_porte"}]},{"id":"ch1_tratto2_forra_trappola","capitolo":"Capitolo 1","luogo":"Cengia della Forra","tratto":"Tratto 2/3 — Cengia della Forra (Deviazione)","ora":"notte","blocca_navigazione":true,"cronaca_voce":"Scoperta della trappola a catene, del forziere bloccato e della Succube Sbandata.","testo":"Ti affacci con cautela sulla Cengia della Forra. Sotto l'arco di pietra c'è un grosso forziere sigillato da un lucchetto di ferro troppo duro per le tue mani nude, e lungo il parapetto corrono catene in tensione collegate a un perno d'ottone visibile — una trappola pronta a scattare e legare chiunque attraversi la pietra. Proprio davanti al forziere, di spalle e del tutto ignara della tua presenza, una Succube Sbandata dalle corna nere lucide e la lunga coda prensile sta esaminando il lucchetto. Lyra ti bisbiglia all'orecchio: «Non ti ha visto. Hai il perno della trappola a portata di mano, la tua corda in borsa… e se hai qualcuno al guinzaglio puoi farle fare il lavoro sporco!»","scelte":[{"id":"forra_usa_prigioniera_trappola","etichetta":"Ordina alla prigioniera di fare da esca e sgancia le catene sulla Succube!","sottotitolo":"Richiede prigioniera al seguito — intrappola la Succube prima dello scontro","condizioni":{"richiede_prigioniera":true},"esito":"Fai un cenno secco a Vexa: la bandita lancia un fischio provocante attirando la Succube proprio sotto l'arco, mentre tu colpisci il perno d'ottone! Le maglie d'acciaio frustano l'aria e inchiodano la demone contro la roccia già Legata e scossa!","effetti":{"dom_sub":6,"flag_add":"forra_trappola_usata","avvia_scontro":"scontro_succube_sbandata","scontro_bonus":{"nemico_legato_turni":2,"nemico_hp_iniziale_delta":-18,"nemico_libido_iniziale_delta":22}},"next_node":null},{"id":"forra_usa_corda","etichetta":"Ancora la Corda di Canapa al perno per disinnescare e tendere l'agguato","sottotitolo":"Usa Corda di Canapa — neutralizza la trappola e colpisci per prim{o/a}","condizioni":{"richiede_oggetto":"corda_canapa"},"esito":"Passi la tua Corda di Canapa nell'anello del perno, la tendi quanto basta per deviare lo scatto verso il centro della cengia e tiri secco! La Succube finisce travolta dalle maglie di ferro con un sibilo furioso.","effetti":{"item_remove":"corda_canapa","flag_add":"forra_trappola_usata","avvia_scontro":"scontro_succube_sbandata","scontro_bonus":{"nemico_legato_turni":2,"nemico_hp_iniziale_delta":-14,"nemico_libido_iniziale_delta":16}},"next_node":null},{"id":"forra_agilita","etichetta":"Sgattaiola rasente la parete fino al perno e fallo scattare","sottotitolo":"Richiede agilità — manovra furtiva sulla roccia","condizioni":{"richiede_stat":{"stat":"spd","min":11}},"esito":"Scivoli lungo il bordo senza spostare un sasso e dai un calcio preciso al perno: le catene scattano avvolgendo i fianchi e le ali della Succube prima che riesca a voltarsi!","effetti":{"flag_add":"forra_trappola_usata","avvia_scontro":"scontro_succube_sbandata","scontro_bonus":{"nemico_legato_turni":1,"nemico_hp_iniziale_delta":-12,"nemico_libido_iniziale_delta":14}},"next_node":null},{"id":"forra_affronta_diretto","etichetta":"Avanza allo scoperto e sfida la Succube Sbandata","sottotitolo":"Scontro diretto sulla cengia","esito":"La Succube si volta con un sorriso famelico, la coda nera che frusta l'aria: «Un giocattolo nuovo che viene da solo! Che gentilezza.»","effetti":{"avvia_scontro":"scontro_succube_sbandata"},"next_node":null},{"id":"forra_ritirati","etichetta":"Arretra in silenzio e torna sulla strada maestra","sottotitolo":"Lascia la cengia e prosegui verso Valcorvo","esito":"Preferisci non rischiare sul bordo dell'abisso: arretri passo dopo passo e riprendi la discesa verso le porte del Borgo.","next_node":"ch1_tratto3_porte"}]},{"id":"ch1_succube_vittoria","capitolo":"Capitolo 1","luogo":"Cengia della Forra","tratto":"Tratto 2/3 — Campo Libero sulla Cengia","ora":"notte","blocca_navigazione":true,"cronaca_voce":"Vittoria su Nyxia la Succube Sbandata alla Cengia della Forra.","testo":"Nyxia crolla contro il parapetto con le ali nere spalancate e la coda tremante, completamente domata e senza fiato. Sotto l'arco di pietra hai finalmente campo libero sul forziere incatenato, ma il lucchetto di ferro resta troppo spesso per le tue mani nude. Lyra indica con un sorriso perfido gli artigli scuri della succube: «Lei ha abbastanza forza da strappare quel lucchetto in un colpo solo, mio {Signore/Signora}. Puoi farglielo spaccare subito, puoi prenderla qui sulla cengia… oppure metterle un guinzaglio e portarti dietro una demone vera.»","scelte":[{"id":"sv_spacca_lucchetto_e_cattura","etichetta":"Ordinale di spaccare il lucchetto del forziere e poi portala al seguito!","sottotitolo":"Apri il forziere con la sua forza e aggiungi Nyxia alle prigioniere","esito":"La afferri per le corna e la porti davanti al lucchetto: «Spaccalo.» Con un gemito obbediente Nyxia infila gli artigli nel ferro e lo strappa di netto! Dentro trovi 55 monete d'oro e una Fiala di Nebbia Dolce. Poi le fissi il guinzaglio ai polsi e la tiri dietro di te.","effetti":{"oro":55,"dom_sub":10,"flag_add":["forziere_forra_aperto","ha_prig_succube"],"item_add":{"id":"fiala_nebbia_dolce","nome":"Fiala di Nebbia Dolce","quantita":1,"tipo":"consumabile","descrizione":"Vapore afrodisiaco concentrato: +30 Libido al bersaglio in combattimento."},"prigioniera_add":{"id":"prig_succube","nome":"Nyxia la Succube Sbandata","archetipo":"Succube","forza":18,"magia":16,"obbedienza":52,"ruolo":"forza / magia / apertura serrature","stato":"Al seguito (al guinzaglio)","note":"Forte e lasciva; i suoi artigli spezzano lucchetti di ferro e la sua coda obbedisce ai tuoi ordini."}},"next_node":"ch1_tratto3_porte"},{"id":"sv_spacca_e_domina","etichetta":"Falle spaccare il lucchetto, poi dominala e usala sulla cengia!","sottotitolo":"Prendi il bottino e riscuoti il premio su Nyxia","esito":"Nyxia strappa il lucchetto con uno schianto metallico rivelando 55 monete d'oro e una Fiala di Nebbia Dolce. Non le lasci nemmeno riprendere fiato: la spingi contro la pietra del parapetto.","effetti":{"oro":55,"dom_sub":8,"flag_add":"forziere_forra_aperto","item_add":{"id":"fiala_nebbia_dolce","nome":"Fiala di Nebbia Dolce","quantita":1,"tipo":"consumabile","descrizione":"Vapore afrodisiaco concentrato: +30 Libido al bersaglio in combattimento."}},"next_node":"ch1_succube_scena_hard"},{"id":"sv_lascia_e_scendi","etichetta":"Lasciala legata al parapetto e scendi subito verso Valcorvo","sottotitolo":"Prosegui verso le porte del Borgo","esito":"Assicuri i nodi sulle catene della cengia così che non ti insegua e riprendi la discesa verso le luci di Valcorvo.","next_node":"ch1_tratto3_porte"}]},{"id":"ch1_succube_scena_hard","capitolo":"Capitolo 1","luogo":"Cengia della Forra","tratto":"Tratto 2/3 — Dominio sulla Succube","ora":"notte","blocca_navigazione":true,"cronaca_voce":"Scena hard con Nyxia la Succube Sbandata alla Cengia della Forra.","testo":"Pieghi Nyxia in avanti sul parapetto di pietra, le corna nere strette tra le tue dita e le ali scure che tremano nel vento notturno. La pelle della succube scotta come brace morbida e la sua coda prensile si arrotola docile intorno alla tua caviglia cercando il tuo ritmo.","testo_uomo":"Pieghi Nyxia a pancia in giù contro il parapetto liscio della cengia, afferrandole entrambe le corna nere per tenerle il viso sollevato nella luce lunare. La sua pelle scotta e il suo profumo dolce ti riempie i polmoni mentre le scosti la coda prensile e le premi la punta dura del cazzo contro la figa bollente e già zuppa. Appena affondi dentro fino in fondo, Nyxia spalanca le ali con un gemito roco che rimbalza nella gola: le sue pareti interne sono calde, elastiche e pulsano come velluto vivo intorno a te. Inizi a prenderla con colpi profondi e secchi tenendole una mano sulle corna e l'altra schiacciata sui fianchi, facendola ansimare e contrarsi a ogni spinta finché non trema tutta contro la pietra.","testo_donna":"Pieghi Nyxia contro il parapetto di pietra, le afferri le corna nere e la costringi a inginocchiarsi davanti a te mentre il vento notturno vi sfiora la pelle calda. Le guidi il viso tra le cosce e la succube ubbidisce con un gemito basso, avvolgendoti il clitoride con la sua lingua lunga, calda e vellutata mentre le dita le affondano sui tuoi fianchi. Poi la fai sdraiare sul mantello, le apri le cosce scure e le infili le dita a fondo nella figa bollente, sfregandola con forza finché le sue ali non si spalancano in un brivido continuo e la sua coda non si stringe intorno al tuo polso.","scelte":[{"id":"ssh_coinvolgi_bandita","etichetta":"Fai avvicinare anche Vexa al guinzaglio e falle servire insieme!","sottotitolo":"Variante speciale — hai Vexa la Bandita al seguito","condizioni":{"richiede_flag":"ha_prig_bandita"},"esito":"Chiami Vexa con uno strattone lieve del guinzaglio: la bandita si inginocchia accanto a Nyxia con gli occhi accesi e si unisce al gioco sotto i tuoi ordini, tra baci, gemiti e sguardi complici finché entrambe non crollano soddisfatte ai tuoi piedi.","esito_uomo":"Tiri il guinzaglio di Vexa facendola inginocchiare davanti al viso di Nyxia: mentre continui a scopare la succube da dietro con spinte profonde, costringi le due prigioniere a baciarsi e leccarsi i seni a vicenda davanti a te. Il calore di Nyxia ti munge fino al limite finché non vieni forte dentro di lei mentre Vexa le tiene il mento sollevato, poi rimetti entrambe al guinzaglio pronte a scendere verso Valcorvo.","esito_donna":"Tiri il guinzaglio di Vexa facendola inginocchiare accanto a Nyxia: mentre la succube ti porta al culmine con la bocca, ordini a Vexa di stimolare Nyxia finché la demone non trema e geme sotto le sue dita. Vieni forte tenendo entrambe per i capelli, poi le rimetti in riga al guinzaglio pronte a scendere verso Valcorvo.","effetti":{"libido":-100,"dom_sub":12,"lyra_fiducia":4,"prigioniera_add":{"id":"prig_succube","nome":"Nyxia la Succube Sbandata","archetipo":"Succube","forza":18,"magia":16,"obbedienza":68,"ruolo":"forza / magia / apertura serrature","stato":"Al seguito (al guinzaglio)","note":"Domata sulla cengia insieme a Vexa; si punzecchiano ma ti obbediscono entrambe."}},"next_node":"ch1_tratto3_porte"},{"id":"ssh_chiudi_e_cattura","etichetta":"Chiudi il climax e porta Nyxia al guinzaglio verso Valcorvo","sottotitolo":"Aggiungi la Succube alle prigioniere al seguito","esito":"Porti Nyxia a un orgasmo bruciante contro la pietra, poi le chiudi i polsi con la cinghia e la conduci giù verso le porte del Borgo.","esito_uomo":"Spingi ancora più a fondo tenendole le corna ferme finché Nyxia non urla di piacere stringendoti il cazzo in spasmi bollenti; vieni forte dentro di lei svuotandoti del tutto, poi ti ricomponi e le fissi il guinzaglio ai polsi. La succube si lecca le labbra con un sorriso docile e ti segue lungo il sentiero.","esito_donna":"Vieni forte contro la bocca calda della succube e la porti subito dopo al culmine sotto le tue dita finché le ali non le crollano lungo i fianchi. Ti ricomponi con calma e le fissi il guinzaglio ai polsi: Nyxia sorride sottomessa e ti segue verso il Borgo.","effetti":{"libido":-100,"dom_sub":8,"prigioniera_add":{"id":"prig_succube","nome":"Nyxia la Succube Sbandata","archetipo":"Succube","forza":18,"magia":16,"obbedienza":64,"ruolo":"forza / magia / apertura serrature","stato":"Al seguito (al guinzaglio)","note":"Domata sulla cengia; forte e docile al tuo comando."}},"next_node":"ch1_tratto3_porte"},{"id":"ssh_chiudi_e_vai","etichetta":"Chiudi il climax e scendi verso le Porte di Valcorvo","sottotitolo":"Lascia Nyxia sulla cengia e prosegui","esito":"La lasci sazia e senza fiato appoggiata al parapetto e riprendi la discesa verso le lanterne rosse del Borgo.","esito_uomo":"Scarichi tutto il tuo piacere dentro la succube in un ultimo affondo profondo, ti sfili lento lasciandola tremare contro la pietra e riprendi la strada verso Valcorvo.","esito_donna":"Ti godi il culmine fino all'ultimo brivido lasciando Nyxia ansimante sul mantello, poi ti ricomponi e riprendi la strada verso Valcorvo.","effetti":{"libido":-100,"dom_sub":5},"next_node":"ch1_tratto3_porte"}]},{"id":"ch1_succube_sconfitta","capitolo":"Capitolo 1","luogo":"Cengia della Forra","tratto":"Tratto 2/3 — Sconfitta dalla Succube","ora":"notte","blocca_navigazione":true,"cronaca_voce":"Sconfitta sulla cengia: Nyxia si prende la sua parte di piacere prima di lasciarti andare.","testo":"La coda prensile di Nyxia ti avvolge le caviglie facendoti crollare sul selciato della cengia, mentre il suo profumo dolce ti annebbia i sensi. La succube si china sopra di te con un sorriso lento e trionfante: «Che peccato… avevi quasi il fiato per resistermi.»","testo_uomo":"Nyxia ti blocca i polsi contro la pietra con la forza leggera delle sue mani e si siede nuda sopra il tuo bacino, guidando il tuo cazzo duro dentro la sua figa bollente con un sospiro soddisfatto. Ti cavalca con un ritmo lento e ipnotico, soffiandoti il suo respiro caldo sul collo e impedendoti di muovere i fianchi finché non ti strappa un orgasmo bruciante e completo che ti lascia svuotato sulla roccia. Quando si alza, ti sfiora la guancia con la punta della coda e svanisce nel buio della forra.","testo_donna":"Nyxia ti blocca i polsi sopra la testa con la coda prensile e scivola tra le tue cosce con una risata bassa e famelica. Ti bacia il ventre, ti sfiora i capezzoli con gli artigli piatti senza mai graffiarti e poi ti prende con la lingua calda e instancabile fino a farti venire in un orgasmo lungo e travolgente che ti toglie ogni forza. Sazia del tuo sapore, scioglie la coda dai tuoi polsi e si dissolve tra le ombre della forra.","scelte":[{"id":"ss_riprenditi","etichetta":"Riprendi fiato e scendi verso le Porte di Valcorvo","sottotitolo":"Prosegui verso il Borgo","esito":"Lyra ti aiuta a rialzarti borbottando qualche battuta acida per tirarti su il morale. Scendi lungo il sentiero fino alle mura del Borgo.","effetti":{"hp_percentuale":30,"libido":-100,"dom_sub":-8},"next_node":"ch1_tratto3_porte"}]},{"id":"ch1_tratto3_porte","capitolo":"Capitolo 1","luogo":"Porte di Valcorvo","tratto":"Tratto 3/3 — Porte di Valcorvo","ora":"notte","blocca_navigazione":false,"cronaca_voce":"Arrivo alle Porte di Valcorvo sotto le lanterne rosse.","testo":"Le mura scure di Valcorvo si alzano davanti a te illuminate da bracieri alti e lanterne di vetro rosso che tingono di porpora il selciato. Due guardie cittadine in cotta di cuoio e alabarda presidiano l'arco d'ingresso: ti squadrano dal collare spezzato fino agli stivali impolverati, poi una delle due picchia il calcio dell'asta a terra con un mezzo sorriso. «Passaggio libero per i viaggiatori» dice, gettando un'occhiata incuriosita a chi ti accompagna. «Ma dentro le mura le catene vanno tenute corte e le risse si lasciano fuori. Tutto chiaro?»","scelte":[{"id":"porte_passa_con_prigioniera","etichetta":"Tira appena il guinzaglio e paga 5 oro di tassa d'ingresso per la tua prigioniera","sottotitolo":"Variante con prigioniera al seguito — ingresso pulito e rispettato","condizioni":{"richiede_prigioniera":true,"richiede_oro":5},"esito":"La guardia scoppia in una risata breve vedendo la tua prigioniera abbassare lo sguardo al tuo cenno, intasca le cinque monete e apre la sbarra: «Benvenut{o/a} a Valcorvo. Al vicolo dietro la piazza c'è un vecchio magazzino vuoto se ti serve un posto dove tenerla al sicuro.»","effetti":{"oro":-5,"dom_sub":4,"flag_add":"accesso_covo_sbloccato"},"next_node":"ch1_valcorvo_piazza"},{"id":"porte_intimidisci_guardie","etichetta":"Esibisci il Grimorio e attraversa la soglia senza pagare nulla","sottotitolo":"Fatti strada con autorità","esito":"Le guardie notano le rune tiepide sulla copertina nera e si scambiano un'occhiata rapida prima di farsi da parte. Entri nel Borgo mentre Lyra ti ride sulla spalla.","effetti":{"dom_sub":3,"flag_add":"accesso_covo_sbloccato"},"next_node":"ch1_valcorvo_piazza"},{"id":"porte_entra_tranquillo","etichetta":"Annuisci alle guardie ed entra nella Piazza di Valcorvo","sottotitolo":"Ingresso discreto nel Borgo","esito":"Superi l'arco di pietra e il rumore caldo della piazza ti avvolge subito tra profumo di vino speziato, incenso e ferro battuto.","effetti":{"flag_add":"accesso_covo_sbloccato"},"next_node":"ch1_valcorvo_piazza"}]},{"id":"ch1_valcorvo_piazza","capitolo":"Capitolo 1","luogo":"Borgo di Valcorvo","tratto":"Hub — Piazza di Valcorvo","ora":"notte","blocca_navigazione":false,"cronaca_voce":"Arrivo nella Piazza centrale del Borgo di Valcorvo.","testo":"La Piazza di Valcorvo pulsa di una vita notturna lenta e carica di promesse. Al centro si erge il Pilastro della Bilancia inciso di rune pallide. A destra, accanto al corpo di guardia, la Bacheca delle Taglie è coperta di fogli inchiodati col ferro; poco più in là brilla l'insegna verde dell'Alambicco di Maestra Isadora, da cui esce un aroma dolce di erbe e alchimia. Di fronte a te, la Locanda della Catena d'Oro spande luce calda e risate sul selciato. Alla tua sinistra si apre un vicolo stretto verso il vecchio magazzino che puoi usare come primo rifugio, mentre sotto il porticato del Santuario — proprio sotto un architrave scolpito con un collare spezzato — una figura alta e incappucciata ti osserva in silenzio annodando una corda di canapa tra le dita guantate.","scelte":[{"id":"piazza_locanda","etichetta":"Entra nella Locanda della Catena d'Oro","sottotitolo":"Ottavia, riposo, voci sul Borgo e camera con Lyra","esito":"Spingi la porta pesante di quercia entrando nel tepore della sala comune.","next_node":"ch1_valcorvo_locanda"},{"id":"piazza_bacheca","etichetta":"Esamina la Bacheca delle Taglie","sottotitolo":"Leggi gli incarichi aperti nelle terre intorno al Borgo","esito":"Ti avvicini al tabellone di legno scuro scorrendo le pergamene fissate coi chiodi.","next_node":"ch1_valcorvo_bacheca"},{"id":"piazza_alambicco","etichetta":"Visita l'Alambicco di Maestra Isadora","sottotitolo":"Pozioni, attrezzi speciali e filtri alchemici","esito":"Un campanello d'ottone suona piano mentre apri la porta dell'insegna verde.","next_node":"ch1_valcorvo_alambicco"},{"id":"piazza_santuario","etichetta":"Avvicinati alla figura incappucciata sotto il porticato del Santuario","sottotitolo":"Osserva chi ti sta guardando sotto l'architrave del collare spezzato","esito":"Attraversi la piazza verso l'ombra del porticato mentre la figura smette di annodare la corda.","next_node":"ch1_valcorvo_santuario"},{"id":"piazza_covo","etichetta":"Imbocca il vicolo verso il Rifugio (Covo) e la porta per il Bosco","sottotitolo":"Gestisci eventuali prigioniere o parti verso il Bosco di Rovi","esito":"Ti infili nel vicolo silenzioso fino alla porta ferrata del vecchio magazzino.","next_node":"ch1_valcorvo_covo_e_partenza"}]},{"id":"ch1_valcorvo_bacheca","capitolo":"Capitolo 1","luogo":"Borgo di Valcorvo","tratto":"Hub — Bacheca delle Taglie","ora":"notte","blocca_navigazione":false,"cronaca_voce":"Consultazione della Bacheca delle Taglie di Valcorvo.","testo":"Sulla Bacheca delle Taglie spiccano tre pergamene sigillate con ceralacca di colori diversi. La prima, rosso cupo, segnala scorrerie della Congrega delle Succubi al margine del Bosco di Rovi — proprio la pista più vicina e adatta a iniziare. La seconda, grigio ferro, avvisa di pattuglie e posti di blocco dell'Ordine del Ferro lungo il Passo delle Catene. La terza, verde acido, offre oro a chi osi spingersi fino all'Officina della Gilda degli Alchimisti. Lyra si appoggia al bordo del legno: «Se mi ascolti, si parte dal Bosco di Rovi. Il Passo e l'Officina li lasciamo a quando avremo muscoli e incantesimi più pesanti.»","scelte":[{"id":"bach_accetta_bosco","etichetta":"Stacca il contratto per il Bosco di Rovi","sottotitolo":"Fissa la tua prima meta fuori dal Borgo","condizioni":{"vieta_flag":"contratto_bosco_preso"},"esito":"Strappi la pergamena rosso cupo e la infili nella bisaccia: hai un obiettivo chiaro e una ricompensa assicurata al tuo ritorno.","effetti":{"flag_add":"contratto_bosco_preso","xp":15},"next_node":"ch1_valcorvo_piazza"},{"id":"bach_torna_piazza","etichetta":"Torna nella Piazza di Valcorvo","sottotitolo":"Continua a esplorare il Borgo","esito":"Lasci la bacheca e torni verso il centro della piazza.","next_node":"ch1_valcorvo_piazza"}]},{"id":"ch1_valcorvo_locanda","capitolo":"Capitolo 1","luogo":"Locanda della Catena d'Oro","tratto":"Hub — Sala Comune","ora":"notte","blocca_navigazione":false,"cronaca_voce":"Sosta alla Locanda della Catena d'Oro da Ottavia.","testo":"La Locanda della Catena d'Oro profuma di vino speziato, legna che brucia e cera calda. Dietro il bancone c'è Ottavia — formosa, grembiule macchiato di rosso, mani grandi e uno sguardo diretto che ti misura dalla testa ai piedi fermandosi un secondo di troppo sul tuo collare spezzato. «Siediti lì, non in fondo» ti dice con voce calda e sbrigativa, facendoti scivolare un calice davanti. «Se cerchi notizie: in valle comandano tre signorie che si odiano a vicenda — le Succubi nel Bosco, l'Ordine sul Passo e gli Alchimisti nella Palude. E se ti serve una stanza per dormire o per parlare in pace con la tua fatina, la numero tre si chiude da dentro.»","scelte":[{"id":"loc_riposa","etichetta":"Prendi la stanza numero tre e riposa (10 oro)","sottotitolo":"Ripristina completamente energia e mana","condizioni":{"richiede_oro":10},"esito":"Ottavia ti lancia una chiave d'ottone con un sorriso complice. Qualche ora di sonno vero sul materasso morbido ti rimette completamente in sesto.","effetti":{"oro":-10,"riposo_completo":true,"flag_add":"stanza_locanda_presa"},"next_node":"ch1_valcorvo_locanda"},{"id":"loc_parla_lyra","etichetta":"Sali in camera per parlare con Lyra","sottotitolo":"Chiacchiera autentica, consigli sul Borgo e confidenze","esito":"Chiudi la porta della stanza numero tre alle tue spalle: la luce delle candele colora le pareti di miele e Lyra si siede a gambe incrociate sulla sponda del letto.","next_node":"ch1_lyra_dialogo_locanda"},{"id":"loc_torna_piazza","etichetta":"Saluta Ottavia e torna in Piazza di Valcorvo","sottotitolo":"Esci dalla locanda","esito":"«Torna quando hai finito di fare danni» ti saluta Ottavia dal bancone mentre torni sotto le lanterne rosse.","next_node":"ch1_valcorvo_piazza"}]},{"id":"ch1_lyra_dialogo_locanda","capitolo":"Capitolo 1","luogo":"Locanda della Catena d'Oro","tratto":"Stanza 3 — Dialogo con Lyra","ora":"notte","blocca_navigazione":true,"cronaca_voce":"Conversazione privata con Lyra nella stanza della locanda.","testo":"Nel silenzio caldo della stanza, Lyra si stiracchia le ali e la sua luce resta di un ambra tranquillo, quasi rilassato. «Allora, mio {Signore/Signora}» attacca appoggiando il mento sulle mani, «primo giorno a Valcorvo e sei ancora tutt{o/a} inter{o/a}. Non male. Ottavia ne sa più di quanto dice, e quel tipo incappucciato sotto il Santuario mi mette un pizzicore strano sulle ali… non di pericolo, di segreto.» Ti lancia un'occhiata furba di traverso. «Cosa ti frulla in testa adesso? Vuoi fare il punto sulla strada per il Bosco, vuoi sapere qualcosa di più su di me, o stai guardando il letto per un altro motivo?»","scelte":[{"id":"lyra_consiglio_tattico","etichetta":"«Dimmi cosa dovrei preparare prima di entrare nel Bosco di Rovi.»","sottotitolo":"Consigli pratici e preparazione","esito":"Lyra conta sulle dita: «Prima cosa: passa dall'Alambicco di Isadora per un grimaldello o una pozione. Seconda: le succubi del Bosco ridono in faccia al Piacere puro, ma soffrono i vincoli e la magia sacra. Terza: non fidarti mai di chi ti offre un bicchiere senza dirti cosa vuole in cambio.»","effetti":{"lyra_fiducia":3,"flag_add":"lyra_consiglio_bosco"},"next_node":"ch1_lyra_dialogo_locanda"},{"id":"lyra_commento_prigioniera","etichetta":"«Cosa ne pensi di chi ci siamo portati dietro al guinzaglio?»","sottotitolo":"Chiedi il parere di Lyra sulle prigioniere al seguito","condizioni":{"richiede_prigioniera":true},"esito":"La luce di Lyra guizza di un rosa geloso e divertito. «Penso che hai gusto, e che portarti dietro qualcuno che apre lucchetti e assorbe trappole è la mossa più furba che potevi fare. Però non dimenticarti chi è la tua prima compagna… oppure ti tocca scoprirlo a mie spese.»","effetti":{"lyra_fiducia":4},"next_node":"ch1_lyra_dialogo_locanda"},{"id":"lyra_chiedi_di_lei","etichetta":"«Parlami di te, Lyra. Da quanto tempo eri chiusa in quel Grimorio?»","sottotitolo":"Approfondisci il legame con la tua compagna","esito":"Per un secondo il sorriso sfacciato si fa più vero. «Abbastanza da dimenticare il sapore del vino caldo, ma non abbastanza da dimenticare come si riconosce qualcuno che non mente. Resta sincer{o/a} con me su quello che vuoi, e io non ti mollo nemmeno davanti alla Regina.»","effetti":{"lyra_fiducia":6,"flag_add":"lyra_confidenza_1"},"next_node":"ch1_lyra_dialogo_locanda"},{"id":"lyra_avvicinati_intima","etichetta":"«Vieni qui in forma umana, Lyra. Stasera chiudiamo la porta davvero.»","sottotitolo":"Invito intimo esplicito e volontario","esito":"La luce di Lyra esplode in un rosa profondo e caldo. «Ecco una frase detta senza giri di parole…» In un vortice di scintille scende dal bordo del letto alta, adulta, sinuosa e con gli occhi che brillano di malizia.","effetti":{"lyra_fiducia":5,"flag_add":"lyra_intima_ch1"},"next_node":"ch1_lyra_intima_locanda"},{"id":"lyra_torna_sala","etichetta":"«Grazie, Lyra. Torniamo giù in locanda.»","sottotitolo":"Esci dalla stanza","esito":"Lyra si risistema leggera sulla tua spalla con un sorriso compiaciuto mentre riapri la porta.","next_node":"ch1_valcorvo_locanda"}]},{"id":"ch1_lyra_intima_locanda","capitolo":"Capitolo 1","luogo":"Locanda della Catena d'Oro","tratto":"Stanza 3 — Notte con Lyra","ora":"notte","blocca_navigazione":true,"cronaca_voce":"Notte intima con Lyra in forma umana nella stanza della locanda.","testo":"In forma umana Lyra è calda, sinuosa e sicura di sé, con le ali traslucide ripiegate lungo la schiena e un sorriso che mescola affetto e sfida. Ti spinge piano sul materasso morbido e si china su di te lasciando che la luce rosata delle sue ali sostituisca quella delle candele.","testo_uomo":"Lyra ti spinge sulla schiena sul letto della locanda, ti sfila la tunica e i pantaloni con dita agili e si china tra le tue cosce avvolgendoti subito il cazzo duro con la bocca calda e umida. Ti guarda dal basso con gli occhi lucidi mentre scende fino in fondo alla gola, poi sale sopra di te, ti afferra i polsi inchiodandoteli al cuscino e si cala lenta sulla tua asta finché la sua figa stretta e bollente non ti inghiotte tutto. «Visto che non sono fragile?» ti sussurra ansimando mentre prende a cavalcarti con ritmo crescente, i seni pieni che sobbalzano davanti al tuo viso e il suo calore che ti avvolge fino a farti perdere il fiato.","testo_donna":"Lyra ti spinge sulla schiena sul letto della locanda, ti scioglie i lacci degli abiti uno a uno con calma sfacciata e si sdraia sopra di te facendoti sentire il calore morbido del suo seno contro il tuo. Ti tiene i polsi fermi sul cuscino mentre scende a baciarti il collo, il ventre e l'interno coscia, poi ti apre le gambe e affonda la lingua calda e precisa sul tuo clitoride, alternando carezze leggere a due dita profonde dentro la tua figa umida. «Non trattenerti con me» mormora contro la tua pelle mentre il suo ritmo ti spinge sempre più in alto verso il bordo.","scelte":[{"id":"li_prendi_controllo","etichetta":"Ribaltala sul materasso e prendi tu il comando fino al culmine","sottotitolo":"Chiudi la scena in chiave dominante","esito":"La ribalti ridendo sotto di te e la porti al culmine con forza e dolcezza finché le sue ali non brillano di rosa intenso nel buio della stanza.","esito_uomo":"Le liberi i polsi con un colpo secco, la ribalti a pancia in giù sui cuscini e la riprendi da dietro con colpi profondi e decisi, una mano a stringerle la vita e l'altra tra i capelli. Lyra geme forte mordendo il lenzuolo finché non viene stringendoti in spasmi bollenti; un attimo dopo vieni dentro di lei svuotandoti del tutto, poi crollate insieme a riprendere fiato.","esito_donna":"Ti liberi la presa con un sorriso deciso, la ribalti sotto di te sul materasso e le blocchi i polsi sopra la testa prima di cavalcare la sua coscia e le sue labbra fino a farla gemere forte; la porti a un orgasmo tremante sotto le tue dita mentre vieni a tua volta contro di lei, lasciandola ansimante e radiosa tra i cuscini.","effetti":{"libido":-100,"dom_sub":6,"lyra_fiducia":8,"riposo_completo":true},"next_node":"ch1_valcorvo_locanda"},{"id":"li_lasciati_guidare","etichetta":"Lasciati guidare da Lyra fino all'ultimo brivido","sottotitolo":"Abbandonati al suo ritmo","esito":"Ti abbandoni alle sue mani e al suo ritmo senza opporre resistenza finché non vi sciogliete insieme in un climax lungo e caldo.","esito_uomo":"Lasci che Lyra ti tenga i polsi inchiodati al cuscino e detti ogni movimento sopra di te: accelera fino a farti ansimare forte, ti strappa un orgasmo pieno e travolgente mentre viene a sua volta stretta intorno al tuo cazzo, poi ti bacia piano sul collo ridacchiando soddisfatta.","esito_donna":"Lasci che Lyra ti tenga ferma sui cuscini e ti guidi con la bocca e le dita fino a un orgasmo intenso che ti fa tremare tutta; poi risale a baciarti con le labbra ancora calde di te e si accoccola al tuo fianco.","effetti":{"libido":-100,"dom_sub":-6,"lyra_fiducia":8,"riposo_completo":true},"next_node":"ch1_valcorvo_locanda"}]},{"id":"ch1_valcorvo_alambicco","capitolo":"Capitolo 1","luogo":"Alambicco di Valcorvo","tratto":"Hub — Bottega di Maestra Isadora","ora":"notte","blocca_navigazione":false,"cronaca_voce":"Visita all'Alambicco di Maestra Isadora.","testo":"La bottega scintilla di ampolle color rubino e fumo profumato. Dietro il bancone di marmo scuro c'è Maestra Isadora: una succube elegante dalle corna a ricciolo, occhiali d'ottone sul naso e guanti di latex nero fino al gomito, la coda sottile che ondeggia piano mentre etichetta una fiala. «Un volto nuovo con un Grimorio interessante» mormora con curiosità scientifica. «Qui vendo attrezzi pratici per chi viaggia: Grimaldelli d'Ottone per i forzieri ostinati, Pozioni di Cura, Olio Lubrificante Alchemico per gli scontri più ruvidi… e quando avrai abbastanza oro, anche il mio Elisir della Bilancia Carnale, se mai ti venisse la curiosità di cambiare corpo tra uomo e donna senza lasciare traccia.»","scelte":[{"id":"ala_compra_grimaldello","etichetta":"Compra Grimaldello d'Ottone (20 oro)","sottotitolo":"Apre serrature e forzieri bloccati in esplorazione","condizioni":{"richiede_oro":20},"esito":"Isadora ti porge un set sottile di grimaldelli lucidi: «Trattali con delicatezza e ti apriranno metà valle.»","effetti":{"oro":-20,"item_add":{"id":"grimaldello_ottone","nome":"Grimaldello d'Ottone","quantita":1,"tipo":"attrezzo","descrizione":"Apre forzieri e serrature robuste senza bisogno di forza bruta."}},"next_node":"ch1_valcorvo_alambicco"},{"id":"ala_compra_pozione","etichetta":"Compra Pozione di Cura (25 oro)","sottotitolo":"Ripristina 80 HP in qualsiasi momento","condizioni":{"richiede_oro":25},"esito":"Infili la fiala tiepida nella bisaccia mentre Isadora annota la vendita con un sorriso sottile.","effetti":{"oro":-25,"item_add":{"id":"pozione_cura","nome":"Pozione di Cura","quantita":1,"tipo":"consumabile","descrizione":"Ripristina 80 HP in combattimento o durante il viaggio."}},"next_node":"ch1_valcorvo_alambicco"},{"id":"ala_compra_olio","etichetta":"Compra Olio Lubrificante Alchemico (18 oro)","sottotitolo":"Prepara il corpo in un istante e potenzia le azioni BDSM","condizioni":{"richiede_oro":18},"esito":"Isadora fa scivolare la boccetta scura sul marmo: «Scalda la pelle al primo tocco. Usalo bene.»","effetti":{"oro":-18,"item_add":{"id":"olio_alchemico","nome":"Olio Lubrificante Alchemico","quantita":1,"tipo":"consumabile","descrizione":"Prepara subito il bersaglio rendendo istantanee le mosse estreme."}},"next_node":"ch1_valcorvo_alambicco"},{"id":"ala_torna_piazza","etichetta":"Ringrazia Maestra Isadora e torna in Piazza","sottotitolo":"Esci dall'Alambicco","esito":"«Torna pure per un collaudo, quando vuoi» ti saluta la succube mentre esci nella brezza della piazza.","next_node":"ch1_valcorvo_piazza"}]},{"id":"ch1_valcorvo_santuario","capitolo":"Capitolo 1","luogo":"Porticato del Santuario","tratto":"Hub — La Figura Incappucciata","ora":"notte","blocca_navigazione":true,"cronaca_voce":"Incontro con la figura incappucciata sotto il porticato del Santuario.","testo":"Sotto l'architrave del collare spezzato l'aria è più fredda. La donna alta avvolta nel mantello scuro tiene il volto coperto da un velo su cui è ricamato un minuscolo nodo di bilancia; tra le dita guantate di cuoio sottilissimo fa scorrere una corda di canapa con una calma che non appartiene alla gente del Borgo. «Non ti dico di salire» mormora con una voce bassa e calda. «Ti dico che la strada sotto è finita. Quel mezzo collare che porti al collo non si è rotto per caso, e nel Bosco di Rovi la Signora del Velo custodisce la prima risposta che ti serve.» Ti porge una moneta scura con un collare spezzato inciso sopra. «Tienila. Quando i nodi si stringeranno davvero, saprai chi cercare.»","scelte":[{"id":"sant_chiedi_chi_e","etichetta":"«Chi sei davvero, e perché hai aspettato proprio me?»","sottotitolo":"Cerca una risposta diretta","esito":"La figura non alza il velo. «Tutti mi chiedono se sono una brava persona. La domanda giusta è se ti servo. Vai nel Bosco di Rovi e guarda chi mente sul proprio desiderio.» Quando batti ciglio, il porticato è già vuoto e la moneta pesa fredda nel tuo palmo.","effetti":{"flag_add":"incontrata_mentore_ch1","xp":20,"item_add":{"id":"moneta_collare_spezzato","nome":"Moneta del Collare Spezzato","quantita":1,"tipo":"chiave","descrizione":"Una moneta scura incisa con un collare spezzato: pegno della figura incappucciata."}},"next_node":"ch1_valcorvo_piazza"},{"id":"sant_prendi_moneta","etichetta":"Prendi la moneta in silenzio e accetta l'indizio sul Bosco","sottotitolo":"Mostra calma e rispetto","esito":"Un cenno appena percettibile del cappuccio. «Bene. Non sprechi fiato.» Un istante dopo la donna si dissolve nell'ombra delle colonne lasciandoti solo la moneta e il silenzio.","effetti":{"flag_add":"incontrata_mentore_ch1","xp":20,"lyra_fiducia":2,"item_add":{"id":"moneta_collare_spezzato","nome":"Moneta del Collare Spezzato","quantita":1,"tipo":"chiave","descrizione":"Una moneta scura incisa con un collare spezzato: pegno della figura incappucciata."}},"next_node":"ch1_valcorvo_piazza"}]},{"id":"ch1_valcorvo_covo_e_partenza","capitolo":"Capitolo 1","luogo":"Vicolo del Rifugio (Primo Covo)","tratto":"Hub — Rifugio e Partenza per il Bosco","ora":"notte","blocca_navigazione":false,"cronaca_voce":"Visita al primo rifugio nel vicolo e preparazione alla partenza per il Bosco di Rovi.","testo":"In fondo al vicolo trovi la porta ferrata del vecchio magazzino che le guardie ti hanno indicato: dentro c'è un giaciglio asciutto, anelli di ferro murati nella pietra, un baule robusto e spazio a sufficienza per trasformarlo nel tuo primo Covo privato a Valcorvo. Oltre l'arco laterale del vicolo si apre il sentiero sterrato che esce dalle mura verso le fronde scure del Bosco di Rovi, da cui soffia un vento caldo carico di profumo di rose e incenso.","scelte":[{"id":"covo_sistema_prigioniera","etichetta":"Sistema le tue prigioniere al sicuro nel Covo e avvia il primo addestramento","sottotitolo":"Richiede prigioniera al seguito — custodiscile nel rifugio","condizioni":{"richiede_prigioniera":true},"esito":"Assicuri le catene agli anelli della parete dando alle tue prigioniere coperte, acqua e le prime regole chiare del Covo. Ora hai un rifugio attivo a Valcorvo e la strada libera davanti a te.","effetti":{"prigioniera_sposta_covo":true,"dom_sub":6,"flag_add":"covo_attivo_con_prigioniera","pratica_add":{"id":"shibari_base","nome":"Shibari Rapido","grado":1}},"next_node":"ch1_valcorvo_covo_e_partenza"},{"id":"covo_parti_bosco","etichetta":"Attraversa la porta laterale e parti verso il Bosco di Rovi!","sottotitolo":"Concludi il Capitolo 1 e imbocca la strada del Capitolo 2","esito":"Controlli l'equipaggiamento un'ultima volta, fai cenno a Lyra e varchi l'arco che lascia alle spalle le mura del Borgo.","effetti":{"flag_add":"capitolo_1_completato","xp":35},"next_node":"ch1_fine_capitolo"},{"id":"covo_torna_piazza","etichetta":"Torna nella Piazza di Valcorvo","sottotitolo":"Fai ancora un giro nel Borgo prima di partire","esito":"Richiudi la porta del rifugio e rientri sotto le lanterne rosse della piazza.","next_node":"ch1_valcorvo_piazza"}]},{"id":"ch1_fine_capitolo","capitolo":"Fine Capitolo 1","luogo":"Margine del Bosco di Rovi","tratto":"Chiusura — Alle Porte del Bosco di Rovi","ora":"notte","blocca_navigazione":false,"cronaca_voce":"Completamento del Prologo e del Capitolo 1: arrivo al margine del Bosco di Rovi.","testo":"Le lanterne rosse di Valcorvo restano alle tue spalle mentre i primi archi di rovi scuri si chiudono sopra il sentiero. Hai risvegliato Lyra, hai attraversato la discesa tra imboscate, trappole e forzieri incatenati, hai ascoltato le voci del Borgo e raccolto il primo vero indizio sulla Signora del Velo. Lyra ti sfiora la spalla con la luce delle ali che brilla chiara nella notte: «Primo capitolo chiuso, mio {Signore/Signora}. Da qui in avanti il gioco si fa serio sul serio. Vuoi tornare ancora un momento in Piazza a rifinire gli ultimi affari, o ti fermi qui pront{o/a} per il Capitolo 2?»","scelte":[{"id":"fine_torna_valcorvo","etichetta":"Torna nella Piazza di Valcorvo a esplorare ancora","sottotitolo":"Rientra liberamente nell'hub del Borgo","esito":"Ripercorri i pochi passi fino alle mura del Borgo per completare ciò che hai lasciato indietro.","next_node":"ch1_valcorvo_piazza"}]}]}</script>
+  <script id="embedded-story-data" type="application/json"></script>
   <script>
 /* ==========================================================================
    VALCORVO · RPG BDSM — WEB APP VERTICALE (PROLOGO + CAPITOLO 1)
@@ -1482,8 +1496,34 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     arrenditi: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V5l12 3-12 4"/><path d="M4 20h6"/></svg>'
   };
 
+  const CHAPTERS_META = [
+    { num: 1, id: 'ch1', label: 'Cap. 1', titolo: 'Le Colline, la Forra e il Borgo di Valcorvo', startNode: 'ch1_prologo_01', endNode: 'ch1_fine_capitolo', file: 'chapters/ch1.json' },
+    { num: 2, id: 'ch2', label: 'Cap. 2', titolo: 'Il Bosco di Rovi', startNode: 'ch2_partenza_bosco', endNode: 'ch2_fine_capitolo', file: 'chapters/ch2.json' },
+    { num: 3, id: 'ch3', label: 'Cap. 3', titolo: 'Il Passo delle Catene', startNode: 'ch3_ritorno_borgo', endNode: 'ch3_fine_capitolo', file: 'chapters/ch3.json' },
+    { num: 4, id: 'ch4', label: 'Cap. 4', titolo: "L'Officina degli Alchimisti", startNode: 'ch4_ritorno_borgo', endNode: 'ch4_fine_capitolo', file: 'chapters/ch4.json' }
+  ];
+  const PLAYER_COVO_NODES = new Set([
+    'ch1_valcorvo_covo_e_partenza',
+    'ch2_ritorno_borgo_taglia',
+    'ch2_fine_capitolo',
+    'ch3_ritorno_borgo',
+    'ch3_covo_ampliamento',
+    'ch3_rientro_valcorvo',
+    'ch4_covo_preparazione',
+    'ch4_covo_laboratorio'
+  ]);
+  const CAT_LABELS = {
+    attacchi_fisici: 'Attacchi Fisici',
+    magia: 'Magia & Incantesimi',
+    mosse_erotiche: 'Mosse Erotiche',
+    azioni_bdsm: 'Azioni Sessuali & BDSM'
+  };
   let STORY = null;
+  let EMBEDDED_CHAPTERS = {};
+  let LOADED_CHAPTERS = {};
+  let CHAPTER_NODES = {};
   let NODES_BY_ID = {};
+  let COMBAT_BY_ID = {};
   let state = null;
   let fastText = false;
   let pendingReveals = [];
@@ -1559,19 +1599,82 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     toastTimer = setTimeout(() => elToast.classList.add('hidden'), 2400);
   }
 
+  function chapterNumForNode(nodeId) {
+    if (!nodeId || typeof nodeId !== 'string') return 1;
+    const m = nodeId.match(/^ch(\d+)_/);
+    return m ? parseInt(m[1], 10) : 1;
+  }
+
+  function currentChapterNum() {
+    if (!state) return 1;
+    const node = NODES_BY_ID[state.currentNodeId];
+    if (node && typeof node.capitolo === 'number') return node.capitolo;
+    return chapterNumForNode(state.currentNodeId);
+  }
+
+  function registerChapter(chNum, data) {
+    if (!data || !Array.isArray(data.nodi)) return;
+    LOADED_CHAPTERS[chNum] = data;
+    CHAPTER_NODES[chNum] = data.nodi;
+    if (chNum === 1 || !STORY) STORY = data;
+    for (const n of data.nodi) {
+      NODES_BY_ID[n.id] = n;
+    }
+    for (const k of Object.keys(data)) {
+      if (k.startsWith('scontri') && data[k] && typeof data[k] === 'object') {
+        Object.assign(COMBAT_BY_ID, data[k]);
+      }
+    }
+  }
+
+  async function ensureChapterLoaded(chNum) {
+    if (LOADED_CHAPTERS[chNum]) return LOADED_CHAPTERS[chNum];
+    if (EMBEDDED_CHAPTERS[chNum]) {
+      registerChapter(chNum, EMBEDDED_CHAPTERS[chNum]);
+      return LOADED_CHAPTERS[chNum];
+    }
+    const meta = CHAPTERS_META.find(c => c.num === chNum);
+    const urls = meta
+      ? [meta.file, '../rpg_bdsm/valcorvo_story_ch' + chNum + '.json', 'valcorvo_story_ch' + chNum + '.json']
+      : ['chapters/ch' + chNum + '.json', '../rpg_bdsm/valcorvo_story_ch' + chNum + '.json'];
+    for (const url of urls) {
+      try {
+        const resp = await fetch(url);
+        if (resp && resp.ok) {
+          const data = await resp.json();
+          registerChapter(chNum, data);
+          return data;
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
   async function loadStory() {
     const embedded = $('embedded-story-data');
     if (embedded && embedded.textContent.trim().length > 10) {
-      STORY = JSON.parse(embedded.textContent);
-    } else {
-      const resp = await fetch('../rpg_bdsm/valcorvo_story_ch1.json').catch(() => fetch('valcorvo_story_ch1.json'));
-      if (!resp || !resp.ok) throw new Error('Impossibile caricare valcorvo_story_ch1.json');
-      STORY = await resp.json();
+      const parsed = JSON.parse(embedded.textContent);
+      if (parsed && parsed.multi && parsed.chapters) {
+        for (const [k, v] of Object.entries(parsed.chapters)) {
+          EMBEDDED_CHAPTERS[Number(k)] = v;
+        }
+      } else if (parsed && parsed.nodi) {
+        EMBEDDED_CHAPTERS[1] = parsed;
+      }
     }
-    NODES_BY_ID = {};
-    for (const n of STORY.nodi) {
-      NODES_BY_ID[n.id] = n;
-    }
+    const ch1 = await ensureChapterLoaded(1);
+    if (!ch1) throw new Error('Impossibile caricare il Capitolo 1');
+    // Preload saved chapter if autosave points to ch2/ch3/ch4
+    try {
+      const raw = localStorage.getItem(STORAGE_AUTO);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (saved && saved.currentNodeId) {
+          const chNum = chapterNumForNode(saved.currentNodeId);
+          if (chNum > 1) await ensureChapterLoaded(chNum);
+        }
+      }
+    } catch (_) {}
   }
 
   function createFreshState(opts) {
@@ -1643,10 +1746,12 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     showToast('Partita salvata nello Slot ' + slotKey);
   }
 
-  function loadManualSlot(slotKey) {
+  async function loadManualSlot(slotKey) {
     const slots = getManualSlots();
     if (!slots[slotKey]) return;
-    state = deepClone(slots[slotKey]);
+    const loaded = deepClone(slots[slotKey]);
+    await ensureChapterLoaded(chapterNumForNode(loaded.currentNodeId));
+    state = loaded;
     autoSave();
     closeDrawer();
     enterGameScreen(true);
@@ -1658,6 +1763,8 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     const s = state.stats;
     $('hud-name').textContent = state.nome;
     $('hud-meta').textContent = (state.genere === 'donna' ? 'Donna' : 'Uomo') + ' · ' + state.classe_nome;
+    const chEl = $('hud-chapter');
+    if (chEl) chEl.textContent = 'Cap. ' + currentChapterNum();
     $('hud-location').textContent = state.luogo_corrente;
 
     const timeEl = $('hud-time-icon');
@@ -2064,17 +2171,28 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       const p = deepClone(eff.prigioniera_add);
       const idxF = state.prigioniere_al_seguito.findIndex(x => x.id === p.id);
       const idxC = state.prigioniere_covo.findIndex(x => x.id === p.id);
+      let sentToCovo = false;
       if (idxF !== -1) {
         state.prigioniere_al_seguito[idxF] = p;
       } else if (idxC !== -1) {
         state.prigioniere_covo[idxC] = p;
+        sentToCovo = true;
       } else if (state.prigioniere_al_seguito.length < capS()) {
         state.prigioniere_al_seguito.push(p);
       } else {
-        p.stato = 'Inviata al Covo (limite 2 al seguito)';
+        p.stato = 'Inviata al Rifugio (limite ' + capS() + ' al seguito)';
         state.prigioniere_covo.push(p);
+        sentToCovo = true;
       }
-      badges.push({ label: 'Prigioniera al seguito: ' + p.nome, cls: 'eff-prig' });
+      badges.push({ label: (sentToCovo ? 'Inviata al Rifugio: ' : 'Al seguito: ') + p.nome, cls: 'eff-prig' });
+    }
+    if (typeof eff.cap_rifugio === 'number' && eff.cap_rifugio > 0) {
+      state.cap_rifugio = Math.max(capR(), eff.cap_rifugio);
+      badges.push({ label: 'Capienza Rifugio: ' + state.cap_rifugio + ' posti', cls: 'eff-pos' });
+    }
+    if (typeof eff.nome_covo === 'string' && eff.nome_covo.trim()) {
+      state.nome_covo = eff.nome_covo.trim();
+      badges.push({ label: 'Nuovo Covo: ' + state.nome_covo, cls: 'eff-pos' });
     }
     if (eff.prigioniera_sposta_covo && state.prigioniere_al_seguito.length > 0) {
       const room = Math.max(0, capR() - state.prigioniere_covo.length);
@@ -2186,13 +2304,24 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     return 'Di nuovo qui (' + n + '): ' + (node.luogo || '');
   }
 
-  function enterNode(nodeId) {
+  async function enterNode(nodeId) {
+    const prevCh = currentChapterNum();
+    const targetCh = chapterNumForNode(nodeId);
+    if (!NODES_BY_ID[nodeId]) {
+      await ensureChapterLoaded(targetCh);
+    }
     const node = NODES_BY_ID[nodeId];
     if (!node) {
+      if (nodeId === 'ch5_cittadella_inizio') {
+        showBanner('Capitolo 4 Completato', 'La Cittadella Scarlatta arriverà nel Capitolo 5');
+        showToast('Capitolo 4 completato! Il tuo salvataggio è pronto per il Capitolo 5.');
+        return;
+      }
       showToast('Nodo mancante: ' + nodeId);
       return;
     }
     state.currentNodeId = node.id;
+    state.capitolo_corrente = targetCh;
     state.luogo_corrente = node.luogo || state.luogo_corrente;
     state.tratto_corrente = node.tratto || state.tratto_corrente;
     state.ora = node.ora || state.ora;
@@ -2211,7 +2340,14 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     }
 
     setScene(sceneFor(node));
-    if (node.luogo !== lastSceneLabel) { showBanner(node.luogo, node.tratto); lastSceneLabel = node.luogo; }
+    const chMeta = CHAPTERS_META.find(c => c.num === targetCh);
+    if (targetCh !== prevCh && chMeta) {
+      showBanner('Capitolo ' + targetCh, chMeta.titolo);
+      lastSceneLabel = node.luogo;
+    } else if (node.luogo !== lastSceneLabel) {
+      showBanner(node.luogo, node.tratto);
+      lastSceneLabel = node.luogo;
+    }
     appendFeed({ kind: 'divider', label: node.luogo + ' · ' + node.tratto }, false);
     if (firstVisit) appendFeed({ kind: 'story', text: pickGendered(node, 'testo') }, true);
     else appendFeed({ kind: 'story', text: revisitLine(node) }, true);
@@ -2229,7 +2365,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     const e = c.effetti || {};
     const parts = [];
     if (e.avvia_scontro) {
-      const d = STORY.scontri_ch1[e.avvia_scontro];
+      const d = COMBAT_BY_ID[e.avvia_scontro];
       parts.push('Avvia lo scontro con ' + (d ? d.nome.split(',')[0] : 'il nemico') + (e.scontro_bonus ? ' partendo in vantaggio' : ''));
     }
     const dest = NODES_BY_ID[c.next_node];
@@ -2250,7 +2386,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
-  function isRepeatable(c) { return !!c.apriCassetto || /compra|acquista|riposa|torna|parti/.test(c.id); }
+  function isRepeatable(c) { return !!c.apriCassetto || !!c.repeatable || /compra|acquista|riposa|torna|parti|prosegui|vai_ch|sigilla/.test(c.id); }
   function isOneShot(c, nodeId) {
     if (isRepeatable(c)) return false;
     const nx = c.next_node || c.nodo_destinazione || c.prossimo_nodo;
@@ -2264,7 +2400,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     return !(n.scelte || []).some(c => !/torna/.test(c.id) && !(isOneShot(c, id) && choiceDone(c)) && !checkConditions(c.condizioni).hiddenByVieta);
   }
   function renderNodeChoices(node) {
-    if (state.activeTraining && MG[state.activeTraining.sid]) { renderTrainingChoices(); return; }
+    if (state.activeTraining && getMinigame(state.activeTraining.sid)) { renderTrainingChoices(); return; }
     elCombatHud.classList.add('hidden');
     elChoices.innerHTML = '';
 
@@ -2283,10 +2419,10 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     if (node.id === 'ch1_valcorvo_bacheca') {
       scelte = scelte.map(c => c.id === 'bach_accetta_bosco' ? Object.assign({}, c, { sottotitolo: 'Consigliato · Giocabile ora nel Capitolo 1' }) : c);
       const extra = [
-        { id: 'bach_taglia_passo', flag: 'taglia_passo_catene', etichetta: 'Stacca il contratto per il Passo delle Catene', sottotitolo: 'Ordine del Ferro · Zona avanzata, sbloccabile dal Capitolo 2',
-          esito: 'Stacchi la pergamena col sigillo dell\'Ordine del Ferro: una taglia su chi assalta le carovane al Passo delle Catene. La arrotoli con cura: quella strada ti aspetta più avanti.', zona: 'Passo delle Catene' },
-        { id: 'bach_taglia_officina', flag: 'taglia_officina_alchimisti', etichetta: 'Stacca il contratto per l\'Officina degli Alchimisti', sottotitolo: 'Gilda degli Alchimisti · Zona avanzata, sbloccabile dal Capitolo 2',
-          esito: 'La pergamena verde della Gilda odora ancora di zolfo: qualcuno ha rubato formule e reagenti dall\'Officina. La infili nella bisaccia insieme alle altre: ne riparlerai quando sarai pront{o/a}.', zona: 'Officina degli Alchimisti' }
+        { id: 'bach_taglia_passo', flag: 'taglia_passo_catene', etichetta: 'Stacca il contratto per il Passo delle Catene', sottotitolo: 'Ordine del Ferro · Capitolo 3 (Passo delle Catene)',
+          esito: 'Stacchi la pergamena col sigillo dell\'Ordine del Ferro: una taglia su chi assalta le carovane al Passo delle Catene. La arrotoli con cura: quella strada ti aspetta nel Capitolo 3.', zona: 'Passo delle Catene' },
+        { id: 'bach_taglia_officina', flag: 'taglia_officina_alchimisti', etichetta: 'Stacca il contratto per l\'Officina degli Alchimisti', sottotitolo: 'Gilda degli Alchimisti · Capitolo 4 (Officina degli Alchimisti)',
+          esito: 'La pergamena verde della Gilda odora ancora di zolfo: qualcuno ha rubato formule e reagenti dall\'Officina. La infili nella bisaccia insieme alle altre: ne riparlerai nel Capitolo 4.', zona: 'Officina degli Alchimisti' }
       ].map(x => ({ id: x.id, etichetta: x.etichetta, sottotitolo: x.sottotitolo, esito: x.esito, condizioni: { vieta_flag: x.flag },
         effetti: { flag_add: x.flag, nota: 'Taglia presa: ' + x.zona + ' — zona avanzata disponibile dal Capitolo 2' }, next_node: 'ch1_valcorvo_bacheca' }));
       scelte.splice(Math.max(0, scelte.length - 1), 0, ...extra);
@@ -2298,6 +2434,30 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       scelte.splice(Math.max(0, scelte.length - 1), 0, { id: 'covo_riposa', etichetta: 'Riposa nel tuo Rifugio (Gratis)', sottotitolo: 'Ripristina Salute, Mana e placa la Libido',
         esito: 'Sprangi la porta ferrata e ti stendi sul giaciglio asciutto del tuo rifugio: nel silenzio del vicolo il corpo si scioglie, il respiro rallenta e quando riapri gli occhi sei di nuovo padron{e/a} delle tue forze.',
         effetti: { riposo_completo: true, libido: -100 }, next_node: COVO });
+    } else if (PLAYER_COVO_NODES.has(node.id) && node.id !== 'ch2_fine_capitolo') {
+      const seg = state.prigioniere_al_seguito.map(x => x.nome.split(' ')[0]);
+      scelte.push({ id: 'covo_scegli_squadra', apriCassetto: true, etichetta: 'Gestisci squadra e Addestramento nel Rifugio',
+        sottotitolo: seg.length ? 'Al seguito ora: ' + seg.join(' e ') + ' (' + seg.length + '/' + capS() + ') · Al Rifugio: ' + state.prigioniere_covo.length + '/' + capR() : 'Al seguito: nessuna · Al Rifugio: ' + state.prigioniere_covo.length + '/' + capR() + ' · Sposta o addestra' });
+    }
+    if (node.id === 'ch1_fine_capitolo') {
+      scelte.unshift({
+        id: 'ch1_prosegui_ch2',
+        repeatable: true,
+        etichetta: 'Prosegui al Capitolo 2: Il Bosco di Rovi',
+        sottotitolo: 'Conservi tutto: statistiche, Oro, oggetti, mosse apprese e prigioniere',
+        esito: 'Lasci alle spalle le mura del Borgo di Valcorvo e imbocchi il sentiero verso il Bosco di Rovi. Il Capitolo 2 ha inizio.',
+        next_node: 'ch2_partenza_bosco'
+      });
+    }
+    if (node.id === 'ch3_fine_capitolo') {
+      scelte.unshift({
+        id: 'ch3_prosegui_ch4',
+        repeatable: true,
+        etichetta: "Prosegui al Capitolo 4: L'Officina degli Alchimisti",
+        sottotitolo: 'Conservi tutto: Covo potenziato, livello, mosse apprese e prigioniere',
+        esito: 'Con il Passo delle Catene alle spalle, volgi lo sguardo verso i camini verdi della Gilda: il Capitolo 4 ti attende.',
+        next_node: 'ch4_ritorno_borgo'
+      });
     }
     scelte = scelte.filter(c => {
       if (isOneShot(c, node.id) && choiceDone(c)) return false;
@@ -2358,7 +2518,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     if (seg.length === 1) return 'Parti con la sola ' + seg[0] + (wait ? ' (' + wait + ')' : '');
     return 'Parti verso il Bosco di Rovi con ' + seg.join(' e ') + ' al seguito' + (wait ? ' (' + wait + ')' : '');
   }
-  function handleChoiceClick(choice, letter) {
+  async function handleChoiceClick(choice, letter) {
     finishActiveTypewriter();
     if (choice.apriCassetto) { openDrawer('prigioniere'); return; }
     state.scelte_fatte = state.scelte_fatte || [];
@@ -2386,8 +2546,8 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       renderNodeChoices(NODES_BY_ID[nextId]);
       scrollFeedToBottom();
       autoSave();
-    } else if (nextId && NODES_BY_ID[nextId]) {
-      enterNode(nextId);
+    } else if (nextId) {
+      await enterNode(nextId);
     } else {
       renderNodeChoices(NODES_BY_ID[state.currentNodeId]);
       autoSave();
@@ -2398,7 +2558,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
      COMBAT §33 ENGINE
      ------------------------------------------------------------------------ */
   function startCombat(combatId, bonus) {
-    const def = STORY.scontri_ch1[combatId];
+    const def = COMBAT_BY_ID[combatId];
     if (!def) {
       showToast('Scontro non trovato: ' + combatId);
       return;
@@ -2536,7 +2696,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     if (!c) return;
 
     if (c.ended) {
-      const def = STORY.scontri_ch1[c.id];
+      const def = COMBAT_BY_ID[c.id];
       const nextNodeId = c.ended === 'vittoria' ? def.nodo_vittoria : def.nodo_sconfitta;
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -2622,6 +2782,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
           actionType: 'move'
         });
       }
+      practiceMoves('attacchi_fisici').forEach(m => list.push(m));
       return list;
     }
     if (catId === 'mosse_erotiche') {
@@ -2639,6 +2800,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
         micro_riassunto: '4 MP · +++Libido, spezza il respiro e prepara il corpo',
         actionType: 'move'
       });
+      practiceMoves('mosse_erotiche').forEach(m => list.push(m));
       return list;
     }
     if (catId === 'azioni_bdsm') {
@@ -2646,7 +2808,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
         disabled: mp < (m.costo_mp || 0),
         actionType: 'move'
       }));
-      practiceMoves().forEach(m => list.push(m));
+      practiceMoves('azioni_bdsm').forEach(m => list.push(m));
       const e = state.combat.enemy;
       const bonusReady = e.prepared || e.statuses.some(s => s.nome === 'Legata');
       list.push({
@@ -2666,10 +2828,12 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       return list;
     }
     if (catId === 'magia') {
-      return state.incantesimi_base.map(sp => Object.assign({}, sp, {
+      const list = state.incantesimi_base.map(sp => Object.assign({}, sp, {
         disabled: mp < (sp.costo_mp || 0),
         actionType: 'move'
       }));
+      practiceMoves('magia').forEach(m => list.push(m));
+      return list;
     }
     if (catId === 'borsa_tattica') {
       const items = [];
@@ -2945,7 +3109,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
   function executeCombatAction(move) {
     finishActiveTypewriter();
     const c = state.combat;
-    const def = STORY.scontri_ch1[c.id];
+    const def = COMBAT_BY_ID[c.id];
     const e = c.enemy;
     const N = e.nome.split(',')[0];
     c.submenu = null;
@@ -3136,6 +3300,31 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       e.prepared = true;
       lines.push('Spezzi la ' + it.nome + ' ai piedi di ' + shortName + ': una nuvola rosea e densa la avvolge, arrossandole subito il collo. «Cos\'è questo profumo... mi fa girare la testa...»');
       badges.push({ label: '+30 Libido nemico', cls: 'eff-lib' }, { label: 'Corpo preparato', cls: 'eff-lib' });
+    } else if (itemId === 'pozione_cura_passo') {
+      const heal = Math.min(95, state.stats.hp_max - state.stats.hp);
+      state.stats.hp += heal;
+      lines.push('Stappi la ' + it.nome + ' e senti un calore robusto richiudere tagli e lividi in un attimo.');
+      badges.push({ label: '+' + heal + ' HP', cls: 'eff-pos' });
+    } else if (itemId === 'antidoto_polline') {
+      state.stats.libido = Math.max(0, state.stats.libido - 30);
+      state.combat.playerStatuses = [];
+      lines.push('Ingoi l\'' + it.nome + ': il profumo dolciastro svanisce dal sangue e la mente torna lucida.');
+      badges.push({ label: '-30 Libido', cls: 'eff-pos' }, { label: 'Stati negativi rimossi', cls: 'eff-pos' });
+    } else if (itemId === 'fiore_desiderio') {
+      e.libido = Math.min(e.libido_max, e.libido + 25);
+      e.prepared = true;
+      lines.push('Schiacci il ' + it.nome + ' davanti al volto di ' + shortName + ': i petali sprigionano un polline caldo che le fa tremare le ginocchia.');
+      badges.push({ label: '+25 Libido nemico', cls: 'eff-lib' }, { label: 'Corpo preparato', cls: 'eff-lib' });
+    } else if (itemId === 'unguento_seta' || itemId === 'olio_alchemico_caldo') {
+      e.prepared = true;
+      e.libido = Math.min(e.libido_max, e.libido + 22);
+      lines.push('Spalmi ' + it.nome + ' sulla pelle di ' + shortName + ': un brivido caldo percorre tutto il corpo e lo prepara subito.');
+      badges.push({ label: 'Corpo preparato', cls: 'eff-lib' }, { label: '+22 Libido nemico', cls: 'eff-lib' });
+    } else if (itemId === 'elisir_del_calore') {
+      e.prepared = true;
+      e.libido = Math.min(e.libido_max, e.libido + 36);
+      lines.push('Infrangi l\'' + it.nome + ': una vampa ambrata avvolge ' + shortName + ' infiammandole il respiro in un solo istante.');
+      badges.push({ label: '+36 Libido nemico', cls: 'eff-lib' }, { label: 'Corpo preparato', cls: 'eff-lib' });
     } else if (itemId === 'olio_alchemico') {
       e.prepared = true;
       e.libido = Math.min(e.libido_max, e.libido + 18);
@@ -3182,12 +3371,15 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
   }
 
   function renderDrawerCronaca() {
-    const pct = Math.round((state.visitedNodes.length / STORY.nodi.length) * 100);
+    const chNum = currentChapterNum();
+    const chNodes = CHAPTER_NODES[chNum] || STORY.nodi;
+    const chVisited = chNodes.filter(n => state.visitedNodes.includes(n.id)).length;
+    const pct = Math.round((chVisited / Math.max(1, chNodes.length)) * 100);
     elDrawerBody.innerHTML =
       '<div class="drawer-card">' +
         '<div class="drawer-card-row">' +
-          '<span class="drawer-card-title">Progresso Capitolo I</span>' +
-          '<span class="cond-pill">' + state.visitedNodes.length + '/' + STORY.nodi.length + ' tappe (' + pct + '%)</span>' +
+          '<span class="drawer-card-title">Progresso Capitolo ' + chNum + '</span>' +
+          '<span class="cond-pill">' + chVisited + '/' + chNodes.length + ' tappe (' + pct + '%) · Totale: ' + state.visitedNodes.length + '</span>' +
         '</div>' +
         '<div class="bar-track"><div class="bar-fill fill-dom" style="width:' + pct + '%"></div></div>' +
       '</div>' +
@@ -3254,15 +3446,153 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     renderDrawerPrigioniere();
   }
 
-  const PRACTICES = {
-    shibari_base: { nome: 'Shibari Rapido', lv: 1, item: 'corda_canapa', itemNome: 'Corda di Canapa', sessione: 'Legatura Base',
-      desc: 'Legature veloci che bloccano il nemico', mp: 6, tipo: 'Vincolo', hp: (lv) => 8 + lv * 2, lib: (lv) => 14 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 75 } },
-    frustata_ritmica: { nome: 'Frustata Ritmica', lv: 2, item: 'frustino_rovi', itemNome: 'Frustino dei Rovi', sessione: 'Disciplina del Frustino',
-      desc: 'Colpi a ritmo che accendono la Libido e possono stordire', mp: 8, tipo: 'Piacere', hp: (lv) => 6 + lv * 2, lib: (lv) => 22 + lv * 3, stato: { nome: 'Shock', turni: 1, probabilita: 50 } },
-    bordo_piacere: { nome: 'Bordo del Piacere', lv: 3, ep: 12, sessione: 'Edging & Controllo',
-      desc: 'Porta il nemico verso Al Culmine con danni minimi', mp: 10, tipo: 'Piacere', hp: () => 2, lib: (lv) => 30 + lv * 4, prepara: true }
+  /* Modular Registry of Learnable Moves (30 trainable across Ch. 1–4 + 4 story practices = 34; scalable to 50+ across 80h) */
+  const LEARNABLE_MOVES_REGISTRY = {
+    // --- Vexa (Cap. 1 · Brigantessa) ---
+    shibari_base: { nome: 'Shibari Rapido', categoria: 'azioni_bdsm', lv: 1, item: 'corda_canapa', itemNome: 'Corda di Canapa', sessione: 'Legatura Base',
+      desc: 'Legature veloci che bloccano il nemico', mp: 6, tipo: 'Vincolo', hp: (lv) => 8 + lv * 2, lib: (lv) => 14 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 75 },
+      cost: { mp: 8, oro: 5, ob: 10, xp: 20, dom: 2 } },
+    colpo_giunture: { nome: 'Colpo alle Giunture', categoria: 'attacchi_fisici', lv: 1, sessione: 'Tecnica delle Giunture',
+      desc: 'Colpo mirato che fiacca la guardia e fa danni fisici netti', mp: 4, tipo: 'Fisico', hp: (lv) => 16 + lv * 3, lib: () => 4, stato: { nome: 'Shock', turni: 1, probabilita: 35 },
+      cost: { mp: 6, oro: 6, ob: 10, xp: 20, dom: 2 } },
+    frustata_ritmica: { nome: 'Frustata Ritmica', categoria: 'azioni_bdsm', lv: 2, item: 'frustino_rovi', itemNome: 'Frustino dei Rovi', sessione: 'Disciplina del Frustino',
+      desc: 'Colpi a ritmo che accendono la Libido e possono stordire', mp: 8, tipo: 'Piacere', hp: (lv) => 6 + lv * 2, lib: (lv) => 22 + lv * 3, stato: { nome: 'Shock', turni: 1, probabilita: 50 },
+      cost: { mp: 12, oro: 10, ob: 12, xp: 30, dom: 3 } },
+    penetrazione_forza: { nome: 'Penetrazione di Forza', categoria: 'mosse_erotiche', lv: 2, sessione: 'Dominio Carnale',
+      desc: 'Affondo dominante che accende subito la Libido e prepara il corpo', mp: 8, tipo: 'Piacere', hp: (lv) => 5 + lv, lib: (lv) => 26 + lv * 3, prepara: true,
+      cost: { mp: 10, oro: 12, ob: 12, xp: 30, dom: 3 } },
+
+    // --- Nyxia (Cap. 1 · Succube) ---
+    bordo_piacere: { nome: 'Bordo del Piacere', categoria: 'azioni_bdsm', lv: 2, ep: 10, sessione: 'Edging & Controllo',
+      desc: 'Porta il nemico verso Al Culmine con danni minimi', mp: 10, tipo: 'Piacere', hp: () => 2, lib: (lv) => 30 + lv * 4, prepara: true,
+      cost: { mp: 14, oro: 12, ob: 15, xp: 40, dom: 4 } },
+    sussurro_incatenante: { nome: 'Sussurro Incatenante', categoria: 'magia', lv: 1, sessione: 'Runa del Sussurro',
+      desc: 'Incantesimo di vincolo che lega il bersaglio e alza la Libido', mp: 8, tipo: 'Vincolo', hp: (lv) => 6 + lv * 2, lib: (lv) => 18 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 70 },
+      cost: { mp: 10, oro: 8, ob: 10, xp: 24, dom: 2 } },
+    fisting_anale: { nome: 'Fisting Anale Profondo', categoria: 'mosse_erotiche', lv: 2, sessione: 'Apertura Profonda (Anale)',
+      desc: 'Pratica estrema valida su entrambi i sessi: enorme picco di Libido', mp: 10, tipo: 'Piacere', hp: (lv) => 4 + lv, lib: (lv) => 32 + lv * 4, prepara: true,
+      cost: { mp: 12, oro: 14, ob: 14, xp: 35, dom: 4 } },
+    schianto_libidinoso: { nome: 'Schianto Libidinoso', categoria: 'magia', lv: 3, sessione: 'Onda Scarlatta',
+      desc: 'Scarica arcana che investe corpo e sensi insieme', mp: 12, tipo: 'Piacere', hp: (lv) => 12 + lv * 3, lib: (lv) => 28 + lv * 3,
+      cost: { mp: 16, oro: 16, ob: 15, xp: 45, dom: 3 } },
+
+    // --- Dorian (Cap. 2 · Corriere Sottomesso) ---
+    leva_polsi: { nome: 'Leva ai Polsi e Blocco', categoria: 'attacchi_fisici', lv: 2, sessione: 'Presa di Contenimento',
+      desc: 'Blocco fisico secco che danneggia e immobilizza il bersaglio', mp: 5, tipo: 'Fisico', hp: (lv) => 15 + lv * 3, lib: (lv) => 8 + lv, stato: { nome: 'Legata', turni: 1, probabilita: 65 },
+      cost: { mp: 8, oro: 10, ob: 11, xp: 28, dom: 2 } },
+    guinzaglio_corto: { nome: 'Trazione al Guinzaglio Corto', categoria: 'azioni_bdsm', lv: 2, sessione: 'Controllo al Guinzaglio',
+      desc: 'Strattoni calibrati che spezzano il ritmo e accendono la resa', mp: 8, tipo: 'Vincolo', hp: (lv) => 8 + lv * 2, lib: (lv) => 20 + lv * 3, stato: { nome: 'Shock', turni: 1, probabilita: 55 },
+      cost: { mp: 10, oro: 12, ob: 12, xp: 32, dom: 3 } },
+    affondo_anale: { nome: 'Affondo Anale Ritmico', categoria: 'mosse_erotiche', lv: 3, sessione: 'Ritmo Profondo (Anale)',
+      desc: 'Penetrazione anale ritmica valida su entrambi i sessi: +++Libido', mp: 10, tipo: 'Piacere', hp: (lv) => 4 + lv, lib: (lv) => 30 + lv * 4, prepara: true,
+      cost: { mp: 12, oro: 15, ob: 14, xp: 40, dom: 3 } },
+
+    // --- Seraphina (Cap. 2 · Sacerdotessa dei Rovi) ---
+    doppia_penetrazione: { nome: 'Doppia Penetrazione Rituale', categoria: 'mosse_erotiche', lv: 3, targetGender: 'female', sessione: 'Rito della Doppia Presa',
+      desc: 'Solo su avversarie donne: travolge i sensi con enorme Libido e Shock', mp: 12, tipo: 'Piacere', hp: (lv) => 6 + lv, lib: (lv) => 38 + lv * 4, prepara: true, stato: { nome: 'Shock', turni: 1, probabilita: 50 },
+      cost: { mp: 16, oro: 18, ob: 15, xp: 48, dom: 4 } },
+    fisting_vaginale: { nome: 'Fisting Vaginale Profondo', categoria: 'mosse_erotiche', lv: 3, targetGender: 'female', sessione: 'Abisso Scarlatto (Vaginale)',
+      desc: 'Solo su avversarie donne: spinge subito verso Al Culmine', mp: 11, tipo: 'Piacere', hp: (lv) => 3 + lv, lib: (lv) => 36 + lv * 4, prepara: true,
+      cost: { mp: 14, oro: 16, ob: 15, xp: 45, dom: 4 } },
+    liane_cremisi: { nome: 'Liane Cremisi della Congrega', categoria: 'magia', lv: 3, sessione: 'Evocazione dei Rovi',
+      desc: 'Rovi incantati che avvolgono, legano e stimolano il bersaglio', mp: 11, tipo: 'Vincolo', hp: (lv) => 11 + lv * 2, lib: (lv) => 22 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 75 },
+      cost: { mp: 14, oro: 15, ob: 13, xp: 42, dom: 3 } },
+
+    // --- Tessa (Cap. 3 · Amazzone del Passo) ---
+    presa_amazzonica: { nome: 'Presa Amazzonica a Terra', categoria: 'attacchi_fisici', lv: 3, sessione: 'Lotta a Terra',
+      desc: 'Proiezione potente: alti danni fisici e bersaglio sbilanciato', mp: 6, tipo: 'Fisico', hp: (lv) => 20 + lv * 3, lib: (lv) => 10 + lv, stato: { nome: 'Shock', turni: 1, probabilita: 45 },
+      cost: { mp: 10, oro: 14, ob: 12, xp: 42, dom: 3 } },
+    morso_sottomissione: { nome: 'Morso di Sottomissione', categoria: 'azioni_bdsm', lv: 3, sessione: 'Marchio sul Collo',
+      desc: 'Blocco al collo e morso dominante: danni + Libido e corpo pronto', mp: 8, tipo: 'Piacere', hp: (lv) => 9 + lv * 2, lib: (lv) => 24 + lv * 3, prepara: true,
+      cost: { mp: 10, oro: 14, ob: 12, xp: 42, dom: 3 } },
+    cavalcata_dominante: { nome: 'Cavalcata Dominante', categoria: 'mosse_erotiche', lv: 4, sessione: 'Ritmo dell\'Amazzone',
+      desc: 'Ritmo serrato che prosciuga la resistenza e alza la Libido', mp: 11, tipo: 'Piacere', hp: (lv) => 7 + lv, lib: (lv) => 34 + lv * 4, prepara: true,
+      cost: { mp: 14, oro: 18, ob: 14, xp: 52, dom: 4 } },
+
+    // --- Corvo di Ferro (Cap. 3 · Mercenario) ---
+    spazzata_catena: { nome: 'Spazzata di Catena Pesante', categoria: 'attacchi_fisici', lv: 3, sessione: 'Maneggio della Catena',
+      desc: 'Colpo ampio con catena d\'acciaio: alti danni fisici e stordimento', mp: 6, tipo: 'Fisico', hp: (lv) => 22 + lv * 3, lib: (lv) => 6, stato: { nome: 'Shock', turni: 1, probabilita: 55 },
+      cost: { mp: 10, oro: 15, ob: 12, xp: 44, dom: 3 } },
+    gogna_campo: { nome: 'Blocco alla Gogna da Campo', categoria: 'azioni_bdsm', lv: 4, sessione: 'Vincolo di Ferro',
+      desc: 'Blocca braccia e collo: lunga immobilizzazione e forte Libido', mp: 11, tipo: 'Vincolo', hp: (lv) => 10 + lv * 2, lib: (lv) => 24 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 82 },
+      cost: { mp: 14, oro: 18, ob: 14, xp: 52, dom: 4 } },
+
+    // --- Capitana Kaelis (Cap. 3 · Capitana Amazzone) ---
+    ginocchiata_spezzaguardia: { nome: 'Ginocchiata Spezzaguardia', categoria: 'attacchi_fisici', lv: 4, sessione: 'Rottura della Guardia',
+      desc: 'Impatto devastante che sfonda la difesa nemica', mp: 7, tipo: 'Fisico', hp: (lv) => 25 + lv * 3, lib: (lv) => 8, stato: { nome: 'Shock', turni: 1, probabilita: 60 },
+      cost: { mp: 12, oro: 18, ob: 14, xp: 55, dom: 3 } },
+    disciplina_croce: { nome: 'Disciplina della Croce', categoria: 'azioni_bdsm', lv: 4, sessione: 'Rituale della Croce',
+      desc: 'Dominio inflessibile che lega e infiamma la Libido', mp: 12, tipo: 'Vincolo', hp: (lv) => 10 + lv * 2, lib: (lv) => 28 + lv * 4, stato: { nome: 'Legata', turni: 2, probabilita: 80 },
+      cost: { mp: 16, oro: 20, ob: 15, xp: 60, dom: 4 } },
+    spinta_estrema: { nome: 'Spinta Estrema al Limite', categoria: 'mosse_erotiche', lv: 4, sessione: 'Soglia del Crollo',
+      desc: 'Tecnica estrema su entrambi i sessi: spinge dritto verso Al Culmine', mp: 13, tipo: 'Piacere', hp: (lv) => 5 + lv, lib: (lv) => 38 + lv * 4, prepara: true,
+      cost: { mp: 16, oro: 22, ob: 16, xp: 64, dom: 4 } },
+
+    // --- Carceriere Grimm (Cap. 3 · Carceriere del Ferro) ---
+    manette_strette: { nome: 'Manette a Serraggio Rapido', categoria: 'azioni_bdsm', lv: 4, sessione: 'Serraggio d\'Acciaio',
+      desc: 'Chiusura fulminea ai polsi: altissima probabilità di bloccare il nemico', mp: 10, tipo: 'Vincolo', hp: (lv) => 11 + lv * 2, lib: (lv) => 20 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 88 },
+      cost: { mp: 12, oro: 18, ob: 14, xp: 55, dom: 3 } },
+    sigillo_obbedienza: { nome: 'Sigillo di Ferro dell\'Obbedienza', categoria: 'magia', lv: 4, sessione: 'Runa del Carceriere',
+      desc: 'Marchio arcano che spezza la volontà e fa salire la Libido', mp: 13, tipo: 'Vincolo', hp: (lv) => 12 + lv * 2, lib: (lv) => 28 + lv * 3, prepara: true,
+      cost: { mp: 16, oro: 20, ob: 15, xp: 60, dom: 4 } },
+
+    // --- Mirella (Cap. 4 · Domatrice di Vapore) ---
+    getto_vapore_afrodisiaco: { nome: 'Getto di Vapore Afrodisiaco', categoria: 'magia', lv: 4, sessione: 'Distillazione del Vapore',
+      desc: 'Nube calda alchemica che prepara subito il bersaglio e infiamma la Libido', mp: 12, tipo: 'Piacere', hp: (lv) => 8 + lv * 2, lib: (lv) => 32 + lv * 4, prepara: true,
+      cost: { mp: 14, oro: 20, ob: 14, xp: 60, dom: 3 } },
+    corsetto_pressione: { nome: 'Corsetto a Pressione', categoria: 'azioni_bdsm', lv: 5, sessione: 'Costrizione Alchemica',
+      desc: 'Vincolo stretto che toglie il fiato, lega e accelera la Libido', mp: 13, tipo: 'Vincolo', hp: (lv) => 12 + lv * 2, lib: (lv) => 28 + lv * 4, stato: { nome: 'Legata', turni: 2, probabilita: 85 },
+      cost: { mp: 16, oro: 22, ob: 15, xp: 68, dom: 4 } },
+
+    // --- Serena (Cap. 4 · Novizia Alchimista) ---
+    drenaggio_scarlatto: { nome: 'Drenaggio Scarlatto', categoria: 'magia', lv: 4, sessione: 'Circolo di Drenaggio',
+      desc: 'Sottrae vigore al nemico alzandone la Libido e curando leggermente te', mp: 12, tipo: 'Piacere', hp: (lv) => 14 + lv * 2, lib: (lv) => 26 + lv * 3,
+      cost: { mp: 14, oro: 20, ob: 14, xp: 60, dom: 3 } },
+    unguento_bruciante: { nome: 'Tocco d\'Unguento Bruciante', categoria: 'mosse_erotiche', lv: 5, sessione: 'Alchimia della Pelle',
+      desc: 'Stimolazione alchemica sulla pelle nuda: +++Libido e corpo preparato', mp: 12, tipo: 'Piacere', hp: (lv) => 4 + lv, lib: (lv) => 36 + lv * 4, prepara: true,
+      cost: { mp: 14, oro: 20, ob: 15, xp: 65, dom: 3 } },
+
+    // --- Vesperina (Cap. 4 · Gran Maestra Architetta) ---
+    scarica_estim_maestra: { nome: 'Scarica E-Stim della Maestra', categoria: 'azioni_bdsm', lv: 5, sessione: 'Alta Tensione E-Stim',
+      desc: 'Impulso elettrico calibrato: Shock assicurato e picco di Libido', mp: 14, tipo: 'Piacere', hp: (lv) => 12 + lv * 2, lib: (lv) => 36 + lv * 4, stato: { nome: 'Shock', turni: 1, probabilita: 75 },
+      cost: { mp: 18, oro: 25, ob: 16, xp: 75, dom: 4 } },
+    estasi_forzata_alchemica: { nome: 'Impulso d\'Estasi Forzata', categoria: 'magia', lv: 5, sessione: 'Formula dell\'Estasi',
+      desc: 'Incantesimo supremo dell\'Officina: spinge il bersaglio al culmine', mp: 16, tipo: 'Piacere', hp: (lv) => 10 + lv * 2, lib: (lv) => 42 + lv * 4, prepara: true,
+      cost: { mp: 20, oro: 28, ob: 18, xp: 85, dom: 5 } },
+
+    // --- Pratiche apprese tramite storia (Cap. 2, 3, 4) ---
+    sospensione_seta: { nome: 'Sospensione di Seta', categoria: 'azioni_bdsm', lv: 2, sessione: 'Sospensione di Seta',
+      desc: 'Nodi in seta che immobilizzano con grazia e alzano la Libido', mp: 9, tipo: 'Vincolo', hp: (lv) => 8 + lv * 2, lib: (lv) => 24 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 78 },
+      cost: { mp: 12, oro: 12, ob: 12, xp: 35, dom: 3 } },
+    sospensione_catene: { nome: 'Sospensione su Catene', categoria: 'azioni_bdsm', lv: 3, sessione: 'Sospensione su Catene',
+      desc: 'Catene pesanti che bloccano il nemico e ne spezzano la resistenza', mp: 11, tipo: 'Vincolo', hp: (lv) => 12 + lv * 2, lib: (lv) => 26 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 82 },
+      cost: { mp: 14, oro: 16, ob: 14, xp: 45, dom: 4 } },
+    e_stim_alchemico: { nome: 'Impulsi E-Stim Alchemici', categoria: 'azioni_bdsm', lv: 4, sessione: 'Impulsi E-Stim',
+      desc: 'Scariche elettriche mirate: Shock e forte aumento di Libido', mp: 11, tipo: 'Piacere', hp: (lv) => 9 + lv * 2, lib: (lv) => 30 + lv * 4, prepara: true, stato: { nome: 'Shock', turni: 1, probabilita: 65 },
+      cost: { mp: 14, oro: 18, ob: 14, xp: 55, dom: 3 } },
+    calibrazione_alchemica: { nome: 'Calibrazione E-Stim', categoria: 'magia', lv: 4, sessione: 'Calibrazione E-Stim',
+      desc: 'Impulso arcano-alchemico preciso che prepara il corpo e alza la Libido', mp: 10, tipo: 'Piacere', hp: (lv) => 8 + lv * 2, lib: (lv) => 28 + lv * 4, prepara: true,
+      cost: { mp: 14, oro: 18, ob: 14, xp: 55, dom: 3 } }
   };
-  const TRAIN_ORDER = ['shibari_base', 'frustata_ritmica', 'bordo_piacere'];
+  const PRACTICES = LEARNABLE_MOVES_REGISTRY;
+
+  const TRAINING_CATALOG_BY_PRISONER = {
+    prig_bandita: ['shibari_base', 'colpo_giunture', 'frustata_ritmica', 'penetrazione_forza'],
+    prig_succube: ['bordo_piacere', 'sussurro_incatenante', 'fisting_anale', 'schianto_libidinoso'],
+    prig_dorian: ['leva_polsi', 'guinzaglio_corto', 'affondo_anale'],
+    prig_seraphina: ['doppia_penetrazione', 'fisting_vaginale', 'liane_cremisi'],
+    prig_tessa: ['presa_amazzonica', 'morso_sottomissione', 'cavalcata_dominante'],
+    prig_corvo: ['spazzata_catena', 'gogna_campo'],
+    prig_kaelis: ['ginocchiata_spezzaguardia', 'disciplina_croce', 'spinta_estrema'],
+    prig_grimm: ['manette_strette', 'sigillo_obbedienza'],
+    prig_mirella: ['getto_vapore_afrodisiaco', 'corsetto_pressione'],
+    prig_serena: ['drenaggio_scarlatto', 'unguento_bruciante'],
+    prig_vesperina: ['scarica_estim_maestra', 'estasi_forzata_alchemica'],
+    _default: ['shibari_base', 'frustata_ritmica', 'bordo_piacere']
+  };
+  function catalogForPrisoner(pid) {
+    return TRAINING_CATALOG_BY_PRISONER[pid] || TRAINING_CATALOG_BY_PRISONER._default;
+  }
   const TRAIN_TIER = {
     prig_bandita: {
       Riluttante: 'Vexa sbuffa e ti guarda storto, i polsi già tesi per protesta: «Fa\' pure, tanto non mi piegherai.»',
@@ -3335,16 +3665,24 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     autoSave();
     renderDrawerPrigioniere();
   }
-  function practiceMoves() {
+  function practiceMoves(catId) {
     const lv = state.stats.lv;
-    return (state.pratiche_apprese || []).filter(x => PRACTICES[x.id]).map(x => {
+    const enemyGender = (state.combat && state.combat.enemy && state.combat.enemy.genere) ? state.combat.enemy.genere : 'donna';
+    return (state.pratiche_apprese || []).filter(x => {
+      const pr = PRACTICES[x.id];
+      if (!pr) return false;
+      return !catId || (pr.categoria || 'azioni_bdsm') === catId;
+    }).map(x => {
       const pr = PRACTICES[x.id];
       const missItem = pr.item && !getItem(pr.item);
-      const m = { id: 'pr_' + x.id, categoria: 'azioni_bdsm', nome: pr.nome + ' (Pratica)', tipo: pr.tipo, costo_mp: pr.mp,
+      const wrongGender = pr.targetGender === 'female' && enemyGender === 'uomo';
+      const m = { id: 'pr_' + x.id, categoria: pr.categoria || 'azioni_bdsm', nome: pr.nome + ' (Appresa)', tipo: pr.tipo, costo_mp: pr.mp,
         potenza_hp: pr.hp(lv), potenza_libido: pr.lib(lv), precisione: 88, actionType: 'move', prepara_corpo: !!pr.prepara };
       if (pr.stato) m.stato_applicato = Object.assign({}, pr.stato, { probabilita: Math.min(95, pr.stato.probabilita + lv * 3) });
-      m.disabled = missItem || state.stats.mp < pr.mp;
-      m.micro_riassunto = missItem ? 'Richiede: ' + pr.itemNome + ' nella Borsa' : pr.mp + ' MP · ' + pr.desc + ' (scala su livello ed EP)';
+      m.disabled = wrongGender || missItem || state.stats.mp < pr.mp;
+      m.micro_riassunto = wrongGender
+        ? 'Solo su avversarie donne'
+        : (missItem ? 'Richiede: ' + pr.itemNome + ' nella Borsa' : pr.mp + ' MP · ' + pr.desc);
       return m;
     });
   }
@@ -3494,32 +3832,75 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     }
   };
   const ORDERS = [[0, 1, 2], [1, 2, 0], [2, 0, 1]];
+  function getTrainCost(sid) {
+    const pr = PRACTICES[sid];
+    return (pr && pr.cost) || TRAIN_COST[sid] || { mp: 10, oro: 10, ob: 12, xp: 30, dom: 3 };
+  }
+  function getMinigame(sid) {
+    if (MG[sid]) return MG[sid];
+    const pr = PRACTICES[sid];
+    if (!pr) return null;
+    const cat = pr.categoria || 'azioni_bdsm';
+    const M = pr.nome;
+    const intro1 = cat === 'attacchi_fisici'
+      ? 'Nel silenzio del Rifugio chiami {P} al centro della stanza per provare «' + M + '». Ti mostra la guardia, studiando i tuoi appoggi.\n«Se vuoi padroneggiarla in uno scontro vero,» dice a mezza voce, «devi sentire il peso prima ancora di colpire.»'
+      : cat === 'magia'
+      ? 'Accendi una lanterna bassa nel Rifugio e tracci il primo segno davanti a {P} per apprendere «' + M + '». L\'aria si scalda subito intorno alle vostre mani.\n«La magia di vincolo non perdona la fretta,» sussurra {P}. «Dimmi da dove vuoi cominciare.»'
+      : cat === 'mosse_erotiche'
+      ? 'Fai accomodare {P} sulle pelli del Rifugio: questa sessione è dedicata a «' + M + '», una pratica intensa che richiede controllo assoluto del respiro e dei tempi.\n{P} ti osserva con occhi lucidi, in attesa del tuo primo gesto.'
+      : 'Prepari gli strumenti sul tavolo del Rifugio e chiami {P} vicino a te per la sessione di «' + M + '».\n{P} abbassa leggermente il mento, pronta a seguire il ritmo del tuo comando.';
+    const intro2 = 'La prima fase ha rotto il ghiaccio: {P} respira già più piano e segue ogni tuo spostamento.\nOra devi trovare la cadenza giusta per «' + M + '»: troppo piano e perde efficacia, troppo di corsa e il controllo ti sfugge di mano.';
+    const intro3 = 'Siete al passaggio decisivo di «' + M + '». {P} è concentrata su di te, con la pelle calda e i riflessi ormai sincronizzati ai tuoi.\nUn ultimo gesto pulito e la tecnica resterà incisa nella tua memoria muscolare per ogni scontro futuro.';
+    return {
+      phases: [
+        { titolo: 'Preparazione e postura', intro: { _generic: intro1 }, opts: [
+          { t: 'Imposta la postura con calma, spiegando ogni passaggio a {P}', sub: 'Approccio lucido e sicuro: crea fiducia e precisione', q: 'ok', r: '{P} annuisce e si dispone esattamente come vuoi tu: il primo movimento fila liscio e naturale.' },
+          { t: 'Prendi subito l\'iniziativa con tono fermo e contatto diretto', sub: 'Approccio dominante: accelera il ritmo se tieni il controllo', q: 'alt', suits: '_any', r: 'La fermezza della tua voce fa scattare subito il riflesso giusto in {P}: la sintonia cresce.' },
+          { t: 'Salta i preliminari e prova la mossa di slancio', sub: 'Fretta rischiosa: facile perdere misura', q: 'bad', r: 'Il movimento è troppo brusco: {P} si irrigidisce e devi fermarti un istante per riprendere la presa.' }
+        ] },
+        { titolo: 'Tecnica e ritmo', intro: { _generic: intro2 }, opts: [
+          { t: 'Mantieni un ritmo progressivo leggendo il respiro di {P}', sub: 'Calibrato: massimizza efficacia e controllo', q: 'ok', r: 'Il ritmo prende forma senza sforzo: {P} risponde a ogni tua variazione e senti la tecnica diventare tua.' },
+          { t: 'Alterna pause brevi e affondi decisi', sub: 'Variazione intensa: sorprende e affina i riflessi', q: 'alt', suits: '_any', r: 'Il cambio di tempo coglie il punto esatto: {P} trattiene il fiato e si abbandona alla tua guida.' },
+          { t: 'Forza la mano ignorando i segnali del corpo', sub: 'Troppa pressione: spezza la sintonia', q: 'bad', r: 'Spingi troppo presto e la sequenza si spezza: {P} scuote la testa, costringendoti a correggere.' }
+        ] },
+        { titolo: 'Sigillo della tecnica', intro: { _generic: intro3 }, opts: [
+          { t: 'Chiudi la sequenza con un gesto netto e una breve carezza di controllo', sub: 'Sigillo perfetto: fissa la mossa nella memoria', q: 'ok', r: 'Tutto combacia al millimetro: {P} espira lentamente mentre fissi l\'ultimo passaggio di «' + M + '».' },
+          { t: 'Mantieni la presa qualche secondo in più per testare il limite', sub: 'Rafforza il dominio e la tenuta sotto sforzo', q: 'alt', suits: '_any', r: 'Quei secondi extra rendono la chiusura ancora più incisiva: ora conosci la misura esatta di «' + M + '».' },
+          { t: 'Lascia andare di colpo appena finita la prova', sub: 'Chiusura brusca: lascia il gesto incompiuto', q: 'bad', r: 'Ti stacchi troppo in fretta e il ritmo svanisce prima di fissarsi del tutto.' }
+        ] }
+      ],
+      win: { _generic: '{P} riprende fiato con un sorriso complice: «Ora la sai usare sul serio.» Hai padroneggiato «' + M + '» ed è pronta per ogni scontro.' },
+      fail: { _generic: '{P} si massaggia le spalle, ancora calda dalla prova: «Ci sei quasi, ma serve un altro tentativo per renderla naturale.»' }
+    };
+  }
   function mgText(map, pid, nm) { return resolveGender((map[pid] || map._generic).replace(/\{P\}|\{N\}/g, nm)); }
   function trainCostMiss(sid) {
-    const c = TRAIN_COST[sid]; const miss = [];
+    const c = getTrainCost(sid); const miss = [];
     if (state.stats.mp < c.mp) miss.push(c.mp + ' MP');
     if (state.stats.oro < c.oro) miss.push(c.oro + ' Oro');
     return miss;
   }
   function startTraining(pid, sid) {
     const p = state.prigioniere_covo.find(x => x.id === pid);
-    if (!p || trainCheck(sid).length || trainCostMiss(sid).length) return;
-    const c = TRAIN_COST[sid];
+    const mg = getMinigame(sid);
+    if (!p || !mg || trainCheck(sid).length || trainCostMiss(sid).length) return;
+    const c = getTrainCost(sid);
     state.stats.mp -= c.mp; state.stats.oro -= c.oro;
     state.activeTraining = { pid, sid, phase: 0, sint: 0, mp: c.mp, oro: c.oro };
     closeDrawer();
     const nm = p.nome.split(' ')[0];
     appendFeed({ kind: 'divider', label: 'Addestramento · ' + PRACTICES[sid].sessione + ' con ' + nm }, false);
-    appendFeed({ kind: 'story', text: mgText(MG[sid].phases[0].intro, pid, nm) }, true);
+    appendFeed({ kind: 'story', text: mgText(mg.phases[0].intro, pid, nm) }, true);
     updateHud(); autoSave();
     renderTrainingChoices();
   }
   function renderTrainingChoices() {
     const at = state.activeTraining;
     const p = state.prigioniere_covo.find(x => x.id === at.pid) || state.prigioniere_al_seguito.find(x => x.id === at.pid);
-    if (!p) { state.activeTraining = null; renderNodeChoices(NODES_BY_ID[state.currentNodeId]); return; }
+    const mg = getMinigame(at.sid);
+    if (!p || !mg) { state.activeTraining = null; renderNodeChoices(NODES_BY_ID[state.currentNodeId]); return; }
     const nm = p.nome.split(' ')[0];
-    const ph = MG[at.sid].phases[at.phase];
+    const ph = mg.phases[at.phase];
     elCombatHud.classList.add('hidden');
     elChoices.innerHTML = '<div class="training-bar">Addestramento · ' + escapeHtml(PRACTICES[at.sid].sessione) + ' con ' + escapeHtml(nm) + ' · Fase ' + (at.phase + 1) + '/3 · ' + escapeHtml(ph.titolo) + ' · Sintonia ' + at.sint + '/3</div>';
     ORDERS[at.phase].forEach((oi, idx) => {
@@ -3528,9 +3909,9 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       btn.type = 'button';
       btn.className = 'choice-btn';
       btn.dataset.choiceId = 'tr_' + at.phase + '_' + oi;
-      btn.dataset.q = o.q === 'alt' ? (o.suits === at.pid ? 'alt-ok' : 'alt-no') : o.q;
+      btn.dataset.q = o.q === 'alt' ? (o.suits === '_any' || o.suits === at.pid ? 'alt-ok' : 'alt-no') : o.q;
       btn.style.setProperty('--i', idx);
-      btn.innerHTML = '<span class="choice-seal">' + LETTERS[idx] + '</span><span class="choice-content"><span class="choice-title">' + escapeHtml(resolveGender(o.t)) + '</span><span class="choice-sub">' + escapeHtml(o.sub) + '</span></span>';
+      btn.innerHTML = '<span class="choice-seal">' + LETTERS[idx] + '</span><span class="choice-content"><span class="choice-title">' + escapeHtml(mgText({ _generic: o.t }, at.pid, nm)) + '</span><span class="choice-sub">' + escapeHtml(o.sub) + '</span></span>';
       btn.addEventListener('click', () => trainingPick(oi, LETTERS[idx]));
       elChoices.appendChild(btn);
     });
@@ -3540,18 +3921,19 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     const at = state.activeTraining;
     const p = state.prigioniere_covo.find(x => x.id === at.pid);
     const nm = p.nome.split(' ')[0];
-    const o = MG[at.sid].phases[at.phase].opts[oi];
-    appendFeed({ kind: 'choice', letter, text: resolveGender(o.t) }, false);
-    let good = o.q === 'ok' || (o.q === 'alt' && o.suits === at.pid);
-    if (o.q === 'alt' && !MG[at.sid].phases[at.phase].intro[at.pid]) good = true;
-    const react = (o.q === 'alt' && !good) ? o.r2 : o.r;
+    const mg = getMinigame(at.sid);
+    const o = mg.phases[at.phase].opts[oi];
+    appendFeed({ kind: 'choice', letter, text: mgText({ _generic: o.t }, at.pid, nm) }, false);
+    let good = o.q === 'ok' || (o.q === 'alt' && (o.suits === '_any' || o.suits === at.pid));
+    if (o.q === 'alt' && !mg.phases[at.phase].intro[at.pid]) good = true;
+    const react = (o.q === 'alt' && !good) ? (o.r2 || o.r) : o.r;
     const badges = [{ label: good ? 'Sintonia +1' : 'Sintonia +0', cls: good ? 'eff-pos' : '' }];
     if (o.q === 'bad') { state.stats.libido = clamp(state.stats.libido + 5, 0, state.stats.libido_max || 100); badges.push({ label: '+5 Libido', cls: 'eff-lib' }); }
     if (good) at.sint++;
     appendFeed({ kind: 'outcome', text: mgText({ _generic: react }, at.pid, nm), badges, noEsito: true }, true);
     at.phase++;
     if (at.phase < 3) {
-      appendFeed({ kind: 'story', text: mgText(MG[at.sid].phases[at.phase].intro, at.pid, nm) }, true);
+      appendFeed({ kind: 'story', text: mgText(mg.phases[at.phase].intro, at.pid, nm) }, true);
       updateHud(); autoSave(); renderTrainingChoices();
       return;
     }
@@ -3559,7 +3941,9 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
   }
   function finishTraining(p, nm) {
     const at = state.activeTraining;
-    const pr = PRACTICES[at.sid], c = TRAIN_COST[at.sid];
+    const pr = PRACTICES[at.sid], c = getTrainCost(at.sid);
+    const mg = getMinigame(at.sid);
+    const catLbl = CAT_LABELS[pr.categoria || 'azioni_bdsm'] || 'Azioni Sessuali & BDSM';
     const ok = at.sint >= 2;
     const badges = [{ label: '-' + at.mp + ' MP', cls: 'eff-neg' }, { label: '-' + at.oro + ' Oro', cls: 'eff-neg' }];
     if (ok) {
@@ -3569,7 +3953,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       badges.push({ label: '+' + c.dom + ' Dom', cls: '' });
       awardXp(c.xp, badges);
       if (!state.pratiche_apprese.some(x => x.id === at.sid)) state.pratiche_apprese.push({ id: at.sid, nome: pr.nome, grado: pr.lv });
-      badges.push({ label: 'Pratica appresa: ' + pr.nome + ' (usabile in Azioni Sessuali & BDSM)', cls: 'eff-prig' });
+      badges.push({ label: 'Mossa appresa: ' + pr.nome + ' (' + catLbl + ')', cls: 'eff-prig' });
       state.addestramenti = state.addestramenti || [];
       state.addestramenti.push(at.pid + ':' + at.sid);
     } else {
@@ -3579,14 +3963,16 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       badges.push({ label: 'Tecnica non ancora padroneggiata (Sintonia ' + at.sint + '/3): riposa e riprova', cls: '' });
     }
     p.stato = 'Sottomessa al Rifugio · ' + obTier(p);
-    appendFeed({ kind: 'outcome', text: mgText(ok ? MG[at.sid].win : MG[at.sid].fail, at.pid, nm), badges }, true);
-    state.cronaca.push({ nodo: state.currentNodeId, luogo: 'Covo', tratto: 'Addestramento', voce: 'Sessione «' + pr.sessione + '» con ' + nm + ': ' + (ok ? 'riuscita, appresa ' + pr.nome : 'da ripetere') + ' (Sintonia ' + at.sint + '/3).' });
+    appendFeed({ kind: 'outcome', text: mgText(ok ? mg.win : mg.fail, at.pid, nm), badges }, true);
+    state.cronaca.push({ nodo: state.currentNodeId, luogo: 'Covo', tratto: 'Addestramento', voce: 'Sessione «' + pr.sessione + '» con ' + nm + ': ' + (ok ? 'riuscita, appresa ' + pr.nome + ' (' + catLbl + ')' : 'da ripetere') + ' (Sintonia ' + at.sint + '/3).' });
     state.activeTraining = null;
     updateHud(); autoSave();
     renderNodeChoices(NODES_BY_ID[state.currentNodeId]);
   }
   function capS() { if (typeof state.cap_seguito !== 'number') state.cap_seguito = 2; return state.cap_seguito; }
   function capR() { if (typeof state.cap_rifugio !== 'number') state.cap_rifugio = 3; return state.cap_rifugio; }
+  function covoName() { return state.nome_covo || 'Vecchio Magazzino'; }
+  function isAtRifugio() { return !!state && PLAYER_COVO_NODES.has(state.currentNodeId) && !state.combat; }
   function movePrisoner(id, toCovo) {
     const from = toCovo ? state.prigioniere_al_seguito : state.prigioniere_covo;
     const to = toCovo ? state.prigioniere_covo : state.prigioniere_al_seguito;
@@ -3602,7 +3988,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
   }
   function moveBtn(p) {
     const inCovo = state.prigioniere_covo.some(x => x.id === p.id);
-    const atRif = state.currentNodeId === 'ch1_valcorvo_covo_e_partenza' && !state.combat;
+    const atRif = isAtRifugio();
     let note = '';
     if (!atRif) note = 'Solo quando sei al Rifugio';
     else if (inCovo && state.prigioniere_al_seguito.length >= capS()) note = 'Limite al seguito raggiunto (' + capS() + '/' + capS() + ')';
@@ -3624,7 +4010,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
           '<div class="prig-stat-box"><span>Obbedienza</span><b>' + p.obbedienza + '%</b></div>' +
         '</div>' +
         '<div class="drawer-card-sub" style="font-style:italic">' + escapeHtml(p.note) + '</div>' +
-        '<div class="release-row" data-release-row="' + escapeHtml(p.id) + '"><button type="button" class="btn-sm btn-release" data-release="' + escapeHtml(p.id) + '">Libera</button>' + (state.prigioniere_covo.some(x => x.id === p.id) ? '<button type="button" class="btn-sm btn-train" data-train="' + escapeHtml(p.id) + '"' + (state.currentNodeId === 'ch1_valcorvo_covo_e_partenza' && !state.combat ? '' : ' disabled title="Puoi addestrare solo chi si trova nel Covo (mentre sei nel Covo)"') + '>Addestra</button>' + (state.currentNodeId === 'ch1_valcorvo_covo_e_partenza' && !state.combat ? '' : '<span class="move-note">Puoi addestrare solo chi si trova nel Covo (mentre sei nel Covo)</span>') : '') + moveBtn(p) + '</div>' +
+        '<div class="release-row" data-release-row="' + escapeHtml(p.id) + '"><button type="button" class="btn-sm btn-release" data-release="' + escapeHtml(p.id) + '">Libera</button>' + (state.prigioniere_covo.some(x => x.id === p.id) ? '<button type="button" class="btn-sm btn-train" data-train="' + escapeHtml(p.id) + '"' + (isAtRifugio() ? '' : ' disabled title="Puoi addestrare solo chi si trova nel Covo (mentre sei nel Covo)"') + '>Addestra</button>' + (isAtRifugio() ? '' : '<span class="move-note">Puoi addestrare solo chi si trova nel Covo (mentre sei nel Covo)</span>') : '') + moveBtn(p) + '</div>' +
       '</div>'
     );
   }
@@ -3644,7 +4030,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     '</div>';
     html += '<div class="drawer-section-lbl">Prigioniere al seguito — le porti con te come prede · Al seguito: ' + n + ' / ' + capS() + '</div>';
     html += n ? state.prigioniere_al_seguito.map(renderPrisonerCard).join('') : '<div class="drawer-empty">Nessuna prigioniera al guinzaglio in questo momento.</div>';
-    html += '<div class="drawer-section-lbl">Sottomesse al Rifugio — ti aspettano nel vecchio magazzino · Al Rifugio: ' + covoN + ' / ' + capR() + '</div>';
+    html += '<div class="drawer-section-lbl">Sottomesse al Rifugio — ' + escapeHtml(covoName()) + ' · Al Rifugio: ' + covoN + ' / ' + capR() + '</div>';
     html += covoN ? state.prigioniere_covo.map(renderPrisonerCard).join('') : '<div class="drawer-empty">Il Covo è ancora vuoto.</div>';
     elDrawerBody.innerHTML = html;
     elDrawerBody.querySelectorAll('[data-move]').forEach(btn => btn.addEventListener('click', () => movePrisoner(btn.dataset.move, btn.dataset.to === 'covo')));
@@ -3652,20 +4038,23 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       btn.addEventListener('click', () => {
         const pid = btn.dataset.train;
         const row = btn.parentElement;
-        if (state.currentNodeId !== 'ch1_valcorvo_covo_e_partenza' || state.combat) {
-          row.innerHTML = '<span class="release-q">Torna al Covo (Vicolo del Rifugio) per addestrare.</span><button type="button" class="btn-sm" data-train-back="1">Ok</button>';
+        if (!isAtRifugio()) {
+          row.innerHTML = '<span class="release-q">Torna al tuo Rifugio per addestrare.</span><button type="button" class="btn-sm" data-train-back="1">Ok</button>';
           row.querySelector('[data-train-back]').addEventListener('click', () => renderDrawerPrigioniere());
           return;
         }
         const done = state.addestramenti || [];
-        row.innerHTML = '<div class="train-list">' + TRAIN_ORDER.map(sid => {
+        const catMoves = catalogForPrisoner(pid);
+        row.innerHTML = '<div class="train-list">' + catMoves.map(sid => {
           const pr = PRACTICES[sid];
           const miss = trainCheck(sid).concat(trainCostMiss(sid));
-          const cst = TRAIN_COST[sid];
-          const did = done.includes(pid + ':' + sid);
+          const cst = getTrainCost(sid);
+          const did = done.includes(pid + ':' + sid) || (state.pratiche_apprese || []).some(x => x.id === sid);
+          const catTag = CAT_LABELS[pr.categoria || 'azioni_bdsm'] || 'BDSM';
+          const genTag = pr.targetGender === 'female' ? ' · Solo donne' : '';
           const req = 'Liv. ' + pr.lv + (pr.item ? ' · ' + pr.itemNome : '') + (pr.ep ? ' · EP ≥ ' + pr.ep : '');
-          const sub = did ? 'Tecnica già appresa con lei' : miss.length ? 'Manca: ' + miss.join(', ') : 'Minigioco in 3 fasi · Sintonia ≥ 2/3 sblocca ' + pr.nome;
-          return '<button type="button" class="train-opt" data-train-s="' + sid + '"' + (did || miss.length ? ' disabled' : '') + '><b>' + pr.sessione + '</b><span>Richiede: ' + req + '</span><span>Costo: ' + cst.mp + ' MP + ' + cst.oro + ' Oro</span><span>' + sub + '</span></button>';
+          const sub = did ? 'Mossa già appresa (' + catTag + ')' : miss.length ? 'Manca: ' + miss.join(', ') : 'Minigioco in 3 fasi · Sblocca «' + pr.nome + '» in ' + catTag;
+          return '<button type="button" class="train-opt" data-train-s="' + sid + '"' + (did || miss.length ? ' disabled' : '') + '><b>' + escapeHtml(pr.sessione) + ' · ' + escapeHtml(catTag) + genTag + '</b><span>Richiede: ' + escapeHtml(req) + '</span><span>Costo: ' + cst.mp + ' MP + ' + cst.oro + ' Oro</span><span>' + escapeHtml(sub) + '</span></button>';
         }).join('') + '<button type="button" class="btn-sm" data-train-back="1">Annulla</button></div>';
         row.querySelectorAll('[data-train-s]').forEach(b => b.addEventListener('click', () => startTraining(pid, b.dataset.trainS)));
         row.querySelector('[data-train-back]').addEventListener('click', () => renderDrawerPrigioniere());
@@ -3767,40 +4156,77 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
   }
 
   function renderDrawerMappa() {
-    const isVisited = (mn) => mn.group.some(id => state.visitedNodes.includes(id));
-    const isCurrent = (mn) => mn.group.includes(state.currentNodeId);
+    const chNum = currentChapterNum();
+    const chNodes = CHAPTER_NODES[chNum] || STORY.nodi;
+    const chVisited = chNodes.filter(n => state.visitedNodes.includes(n.id)).length;
+    const chMeta = CHAPTERS_META.find(c => c.num === chNum);
 
-    const edgesSvg = MAP_EDGES.map(([aId, bId]) => {
-      const a = MAP_NODES.find(x => x.id === aId);
-      const b = MAP_NODES.find(x => x.id === bId);
-      const lit = isVisited(a) && isVisited(b);
-      return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (lit ? '#d9b574' : 'rgba(217,181,116,0.2)') + '" stroke-width="' + (lit ? 2 : 1.2) + '" stroke-dasharray="' + (lit ? '' : '4 4') + '" />';
-    }).join('');
-
-    const nodesSvg = MAP_NODES.map(mn => {
-      const cur = isCurrent(mn);
-      const vis = isVisited(mn);
-      const r = cur ? 9 : 6;
-      const fill = cur ? '#e05297' : vis ? '#d9b574' : '#2b2438';
-      const stroke = cur ? '#fff0d0' : vis ? '#f4d89e' : 'rgba(217,181,116,0.35)';
-      return (
-        '<g>' +
+    let svgHtml = '';
+    if (chNum === 1) {
+      const isVisited = (mn) => mn.group.some(id => state.visitedNodes.includes(id));
+      const isCurrent = (mn) => mn.group.includes(state.currentNodeId);
+      const edgesSvg = MAP_EDGES.map(([aId, bId]) => {
+        const a = MAP_NODES.find(x => x.id === aId);
+        const b = MAP_NODES.find(x => x.id === bId);
+        const lit = isVisited(a) && isVisited(b);
+        return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (lit ? '#d9b574' : 'rgba(217,181,116,0.2)') + '" stroke-width="' + (lit ? 2 : 1.2) + '" stroke-dasharray="' + (lit ? '' : '4 4') + '" />';
+      }).join('');
+      const nodesSvg = MAP_NODES.map(mn => {
+        const cur = isCurrent(mn);
+        const vis = isVisited(mn);
+        const r = cur ? 9 : 6;
+        const fill = cur ? '#e05297' : vis ? '#d9b574' : '#2b2438';
+        const stroke = cur ? '#fff0d0' : vis ? '#f4d89e' : 'rgba(217,181,116,0.35)';
+        return '<g>' +
           (cur ? '<circle cx="' + mn.x + '" cy="' + mn.y + '" r="15" fill="rgba(224,82,151,0.24)" />' : '') +
           '<circle cx="' + mn.x + '" cy="' + mn.y + '" r="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6" />' +
           '<text x="' + mn.x + '" y="' + (mn.y + 19) + '" text-anchor="middle" fill="' + (cur ? '#fff3d6' : vis ? '#e5d8bd' : '#857a94') + '" font-size="9.5" font-weight="' + (cur ? '700' : '500') + '" font-family="sans-serif">' + escapeHtml(mn.label) + '</text>' +
-        '</g>'
-      );
-    }).join('');
+        '</g>';
+      }).join('');
+      svgHtml = '<svg class="map-svg" viewBox="0 0 340 400" role="img" aria-label="Mappa del Capitolo 1">' + edgesSvg + nodesSvg + '</svg>';
+    } else {
+      const places = [];
+      const seen = new Map();
+      for (const n of chNodes) {
+        const lbl = (n.luogo || 'Tappa').slice(0, 34);
+        if (!seen.has(lbl)) {
+          const entry = { label: lbl, ids: [n.id] };
+          seen.set(lbl, entry);
+          places.push(entry);
+        } else {
+          seen.get(lbl).ids.push(n.id);
+        }
+      }
+      const stepY = 44;
+      const h = Math.max(240, places.length * stepY + 40);
+      const pts = places.map((pl, idx) => ({ pl, x: idx % 2 === 0 ? 115 : 225, y: 28 + idx * stepY }));
+      const edges = pts.slice(0, -1).map((p, idx) => {
+        const nxt = pts[idx + 1];
+        const lit = p.pl.ids.some(id => state.visitedNodes.includes(id)) && nxt.pl.ids.some(id => state.visitedNodes.includes(id));
+        return '<line x1="' + p.x + '" y1="' + p.y + '" x2="' + nxt.x + '" y2="' + nxt.y + '" stroke="' + (lit ? '#d9b574' : 'rgba(217,181,116,0.22)') + '" stroke-width="' + (lit ? 2 : 1.2) + '" stroke-dasharray="' + (lit ? '' : '4 4') + '" />';
+      }).join('');
+      const nodes = pts.map(({ pl, x, y }) => {
+        const cur = pl.ids.includes(state.currentNodeId);
+        const vis = pl.ids.some(id => state.visitedNodes.includes(id));
+        const r = cur ? 8 : 5.5;
+        const fill = cur ? '#e05297' : vis ? '#d9b574' : '#2b2438';
+        const stroke = cur ? '#fff0d0' : vis ? '#f4d89e' : 'rgba(217,181,116,0.35)';
+        return '<g>' +
+          (cur ? '<circle cx="' + x + '" cy="' + y + '" r="14" fill="rgba(224,82,151,0.24)" />' : '') +
+          '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6" />' +
+          '<text x="' + x + '" y="' + (y + 18) + '" text-anchor="middle" fill="' + (cur ? '#fff3d6' : vis ? '#e5d8bd' : '#857a94') + '" font-size="9" font-weight="' + (cur ? '700' : '500') + '" font-family="sans-serif">' + escapeHtml(pl.label) + '</text>' +
+        '</g>';
+      }).join('');
+      svgHtml = '<svg class="map-svg" viewBox="0 0 340 ' + h + '" role="img" aria-label="Mappa del Capitolo ' + chNum + '">' + edges + nodes + '</svg>';
+    }
 
     elDrawerBody.innerHTML =
-      '<div class="map-svg-wrap">' +
-        '<svg class="map-svg" viewBox="0 0 340 400" role="img" aria-label="Mappa del Capitolo 1">' +
-          edgesSvg + nodesSvg +
-        '</svg>' +
-      '</div>' +
+      '<div class="map-svg-wrap">' + svgHtml + '</div>' +
       '<div class="drawer-card"><div class="drawer-card-sub">' +
+        '<b style="color:#f6b6d3">● Capitolo ' + chNum + ':</b> ' + escapeHtml(chMeta ? chMeta.titolo : '') + '<br/>' +
         '<b style="color:#e05297">● Posizione attuale:</b> ' + escapeHtml(state.luogo_corrente) + ' (' + escapeHtml(state.tratto_corrente) + ')<br/>' +
-        '<b style="color:#d9b574">● Tappe visitate:</b> ' + state.visitedNodes.length + ' su ' + STORY.nodi.length +
+        '<b style="color:#d9b574">● Tappe visitate:</b> ' + chVisited + ' su ' + chNodes.length + ' (Totale: ' + state.visitedNodes.length + ')<br/>' +
+        '<b style="color:#d9b574">● Rifugio:</b> ' + escapeHtml(covoName()) + ' (' + state.prigioniere_covo.length + '/' + capR() + ' posti)' +
       '</div></div>';
   }
 
@@ -3880,11 +4306,15 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       const file = ev.target.files && ev.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
           const parsed = JSON.parse(String(reader.result));
-          if (!parsed || !parsed.currentNodeId || !NODES_BY_ID[parsed.currentNodeId]) {
+          if (!parsed || !parsed.currentNodeId) {
             throw new Error('File non valido');
+          }
+          await ensureChapterLoaded(chapterNumForNode(parsed.currentNodeId));
+          if (!NODES_BY_ID[parsed.currentNodeId]) {
+            throw new Error('Nodo non valido');
           }
           state = parsed;
           autoSave();
@@ -4027,7 +4457,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     }
   }
 
-  window.__vc = { state: () => state, startCombat: (id) => startCombat(id, null) };
+  window.__vc = { state: () => state, startCombat: (id) => startCombat(id, null), enterNode: (id) => enterNode(id), ensureChapterLoaded, catalogForPrisoner, LEARNABLE_MOVES_REGISTRY, TRAINING_CATALOG_BY_PRISONER };
   init();
 })();
 

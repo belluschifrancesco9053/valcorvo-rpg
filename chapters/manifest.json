@@ -1,0 +1,53 @@
+{
+  "chapters": [
+    {
+      "num": 1,
+      "id": "ch1",
+      "titolo": "Valcorvo · RPG BDSM — Prologo e Capitolo 1",
+      "startNode": "ch1_prologo_01",
+      "endNode": "ch1_fine_capitolo",
+      "file": "chapters/ch1.json",
+      "nodes": 22,
+      "choices": 60,
+      "combats": 2
+    },
+    {
+      "num": 2,
+      "id": "ch2",
+      "titolo": "Capitolo 2 — Il Bosco di Rovi",
+      "startNode": "ch2_partenza_bosco",
+      "endNode": "ch2_fine_capitolo",
+      "file": "chapters/ch2.json",
+      "nodes": 29,
+      "choices": 80,
+      "combats": 4
+    },
+    {
+      "num": 3,
+      "id": "ch3",
+      "titolo": "Capitolo 3 — Il Passo delle Catene",
+      "startNode": "ch3_ritorno_borgo",
+      "endNode": "ch3_fine_capitolo",
+      "file": "chapters/ch3.json",
+      "nodes": 29,
+      "choices": 81,
+      "combats": 4
+    },
+    {
+      "num": 4,
+      "id": "ch4",
+      "titolo": "Capitolo 4 — L'Officina degli Alchimisti",
+      "startNode": "ch4_ritorno_borgo",
+      "endNode": "ch4_fine_capitolo",
+      "file": "chapters/ch4.json",
+      "nodes": 28,
+      "choices": 82,
+      "combats": 4
+    }
+  ],
+  "totals": {
+    "nodes": 108,
+    "choices": 303,
+    "combats": 14
+  }
+}
