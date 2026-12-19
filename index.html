@@ -1124,6 +1124,18 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
 .combat-cat-btn.cat-climax { border-color: rgba(255,130,200,.8); background: linear-gradient(145deg, rgba(120,24,80,.75), rgba(40,14,40,.95)); box-shadow: 0 0 16px rgba(255,110,200,.35); }
 .combat-cat-btn.cat-climax .cat-desc { color: #ffc6e6; font-weight: 600; }
 
+.prig-effects { gap: 8px; border-color: rgba(217,181,116,.3); background: linear-gradient(150deg, rgba(40,22,48,.85), rgba(16,12,24,.95)); }
+.eff-col { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 9px; font-size: 12px; line-height: 1.4; color: var(--text-muted); }
+.eff-col > b { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.eff-col .v { display: inline-block; min-width: 62px; color: var(--text-ivory); }
+.eff-col.pos { background: rgba(72,184,138,.09); border: 1px solid rgba(72,184,138,.3); } .eff-col.pos > b { color: #8ee5be; }
+.eff-col.neg { background: rgba(212,63,99,.09); border: 1px solid rgba(212,63,99,.32); } .eff-col.neg > b { color: #ff9cb4; }
+.eff-col.covo { background: rgba(217,181,116,.07); border: 1px solid rgba(217,181,116,.22); } .eff-col.covo > b { color: var(--gold-bright); }
+.release-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.btn-release { border-color: rgba(142,220,180,.45); color: #bff0d8; }
+.btn-release-ok { border-color: rgba(212,63,99,.6); color: #ffb8c8; background: rgba(120,20,50,.5); }
+.release-q { font-size: 12px; color: var(--text-ivory); }
+
 </style>
 </head>
 <body data-scene="notte">
@@ -1648,8 +1660,8 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     $('bar-dom').style.width = clamp(50 + s.dom_sub, 0, 100) + '%';
 
     $('val-oro').textContent = String(s.oro);
-    $('val-ep').textContent = String(s.erotic_pwr);
-    $('bar-ep').style.width = clamp(s.erotic_pwr * 4, 0, 100) + '%';
+    $('val-ep').textContent = String(effEP());
+    $('bar-ep').style.width = clamp(effEP() * 4, 0, 100) + '%';
 
     const prigCount = state.prigioniere_al_seguito.length + state.prigioniere_covo.length;
     $('badge-prig').textContent = String(prigCount);
@@ -1851,7 +1863,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     if (cond.richiede_stat) {
       const stat = cond.richiede_stat.stat;
       const min = cond.richiede_stat.min;
-      const val = (stat === 'erotismo' || stat === 'erotic_power') ? state.stats.erotic_pwr : (state.stats[stat] || 0);
+      const val = (stat === 'erotismo' || stat === 'erotic_power' || stat === 'erotic_pwr') ? effEP() : (stat === 'spd' ? effSPD() : (state.stats[stat] || 0));
       const statNames = { spd: 'Agilità', atk: 'Attacco', mag: 'Magia', def: 'Difesa', res: 'Resistenza', erotic_pwr: 'Erotic Power', erotismo: 'Erotic Power', erotic_power: 'Erotic Power' };
       const sLabel = statNames[stat] || stat.toUpperCase();
       if (val >= min) {
@@ -2073,6 +2085,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     if (node.luogo !== lastSceneLabel) { showBanner(node.luogo, node.tratto); lastSceneLabel = node.luogo; }
     appendFeed({ kind: 'divider', label: node.luogo + ' · ' + node.tratto }, false);
     appendFeed({ kind: 'story', text: pickGendered(node, 'testo') }, true);
+    guardWarning(node);
 
     updateHud();
     renderNodeChoices(node);
@@ -2262,9 +2275,9 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     const e = state.combat.enemy;
     const isWeak = e.debolezze.includes(m.tipo), isRes = e.resistenze.includes(m.tipo);
     const mult = isWeak ? 1.38 : isRes ? 0.72 : 1;
-    const sb = m.tipo === 'Piacere' ? Math.round(state.stats.erotic_pwr * 0.65) : (m.categoria === 'magia' ? Math.round(state.stats.mag * 0.65) : Math.round(state.stats.atk * 0.65));
+    const sb = m.tipo === 'Piacere' ? Math.round(effEP() * 0.65) : (m.categoria === 'magia' ? Math.round(state.stats.mag * 0.65) : Math.round(state.stats.atk * 0.65));
     const hp = m.potenza_hp > 0 ? Math.max(2, Math.round((m.potenza_hp + sb - Math.max(0, e.def - e.defDown) * 0.45) * mult)) : 0;
-    const lib = m.potenza_libido > 0 ? Math.max(4, Math.round((m.potenza_libido + Math.round(state.stats.erotic_pwr * 0.45)) * mult)) : 0;
+    const lib = m.potenza_libido > 0 ? Math.max(4, Math.round((m.potenza_libido + Math.round(effEP() * 0.45)) * mult)) : 0;
     const p = [(m.costo_mp || 0) + ' MP'];
     if (hp) p.push('≈' + hp + ' danni');
     if (lib) p.push('≈' + lib + ' Libido');
@@ -2765,10 +2778,10 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       const isRes = e.resistenze.includes(move.tipo);
       const mult = isWeak ? 1.38 : isRes ? 0.72 : 1.0;
       const statBonus = move.tipo === 'Piacere'
-        ? Math.round(state.stats.erotic_pwr * 0.65)
+        ? Math.round(effEP() * 0.65)
         : (move.categoria === 'magia' ? Math.round(state.stats.mag * 0.65) : Math.round(state.stats.atk * 0.65));
       const hpDmg = move.potenza_hp > 0 ? Math.max(2, Math.round((move.potenza_hp + statBonus - Math.max(0, e.def - e.defDown) * 0.45) * mult)) : 0;
-      let libDmg = move.potenza_libido > 0 ? Math.max(4, Math.round((move.potenza_libido + Math.round(state.stats.erotic_pwr * 0.45)) * mult)) : 0;
+      let libDmg = move.potenza_libido > 0 ? Math.max(4, Math.round((move.potenza_libido + Math.round(effEP() * 0.45)) * mult)) : 0;
       if (e.statuses.some(s => s.nome === 'Calore') && libDmg > 0) libDmg = Math.round(libDmg * 1.25);
 
       const wasCulmine = !!e.culmine;
@@ -2978,6 +2991,51 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     });
   }
 
+  function followersN() { return (state && state.prigioniere_al_seguito) ? state.prigioniere_al_seguito.length : 0; }
+  function effEP() { return state.stats.erotic_pwr + Math.min(2, followersN()); }
+  function effSPD() { return Math.max(1, state.stats.spd - followersN()); }
+  const PUBLIC_ZONE = /Porte di Valcorvo|Borgo di Valcorvo|Locanda|Alambicco/;
+  const GUARD_LINES = [
+    'Due guardie con la cotta di maglia smettono di parlare quando passi, e seguono con gli occhi il guinzaglio che tieni in mano.',
+    'Un sergente annota qualcosa su una tavoletta di cera fissando la tua prigioniera: in questo Borgo certe cose si notano.',
+    'Le guardie sotto il porticato si scambiano un cenno: ti stanno tenendo d\'occhio, e un controllo potrebbe arrivare.',
+    'Un gendarme ti sbarra il passo un istante, squadra la catena, poi ti lascia andare con un «Occhio, forestier{o/a}.»',
+    'Dalla ronda si alza un fischio basso quando passi: la voce di chi porta prigioniere al guinzaglio sta già girando.'
+  ];
+  const RELEASE_LINES = {
+    prig_bandita: 'Sciogli il nodo ai polsi di Vexa. Lei si massaggia la pelle arrossata, ti guarda a lungo e poi sorride storto: «Strano tipo, sei. Se ripassi dai rovi... il pedaggio te lo abbuono.» Sparisce tra i cespugli senza voltarsi.',
+    prig_succube: 'Spezzi il sigillo del guinzaglio di Nyxia. Le ali nere si aprono di colpo, la coda ti sfiora la guancia come una carezza: «Un mortale che libera una succube... me lo ricorderò, tesoro.» Si alza in volo e si perde nel buio della Forra.'
+  };
+  function releaseLine(p) {
+    return RELEASE_LINES[p.id] || ('Sciogli i legacci di ' + p.nome + '. Per un attimo resta immobile, incredula, poi china il capo in un grazie muto e si allontana in fretta, senza guardarsi indietro.');
+  }
+  function guardWarning(node) {
+    const n = followersN();
+    if (!n || !PUBLIC_ZONE.test(node.luogo || '')) return;
+    state.guardIdx = ((state.guardIdx || 0) + 1) % GUARD_LINES.length;
+    const lvl = n >= 2 ? 'Alto' : 'Medio';
+    appendFeed({ kind: 'outcome', text: GUARD_LINES[state.guardIdx], badges: [{ label: 'Sospetto Guardie: ' + lvl, cls: 'eff-neg' }] }, true);
+  }
+  function releasePrisoner(id) {
+    let p = null, where = '';
+    let i = state.prigioniere_al_seguito.findIndex(x => x.id === id);
+    if (i >= 0) { p = state.prigioniere_al_seguito.splice(i, 1)[0]; where = 'seguito'; }
+    else { i = state.prigioniere_covo.findIndex(x => x.id === id); if (i >= 0) { p = state.prigioniere_covo.splice(i, 1)[0]; where = 'covo'; } }
+    if (!p) return;
+    addFlag('liberata_' + p.id);
+    state.stats.dom_sub = clamp(state.stats.dom_sub - 3, -50, 50);
+    state.lyra.fiducia = clamp(state.lyra.fiducia + 2, 0, 100);
+    const text = resolveGender(releaseLine(p));
+    appendFeed({ kind: 'divider', label: 'Liberazione · ' + p.nome }, false);
+    appendFeed({ kind: 'outcome', text: text, badges: [{ label: 'Liberata: ' + p.nome, cls: 'eff-prig' }, { label: '-3 Dom', cls: '' }, { label: 'Lyra +2 Fiducia', cls: 'eff-pos' }] }, true);
+    state.cronaca.push({ nodo: state.currentNodeId, luogo: state.luogo_corrente, tratto: 'Liberazione', voce: p.nome + ' è stata liberata' + (where === 'covo' ? ' dal Covo.' : ' lungo il cammino.') });
+    updateHud();
+    if (!state.combat) renderNodeChoices(NODES_BY_ID[state.currentNodeId]);
+    autoSave();
+    showToast(p.nome.split(' ')[0] + ' è libera');
+    renderDrawerPrigioniere();
+  }
+
   function renderPrisonerCard(p) {
     return (
       '<div class="drawer-card">' +
@@ -2993,25 +3051,40 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
           '<div class="prig-stat-box"><span>Obbedienza</span><b>' + p.obbedienza + '%</b></div>' +
         '</div>' +
         '<div class="drawer-card-sub" style="font-style:italic">' + escapeHtml(p.note) + '</div>' +
+        '<div class="release-row" data-release-row="' + escapeHtml(p.id) + '"><button type="button" class="btn-sm btn-release" data-release="' + escapeHtml(p.id) + '">Libera</button></div>' +
       '</div>'
     );
   }
 
   function renderDrawerPrigioniere() {
-    let html = '<div class="drawer-section-lbl">Al seguito (' + state.prigioniere_al_seguito.length + '/2)</div>';
-    if (state.prigioniere_al_seguito.length === 0) {
-      html += '<div class="drawer-empty">Nessuna prigioniera al guinzaglio in questo momento.</div>';
-    } else {
-      html += state.prigioniere_al_seguito.map(renderPrisonerCard).join('');
-    }
-    html += '<div class="drawer-section-lbl">Sistemate nel Covo (' + state.prigioniere_covo.length + ')</div>';
-    if (state.prigioniere_covo.length === 0) {
-      html += '<div class="drawer-empty">Il Covo è ancora vuoto.</div>';
-    } else {
-      html += state.prigioniere_covo.map(renderPrisonerCard).join('');
-    }
+    const n = followersN();
+    const covoN = state.prigioniere_covo.length;
+    let html = '<div class="drawer-card prig-effects">' +
+      '<div class="drawer-card-title">Effetti attivi delle prigioniere</div>' +
+      '<div class="eff-col pos"><b>Positivi (al seguito: ' + n + ')</b>' +
+        '<span>Sbloccano varianti tattiche ed erotiche uniche: trappole, lucchetti, esche, scene speciali.</span>' +
+        '<span><b class="v">+' + Math.min(2, n) + ' EP</b> Presenza Dominante: +1 Erotic Power per prigioniera al seguito (max +2) e più intimidazione.</span></div>' +
+      '<div class="eff-col neg"><b>Negativi (al seguito)</b>' +
+        '<span><b class="v">−' + n + ' Agilità</b> Marcia rallentata: −1 per ogni prigioniera al seguito.</span>' +
+        '<span><b class="v">' + (n >= 2 ? 'Alto' : n === 1 ? 'Medio' : 'Nessuno') + '</b> Attenzione guardie: nelle zone pubbliche del Borgo (Porte, Piazza, Bacheca, Locanda, Alambicco) ti notano e rischi controlli.</span></div>' +
+      '<div class="eff-col covo"><b>Nel Covo (' + covoN + ')</b><span>Nessun malus di Agilità e nessun sospetto in città, ma non puoi usarle lungo i sentieri.</span></div>' +
+    '</div>';
+    html += '<div class="drawer-section-lbl">Al seguito (' + n + '/2)</div>';
+    html += n ? state.prigioniere_al_seguito.map(renderPrisonerCard).join('') : '<div class="drawer-empty">Nessuna prigioniera al guinzaglio in questo momento.</div>';
+    html += '<div class="drawer-section-lbl">Sistemate nel Covo (' + covoN + ')</div>';
+    html += covoN ? state.prigioniere_covo.map(renderPrisonerCard).join('') : '<div class="drawer-empty">Il Covo è ancora vuoto.</div>';
     elDrawerBody.innerHTML = html;
+    elDrawerBody.querySelectorAll('[data-release]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.release;
+        const row = btn.parentElement;
+        row.innerHTML = '<span class="release-q">Liberarla davvero?</span><button type="button" class="btn-sm btn-release-ok" data-release-confirm="' + escapeHtml(id) + '">Conferma rilascio</button><button type="button" class="btn-sm" data-release-cancel="1">Annulla</button>';
+        row.querySelector('[data-release-confirm]').addEventListener('click', () => releasePrisoner(id));
+        row.querySelector('[data-release-cancel]').addEventListener('click', () => renderDrawerPrigioniere());
+      });
+    });
   }
+
 
   function renderDrawerBorsa() {
     if (!state.inventario.length) {
@@ -3055,8 +3128,8 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
 
   function statsBlock() {
     const s = state.stats;
-    const vals = { HP: s.hp + '/' + s.hp_max, MP: s.mp + '/' + s.mp_max, Libido_max: s.libido + '/' + s.libido_max, Erotic_PWR: s.erotic_pwr,
-      ATK: s.atk, DEF: s.def, MAG: s.mag, RES: s.res, SPD: s.spd, Dom_Sub: (s.dom_sub >= 0 ? '+' : '') + s.dom_sub };
+    const vals = { HP: s.hp + '/' + s.hp_max, MP: s.mp + '/' + s.mp_max, Libido_max: s.libido + '/' + s.libido_max, Erotic_PWR: effEP() + (followersN() ? ' (+' + Math.min(2, followersN()) + ' prigioniere)' : ''),
+      ATK: s.atk, DEF: s.def, MAG: s.mag, RES: s.res, SPD: effSPD() + (followersN() ? ' (−' + followersN() + ' prigioniere)' : ''), Dom_Sub: (s.dom_sub >= 0 ? '+' : '') + s.dom_sub };
     return '<div class="drawer-section-lbl">Statistiche ufficiali</div>' +
       STAT_LABELS.map(([k, n, d]) => '<div class="drawer-card" style="padding:9px 12px;gap:2px' + (k === 'Erotic_PWR' ? ';border-color:rgba(255,110,199,.5);background:rgba(224,82,151,.12)' : '') + '"><div class="drawer-card-row"><span class="drawer-card-title" style="font-size:12.5px">' + n + '</span><b style="color:var(--text-ivory)">' + vals[k] + '</b></div><div class="stat-explain">' + d + '</div></div>').join('');
   }
