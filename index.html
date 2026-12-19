@@ -2054,6 +2054,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
         badges.push({ label: 'Oggetto: ' + it.nome, cls: 'eff-pos' });
       }
     }
+    if (eff.nota) badges.push({ label: eff.nota, cls: '' });
     if (eff.prigioniera_add) {
       const p = deepClone(eff.prigioniera_add);
       const idxF = state.prigioniere_al_seguito.findIndex(x => x.id === p.id);
@@ -2260,6 +2261,17 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       else if (hasFlag('stanza_locanda_presa')) scelte = scelte.map(c => c.id !== 'loc_riposa' ? c : Object.assign({}, c, {
         etichetta: 'Risali nella stanza numero tre e riposa (già pagata)', sottotitolo: 'La chiave è tua: ripristina Salute e Mana, senza pagare di nuovo',
         condizioni: null, effetti: { riposo_completo: true }, esito: 'Giri la chiave d\'ottone che Ottavia ti ha già consegnato e ti lasci cadere sul materasso: qualche ora di sonno e sei di nuovo in forze.' }));
+    }
+    if (node.id === 'ch1_valcorvo_bacheca') {
+      scelte = scelte.map(c => c.id === 'bach_accetta_bosco' ? Object.assign({}, c, { sottotitolo: 'Consigliato · Giocabile ora nel Capitolo 1' }) : c);
+      const extra = [
+        { id: 'bach_taglia_passo', flag: 'taglia_passo_catene', etichetta: 'Stacca il contratto per il Passo delle Catene', sottotitolo: 'Ordine del Ferro · Zona avanzata, sbloccabile dal Capitolo 2',
+          esito: 'Stacchi la pergamena col sigillo dell\'Ordine del Ferro: una taglia su chi assalta le carovane al Passo delle Catene. La arrotoli con cura: quella strada ti aspetta più avanti.', zona: 'Passo delle Catene' },
+        { id: 'bach_taglia_officina', flag: 'taglia_officina_alchimisti', etichetta: 'Stacca il contratto per l\'Officina degli Alchimisti', sottotitolo: 'Gilda degli Alchimisti · Zona avanzata, sbloccabile dal Capitolo 2',
+          esito: 'La pergamena verde della Gilda odora ancora di zolfo: qualcuno ha rubato formule e reagenti dall\'Officina. La infili nella bisaccia insieme alle altre: ne riparlerai quando sarai pront{o/a}.', zona: 'Officina degli Alchimisti' }
+      ].map(x => ({ id: x.id, etichetta: x.etichetta, sottotitolo: x.sottotitolo, esito: x.esito, condizioni: { vieta_flag: x.flag },
+        effetti: { flag_add: x.flag, nota: 'Taglia presa: ' + x.zona + ' — zona avanzata disponibile dal Capitolo 2' }, next_node: 'ch1_valcorvo_bacheca' }));
+      scelte.splice(Math.max(0, scelte.length - 1), 0, ...extra);
     }
     if (node.id === COVO) {
       scelte.splice(Math.max(0, scelte.length - 1), 0, { id: 'covo_riposa', etichetta: 'Riposa nel tuo Rifugio (Gratis)', sottotitolo: 'Ripristina Salute, Mana e placa la Libido',
