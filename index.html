@@ -1157,6 +1157,8 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
 .move-note { flex-basis: 100%; font-size: 11px; color: #f09a9a; }
 .release-row { flex-wrap: wrap; }
 
+.training-bar { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .08em; color: var(--gold-bright); padding: 7px 10px; margin-bottom: 6px; border-radius: 10px; border: 1px solid rgba(224,82,151,.45); background: linear-gradient(90deg, rgba(90,20,60,.7), rgba(30,14,28,.7)); text-align: center; }
+
 </style>
 </head>
 <body data-scene="notte">
@@ -1780,7 +1782,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
         prose.innerHTML = fullHtml;
       }
 
-      const esito = entry.kind === 'outcome' && entry.badges && entry.badges.length && !entry.badges.some(b => /Sospetto/.test(b.label)) ? buildEsito(entry.badges) : null;
+      const esito = entry.kind === 'outcome' && !entry.noEsito && entry.badges && entry.badges.length && !entry.badges.some(b => /Sospetto/.test(b.label)) ? buildEsito(entry.badges) : null;
       if (esito) card.appendChild(esito);
       else if (entry.badges && entry.badges.length > 0) {
         const bRow = document.createElement('div');
@@ -2262,6 +2264,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     return !(n.scelte || []).some(c => !/torna/.test(c.id) && !(isOneShot(c, id) && choiceDone(c)) && !checkConditions(c.condizioni).hiddenByVieta);
   }
   function renderNodeChoices(node) {
+    if (state.activeTraining && MG[state.activeTraining.sid]) { renderTrainingChoices(); return; }
     elCombatHud.classList.add('hidden');
     elChoices.innerHTML = '';
 
@@ -3346,6 +3349,242 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     });
   }
 
+  const TRAIN_COST = { shibari_base: { mp: 8, oro: 5, ob: 10, xp: 20, dom: 3 }, frustata_ritmica: { mp: 12, oro: 10, ob: 12, xp: 30, dom: 4 }, bordo_piacere: { mp: 16, oro: 15, ob: 15, xp: 40, dom: 5 } };
+  const MG = {
+    shibari_base: {
+      phases: [
+        { titolo: "Preparazione e postura",
+          intro: {
+            prig_bandita: "Vexa ti guarda srotolare la canapa sul tavolaccio del magazzino come si guarda un nemico che estrae il coltello. Ha le braccia incrociate, il mento alto, la treccia rossa gettata dietro la spalla con un gesto di sfida.\n«Corde,» sbuffa. «Ne ho usate più io sulle carovane di quante ne abbia mai viste tu. Se pensi di impressionarmi con due nodi da marinaio, risparmia il fiato.»\nEppure non si muove dal cerchio di luce della lanterna. Aspetta. E tu capisci che il primo gesto deciderà tutto il resto.",
+            prig_succube: "Nyxia si stende sulla paglia come se fosse un letto di seta, le ali socchiuse, la coda che disegna lenti cerchi nell'aria. Guarda la corda, poi guarda te, e sorride con tutti i denti.\n«Canapa grezza,» mormora, passandosi la lingua sulle labbra. «Nel mio piano ci legavano con fili di luce. Sentiamo cosa sa fare un mortale con un pezzo di pianta intrecciata.»\nIl suo respiro però accelera appena sfiori il primo capo della corda: sotto la provocazione c'è una curiosità vera, quasi affamata.",
+            _generic: "{P} ti osserva mentre prepari la corda di canapa sul tavolaccio. È tesa, incerta, ma resta al suo posto.\nSai che il modo in cui la metti in posizione conterà più di qualsiasi nodo."
+          },
+          opts: [
+            { t: "Ordinale di inginocchiarsi e porgerti i polsi", sub: "Comando chiaro e calmo: stabilisci subito chi guida la sessione", q: "ok", r: "Lo dici una volta sola, senza alzare la voce. {N} esita un battito, poi scende sulle ginocchia e ti tende i polsi. La canapa trova subito il suo posto." },
+            { t: "Scaldale le braccia con un massaggio prima di legare", sub: "Cura e fiducia: funziona con chi ha bisogno di calma, meno con chi vuole sfida", q: "alt", suits: "prig_succube", r: "Le tue mani scivolano sulle sue braccia, lente. {N} chiude gli occhi e si scioglie: ora la corda le sembra una carezza.", r2: "{N} ritrae le braccia con uno scatto: «Non sono una bambola da coccolare.» Il momento si è raffreddato." },
+            { t: "Afferrala e legala in fretta prima che reagisca", sub: "Velocità e forza: rischi di farle irrigidire i muscoli", q: "bad", r: "Le torci un braccio dietro la schiena e stringi il primo giro. {N} si irrigidisce come un arco teso: la corda morde, ma il corpo si chiude invece di cedere." }
+          ] },
+        { titolo: "Tecnica e ritmo",
+          intro: {
+            prig_bandita: "Il primo giro di canapa è sul suo petto. Vexa respira piano, contando i nodi come contava le guardie di una carovana.\n«Stai attento al fianco sinistro,» borbotta senza guardarti. «Una freccia, due inverni fa. Tira lì e ti mordo.»\nÈ un'informazione, non una minaccia. Ora sta a te decidere il ritmo della legatura.",
+            prig_succube: "Le ali di Nyxia fremono contro la canapa che le attraversa la schiena. Ogni volta che stringi, la coda si arriccia e un piccolo suono le scappa dalla gola.\n«Più lento,» sussurra. «O più veloce. Vediamo se capisci da solo quale dei due mi fa perdere la testa.»\nI suoi occhi ardono come braci nella penombra del magazzino.",
+            _generic: "La corda è ormai attorno al busto di {P}. Ogni passaggio cambia il suo respiro: devi trovare il ritmo giusto."
+          },
+          opts: [
+            { t: "Evita il fianco ferito e lega a giri regolari", sub: "Ascolti il suo corpo: precisione prima della forza", q: "ok", r: "Aggiri la vecchia ferita e stendi la canapa in giri ordinati, sempre uguali. Il respiro di {N} si adegua al tuo ritmo, giro dopo giro." },
+            { t: "Alterna nodi lenti e strattoni improvvisi", sub: "Gioco di sorpresa: eccita chi ama il rischio, disorienta chi vuole controllo", q: "alt", suits: "prig_succube", r: "Lento, lento, poi uno strattone secco: {N} sussulta e ride senza fiato. Ha capito il gioco e lo adora.", r2: "Lo strattone coglie {N} alla sprovvista: «Decidi cosa vuoi fare!» sibila, e il ritmo si spezza." },
+            { t: "Stringi il più possibile per farla sentire tua", sub: "Forza bruta: la corda blocca, ma il corpo si difende", q: "bad", r: "Tiri con tutta la forza. La canapa le lascia solchi rossi sulla pelle e {N} trattiene un gemito di dolore, non di piacere. Hai stretto troppo." }
+          ] },
+        { titolo: "Sigillo del comando",
+          intro: {
+            prig_bandita: "La legatura è completa. Vexa è seduta sui talloni, le braccia chiuse dietro la schiena in un reticolo di canapa che le disegna il busto. Ha le guance rosse e lo sguardo ostinatamente fisso sul pavimento.\n«E adesso?» chiede, e per la prima volta nella voce non c'è scherno. Solo attesa.\nÈ il momento di fissare il gesto nella sua memoria, perché la prossima volta la corda funzioni anche in battaglia.",
+            prig_succube: "Nyxia è sospesa tra la paglia e la tua mano che regge il capo della corda. Le ali sono immobilizzate, la coda stretta tra le cosce, e trema.\n«Non slegarmi,» ansima. «Non ancora. Voglio ricordarmi com'è.»\nSe sigilli bene questo momento, la legatura diventerà un riflesso che potrai usare anche contro chi ti sfida lungo i sentieri.",
+            _generic: "{P} è legata e immobile, in attesa del tuo ultimo gesto. È il momento di fissare la pratica."
+          },
+          opts: [
+            { t: "Fai scorrere il nodo finale e pronuncia la parola di comando", sub: "Un segnale preciso che il suo corpo imparerà a riconoscere", q: "ok", r: "Chiudi il nodo e sussurri una sola parola. {N} rabbrividisce: la prossima volta che la sentirà, il corpo saprà già cosa fare." },
+            { t: "Lasciala in silenzio legata per lunghi minuti", sub: "Attesa e pazienza: rafforza chi ha bisogno di tempo, innervosisce chi è impaziente", q: "alt", suits: "prig_bandita", r: "Ti siedi e aspetti. {N} combatte, poi smette, poi si abbandona: quando torni da lei ha imparato a restare.", r2: "Il silenzio si allunga e {N} si agita: «Che fai, ti sei addormentato?» La concentrazione è svanita." },
+            { t: "Sciogli tutto di colpo per vedere come reagisce", sub: "Chiusura brusca: il gesto non si fissa", q: "bad", r: "Tagli il nodo e la canapa cade tutta insieme. {N} resta spaesata, i muscoli ancora tesi: il momento è passato senza lasciare traccia." }
+          ] }
+      ],
+      win: {
+        prig_bandita: "Quando la liberi, Vexa si massaggia i polsi segnati e ti guarda a lungo. Poi, senza dire niente, raccoglie la corda, la arrotola con cura e te la mette in mano.\n«La prossima volta che qualcuno ci attacca,» dice piano, «usala così. Io saprò dove spostarmi.»\nÈ la cosa più vicina a un complimento che tu le abbia mai sentito dire.",
+        prig_succube: "Nyxia si stiracchia come una gatta dopo il sonno, le ali che si riaprono piano. Ha ancora i segni della canapa sulla pelle e li accarezza con un sorriso quasi tenero.\n«Un mortale che lega come un demone,» sussurra. «Questo sì che non me l'aspettavo.»\nSai che la tecnica ora è tua: la corda risponderà al tuo polso anche nel mezzo di uno scontro.",
+        _generic: "{P} si lascia liberare con un sospiro profondo. La legatura è riuscita: il gesto ora è tuo."
+      },
+      fail: {
+        prig_bandita: "Slacci la corda e Vexa si alza troppo in fretta, scrollando le spalle. «Meglio di niente,» concede. «Ma in battaglia ti scappa il primo che prova a divincolarsi.»\nHa ragione: il gesto non è ancora fluido.",
+        prig_succube: "Nyxia scivola fuori dalle corde mezze allentate e ti lancia uno sguardo divertito. «Quasi,» ride. «Quasi. Riprova quando avrai capito il mio ritmo.»",
+        _generic: "{P} si libera dai giri di corda con facilità. La tecnica non è ancora tua: servirà un'altra sessione."
+      }
+    },
+    frustata_ritmica: {
+      phases: [
+        { titolo: "Preparazione e postura",
+          intro: {
+            prig_bandita: "Quando estrai il Frustino dei Rovi dalla bisaccia, Vexa si irrigidisce. È la sua arma: l'ha usata per anni sui viandanti del sentiero, e ora la vede nella tua mano.\n«Sai almeno da che parte si tiene?» chiede, ma la voce le trema appena.\nLa lanterna fa brillare le piccole spine d'argento lungo il cuoio. Prima del primo colpo, devi decidere come metterla in posizione.",
+            prig_succube: "Nyxia vede il frustino e la coda le si drizza come quella di un gatto davanti a un topo. Si morde il labbro, scivola a quattro zampe sulla paglia e ti guarda da sotto in su.\n«Oh,» sussurra. «Questo sì che è un linguaggio che capisco.»\nMa c'è una differenza tra provocarti e fidarsi di te. Tocca a te deciderla.",
+            _generic: "{P} guarda il frustino nella tua mano e deglutisce. Prima di iniziare, devi prepararla."
+          },
+          opts: [
+            { t: "Fatti dire da lei una parola d'arresto", sub: "Sicurezza e fiducia: lei sa che può fermarti, quindi si lascia andare", q: "ok", r: "Chiedi una parola per fermarti. {N} ci pensa, poi la sussurra. Da quel momento le spalle le si rilassano: sa di essere al sicuro nelle tue mani." },
+            { t: "Falle contare ad alta voce ogni colpo", sub: "Disciplina e orgoglio: funziona con chi ama le regole, annoia chi vuole istinto", q: "alt", suits: "prig_bandita", r: "«Conterai ogni colpo.» {N} annuisce, fiera: trasforma il dolore in una sfida da vincere numero dopo numero.", r2: "{N} sbuffa: «Contare? Che noia.» La tensione si affloscia prima ancora di cominciare." },
+            { t: "Colpisci subito, senza preamboli", sub: "Impazienza: il corpo si chiude invece di aprirsi", q: "bad", r: "Il primo colpo arriva senza avvertimento. {N} sussulta e si copre d'istinto: ha paura, non desiderio. Hai bruciato la fiducia." }
+          ] },
+        { titolo: "Tecnica e ritmo",
+          intro: {
+            prig_bandita: "I primi colpi scendono lenti sulle cosce di Vexa. Conta tra i denti, il respiro che si spezza sul sei, sul sette.\n«Non è... così che lo usavo io,» ansima. «Io colpivo per fare male.»\nIl cuoio lascia strisce rosse che pulsano sotto la luce. Ora devi trovare il ritmo che trasforma il dolore in altro.",
+            prig_succube: "Nyxia inarca la schiena a ogni schiocco, le ali che si aprono e si chiudono come un mantice. Il calore che emana riempie il magazzino di un profumo di rose bruciate.\n«Più veloce,» ringhia, poi subito: «No, aspetta... non lo so. Decidi tu.»\nPer la prima volta la succube non sa cosa vuole. È il momento di insegnarglielo.",
+            _generic: "Il frustino ha trovato la pelle di {P}. Ora serve il ritmo giusto."
+          },
+          opts: [
+            { t: "Ritmo costante: tre colpi lenti, una pausa", sub: "Una cadenza prevedibile che il corpo impara ad aspettare", q: "ok", r: "Uno, due, tre, pausa. Uno, due, tre, pausa. Il respiro di {N} si sincronizza col cuoio, finché il suo corpo anticipa il colpo prima ancora che arrivi." },
+            { t: "Accelera seguendo i suoi gemiti", sub: "Ritmo istintivo: infiamma chi vive di passione, confonde chi cerca ordine", q: "alt", suits: "prig_succube", r: "Segui la sua voce: più geme, più acceleri. {N} si perde nel crescendo, le ali spalancate, completamente tua.", r2: "Acceleri e {N} perde il conto, poi la calma: «Troppo! Troppo in fretta!» Il ritmo è saltato." },
+            { t: "Colpisci sempre più forte", sub: "Intensità senza controllo: il piacere si trasforma in dolore", q: "bad", r: "Aumenti la forza a ogni colpo. {N} grida e si rannicchia: le spine d'argento hanno superato il limite. Ti fermi, ma il ritmo è perduto." }
+          ] },
+        { titolo: "Sigillo del comando",
+          intro: {
+            prig_bandita: "Vexa ha smesso di contare. Giace sulla paglia, le cosce segnate, il respiro rotto e le pupille dilatate.\n«Ancora uno,» sussurra. «Solo uno.»\nÈ la prima volta che ti chiede qualcosa. L'ultimo colpo deciderà se il ritmo diventerà tuo anche nel mezzo di uno scontro.",
+            prig_succube: "Nyxia trema, la pelle che brilla di sudore e di una luce violacea che le pulsa sotto le vene. Ti guarda con occhi lucidi.\n«Finiscimi,» implora. «In qualunque modo tu voglia.»\nL'ultimo gesto sigillerà la tecnica.",
+            _generic: "{P} è senza fiato e aspetta l'ultimo colpo. È il momento di chiudere la sessione."
+          },
+          opts: [
+            { t: "Un ultimo colpo preciso, poi una carezza sul segno", sub: "Dolore e sollievo legati insieme: il riflesso si fissa", q: "ok", r: "L'ultimo colpo cade esatto, poi la tua mano fresca lenisce la striscia rossa. {N} singhiozza di piacere: ha imparato a desiderare il ritmo." },
+            { t: "Falle chiedere il colpo con le parole giuste", sub: "Il comando verbale: sigilla la disciplina in chi è orgogliosa", q: "alt", suits: "prig_bandita", r: "«Chiedilo.» {N} stringe i denti, poi cede: «Per favore.» Il colpo che segue le resterà addosso per sempre.", r2: "{N} ti guarda smarrita: vuole sentire, non parlare. Il momento si disperde nelle parole." },
+            { t: "Butti via il frustino e la prendi subito", sub: "Chiusura frettolosa: la tecnica resta incompiuta", q: "bad", r: "Getti il frustino e la stringi a te. È bello, ma la lezione si è interrotta a metà: il ritmo non si è fissato." }
+          ] }
+      ],
+      win: {
+        prig_bandita: "Vexa si rialza lentamente, guarda i segni sulle sue cosce e poi il frustino nella tua mano.\n«L'ho usato per anni,» dice, «e non avevo mai capito a cosa servisse davvero.»\nTi porge il manico con tutte e due le mani, come un cavaliere consegna la spada. La Frustata Ritmica ora è tua.",
+        prig_succube: "Nyxia si accoccola contro la tua gamba, le ali ripiegate come una coperta. Le tremano ancora le dita.\n«Nessun demone mi aveva mai fatto contare i battiti del cuore,» mormora.\nIl ritmo è inciso nel tuo polso: in battaglia, il frustino canterà allo stesso modo.",
+        _generic: "{P} ti guarda con occhi lucidi e riconoscenti. Il ritmo del frustino ora ti appartiene."
+      },
+      fail: {
+        prig_bandita: "Vexa si massaggia le cosce con una smorfia. «Colpi buoni,» concede. «Ma senza ritmo è solo una frusta. Riprova quando avrai la mano più ferma.»",
+        prig_succube: "Nyxia sbuffa, scuotendo le ali. «Mi hai acceso e poi lasciata a metà,» protesta. «Torna quando saprai tenere il tempo.»",
+        _generic: "{P} si rannicchia sulla paglia. Il ritmo non c'era: servirà un'altra sessione."
+      }
+    },
+    bordo_piacere: {
+      phases: [
+        { titolo: "Preparazione e postura",
+          intro: {
+            prig_bandita: "Accendi l'incenso e l'odore dolce riempie il magazzino. Vexa lo annusa con sospetto, seduta sul giaciglio con le gambe raccolte.\n«Niente corde? Niente frustino?» chiede. «Allora cosa vuoi da me?»\nLe spieghi che stavolta la lezione è un'altra: imparare ad aspettare. Lei ride, nervosa. «Io non aspetto mai niente.»\nProprio per questo funzionerà, se sai da dove cominciare.",
+            prig_succube: "Nyxia capisce prima ancora che tu parli. Vede gli olii caldi, l'incenso, e impallidisce sotto la pelle violacea.\n«No,» sussurra. «Non questo. Una succube vive di piacere, non di attesa. Mi farai impazzire.»\nMa non scappa. Si stende davanti a te e ti porge il corpo come una sfida, e una resa.",
+            _generic: "L'incenso riempie il magazzino. {P} capisce che stavolta la prova sarà la pazienza."
+          },
+          opts: [
+            { t: "Spiegale la regola: non potrà venire senza il tuo permesso", sub: "Una regola chiara fin dall'inizio: l'attesa diventa un patto", q: "ok", r: "Glielo dici guardandola negli occhi: niente, finché non lo dirai tu. {N} deglutisce e annuisce. Il patto è stretto." },
+            { t: "Bendale gli occhi e toglile ogni riferimento", sub: "Privazione dei sensi: amplifica chi è istintiva, spaventa chi vuole vedere il pericolo", q: "alt", suits: "prig_succube", r: "Le copri gli occhi con una striscia di seta nera. {N} trattiene il fiato: ogni carezza ora le arriva moltiplicata.", r2: "Appena la benda le scende sugli occhi, {N} si irrigidisce: «Voglio vedere cosa fai.» La fiducia vacilla." },
+            { t: "Comincia subito a toccarla, senza regole", sub: "Nessuna cornice: il piacere scappa via prima del tempo", q: "bad", r: "Le tue mani partono senza una regola. {N} si accende in fretta, troppo in fretta: non c'è niente da trattenere, solo da consumare." }
+          ] },
+        { titolo: "Tecnica e ritmo",
+          intro: {
+            prig_bandita: "Vexa è arrivata sull'orlo tre volte e tre volte ti sei fermato. Ha le unghie piantate nella paglia e la fronte bagnata.\n«Sei un bastardo,» ansima. «Un bastardo paziente.»\nMa non ti chiede di smettere. Ti chiede, con gli occhi, di continuare. Ora devi decidere quanto tirare la corda invisibile.",
+            prig_succube: "Nyxia si contorce sotto l'olio caldo, la coda che frusta l'aria. La luce violacea sotto la pelle pulsa sempre più forte.\n«Ti prego,» geme. «Ti prego, ti prego.»\nUna succube che implora è una cosa che pochi mortali hanno sentito. Il prossimo passo è il più delicato.",
+            _generic: "{P} è sull'orlo e trema. Devi decidere come tenerla lì."
+          },
+          opts: [
+            { t: "Fermati sempre un istante prima, ogni volta di più", sub: "Controllo millimetrico: l'attesa diventa parte del piacere", q: "ok", r: "Ti fermi un respiro prima. Poi due. Poi tre. {N} impara a vivere sul filo senza cadere: è esattamente ciò che volevi." },
+            { t: "Sussurrale all'orecchio cosa le farai dopo", sub: "La voce come strumento: infiamma chi ha immaginazione, distrae chi vuole sentire", q: "alt", suits: "prig_bandita", r: "Le racconti piano cosa l'aspetta. {N} stringe gli occhi e resiste con tutta la forza dell'orgoglio: le parole la tengono lì meglio delle mani.", r2: "{N} scuote la testa: «Basta parlare!» Le parole la portano lontano dal corpo." },
+            { t: "Lasciala venire alla prima supplica", sub: "Cedi troppo presto: la lezione si chiude senza insegnare nulla", q: "bad", r: "Cedi alla sua voce e la lasci andare. È intenso, ma è finito: {N} non ha imparato ad aspettare." }
+          ] },
+        { titolo: "Sigillo del comando",
+          intro: {
+            prig_bandita: "È passata quasi un'ora. Vexa non parla più: respira e basta, gli occhi fissi nei tuoi, aspettando una sola parola.\nLa bandita che ti ha teso un agguato nei rovi non esiste più. Al suo posto c'è una donna che ha imparato la cosa più difficile: fidarsi.\nL'ultimo gesto deciderà se questa lezione diventerà un'arma.",
+            prig_succube: "Nyxia brilla nella penombra come una brace viva. Non implora più: trema in silenzio, tesa come una corda d'arpa, e ti guarda con una devozione che non avevi mai visto in un demone.\n«Dillo,» sussurra. «Dillo e basta.»",
+            _generic: "{P} aspetta in silenzio la tua parola. È il momento di sigillare la lezione."
+          },
+          opts: [
+            { t: "Concedile il permesso con una sola parola", sub: "La parola diventa il grilletto: il corpo risponderà al tuo comando", q: "ok", r: "Pronunci la parola. {N} si spezza in un'onda lunghissima, gridando il tuo nome. Da ora quel comando le appartiene come un riflesso." },
+            { t: "Falle promettere di aspettarti anche domani", sub: "Rimandi ancora: consolida la devozione in chi è già vicina a cedere", q: "alt", suits: "prig_succube", r: "Le chiedi di aspettare fino a domani. {N} piange e promette, e in quella promessa c'è tutta la tua vittoria.", r2: "{N} ti guarda incredula, poi furiosa: «Domani?!» La tensione si rompe in rabbia." },
+            { t: "Interrompi tutto e te ne vai", sub: "Crudeltà fine a se stessa: la fiducia si incrina", q: "bad", r: "Ti alzi e te ne vai. {N} resta sola con il suo desiderio insoddisfatto: non è disciplina, è abbandono. La lezione non passa." }
+          ] }
+      ],
+      win: {
+        prig_bandita: "Vexa resta a lungo rannicchiata contro di te, la testa sul tuo petto. Quando finalmente parla, la voce è roca.\n«Non pensavo che aspettare potesse essere così,» ammette. «Adesso capisco perché le tue vittime si arrendono.»\nIl Bordo del Piacere è tuo: sai portare chiunque fino al limite e tenerlo lì.",
+        prig_succube: "Nyxia si addormenta tra le tue braccia, per la prima volta da quando l'hai catturata. Le ali ti avvolgono come un mantello.\nPrima di chiudere gli occhi sussurra: «Nessuno, in mille anni, mi aveva mai fatto aspettare.»\nHai imparato a controllare il piacere altrui come un'arma.",
+        _generic: "{P} ti guarda con una devozione nuova. Hai imparato a tenere il piacere sul filo."
+      },
+      fail: {
+        prig_bandita: "Vexa si rialza scuotendo la testa, stanca e accaldata. «Non ci sei ancora,» dice, senza cattiveria. «Per tenermi sul bordo devi essere più paziente di me.»",
+        prig_succube: "Nyxia si allontana con uno sbuffo, le ali ancora frementi. «Mi hai quasi avuta,» ammette. «Quasi.»",
+        _generic: "{P} sospira, delusa. L'attesa non ha funzionato: servirà un'altra sessione."
+      }
+    }
+  };
+  const ORDERS = [[0, 1, 2], [1, 2, 0], [2, 0, 1]];
+  function mgText(map, pid, nm) { return resolveGender((map[pid] || map._generic).replace(/\{P\}|\{N\}/g, nm)); }
+  function trainCostMiss(sid) {
+    const c = TRAIN_COST[sid]; const miss = [];
+    if (state.stats.mp < c.mp) miss.push(c.mp + ' MP');
+    if (state.stats.oro < c.oro) miss.push(c.oro + ' Oro');
+    return miss;
+  }
+  function startTraining(pid, sid) {
+    const p = state.prigioniere_covo.find(x => x.id === pid);
+    if (!p || trainCheck(sid).length || trainCostMiss(sid).length) return;
+    const c = TRAIN_COST[sid];
+    state.stats.mp -= c.mp; state.stats.oro -= c.oro;
+    state.activeTraining = { pid, sid, phase: 0, sint: 0, mp: c.mp, oro: c.oro };
+    closeDrawer();
+    const nm = p.nome.split(' ')[0];
+    appendFeed({ kind: 'divider', label: 'Addestramento · ' + PRACTICES[sid].sessione + ' con ' + nm }, false);
+    appendFeed({ kind: 'story', text: mgText(MG[sid].phases[0].intro, pid, nm) }, true);
+    updateHud(); autoSave();
+    renderTrainingChoices();
+  }
+  function renderTrainingChoices() {
+    const at = state.activeTraining;
+    const p = state.prigioniere_covo.find(x => x.id === at.pid) || state.prigioniere_al_seguito.find(x => x.id === at.pid);
+    if (!p) { state.activeTraining = null; renderNodeChoices(NODES_BY_ID[state.currentNodeId]); return; }
+    const nm = p.nome.split(' ')[0];
+    const ph = MG[at.sid].phases[at.phase];
+    elCombatHud.classList.add('hidden');
+    elChoices.innerHTML = '<div class="training-bar">Addestramento · ' + escapeHtml(PRACTICES[at.sid].sessione) + ' con ' + escapeHtml(nm) + ' · Fase ' + (at.phase + 1) + '/3 · ' + escapeHtml(ph.titolo) + ' · Sintonia ' + at.sint + '/3</div>';
+    ORDERS[at.phase].forEach((oi, idx) => {
+      const o = ph.opts[oi];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'choice-btn';
+      btn.dataset.choiceId = 'tr_' + at.phase + '_' + oi;
+      btn.dataset.q = o.q === 'alt' ? (o.suits === at.pid ? 'alt-ok' : 'alt-no') : o.q;
+      btn.style.setProperty('--i', idx);
+      btn.innerHTML = '<span class="choice-seal">' + LETTERS[idx] + '</span><span class="choice-content"><span class="choice-title">' + escapeHtml(resolveGender(o.t)) + '</span><span class="choice-sub">' + escapeHtml(o.sub) + '</span></span>';
+      btn.addEventListener('click', () => trainingPick(oi, LETTERS[idx]));
+      elChoices.appendChild(btn);
+    });
+  }
+  function trainingPick(oi, letter) {
+    finishActiveTypewriter();
+    const at = state.activeTraining;
+    const p = state.prigioniere_covo.find(x => x.id === at.pid);
+    const nm = p.nome.split(' ')[0];
+    const o = MG[at.sid].phases[at.phase].opts[oi];
+    appendFeed({ kind: 'choice', letter, text: resolveGender(o.t) }, false);
+    let good = o.q === 'ok' || (o.q === 'alt' && o.suits === at.pid);
+    if (o.q === 'alt' && !MG[at.sid].phases[at.phase].intro[at.pid]) good = true;
+    const react = (o.q === 'alt' && !good) ? o.r2 : o.r;
+    const badges = [{ label: good ? 'Sintonia +1' : 'Sintonia +0', cls: good ? 'eff-pos' : '' }];
+    if (o.q === 'bad') { state.stats.libido = clamp(state.stats.libido + 5, 0, state.stats.libido_max || 100); badges.push({ label: '+5 Libido', cls: 'eff-lib' }); }
+    if (good) at.sint++;
+    appendFeed({ kind: 'outcome', text: mgText({ _generic: react }, at.pid, nm), badges, noEsito: true }, true);
+    at.phase++;
+    if (at.phase < 3) {
+      appendFeed({ kind: 'story', text: mgText(MG[at.sid].phases[at.phase].intro, at.pid, nm) }, true);
+      updateHud(); autoSave(); renderTrainingChoices();
+      return;
+    }
+    finishTraining(p, nm);
+  }
+  function finishTraining(p, nm) {
+    const at = state.activeTraining;
+    const pr = PRACTICES[at.sid], c = TRAIN_COST[at.sid];
+    const ok = at.sint >= 2;
+    const badges = [{ label: '-' + at.mp + ' MP', cls: 'eff-neg' }, { label: '-' + at.oro + ' Oro', cls: 'eff-neg' }];
+    if (ok) {
+      p.obbedienza = Math.min(100, (p.obbedienza || 0) + c.ob);
+      badges.push({ label: nm + ' Obbedienza +' + c.ob + '% (' + obTier(p) + ')', cls: 'eff-prig' });
+      state.stats.dom_sub = clamp(state.stats.dom_sub + c.dom, -50, 50);
+      badges.push({ label: '+' + c.dom + ' Dom', cls: '' });
+      awardXp(c.xp, badges);
+      if (!state.pratiche_apprese.some(x => x.id === at.sid)) state.pratiche_apprese.push({ id: at.sid, nome: pr.nome, grado: pr.lv });
+      badges.push({ label: 'Pratica appresa: ' + pr.nome + ' (usabile in Azioni Sessuali & BDSM)', cls: 'eff-prig' });
+      state.addestramenti = state.addestramenti || [];
+      state.addestramenti.push(at.pid + ':' + at.sid);
+    } else {
+      p.obbedienza = Math.min(100, (p.obbedienza || 0) + 2);
+      badges.push({ label: nm + ' Obbedienza +2%', cls: 'eff-prig' });
+      awardXp(5, badges);
+      badges.push({ label: 'Tecnica non ancora padroneggiata (Sintonia ' + at.sint + '/3): riposa e riprova', cls: '' });
+    }
+    p.stato = 'Sottomessa al Rifugio · ' + obTier(p);
+    appendFeed({ kind: 'outcome', text: mgText(ok ? MG[at.sid].win : MG[at.sid].fail, at.pid, nm), badges }, true);
+    state.cronaca.push({ nodo: state.currentNodeId, luogo: 'Covo', tratto: 'Addestramento', voce: 'Sessione «' + pr.sessione + '» con ' + nm + ': ' + (ok ? 'riuscita, appresa ' + pr.nome : 'da ripetere') + ' (Sintonia ' + at.sint + '/3).' });
+    state.activeTraining = null;
+    updateHud(); autoSave();
+    renderNodeChoices(NODES_BY_ID[state.currentNodeId]);
+  }
   function capS() { if (typeof state.cap_seguito !== 'number') state.cap_seguito = 2; return state.cap_seguito; }
   function capR() { if (typeof state.cap_rifugio !== 'number') state.cap_rifugio = 3; return state.cap_rifugio; }
   function movePrisoner(id, toCovo) {
@@ -3421,13 +3660,14 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
         const done = state.addestramenti || [];
         row.innerHTML = '<div class="train-list">' + TRAIN_ORDER.map(sid => {
           const pr = PRACTICES[sid];
-          const miss = trainCheck(sid);
+          const miss = trainCheck(sid).concat(trainCostMiss(sid));
+          const cst = TRAIN_COST[sid];
           const did = done.includes(pid + ':' + sid);
           const req = 'Liv. ' + pr.lv + (pr.item ? ' · ' + pr.itemNome : '') + (pr.ep ? ' · EP ≥ ' + pr.ep : '');
-          const sub = did ? 'Sessione già svolta con lei' : miss.length ? 'Manca: ' + miss.join(', ') : 'Sblocca: ' + pr.nome + ' · +Obbedienza, +XP, +Dom';
-          return '<button type="button" class="train-opt" data-train-s="' + sid + '"' + (did || miss.length ? ' disabled' : '') + '><b>' + pr.sessione + '</b><span>Richiede: ' + req + '</span><span>' + sub + '</span></button>';
+          const sub = did ? 'Tecnica già appresa con lei' : miss.length ? 'Manca: ' + miss.join(', ') : 'Minigioco in 3 fasi · Sintonia ≥ 2/3 sblocca ' + pr.nome;
+          return '<button type="button" class="train-opt" data-train-s="' + sid + '"' + (did || miss.length ? ' disabled' : '') + '><b>' + pr.sessione + '</b><span>Richiede: ' + req + '</span><span>Costo: ' + cst.mp + ' MP + ' + cst.oro + ' Oro</span><span>' + sub + '</span></button>';
         }).join('') + '<button type="button" class="btn-sm" data-train-back="1">Annulla</button></div>';
-        row.querySelectorAll('[data-train-s]').forEach(b => b.addEventListener('click', () => trainPrisoner(pid, b.dataset.trainS)));
+        row.querySelectorAll('[data-train-s]').forEach(b => b.addEventListener('click', () => startTraining(pid, b.dataset.trainS)));
         row.querySelector('[data-train-back]').addEventListener('click', () => renderDrawerPrigioniere());
       });
     });
