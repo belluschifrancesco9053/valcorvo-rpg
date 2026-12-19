@@ -1831,7 +1831,10 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     if ((entry.kind === 'story' || entry.kind === 'outcome' || entry.kind === 'combat') && entry.text && entry.text.length > 60) {
       const dup = state.feedLog.some(f => f.text === entry.text);
       if (dup) {
-        if (entry.kind === 'outcome') {
+        if (entry.kind === 'outcome' && entry.move) {
+          if (!entry.badges || !entry.badges.length) return;
+          entry = Object.assign({}, entry, { text: '' });
+        } else if (entry.kind === 'outcome') {
           entry = Object.assign({}, entry, { text: pickFresh(REPEAT_SHORT) || '' });
         } else if (entry.badges && entry.badges.length) {
           entry = Object.assign({}, entry, { text: '' });
@@ -2164,7 +2167,6 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     ch1_valcorvo_lyra_generic: []
   };
   const REPEAT_SHORT = [
-    'Ripeti il gesto di prima, con più sicurezza.',
     'Lo rifai: stavolta ti viene più naturale.',
     'Di nuovo, come poco fa.',
     'Ripeti la scelta; l\'esito è quello che ti aspetti.',
@@ -2246,6 +2248,19 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
+  function isRepeatable(c) { return !!c.apriCassetto || /compra|acquista|riposa|torna|parti/.test(c.id); }
+  function isOneShot(c, nodeId) {
+    if (isRepeatable(c)) return false;
+    const nx = c.next_node || c.nodo_destinazione || c.prossimo_nodo;
+    const eff = c.effetti && Object.keys(c.effetti).length;
+    return nx === nodeId || !!eff;
+  }
+  function choiceDone(c) { return (state.scelte_fatte || []).includes(c.id); }
+  function nodeExhausted(id) {
+    const n = NODES_BY_ID[id];
+    if (!n || !state.visitedNodes.includes(id)) return false;
+    return !(n.scelte || []).some(c => !/torna/.test(c.id) && !(isOneShot(c, id) && choiceDone(c)) && !checkConditions(c.condizioni).hiddenByVieta);
+  }
   function renderNodeChoices(node) {
     elCombatHud.classList.add('hidden');
     elChoices.innerHTML = '';
@@ -2274,10 +2289,19 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       scelte.splice(Math.max(0, scelte.length - 1), 0, ...extra);
     }
     if (node.id === COVO) {
+      const seg = state.prigioniere_al_seguito.map(x => x.nome.split(' ')[0]);
+      scelte.splice(Math.max(0, scelte.length - 1), 0, { id: 'covo_scegli_squadra', apriCassetto: true, etichetta: 'Scegli chi portare con te dal Rifugio',
+        sottotitolo: seg.length ? 'Al seguito ora: ' + seg.join(' e ') + ' (' + seg.length + '/' + capS() + ') · Tocca per cambiare chi porti con te' : 'Al seguito ora: nessuna · Puoi portare tutte, una sola o partire da sol{o/a}' });
       scelte.splice(Math.max(0, scelte.length - 1), 0, { id: 'covo_riposa', etichetta: 'Riposa nel tuo Rifugio (Gratis)', sottotitolo: 'Ripristina Salute, Mana e placa la Libido',
         esito: 'Sprangi la porta ferrata e ti stendi sul giaciglio asciutto del tuo rifugio: nel silenzio del vicolo il corpo si scioglie, il respiro rallenta e quando riapri gli occhi sei di nuovo padron{e/a} delle tue forze.',
         effetti: { riposo_completo: true, libido: -100 }, next_node: COVO });
     }
+    scelte = scelte.filter(c => {
+      if (isOneShot(c, node.id) && choiceDone(c)) return false;
+      const nx = c.next_node || c.nodo_destinazione;
+      if (nx && nx !== node.id && !isRepeatable(c) && !(c.effetti && Object.keys(c.effetti).length) && nodeExhausted(nx)) return false;
+      return true;
+    });
     for (const c of scelte) {
       let res = checkConditions(c.condizioni);
       if ((c.id === 'loc_riposa' || c.id === 'covo_riposa') && res.ok && fullForce) res = { ok: false, hiddenByVieta: false, badges: [], missing: [], note: 'Sei già al massimo delle forze' };
@@ -2323,15 +2347,28 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     });
   }
 
+  function squadNote() {
+    const seg = state.prigioniere_al_seguito.map(x => x.nome.split(' ')[0]);
+    const rif = state.prigioniere_covo.map(x => x.nome.split(' ')[0]);
+    const wait = rif.length ? (rif.length > 1 ? rif.join(' e ') + ' ti aspettano al Rifugio' : rif[0] + ' ti aspetta al Rifugio') : '';
+    if (!seg.length) return resolveGender('Parti da sol{o/a} verso il Bosco di Rovi') + (wait ? '; ' + (rif.length > 1 ? 'le tue sottomesse ti aspettano al Rifugio' : wait) : '');
+    if (seg.length === 1) return 'Parti con la sola ' + seg[0] + (wait ? ' (' + wait + ')' : '');
+    return 'Parti verso il Bosco di Rovi con ' + seg.join(' e ') + ' al seguito' + (wait ? ' (' + wait + ')' : '');
+  }
   function handleChoiceClick(choice, letter) {
     finishActiveTypewriter();
+    if (choice.apriCassetto) { openDrawer('prigioniere'); return; }
+    state.scelte_fatte = state.scelte_fatte || [];
+    if (!state.scelte_fatte.includes(choice.id)) state.scelte_fatte.push(choice.id);
     const labelText = resolveGender(choice.etichetta);
     appendFeed({ kind: 'choice', letter, text: labelText }, false);
 
     const { badges, startCombatId, combatBonus } = applyEffects(choice.effetti);
+    if (choice.id === 'covo_parti_bosco') badges.push({ label: squadNote(), cls: '' });
+    const movesAway = (choice.next_node || choice.nodo_destinazione) && (choice.next_node || choice.nodo_destinazione) !== state.currentNodeId;
     const outcomeText = pickGendered(choice, 'esito');
     if (outcomeText || badges.length > 0) {
-      appendFeed({ kind: 'outcome', text: outcomeText || '', badges }, true);
+      appendFeed({ kind: 'outcome', text: outcomeText || '', badges, move: movesAway }, true);
     }
 
     updateHud();
