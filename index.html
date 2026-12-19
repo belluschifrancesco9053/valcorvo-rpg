@@ -1152,6 +1152,11 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
 .es-p { border-color: #e06a6a; } .es-p .esito-k { color: #f09a9a; }
 .es-e { border-color: #c77dff; } .es-e .esito-k { color: #d9a8ff; }
 
+.btn-move { border-color: rgba(217,181,116,.5); color: var(--gold-bright); }
+.btn-move:disabled { opacity: .45; }
+.move-note { flex-basis: 100%; font-size: 11px; color: #f09a9a; }
+.release-row { flex-wrap: wrap; }
+
 </style>
 </head>
 <body data-scene="notte">
@@ -2057,7 +2062,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
         state.prigioniere_al_seguito[idxF] = p;
       } else if (idxC !== -1) {
         state.prigioniere_covo[idxC] = p;
-      } else if (state.prigioniere_al_seguito.length < 2) {
+      } else if (state.prigioniere_al_seguito.length < capS()) {
         state.prigioniere_al_seguito.push(p);
       } else {
         p.stato = 'Inviata al Covo (limite 2 al seguito)';
@@ -2066,7 +2071,8 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       badges.push({ label: 'Prigioniera al seguito: ' + p.nome, cls: 'eff-prig' });
     }
     if (eff.prigioniera_sposta_covo && state.prigioniere_al_seguito.length > 0) {
-      const moved = state.prigioniere_al_seguito.splice(0);
+      const room = Math.max(0, capR() - state.prigioniere_covo.length);
+      const moved = state.prigioniere_al_seguito.splice(0, room);
       for (const p of moved) {
         p.stato = 'Al sicuro nel Covo (addestramento attivo)';
         if (!state.prigioniere_covo.some(x => x.id === p.id)) {
@@ -2250,13 +2256,13 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     const fullForce = st.hp >= st.hp_max && st.mp >= st.mp_max && st.libido <= 0;
     let scelte = (node.scelte || []).slice();
     if (node.id === 'ch1_valcorvo_locanda') {
-      if (hasCovo) scelte = scelte.filter(c => c.id !== 'loc_riposa');
+      if (hasCovo || true) scelte = scelte.filter(c => c.id !== 'loc_riposa'); // il Rifugio è tuo dall'arrivo a Valcorvo
       else if (hasFlag('stanza_locanda_presa')) scelte = scelte.map(c => c.id !== 'loc_riposa' ? c : Object.assign({}, c, {
         etichetta: 'Risali nella stanza numero tre e riposa (già pagata)', sottotitolo: 'La chiave è tua: ripristina Salute e Mana, senza pagare di nuovo',
         condizioni: null, effetti: { riposo_completo: true }, esito: 'Giri la chiave d\'ottone che Ottavia ti ha già consegnato e ti lasci cadere sul materasso: qualche ora di sonno e sei di nuovo in forze.' }));
     }
     if (node.id === COVO) {
-      scelte.splice(Math.max(0, scelte.length - 1), 0, { id: 'covo_riposa', etichetta: 'Riposa nel tuo Covo (Gratis)', sottotitolo: 'Ripristina Salute, Mana e placa la Libido',
+      scelte.splice(Math.max(0, scelte.length - 1), 0, { id: 'covo_riposa', etichetta: 'Riposa nel tuo Rifugio (Gratis)', sottotitolo: 'Ripristina Salute, Mana e placa la Libido',
         esito: 'Sprangi la porta ferrata e ti stendi sul giaciglio asciutto del tuo rifugio: nel silenzio del vicolo il corpo si scioglie, il respiro rallenta e quando riapri gli occhi sei di nuovo padron{e/a} delle tue forze.',
         effetti: { riposo_completo: true, libido: -100 }, next_node: COVO });
     }
@@ -3291,6 +3297,30 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     });
   }
 
+  function capS() { if (typeof state.cap_seguito !== 'number') state.cap_seguito = 2; return state.cap_seguito; }
+  function capR() { if (typeof state.cap_rifugio !== 'number') state.cap_rifugio = 3; return state.cap_rifugio; }
+  function movePrisoner(id, toCovo) {
+    const from = toCovo ? state.prigioniere_al_seguito : state.prigioniere_covo;
+    const to = toCovo ? state.prigioniere_covo : state.prigioniere_al_seguito;
+    if (to.length >= (toCovo ? capR() : capS())) return;
+    const i = from.findIndex(x => x.id === id);
+    if (i < 0) return;
+    const pr = from.splice(i, 1)[0];
+    pr.stato = toCovo ? 'Sottomessa al Rifugio' : 'Prigioniera al seguito';
+    to.push(pr);
+    showToast((pr.nome.split(' ')[0]) + (toCovo ? ' resta al Rifugio' : ' ora ti segue'));
+    updateHud(); autoSave(); renderDrawerPrigioniere();
+    const node = NODES_BY_ID[state.currentNodeId]; if (node && !state.combat) renderNodeChoices(node);
+  }
+  function moveBtn(p) {
+    const inCovo = state.prigioniere_covo.some(x => x.id === p.id);
+    const atRif = state.currentNodeId === 'ch1_valcorvo_covo_e_partenza' && !state.combat;
+    let note = '';
+    if (!atRif) note = 'Solo quando sei al Rifugio';
+    else if (inCovo && state.prigioniere_al_seguito.length >= capS()) note = 'Limite al seguito raggiunto (' + capS() + '/' + capS() + ')';
+    else if (!inCovo && state.prigioniere_covo.length >= capR()) note = 'Rifugio pieno (' + capR() + '/' + capR() + '): libera qualcuno o amplia il rifugio';
+    return '<button type="button" class="btn-sm btn-move" data-move="' + escapeHtml(p.id) + '" data-to="' + (inCovo ? 'seg' : 'covo') + '"' + (note ? ' disabled' : '') + '>' + (inCovo ? 'Porta al seguito' : 'Sposta al Rifugio') + '</button>' + (note ? '<span class="move-note">' + escapeHtml(note) + '</span>' : '');
+  }
   function renderPrisonerCard(p) {
     return (
       '<div class="drawer-card">' +
@@ -3306,7 +3336,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
           '<div class="prig-stat-box"><span>Obbedienza</span><b>' + p.obbedienza + '%</b></div>' +
         '</div>' +
         '<div class="drawer-card-sub" style="font-style:italic">' + escapeHtml(p.note) + '</div>' +
-        '<div class="release-row" data-release-row="' + escapeHtml(p.id) + '"><button type="button" class="btn-sm btn-release" data-release="' + escapeHtml(p.id) + '">Libera</button>' + (state.prigioniere_covo.some(x => x.id === p.id) ? '<button type="button" class="btn-sm btn-train" data-train="' + escapeHtml(p.id) + '">Addestra</button>' : '') + '</div>' +
+        '<div class="release-row" data-release-row="' + escapeHtml(p.id) + '"><button type="button" class="btn-sm btn-release" data-release="' + escapeHtml(p.id) + '">Libera</button>' + (state.prigioniere_covo.some(x => x.id === p.id) ? '<button type="button" class="btn-sm btn-train" data-train="' + escapeHtml(p.id) + '"' + (state.currentNodeId === 'ch1_valcorvo_covo_e_partenza' && !state.combat ? '' : ' disabled title="Puoi addestrare solo chi si trova nel Covo (mentre sei nel Covo)"') + '>Addestra</button>' + (state.currentNodeId === 'ch1_valcorvo_covo_e_partenza' && !state.combat ? '' : '<span class="move-note">Puoi addestrare solo chi si trova nel Covo (mentre sei nel Covo)</span>') : '') + moveBtn(p) + '</div>' +
       '</div>'
     );
   }
@@ -3324,11 +3354,12 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
         '<span><b class="v">' + (n >= 2 ? 'Alto' : n === 1 ? 'Medio' : 'Nessuno') + '</b> Attenzione guardie: nelle zone pubbliche del Borgo (Porte, Piazza, Bacheca, Locanda, Alambicco) ti notano e rischi controlli.</span></div>' +
       '<div class="eff-col covo"><b>Nel Covo (' + covoN + ')</b><span>Nessun malus di Agilità e nessun sospetto in città, ma non puoi usarle lungo i sentieri.</span></div>' +
     '</div>';
-    html += '<div class="drawer-section-lbl">Al seguito (' + n + '/2)</div>';
+    html += '<div class="drawer-section-lbl">Prigioniere al seguito — le porti con te come prede · Al seguito: ' + n + ' / ' + capS() + '</div>';
     html += n ? state.prigioniere_al_seguito.map(renderPrisonerCard).join('') : '<div class="drawer-empty">Nessuna prigioniera al guinzaglio in questo momento.</div>';
-    html += '<div class="drawer-section-lbl">Sistemate nel Covo (' + covoN + ')</div>';
+    html += '<div class="drawer-section-lbl">Sottomesse al Rifugio — ti aspettano nel vecchio magazzino · Al Rifugio: ' + covoN + ' / ' + capR() + '</div>';
     html += covoN ? state.prigioniere_covo.map(renderPrisonerCard).join('') : '<div class="drawer-empty">Il Covo è ancora vuoto.</div>';
     elDrawerBody.innerHTML = html;
+    elDrawerBody.querySelectorAll('[data-move]').forEach(btn => btn.addEventListener('click', () => movePrisoner(btn.dataset.move, btn.dataset.to === 'covo')));
     elDrawerBody.querySelectorAll('[data-train]').forEach(btn => {
       btn.addEventListener('click', () => {
         const pid = btn.dataset.train;
