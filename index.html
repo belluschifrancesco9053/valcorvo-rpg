@@ -398,6 +398,26 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
   background: linear-gradient(180deg, #171419 0%, #0e0c10 100%);
   border-left: 3px solid var(--ember);
 }
+
+.story-card.is-enemy-turn {
+  background: linear-gradient(180deg, #240911 0%, #11060a 100%);
+  border: 1px solid rgba(255, 46, 76, 0.45);
+  border-left: 4px solid #ff2e4c;
+  box-shadow: 0 8px 24px rgba(201, 30, 58, 0.22);
+}
+.turn-actor-hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 7px; padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 46, 76, 0.24);
+  font-family: var(--font-display); font-size: 10.5px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #ff8fa3;
+}
+.turn-actor-hdr b { color: #ffffff; font-weight: 700; }
+.turn-actor-tag {
+  font-size: 9px; padding: 1.5px 6px; border-radius: 2px;
+  background: rgba(255, 46, 76, 0.22); border: 1px solid rgba(255, 46, 76, 0.5); color: #ffd4dc;
+}
+
 .story-card.is-combat {
   background: linear-gradient(180deg, #1f0d13 0%, #10090c 100%);
   border-color: rgba(255, 46, 76, 0.28);
@@ -1577,9 +1597,15 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       elFeed.appendChild(wrap);
       return;
     }
-    if (entry.kind === 'story' || entry.kind === 'outcome' || entry.kind === 'combat') {
+    if (entry.kind === 'story' || entry.kind === 'outcome' || entry.kind === 'combat' || entry.kind === 'enemy_turn') {
       const card = document.createElement('article');
-      card.className = 'story-card' + (entry.kind === 'outcome' ? ' is-outcome' : entry.kind === 'combat' ? ' is-combat' : '');
+      card.className = 'story-card' + (entry.kind === 'outcome' ? ' is-outcome' : entry.kind === 'enemy_turn' ? ' is-combat is-enemy-turn' : entry.kind === 'combat' ? ' is-combat' : '');
+      if (entry.actorHeader) {
+        const hdr = document.createElement('div');
+        hdr.className = 'turn-actor-hdr';
+        hdr.innerHTML = '<span><b>' + escapeHtml(entry.actorHeader) + '</b></span>' + (entry.actorMove ? '<span class="turn-actor-tag">' + escapeHtml(entry.actorMove) + '</span>' : '');
+        card.appendChild(hdr);
+      }
 
       const prose = document.createElement('div');
       prose.className = 'story-prose';
@@ -3066,10 +3092,15 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
         badges.push({ label: 'Corpo preparato', cls: 'eff-lib' });
       }
       if (move.stato_applicato) {
-        const already = e.statuses.find(s => s.nome === move.stato_applicato.nome);
-        if (already) already.turni = Math.max(already.turni, move.stato_applicato.turni);
-        else e.statuses.push({ nome: move.stato_applicato.nome, turni: move.stato_applicato.turni });
-        badges.push({ label: move.stato_applicato.nome + ' (' + move.stato_applicato.turni + 't)', cls: 'eff-prig' });
+        const prob = typeof move.stato_applicato.probabilita === 'number' ? move.stato_applicato.probabilita : 80;
+        if (Math.random() * 100 < prob) {
+          const already = e.statuses.find(s => s.nome === move.stato_applicato.nome);
+          if (already) already.turni = Math.max(already.turni, move.stato_applicato.turni);
+          else e.statuses.push({ nome: move.stato_applicato.nome, turni: move.stato_applicato.turni });
+          badges.push({ label: move.stato_applicato.nome + ' (' + move.stato_applicato.turni + 't)', cls: 'eff-prig' });
+        } else {
+          badges.push({ label: move.stato_applicato.nome + ' resistito', cls: '' });
+        }
       }
       if (hpDmg > 0) { badges.push({ label: '-' + hpDmg + ' HP nemico', cls: 'eff-pos' }); spawnCombatFloat('-' + hpDmg + ' HP', 'cf-hp', 0); }
       if (libDmg > 0) { badges.push({ label: '+' + libDmg + ' Libido nemico', cls: 'eff-lib' }); spawnCombatFloat('+' + libDmg + ' LIB', 'cf-lib', 160); }
@@ -3105,74 +3136,94 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       }
     }
 
-    // Enemy turn
+    // 1. Append Player's Action Card immediately
+    appendFeed({ kind: 'combat', text: lines.join('\n'), badges }, true);
+    updateHud();
+
+    // 2. Run Enemy's Dedicated Turn in its own separate card & dialogue box
+    const enemyLines = [];
+    const enemyBadges = [];
+    let enemyMoveLabel = 'Contrattacco';
+
     const enemyBound = e.statuses.find(s => s.nome === 'Legata' || s.nome === 'Shock');
     if (enemyBound && enemyBound.turni > 0) {
-      lines.push(pickLine('enemy_bound', N));
+      enemyMoveLabel = enemyBound.nome === 'Shock' ? 'Stordita' : 'Immobilizzata';
+      enemyLines.push(pickLine('enemy_bound', N));
+      enemyBadges.push({ label: N + ': ' + enemyBound.nome + ' (salta il turno)', cls: 'eff-pos' });
     } else {
       const eroticPool = (def.mosse_erotiche || []);
       const pool = [].concat(def.attacchi || [], eroticPool);
       let em = pool[c.turn % pool.length];
       if (c.playerCulmine && eroticPool.length) em = eroticPool[c.turn % eroticPool.length];
+      enemyMoveLabel = em.nome || 'Attacco';
       const emErotic = eroticPool.includes(em) || em.tipo === 'Piacere';
+
       if (c.playerCulmine && emErotic && !c.playerDefending) {
-        lines.push(em.descrizione);
-        lines.push(pickLine('player_climax', N));
+        enemyLines.push(em.descrizione);
+        enemyLines.push(pickLine('player_climax', N));
         c.ended = 'sconfitta';
-        badges.push({ label: 'Vieni: sconfitta per piacere', cls: 'eff-lib' });
-        appendFeed({ kind: 'combat', text: lines.join('\n'), badges }, true);
-        updateHud();
-        renderCombatUi();
-        autoSave();
-        return;
-      }
-      const enemyGagged = e.statuses.some(s => /Imbavagliat/i.test(s.nome));
-      const enemyBlind = e.statuses.some(s => /Bendat/i.test(s.nome));
-      const isVocalOrMagic = em.tipo === 'Ombra' || em.tipo === 'Sacro' || /Ordine|Decreto|Litania|Sussurro|Respiro|Sguardo|Bacio/i.test(em.nome || '');
-      if (enemyGagged && isVocalOrMagic) {
-        lines.push(pickLine('enemy_gagged_fail', N));
-        badges.push({ label: 'Mossa vocale/magica bloccata!', cls: 'eff-pos' });
-      } else if (enemyBlind && Math.random() < 0.45) {
-        lines.push(pickLine('enemy_blind_miss', N));
-        badges.push({ label: 'Attacco a vuoto (Bendata)', cls: 'eff-pos' });
+        enemyBadges.push({ label: 'Vieni: sconfitta per piacere', cls: 'eff-lib' });
       } else {
-        const defMult = c.playerDefending ? 0.5 : 1.0;
-        const pHpDmg = em.danni_hp ? Math.max(2, Math.round((em.danni_hp - state.stats.def * 0.25) * defMult)) : 0;
-        const pLibDmg = em.danni_libido ? Math.max(3, Math.round(em.danni_libido * defMult)) : 0;
-        state.stats.hp = Math.max(0, state.stats.hp - pHpDmg);
-        state.stats.libido = Math.min(state.stats.libido_max, state.stats.libido + pLibDmg);
-        if (pHpDmg > 0) badges.push({ label: '-' + pHpDmg + ' HP', cls: 'eff-neg' });
-        if (pLibDmg > 0) badges.push({ label: '+' + pLibDmg + ' Libido', cls: 'eff-lib' });
-        if (em.stato && c.turn % 2 === 0) {
-          c.playerStatuses.push({ nome: em.stato.nome, turni: em.stato.turni });
-          badges.push({ label: 'Subisci: ' + em.stato.nome, cls: 'eff-neg' });
+        const enemyGagged = e.statuses.some(s => /Imbavagliat/i.test(s.nome));
+        const enemyBlind = e.statuses.some(s => /Bendat/i.test(s.nome));
+        const isVocalOrMagic = em.tipo === 'Ombra' || em.tipo === 'Sacro' || /Ordine|Decreto|Litania|Sussurro|Respiro|Sguardo|Bacio/i.test(em.nome || '');
+        if (enemyGagged && isVocalOrMagic) {
+          enemyLines.push(pickLine('enemy_gagged_fail', N));
+          enemyBadges.push({ label: 'Mossa vocale/magica bloccata!', cls: 'eff-pos' });
+        } else if (enemyBlind && Math.random() < 0.45) {
+          enemyLines.push(pickLine('enemy_blind_miss', N));
+          enemyBadges.push({ label: 'Attacco a vuoto (Bendata)', cls: 'eff-pos' });
+        } else {
+          const defMult = c.playerDefending ? 0.5 : 1.0;
+          const pHpDmg = em.danni_hp ? Math.max(2, Math.round((em.danni_hp - state.stats.def * 0.25) * defMult)) : 0;
+          const pLibDmg = em.danni_libido ? Math.max(3, Math.round(em.danni_libido * defMult)) : 0;
+          state.stats.hp = Math.max(0, state.stats.hp - pHpDmg);
+          state.stats.libido = Math.min(state.stats.libido_max, state.stats.libido + pLibDmg);
+          if (pHpDmg > 0) enemyBadges.push({ label: '-' + pHpDmg + ' HP', cls: 'eff-neg' });
+          if (pLibDmg > 0) enemyBadges.push({ label: '+' + pLibDmg + ' Libido', cls: 'eff-lib' });
+          if (em.stato && c.turn % 2 === 0) {
+            c.playerStatuses.push({ nome: em.stato.nome, turni: em.stato.turni });
+            enemyBadges.push({ label: 'Subisci: ' + em.stato.nome, cls: 'eff-neg' });
+          }
+          enemyLines.push(em.descrizione);
+          enemyLines.push(pickLine(enemyGagged ? 'enemy_gagged_taunt' : 'enemy_taunt', N));
         }
-        lines.push(em.descrizione + ' ' + pickLine(enemyGagged ? 'enemy_gagged_taunt' : 'enemy_taunt', N));
-      }
-      if (state.stats.libido >= state.stats.libido_max && !c.playerCulmine) {
-        c.playerCulmine = true;
-        lines.push(pickLine('player_culmine', N));
-        badges.push({ label: 'Sei Al Culmine!', cls: 'eff-lib' });
+        if (state.stats.libido >= state.stats.libido_max && !c.playerCulmine) {
+          c.playerCulmine = true;
+          enemyLines.push(pickLine('player_culmine', N));
+          enemyBadges.push({ label: 'Sei Al Culmine!', cls: 'eff-lib' });
+        }
       }
     }
-    if (c.turn % 2 === 1) lines.push(pickLine('lyra', N));
+    if (c.turn % 2 === 1 && !c.ended) enemyLines.push(pickLine('lyra', N));
 
     e.statuses.forEach(s => { s.turni -= 1; });
     e.statuses = e.statuses.filter(s => s.turni > 0);
     c.playerStatuses.forEach(s => { s.turni -= 1; });
     c.playerStatuses = c.playerStatuses.filter(s => s.turni > 0);
 
-    if (state.stats.hp <= 0) {
-      c.ended = 'sconfitta';
-      lines.push(pickLine('player_ko', N));
-    } else {
-      c.turn += 1;
+    if (!c.ended) {
+      if (state.stats.hp <= 0) {
+        c.ended = 'sconfitta';
+        enemyLines.push(pickLine('player_ko', N));
+      } else {
+        c.turn += 1;
+      }
     }
 
-    appendFeed({ kind: 'combat', text: lines.join('\n'), badges }, true);
-    updateHud();
-    renderCombatUi();
-    autoSave();
+    const delay = (fastText || REDUCED) ? 0 : 380;
+    setTimeout(() => {
+      appendFeed({
+        kind: 'enemy_turn',
+        actorHeader: 'Turno di ' + N,
+        actorMove: enemyMoveLabel,
+        text: enemyLines.join('\n'),
+        badges: enemyBadges
+      }, true);
+      updateHud();
+      renderCombatUi();
+      autoSave();
+    }, delay);
   }
 
   function useConsumableInCombat(itemId, lines, badges) {
