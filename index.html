@@ -2635,8 +2635,10 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       return list;
     }
     if (catId === 'magia') {
+      const pGagged = state.combat && (state.combat.playerStatuses || []).some(s => /Imbavagliat/i.test(s.nome));
       const list = state.incantesimi_base.map(sp => Object.assign({}, sp, {
-        disabled: mp < (sp.costo_mp || 0),
+        disabled: pGagged || mp < (sp.costo_mp || 0),
+        micro_riassunto: pGagged ? 'Bloccato: sei Imbavagliat{o/a}!' : sp.micro_riassunto,
         actionType: 'move'
       }));
       practiceMoves('magia').forEach(m => list.push(m));
@@ -2723,6 +2725,55 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       'Soffi sulla pagina aperta e una nebbia rosata, dolce di rose e muschio, avvolge {N} fino alle spalle.',
       'Una nuvola tiepida color petalo si solleva dal Grimorio e le scivola tra le labbra socchiuse.',
       'L\'aria si fa densa e profumata: {N} respira la Nebbia di Rosa e le guance le si tingono di rosso.'
+    ],
+    mv_pr_schiaffo_umiliante: [
+      'Il tuo palmo aperto schiocca secco sulla guancia di {N}, voltandole il viso di lato. Rimane zitta per un battito, la pelle rossa e gli occhi subito lucidi.',
+      'Le afferri il mento e le assesti due schiaffi asciutti, uno per lato: «Chiudi quella bocca e guarda chi comanda.» {N} trema di rabbia e calore.',
+      'Uno schiocco secco sul seno scoperto e poi sulla guancia: {N} sussulta e perde il filo del suo attacco.'
+    ],
+    mv_pr_bavaglio_silenzio: [
+      'Le afferri la mascella, le spingi il bavaglio a sfera tra i denti e stringi la fibbia dietro la nuca: {N} può solo mugolare «Mmmph!» mentre la saliva le bagna il mento.',
+      'In un gesto rapido le tappi la bocca col bavaglio di cuoio nero: le sue parole muoiono in gola e ogni incantesimo vocale le resta strozzato dentro.'
+    ],
+    mv_pr_benda_sensoriale: [
+      'Le fai scivolare la benda di seta nera sugli occhi e la annodi stretta dietro la testa: nel buio improvviso {N} sussulta a ogni tuo respiro vicino al collo.',
+      'Privata della vista dietro la seta nera, {N} si irrigidisce e annaspa nell\'aria, sentendo ogni tuo tocco moltiplicato sulla pelle.'
+    ],
+    mv_pr_gola_profonda_comando: [
+      'Le afferri i capelli alla nuca e la tiri giù in ginocchio davanti a te con un comando sporco: il fiato di {N} si spezza mentre le imponi il tuo ritmo.',
+      'La costringi a piegare la testa verso il tuo bacino con presa ferrea: {N} soffoca un gemito roco e le ginocchia le si fanno molli.'
+    ],
+    mv_pr_frustata_croce: [
+      'Due schiocchi incrociati a X sulla pelle calda di {N}: il cuoio le disegna un marchio rosso fuoco sui fianchi e le strappa un urlo strozzato.',
+      'Fai sibilare la frusta a doppia coda sulle cosce di {N}, alternando colpi secchi e strusciate lente che la mandano fuori di testa.'
+    ],
+    mv_pr_scarica_prostatica: [
+      'Accendi il Vibratore a Rame Alchemico al massimo e lo premi dritto nel punto più sensibile di {N}: il ronzio metallico le manda i nervi in tilt e le fa tremare le cosce.',
+      'La punta calda e vibrante del rame scivola a fondo su {N}: un gemito lungo e incontrollabile le esce dalla gola mentre ogni fibra del suo corpo diventa ipersensibile.'
+    ],
+    mv_pr_penetrazione_forza: [
+      'Blocchi {N} contro la parete e la prendi con una spinta decisa e profonda che le toglie il fiato e le fa inarcare la schiena.',
+      'Le afferri i fianchi senza lasciarle spazio di fuga e affondi con ritmo duro finché {N} non smette di difendersi e inizia a gemere.'
+    ],
+    mv_pr_fisting_anale: [
+      'Con l\'olio caldo e la mano ferma forzi lentamente le difese di {N} fino in fondo: il suo corpo si tende in un sussulto enorme che le spezza il respiro.',
+      'Allarghi con calma implacabile finché {N} non trema da capo a piedi, completamente sopraffatta dal calore e dalla profondità.'
+    ],
+    mv_pr_doppia_penetrazione: [
+      'Sfruttando il ritmo della lotta riempi {N} su entrambi i fronti senza darle tregua: la sua guardia crolla di colpo tra gemiti rotti e spasmi.',
+      'Una doppia spinta sincronizzata manda in corto circuito i sensi di {N}, lasciandola ansimante e a un passo dal culmine.'
+    ],
+    mv_pr_fisting_vaginale: [
+      'Raccogli le dita a cono e affondi lento ma inarrestabile nella figa bollente di {N}: lei spalanca la bocca in un grido muto mentre le gambe le cedono.',
+      'Ogni centimetro che guadagni dentro di lei fa vibrare {N} come una corda tesa, cancellandole dalla testa qualsiasi voglia di combattere.'
+    ],
+    mv_pr_sigillo_silenzio_carnale: [
+      'Tracci la runa dell\'Archivio davanti alle labbra di {N}: un sigillo cremisi le chiude la bocca all\'istante mentre un\'onda di calore le scende lungo il ventre.',
+      'La magia del Silenzio Carnale si serra sulla gola di {N}, zittendole ogni incantesimo e lasciandole solo gemiti soffocati.'
+    ],
+    mv_pr_estasi_corona_scarlatta: [
+      'Scateni l\'Estasi della Corona Scarlatta: un\'onda di puro desiderio avvolge {N} da capo a piedi, piegandole le ginocchia in un brivido bruciante.',
+      'Con un solo gesto della mano la sala si riempie di calore cremisi e {N} barcolla, travolta da un piacere che non riesce più a contenere.'
     ],
     mv_pr_shibari_base: [
       'La canapa ti scorre tra le dita come un serpente: in tre giri stretti blocchi le braccia di {N} contro il busto.',
@@ -2811,6 +2862,19 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       '{N} barcolla all\'indietro e lascia cadere l\'arma sulla pietra: «Basta... mi arrendo,» sbuffa senza fiato.',
       'L\'ultimo colpo le toglie le forze: {N} scivola a terra e alza una mano in segno di resa.',
       '{N} crolla su un ginocchio, il respiro a pezzi: «Va bene... hai vinto tu.»'
+    ],
+    enemy_gagged_taunt: [
+      '«Mmmph…! Nghh!» mugola {N} dietro il bavaglio, gli occhi furiosi e pieni di saliva.',
+      '{N} prova a imprecare ma dalla bocca tappata esce solo un «Hmph—mmh!» soffocato.',
+      'Con il bavaglio stretto tra i denti, {N} può solo ansimare dal naso e fulminarti con lo sguardo.'
+    ],
+    enemy_gagged_fail: [
+      '{N} prova a pronunciare il comando, ma il bavaglio le strozza la voce in un «Mmmph!» inutile: la magia fallisce!',
+      'Senza voce dietro il bavaglio, l\'incantesimo di {N} si spegne sul nascere.'
+    ],
+    enemy_blind_miss: [
+      'Bendata com\'è, {N} colpisce a vuoto nel buio e finisce sbilanciata davanti a te!',
+      '{N} annaspa alla cieca dietro la benda di seta e il suo attacco sfiora appena l\'aria.'
     ],
     enemy_taunt: [
       '«Non credere di cavartela così facilmente!» ti incalza {N}.',
@@ -2986,6 +3050,8 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       const hpDmg = move.potenza_hp > 0 ? Math.max(2, Math.round((move.potenza_hp + statBonus - Math.max(0, e.def - e.defDown) * 0.45) * mult)) : 0;
       let libDmg = move.potenza_libido > 0 ? Math.max(4, Math.round((move.potenza_libido + Math.round(effEP() * 0.45)) * mult)) : 0;
       if (e.statuses.some(s => s.nome === 'Calore') && libDmg > 0) libDmg = Math.round(libDmg * 1.25);
+      if (e.statuses.some(s => s.nome === 'Bendata') && libDmg > 0) libDmg = Math.round(libDmg * 1.30);
+      if (e.statuses.some(s => s.nome === 'Sensibile') && libDmg > 0) libDmg = Math.round(libDmg * 1.35);
 
       const wasCulmine = !!e.culmine;
       e.hp = Math.max(0, e.hp - hpDmg);
@@ -3035,7 +3101,7 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
         else if (e.statuses.some(s => s.nome === 'Legata')) rk = 'react_legata';
         else if (c.id === 'scontro_bandita_rovi' && c.turn % 2 === 0) rk = 'react_vexa';
         else if (c.id === 'scontro_succube_sbandata' && c.turn % 2 === 0) rk = 'react_nyxia';
-        if (!e.culmine) lines.push(pickLine(rk, N));
+        if (!e.culmine) lines.push(pickLine(e.statuses.some(s => /Imbavagliat/i.test(s.nome)) ? 'enemy_gagged_taunt' : rk, N));
       }
     }
 
@@ -3060,18 +3126,29 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
         autoSave();
         return;
       }
-      const defMult = c.playerDefending ? 0.5 : 1.0;
-      const pHpDmg = em.danni_hp ? Math.max(2, Math.round((em.danni_hp - state.stats.def * 0.25) * defMult)) : 0;
-      const pLibDmg = em.danni_libido ? Math.max(3, Math.round(em.danni_libido * defMult)) : 0;
-      state.stats.hp = Math.max(0, state.stats.hp - pHpDmg);
-      state.stats.libido = Math.min(state.stats.libido_max, state.stats.libido + pLibDmg);
-      if (pHpDmg > 0) badges.push({ label: '-' + pHpDmg + ' HP', cls: 'eff-neg' });
-      if (pLibDmg > 0) badges.push({ label: '+' + pLibDmg + ' Libido', cls: 'eff-lib' });
-      if (em.stato && c.turn % 2 === 0) {
-        c.playerStatuses.push({ nome: em.stato.nome, turni: em.stato.turni });
-        badges.push({ label: 'Subisci: ' + em.stato.nome, cls: 'eff-neg' });
+      const enemyGagged = e.statuses.some(s => /Imbavagliat/i.test(s.nome));
+      const enemyBlind = e.statuses.some(s => /Bendat/i.test(s.nome));
+      const isVocalOrMagic = em.tipo === 'Ombra' || em.tipo === 'Sacro' || /Ordine|Decreto|Litania|Sussurro|Respiro|Sguardo|Bacio/i.test(em.nome || '');
+      if (enemyGagged && isVocalOrMagic) {
+        lines.push(pickLine('enemy_gagged_fail', N));
+        badges.push({ label: 'Mossa vocale/magica bloccata!', cls: 'eff-pos' });
+      } else if (enemyBlind && Math.random() < 0.45) {
+        lines.push(pickLine('enemy_blind_miss', N));
+        badges.push({ label: 'Attacco a vuoto (Bendata)', cls: 'eff-pos' });
+      } else {
+        const defMult = c.playerDefending ? 0.5 : 1.0;
+        const pHpDmg = em.danni_hp ? Math.max(2, Math.round((em.danni_hp - state.stats.def * 0.25) * defMult)) : 0;
+        const pLibDmg = em.danni_libido ? Math.max(3, Math.round(em.danni_libido * defMult)) : 0;
+        state.stats.hp = Math.max(0, state.stats.hp - pHpDmg);
+        state.stats.libido = Math.min(state.stats.libido_max, state.stats.libido + pLibDmg);
+        if (pHpDmg > 0) badges.push({ label: '-' + pHpDmg + ' HP', cls: 'eff-neg' });
+        if (pLibDmg > 0) badges.push({ label: '+' + pLibDmg + ' Libido', cls: 'eff-lib' });
+        if (em.stato && c.turn % 2 === 0) {
+          c.playerStatuses.push({ nome: em.stato.nome, turni: em.stato.turni });
+          badges.push({ label: 'Subisci: ' + em.stato.nome, cls: 'eff-neg' });
+        }
+        lines.push(em.descrizione + ' ' + pickLine(enemyGagged ? 'enemy_gagged_taunt' : 'enemy_taunt', N));
       }
-      lines.push(em.descrizione + ' ' + pickLine('enemy_taunt', N));
       if (state.stats.libido >= state.stats.libido_max && !c.playerCulmine) {
         c.playerCulmine = true;
         lines.push(pickLine('player_culmine', N));
@@ -3115,6 +3192,13 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       state.stats.hp += heal;
       lines.push('Bevi la ' + it.nome + ' di Maestra Isadora: il respiro torna pieno e i muscoli rispondono subito.');
       badges.push({ label: '+' + heal + ' HP', cls: 'eff-pos' });
+    } else if (itemId === 'polvere_brivido') {
+      e.libido = Math.min(e.libido_max, e.libido + 34);
+      e.prepared = true;
+      e.statuses = e.statuses || [];
+      e.statuses.push({ nome: 'Shock', turni: 1 });
+      lines.push('Soffi la ' + it.nome + ' in faccia a ' + shortName + ': una scarica violacea le corre lungo la spina dorsale lasciandola tremante e accesa.');
+      badges.push({ label: '+34 Libido nemico', cls: 'eff-lib' }, { label: 'Shock (1t)', cls: 'eff-pos' });
     } else if (itemId === 'fiala_nebbia_dolce') {
       e.libido = Math.min(e.libido_max, e.libido + 30);
       e.prepared = true;
@@ -3333,6 +3417,26 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
   /* Modular Registry of Learnable Moves (30 trainable across Ch. 1–4 + 4 story practices = 34; scalable to 50+ across 80h) */
   const LEARNABLE_MOVES_REGISTRY = {
     // --- Vexa (Cap. 1 · Brigantessa) ---
+
+    // --- Nuove Mosse Fase 2 (Cap. 1–4) ---
+    schiaffo_umiliante: { nome: 'Schiaffo Umiliante', categoria: 'azioni_bdsm', lv: 1, sessione: 'Disciplina del Palmo',
+      desc: 'Colpo secco che spezza l\'arroganza, accende la Libido e può stordire', mp: 5, tipo: 'Piacere', hp: (lv) => 9 + lv * 2, lib: (lv) => 20 + lv * 3, stato: { nome: 'Shock', turni: 1, probabilita: 45 },
+      cost: { mp: 14, oro: 20, ob: 10, xp: 20, dom: 3 } },
+    bavaglio_silenzio: { nome: 'Bavaglio del Silenzio', categoria: 'azioni_bdsm', lv: 1, item: 'bavaglio_sfera_cuoio', itemNome: 'Bavaglio a Sfera in Cuoio', sessione: 'Silenzio Obbligato',
+      desc: 'Imbavaglia il nemico (2t): blocca magie, comandi vocali e parlato', mp: 7, tipo: 'Vincolo', hp: (lv) => 7 + lv * 2, lib: (lv) => 22 + lv * 3, stato: { nome: 'Imbavagliata', turni: 2, probabilita: 88 },
+      cost: { mp: 16, oro: 25, ob: 10, xp: 22, dom: 3 } },
+    benda_sensoriale: { nome: 'Benda Sensoriale', categoria: 'azioni_bdsm', lv: 2, item: 'benda_seta_nera', itemNome: 'Benda di Seta Nera', sessione: 'Privazione della Vista',
+      desc: 'Applica Bendata (2t): crolla la precisione nemica e +30% danni Libido', mp: 6, tipo: 'Vincolo', hp: () => 2, lib: (lv) => 18 + lv * 3, prepara: true, stato: { nome: 'Bendata', turni: 2, probabilita: 88 },
+      cost: { mp: 16, oro: 30, ob: 10, xp: 24, dom: 3 } },
+    gola_profonda_comando: { nome: 'Gola Profonda al Comando', categoria: 'mosse_erotiche', lv: 2, sessione: 'Sottomissione Orale',
+      desc: 'Comando sporco e diretto che prepara subito il corpo e impenna la Libido', mp: 9, tipo: 'Piacere', hp: (lv) => 4 + lv, lib: (lv) => 30 + lv * 4, prepara: true,
+      cost: { mp: 20, oro: 40, obMin: 45, ob: 12, xp: 30, dom: 4 } },
+    frustata_croce: { nome: 'Frustata alla Croce', categoria: 'azioni_bdsm', lv: 3, sessione: 'Frustata delle Amazzoni',
+      desc: 'Doppio schiocco incrociato appreso da Kaelis: danni alti e forte Libido', mp: 10, tipo: 'Piacere', hp: (lv) => 15 + lv * 3, lib: (lv) => 28 + lv * 3, stato: { nome: 'Shock', turni: 1, probabilita: 55 },
+      cost: { mp: 28, oro: 80, obMin: 55, ob: 14, xp: 45, dom: 4 } },
+    scarica_prostatica: { nome: 'Impulso Profondo al Rame', categoria: 'mosse_erotiche', lv: 4, item: 'dildo_vibrante_rame', itemNome: 'Vibratore a Rame Alchemico', sessione: 'Vibrazione Profonda',
+      desc: 'Stimolazione vibrante: applica Sensibile (+35% Libido subita) e prepara il corpo', mp: 12, tipo: 'Piacere', hp: (lv) => 5 + lv, lib: (lv) => 40 + lv * 4, prepara: true, stato: { nome: 'Sensibile', turni: 2, probabilita: 85 },
+      cost: { mp: 35, oro: 120, obMin: 60, ob: 15, xp: 60, dom: 4 } },
     shibari_base: { nome: 'Shibari Rapido', categoria: 'azioni_bdsm', lv: 1, item: 'corda_canapa', itemNome: 'Corda di Canapa', sessione: 'Legatura Base',
       desc: 'Legature veloci che bloccano il nemico', mp: 6, tipo: 'Vincolo', hp: (lv) => 8 + lv * 2, lib: (lv) => 14 + lv * 3, stato: { nome: 'Legata', turni: 2, probabilita: 75 },
       cost: { mp: 16, oro: 25, ob: 10, xp: 20, dom: 2 } },
@@ -3476,7 +3580,7 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
 
     // --- Sorella Valeria, Archivista Inquisitrice (Cap. 6 · Sotterranei del Segnalibro) ---
     sigillo_silenzio_carnale: { nome: 'Sigillo del Silenzio Carnale', categoria: 'magia', lv: 6, sessione: 'Runa del Silenzio Carnale',
-      desc: 'Incantesimo dell\'Archivio che ammutolisce e vincola il bersaglio accendendone i sensi', mp: 14, tipo: 'Vincolo', hp: (lv) => 14 + lv * 2, lib: (lv) => 34 + lv * 4, stato: { nome: 'Legata', turni: 2, probabilita: 84 },
+      desc: 'Ammutolisce (Imbavagliata 2t): blocca magie/comandi vocali e incendia i sensi', mp: 14, tipo: 'Vincolo', hp: (lv) => 14 + lv * 2, lib: (lv) => 34 + lv * 4, stato: { nome: 'Imbavagliata', turni: 2, probabilita: 90 },
       cost: { mp: 46, oro: 175, obMin: 72, ob: 14, xp: 88, dom: 4 } },
     lettura_punti_sensibili: { nome: 'Lettura dei Punti Sensibili', categoria: 'mosse_erotiche', lv: 6, sessione: 'Mappa dei Punti Sensibili',
       desc: 'Tocco chirurgico sui nervi più esposti: picco altissimo di Libido e corpo preparato', mp: 14, tipo: 'Piacere', hp: (lv) => 6 + lv * 2, lib: (lv) => 44 + lv * 4, prepara: true,
@@ -4138,6 +4242,7 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
         btn.addEventListener('click', async () => {
           removeItemFromInventory(it.id);
           closeDrawer();
+          appendFeed({ kind: 'outcome', text: 'Spezzi tra le dita il Sigillo di Richiamo: una vampata cremisi ti avvolge i piedi e in un battito di ciglia il vento del sentiero lascia spazio al selciato caldo della Piazza di Valcorvo.', badges: [{ label: 'Usato: Sigillo di Richiamo', cls: 'eff-neg' }], noEsito: true }, true);
           showToast('Sigillo di Richiamo attivato: ritorno alla Piazza!');
           const hubId = currentChapterNum() >= 4 && NODES_BY_ID['ch4_ritorno_borgo'] ? 'ch4_ritorno_borgo' : 'ch1_valcorvo_piazza';
           await enterNode(hubId);
@@ -4220,8 +4325,23 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       btn.addEventListener('click', () => {
         const p = state.prigioniere_covo.find(x => x.id === btn.dataset.assign);
         if (!p) return;
-        p.mansione = btn.dataset.role;
-        showToast(p.nome.split(' ')[0] + ' assegnata: ' + btn.textContent);
+        const role = btn.dataset.role;
+        p.mansione = role;
+        const nm = p.nome.split(' ')[0];
+        let scene = '';
+        if (role === 'cortile') {
+          scene = 'Trascini ' + nm + ' fuori nel Cortile delle Esposizioni, spogliandola quanto basta per farle sentire l\'aria fredda sulla pelle e assicurandole i polsi ' + (hasFurn('croce_cortile') ? 'alla Croce del Cortile' : 'al palo della gogna') + '. «Resta lì e lascia che il Borgo si goda lo spettacolo,» le dici dandole una pacca secca sulle natiche. I primi passanti rallentano già oltre il muretto, lasciando monete nel piattino mentre si avvicinano con sguardi avidi.';
+        } else if (role === 'borgo') {
+          scene = 'Consegni a ' + nm + ' il mantello da città e la lista delle commissioni: lei ti bacia il dorso della mano con un sorriso complice ed esce nel vicolo per recuperare oro e contatti al Borgo.';
+        } else if (role === 'laboratorio') {
+          scene = nm + ' accende i fornelli del Laboratorio Alchemico, allinea le fiale e inizia a distillare pozioni e oli caldi per la tua prossima uscita.';
+        } else if (role === 'sorveglianza') {
+          scene = 'Affidi a ' + nm + ' il frustino da guardia della Prigione Interna: «Tieni in riga le nuove arrivate finché non imparano a stare in ginocchio.» Lei sorride soddisfatta e scende verso le celle.';
+        } else {
+          scene = 'Lasci ' + nm + ' a riposare tra le sue coperte nel Covo: ti ringrazia con uno sguardo quieto.';
+        }
+        appendFeed({ kind: 'outcome', text: resolveGender(scene), badges: [{ label: nm + ' → ' + btn.textContent, cls: 'eff-prig' }], noEsito: true }, true);
+        showToast(nm + ' assegnata: ' + btn.textContent);
         autoSave(); renderDrawerCovo();
       });
     });
@@ -4230,11 +4350,22 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       btn.addEventListener('click', () => {
         const p = state.prigioniere_covo.find(x => x.id === btn.dataset.buff);
         if (!p) return;
+        const nm = p.nome.split(' ')[0];
         state.stats.libido = 0;
         const epBonus = hasFurn('letto_baldacchino') ? 3 : 2;
-        state.buff_attivo = { ep: epBonus, label: '+' + epBonus + ' EP (Sessione con ' + p.nome.split(' ')[0] + ')' };
+        state.buff_attivo = { ep: epBonus, label: '+' + epBonus + ' EP (Sessione con ' + nm + ')' };
+        const hasFM = hasFurn('fuck_machine');
+        const sceneU = hasFM
+          ? 'Porti ' + nm + ' nell\'Alcova e accendi la Fuck Machine Alchemica: mentre il pistone lubrificato la lavora da dietro facendola urlare tra i cuscini, le afferri i capelli e le spingi il cazzo duro in bocca. ' + nm + ' ti succhia con fame disperata tra uno spasmo e l\'altro finché non ti svuoti caldo in fondo alla sua gola, lasciandola tremante e carica di devozione.'
+          : 'Chiami ' + nm + ' sul letto dell\'Alcova: si inginocchia subito davanti a te, ti slaccia i pantaloni e ti porta duro con la bocca prima che tu la ribalti tra le lenzuola e la scopi con ritmo profondo e padrone finché non viene stringendoti forte. Quando ti alzi, la testa è lucida e il sangue ti corre bollente nelle vene.';
+        const sceneD = hasFM
+          ? 'Porti ' + nm + ' nell\'Alcova e la sistemi sulla Fuck Machine Alchemica mentre le sali sopra al viso: tra i gemiti che le strappa il pistone, la sua lingua ti divora il clitoride con una furia disperata finché non esplodi contro le sue labbra e la fai venire a ruota sotto di te.'
+          : 'Chiami ' + nm + ' tra i cuscini dell\'Alcova: ti spoglia con dita devote e affonda subito la bocca tra le tue cosce bagnate, leccandoti e penetrandoti con le dita finché non vieni forte contro il suo viso, per poi lasciarsi prendere da te fino a restare senza fiato.';
+        closeDrawer();
+        appendFeed({ kind: 'divider', label: 'Alcova del Covo · Sessione con ' + nm }, false);
+        appendFeed({ kind: 'outcome', text: state.genere === 'donna' ? sceneD : sceneU, badges: [{ label: 'Libido azzerata', cls: 'eff-pos' }, { label: 'Buff attivo: +' + epBonus + ' EP', cls: 'eff-lib' }] }, true);
         showToast('Libido azzerata · Buff attivo: ' + state.buff_attivo.label);
-        updateHud(); autoSave(); renderDrawerCovo();
+        updateHud(); autoSave();
       });
     });
 
