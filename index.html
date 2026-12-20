@@ -3987,43 +3987,196 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
     const pr = PRACTICES[sid];
     return (pr && pr.cost) || TRAIN_COST[sid] || { mp: 10, oro: 10, ob: 12, xp: 30, dom: 3 };
   }
+  const EXTRA_MG = {
+    fisting_anale: {
+      phases: [
+        { titolo: 'Apertura e lubrificazione',
+          intro: { _generic: 'Fai piegare {P} prona sulle pelli del Rifugio, le natiche alte e i polsi legati davanti a sé. Versi olio caldo in abbondanza tra le chiappe e lei trasalisce subito al contatto.\n«Tutta la mano… lì dietro?» mormora {P} stringendo le lenzuola, il respiro già corto tra paura ed eccitazione. «Non so se ci passa, mio {Signore/Signora}…»' },
+          opts: [
+            { t: 'Inizia lento: due dita, poi tre, allargando con calma mentre la fai respirare', sub: 'Controllo profondo: la fai cedere centimetro dopo centimetro', q: 'ok', r: '{P} soffoca un gemito roco mentre l\'anello cede sotto le tue dita unte: «Nghh… fa male ma… continua, non fermarti.»' },
+            { t: 'Schiaffeggiale le natiche per rilassarle il corpo e spingi subito quattro dita', sub: 'Approccio duro: la scuote e la accende di colpo', q: 'alt', suits: '_any', r: 'Lo schiocco secco la fa sobbalzare e le strappa un urlo strozzato: l\'ingresso si apre di colpo attorno alle tue dita mentre {P} trema tutta.' },
+            { t: 'Forza subito le nocche senza aspettare che si rilassi', sub: 'Troppo brusco: rischi di farle chiudere i muscoli dal dolore', q: 'bad', r: '{P} caccia un grido di dolore secco e si irrigidisce tutta: «Ahi! Troppo in fretta, mi spacchi così!» Devi rallentare per non farle male sul serio.' }
+          ] },
+        { titolo: 'Passaggio delle nocche',
+          intro: { _generic: 'Le tue dita sono già affondate fino al palmo dentro il culo bollente di {P}. Ogni volta che provi a spingere le nocche oltre l\'anello stretto, lei affonda la faccia nelle pelli e geme forte, le cosce che vibrano dallo sforzo.\n«È enorme… mi stai allargando tutta…» ansima con la voce spezzata e gli occhi lucidi di lacrime calde.' },
+          opts: [
+            { t: 'Raccogli le dita a cono, ruota il polso con olio fresco e affonda deciso', sub: 'Tecnica perfetta: supera il punto critico senza strappi', q: 'ok', r: 'Con un risucchio umido le nocche scivolano finalmente dentro: {P} inarca la schiena con un urlo lungo, sospesa tra dolore dolce e un calore assurdo.' },
+            { t: 'Tieni fermo il punto di massima tensione e ordinale di spingere indietro lei stessa', sub: 'Dominio psicologico: la costringi ad accettare la tua mano', q: 'alt', suits: '_any', r: '{P} singhiozza e spinge il bacino contro il tuo palmo: l\'anello cede di colpo e la tua mano sparisce tutta dentro di lei.' },
+            { t: 'Spingi a strappi secchi ignorando i suoi tremori', sub: 'Senza ritmo: il corpo si difende e stringe', q: 'bad', r: 'Lo strattone le strappa un guaito secco e i muscoli si serrano di colpo respingendoti fuori: hai perso il momento buono.' }
+          ] },
+        { titolo: 'Ritmo profondo',
+          intro: { _generic: 'Il tuo polso è ormai inghiottito dal culo di {P}. Lei non riesce nemmeno più a parlare: respira a bocca aperta, bava agli angoli delle labbra, le natiche rosse che si stringono a ogni tuo movimento.\nBasta chiudere la sessione col ritmo giusto perché il suo corpo crolli completamente in estasi.' },
+          opts: [
+            { t: 'Muovi il pugno lento e profondo mentre con l\'altra mano la porti al culmine', sub: 'Chiusura devastante: trasforma la fatica in un orgasmo totale', q: 'ok', r: '{P} esplode in uno spasmo violento che ti stritola l\'avambraccio, urlando porcherie contro le pelli finché non crolla svuotata e tremante.' },
+            { t: 'Estrai lento e riaffonda fino al polso tenendole il collo fermo', sub: 'Controllo assoluto fino all\'ultimo secondo', q: 'alt', suits: '_any', r: 'A ogni uscita e rientro {P} geme più forte finché le gambe non le cedono del tutto in un orgasmo che la lascia senza fiato.' },
+            { t: 'Sfila la mano di colpo senza accompagnarla', sub: 'Chiusura brusca: la lascia dolorante e scossa', q: 'bad', r: 'Lo strappo improvviso le strappa un lamento di dolore e {P} si rannicchia su un fianco tremando: troppo brutale.' }
+          ] }
+      ],
+      win: { _generic: '{P} resta stesa sulle pelli ansimando, il culo ancora rosso e aperto, gli occhi lucidi fissi nei tuoi: «Non credevo fosse possibile… mi hai letteralmente piegata da dentro.» Hai padroneggiato «Fisting Anale Profondo».' },
+      fail: { _generic: '{P} si massaggia i fianchi con una smorfia dolorante, ancora tesa: «Mi hai fatto solo male così… serve più calma e olio la prossima volta.»' }
+    },
+    fisting_vaginale: {
+      phases: [
+        { titolo: 'Preparazione e apertura',
+          intro: { _generic: 'Fai sdraiare {P} supina sulle pelli con le ginocchia larghe verso il petto. Le spalmi olio caldo tra le cosce e inizi a scorrere lungo le labbra già gonfie e lucide.\n«Tutta la mano dentro di me?» ansima {P} guardandoti con fame e timore insieme. «Fammi sentire fin dove riesci ad arrivare…»' },
+          opts: [
+            { t: 'Scaldala prima con due e poi tre dita curve sul punto più sensibile', sub: 'La fai bagnare a fondo prima di allargare', q: 'ok', r: 'La figa di {P} diventa subito fradicia e bollente, accogliendo una quarta dita tra gemiti rotti e cosce tremanti.' },
+            { t: 'Tieni il ritmo alto alternando dita profonde e pressione sul clitoride', sub: 'Eccitazione intensa che scioglie ogni resistenza', q: 'alt', suits: '_any', r: '{P} si inarca tutta stringendo le pelli: «Sì, cazzo, così… allargami ancora!»' },
+            { t: 'Prova a infilare subito tutta la mano a secco', sub: 'Troppa fretta: fa male e blocca l\'eccitazione', q: 'bad', r: '{P} sussulta dal dolore e chiude le cosce d\'istinto: «No! Così mi graffi, aspetta che sia pronta!»' }
+          ] },
+        { titolo: 'Affondo delle nocche',
+          intro: { _generic: 'Le tue dita a cono premono contro l\'ingresso teso e zuppo di {P}. Lei respira forte, la pancia che si solleva e si abbassa, divisa tra il bruciore dello stiramento e un piacere enorme.' },
+          opts: [
+            { t: 'Spingi lento con una rotazione dolce del polso mentre le mordi il collo', sub: 'Supera la soglia trasformando la tensione in estasi', q: 'ok', r: 'Le nocche scivolano dentro d\'un colpo con un suono umido: {P} spalanca la bocca in un grido muto, gli occhi rovesciati dal piacere.' },
+            { t: 'Ordinale di tenersi le ginocchia aperte da sola mentre affondi', sub: 'Sottomissione attiva: la costringe ad aprirsi del tutto', q: 'alt', suits: '_any', r: '{P} obbedisce tremando e ti guarda mentre la tua mano sparisce tutta dentro di lei: «Oh dei… mi riempi tutta!»' },
+            { t: 'Forza senza ritmo ignorando il suo respiro', sub: 'Spezza la sintonia e la fa irrigidire', q: 'bad', r: '{P} geme di dolore e tira indietro il bacino: hai spinto nel momento sbagliato.' }
+          ] },
+        { titolo: 'Spinta profonda',
+          intro: { _generic: 'La tua mano è chiusa a pugno morbido dentro la figa bollente di {P}, che ti avvolge e pulsa forte attorno al polso. Ogni piccolo movimento le fa scattare i fianchi.' },
+          opts: [
+            { t: 'Lavorala lenta e profonda finché non esplode in uno spasmo incontrollabile', sub: 'Sigilla la tecnica portandola al culmine', q: 'ok', r: '{P} urla il tuo nome e viene con una scarica bollente che ti bagna tutto il polso, crollando esausta sulle pelli.' },
+            { t: 'Aumenta il ritmo tenendole la mano libera sulla gola', sub: 'Dominio totale fino all\'orgasmo', q: 'alt', suits: '_any', r: 'Sotto la tua presa {P} si spezza in due orgasmi di fila, le gambe scosse da brividi lunghissimi.' },
+            { t: 'Ritrai la mano di colpo lasciandola a metà', sub: 'La lascia frustrata e dolorante', q: 'bad', r: 'Lo strappo brusco la fa sobbalzare male: {P} resta stesa col fiato corto e l\'espressione delusa.' }
+          ] }
+      ],
+      win: { _generic: '{P} giace tremante e fradicia sulle pelli, le cosce ancora aperte: «Nessuno mi aveva mai riempita così… sono completamente tua.» Hai appreso «Fisting Vaginale Profondo».' },
+      fail: { _generic: '{P} chiude le gambe con una smorfia: «Sei stat{o/a} troppo brusc{o/a}. Se non ascolti il mio corpo non ci passa.»' }
+    },
+    penetrazione_forza: {
+      phases: [
+        { titolo: 'Presa e sottomissione',
+          intro: { _generic: 'Spingi {P} contro la parete di pietra del Rifugio, bloccandole i polsi sopra la testa. Senti il suo cuore battere forte contro il tuo petto e il respiro caldo sul collo.\n«Vuoi farlo qui, in piedi?» sussurra {P}, già accesa dalla tua presa.' },
+          opts: [
+            { t: 'Bloccala coi fianchi e stuzzicala finché non ti prega di entrare', sub: 'Costruisce una fame feroce prima dell\'affondo', q: 'ok', r: '{P} si struscia contro di te gemendo: «Basta giocare… prendimi, cazzo!»' },
+            { t: 'Girala di schiena contro il muro e alzale subito i fianchi', sub: 'Dominio diretto e carnale', q: 'alt', suits: '_any', r: 'Con la faccia contro la pietra fredda {P} ansima forte, eccitata dall\'essere del tutto in tua balia.' },
+            { t: 'Strattonala male facendole sbattere la spalla sul muro', sub: 'Goffo e troppo violento: le toglie la voglia', q: 'bad', r: '{P} impreca dal dolore alla spalla e si irrigidisce: «Ehi! Così mi fai solo male!»' }
+          ] },
+        { titolo: 'Affondo implacabile',
+          intro: { _generic: '{P} è scoperta davanti a te, la pelle sudata e il corpo pronto. È il momento di imporre il ritmo della «Penetrazione di Forza» senza lasciarle via di fuga.' },
+          opts: [
+            { t: 'Affonda deciso e tieni colpi profondi e costanti tenendola per i capelli', sub: 'Ritmo potente che la piega al tuo piacere', q: 'ok', r: 'Ogni spinta strappa a {P} un gemito roco che rimbomba nel Rifugio: le sue gambe cedono e si regge solo grazie alla tua presa.' },
+            { t: 'Alterna spinte durissime e schiaffi secchi sulle natiche', sub: 'Dolore e piacere fusi insieme', q: 'alt', suits: '_any', r: 'I segni rossi sulla pelle la mandano fuori di testa: {P} geme porcherie implorandoti di andare ancora più forte.' },
+            { t: 'Spingi a caso senza tenere la presa sui fianchi', sub: 'Perdi il controllo del ritmo', q: 'bad', r: 'Senza una presa salda il ritmo salta e {P} scivola via contro il muro, spezzando il momento.' }
+          ] },
+        { titolo: 'Culmine del dominio',
+          intro: { _generic: '{P} è a un passo dal crollo, il corpo sudato che trema contro il tuo. Un ultimo affondo netto sigillerà la tecnica.' },
+          opts: [
+            { t: 'Spingi fino in fondo e falla venire urlando sotto il tuo comando', sub: 'Chiusura perfetta e appagante', q: 'ok', r: '{P} esplode in un orgasmo violento graffiando la pietra, poi crolla ansimante tra le tue braccia.' },
+            { t: 'Tienile la bocca mezza coperta con la mano mentre chiudi gli ultimi colpi', sub: 'Intenso e soffocante al punto giusto', q: 'alt', suits: '_any', r: 'I suoi gemiti soffocati contro il tuo palmo ti accendono ancora di più finché venite insieme.' },
+            { t: 'Fermati di colpo prima che possa venire e voltale le spalle', sub: 'La lascia furiosa e frustrata', q: 'bad', r: '{P} ti guarda ansimante e incazzata: «Mi lasci così?! Che razza di addestramento è?»' }
+          ] }
+      ],
+      win: { _generic: '{P} scivola seduta a terra contro il muro, le gambe molli e un sorriso sfinito: «Ecco come si fa… se usi questa forza in lotta, nessuno resta in piedi.» Hai appreso «Penetrazione di Forza».' },
+      fail: { _generic: '{P} si riveste sbuffando: «Troppa foga e poco controllo. Riprova quando sai guidarmi meglio.»' }
+    },
+    gola_profonda_comando: {
+      phases: [
+        { titolo: 'In ginocchio al comando',
+          intro: { _generic: 'Fai inginocchiare {P} davanti a te sul tappeto del Rifugio, i polsi legati dietro la schiena perché possa usare solo la bocca. Ti guarda dal basso con gli occhi lucidi.\n«Quanto a fondo vuoi che vada?» chiede piano leccandosi le labbra.' },
+          opts: [
+            { t: 'Afferra i suoi capelli con calma e guidala lenta fino a farla abituare al ritmo', sub: 'Controllo saldo: apre la gola senza farla soffocare', q: 'ok', r: '{P} respira dal naso, rilassa la mascella e inizia a prenderti sempre più in fondo tra gemiti umidi e saliva.' },
+            { t: 'Dalle uno schiaffetto leggero sulla guancia e ordinale di guardarti negli occhi', sub: 'Umiliazione eccitante che accende la sottomissione', q: 'alt', suits: '_any', r: 'Gli occhi di {P} brillano di calore mentre obbedisce, sporcandosi le labbra e lavorandoti con foga devota.' },
+            { t: 'Spingi subito fino in fondo alla gola senza preavviso', sub: 'Troppo brusco: scatena il conato e la fa tossire', q: 'bad', r: '{P} tossisce forte e si stacca con le lacrime agli occhi: «Nghh—coff! Dammi un secondo per respirare!»' }
+          ] },
+        { titolo: 'Ritmo profondo',
+          intro: { _generic: 'La bocca calda di {P} è ormai bagnata di saliva e il suo respiro si fa roco ogni volta che arrivi in fondo alla gola. Le sue spalle tremano sotto le tue mani.' },
+          opts: [
+            { t: 'Tieni un ritmo profondo e regolare lasciandole riprendere fiato ogni tre spinte', sub: 'Intenso e sostenibile: la manda in trance', q: 'ok', r: 'Tra un respiro affannoso e l\'altro {P} mugola di piacere, abbandonandosi del tutto al tuo comando.' },
+            { t: 'Trattienila in fondo per tre secondi facendole sentire il peso del controllo', sub: 'Spinge il limite sul filo del respiro', q: 'alt', suits: '_any', r: 'Gli occhi di {P} si fanno lucidi e un brivido le corre lungo la schiena quando finalmente le lasci riprendere aria.' },
+            { t: 'Non lasciarla respirare affatto', sub: 'Supera il limite: entra nel panico e si divincola', q: 'bad', r: '{P} ti dà una spinta con la spalla per liberarsi tossendo: troppo forte, hai rotto la fiducia.' }
+          ] },
+        { titolo: 'Marchio finale',
+          intro: { _generic: '{P} ha il viso arrossato, la saliva che le cola sul mento e gli occhi fissi nei tuoi in attesa dell\'ultimo ordine.' },
+          opts: [
+            { t: 'Chiudi in fondo alla sua gola e accarezzale la testa mentre obbedisce', sub: 'Sottomissione completa e gratificante', q: 'ok', r: '{P} accetta tutto fino all\'ultima goccia, poi appoggia la guancia sulla tua coscia ansimando soddisfatta.' },
+            { t: 'Falle tirare fuori la lingua prima di darle l\'ultimo comando', sub: 'Umiliazione sporca e perfetta', q: 'alt', suits: '_any', r: '{P} esegue subito con lo sguardo arreso, godendosi ogni istante della propria sottomissione.' },
+            { t: 'Allontanala con un calcio leggero senza degnarla di uno sguardo', sub: 'Freddezza eccessiva che spegne la sintonia', q: 'bad', r: '{P} abbassa lo sguardo ferita e si pulisce la bocca in silenzio: non ha funzionato.' }
+          ] }
+      ],
+      win: { _generic: '{P} si pulisce il mento col dorso della mano e sorride roca: «Mi hai tolto il fiato… ma mi è piaciuto da morire.» Hai padroneggiato «Gola Profonda al Comando».' },
+      fail: { _generic: '{P} si massaggia la gola tossendo piano: «Devi darmi il ritmo giusto, altrimenti soffoco e basta.»' }
+    },
+    bavaglio_silenzio: {
+      phases: [
+        { titolo: 'Tappare la bocca',
+          intro: { _generic: 'Tieni in mano il Bavaglio a Sfera in Cuoio mentre {P} ti fissa con un mezzo sorriso di sfida: «Vuoi davvero zittirmi? Vediamo quanto resisto senza insultarti.»' },
+          opts: [
+            { t: 'Ordinale di aprire bene la bocca e stringi la fibbia al punto giusto dietro la nuca', sub: 'Preciso e fermo: blocca la voce senza farle male alla mascella', q: 'ok', r: 'La sfera le riempie la bocca e dalla sua gola esce subito un «Mmmph!» carico di calore mentre gli occhi si spalancano.' },
+            { t: 'Spalmale le labbra con le dita e spingile il bavaglio dentro ridendo', sub: 'Provocazione carnale che la fa arrossire', q: 'alt', suits: '_any', r: '{P} mugola indispettita ma il respiro dal naso le si fa subito bollente.' },
+            { t: 'Tira la cinghia allo spasimo schiacciandole le guance', sub: 'Troppo stretto: le fa solo male alla mandibola', q: 'bad', r: '{P} scuote la testa gemendo di dolore reale: hai tirato troppo la fibbia e devi allentarla.' }
+          ] },
+        { titolo: 'Senza voce',
+          intro: { _generic: 'Imbavagliata e con i polsi legati, {P} può solo emettere versi soffocati mentre la saliva le bagna il mento. È il momento di testare quanto perda lucidità quando non può parlare né lanciare comandi.' },
+          opts: [
+            { t: 'Stuzzicala lentamente sul collo e sul seno lasciandola solo mugolare', sub: 'Amplifica l\'impotenza e l\'eccitazione', q: 'ok', r: '«Nghh—mmh!» {P} si inarca tutta contro le tue mani, impazzendo perché non può nemmeno chiederti di continuare.' },
+            { t: 'Schiaffeggiale piano le cosce chiedendole di risponderti a voce', sub: 'Gioco crudele che la fa sciogliere di calore', q: 'alt', suits: '_any', r: 'I suoi versi strozzati dietro la sfera diventano sempre più disperati e bagnati.' },
+            { t: 'Lasciala ferma in un angolo senza toccarla', sub: 'Si annoia e si raffredda', q: 'bad', r: '{P} sbuffa dal naso annoiata: senza pressione non impara nulla.' }
+          ] },
+        { titolo: 'Liberazione al comando',
+          intro: { _generic: '{P} ha gli occhi lucidi e il petto che le esplode di respiri rapidi dal naso. Un ultimo gesto fisserà il riflesso del silenzio.' },
+          opts: [
+            { t: 'Slaccia il bavaglio solo dopo averla portata al limite e asciugale il mento', sub: 'Controllo impeccabile: associa il silenzio all\'estasi', q: 'ok', r: 'Appena togli la sfera {P} caccia un gemito libero e ti bacia la mano tremando.' },
+            { t: 'Tienile il bavaglio fino all\'orgasmo perché possa solo urlare dentro la sfera', sub: 'Estremo e memorabile', q: 'alt', suits: '_any', r: '{P} viene scuotendosi tutta in un «MMMMMPH!» soffocato che la lascia senza forze.' },
+            { t: 'Strappale via il bavaglio di colpo graffiandole le labbra', sub: 'Brusco e maldestro', q: 'bad', r: '{P} si tocca il labbro infastidita: «Stai più attent{o/a} quando lo togli!»' }
+          ] }
+      ],
+      win: { _generic: '{P} si massaggia la mascella con un sorriso stordito: «Non poter parlare mentre mi tocchi è una tortura assurda… in lotta zittirai chiunque.» Hai appreso «Bavaglio del Silenzio».' },
+      fail: { _generic: '{P} sputa via la sfera sbuffando: «Non hai ancora la mano giusta con le cinghie.»' }
+    }
+  };
+
   function getMinigame(sid) {
     if (MG[sid]) return MG[sid];
+    if (EXTRA_MG[sid]) return EXTRA_MG[sid];
     const pr = PRACTICES[sid];
     if (!pr) return null;
     const cat = pr.categoria || 'azioni_bdsm';
     const M = pr.nome;
-    const intro1 = cat === 'attacchi_fisici'
-      ? 'Nel silenzio del Rifugio chiami {P} al centro della stanza per provare «' + M + '». Ti mostra la guardia, studiando i tuoi appoggi.\n«Se vuoi padroneggiarla in uno scontro vero,» dice a mezza voce, «devi sentire il peso prima ancora di colpire.»'
-      : cat === 'magia'
-      ? 'Accendi una lanterna bassa nel Rifugio e tracci il primo segno davanti a {P} per apprendere «' + M + '». L\'aria si scalda subito intorno alle vostre mani.\n«La magia di vincolo non perdona la fretta,» sussurra {P}. «Dimmi da dove vuoi cominciare.»'
-      : cat === 'mosse_erotiche'
-      ? 'Fai accomodare {P} sulle pelli del Rifugio: questa sessione è dedicata a «' + M + '», una pratica intensa che richiede controllo assoluto del respiro e dei tempi.\n{P} ti osserva con occhi lucidi, in attesa del tuo primo gesto.'
-      : 'Prepari gli strumenti sul tavolo del Rifugio e chiami {P} vicino a te per la sessione di «' + M + '».\n{P} abbassa leggermente il mento, pronta a seguire il ritmo del tuo comando.';
-    const intro2 = 'La prima fase ha rotto il ghiaccio: {P} respira già più piano e segue ogni tuo spostamento.\nOra devi trovare la cadenza giusta per «' + M + '»: troppo piano e perde efficacia, troppo di corsa e il controllo ti sfugge di mano.';
-    const intro3 = 'Siete al passaggio decisivo di «' + M + '». {P} è concentrata su di te, con la pelle calda e i riflessi ormai sincronizzati ai tuoi.\nUn ultimo gesto pulito e la tecnica resterà incisa nella tua memoria muscolare per ogni scontro futuro.';
+    const isErotic = cat === 'mosse_erotiche';
+    const isBdsm = cat === 'azioni_bdsm';
+    const isMagic = cat === 'magia';
+
+    const intro1 = isErotic
+      ? 'Fai spogliare {P} sulle pelli calde del Rifugio per provare «' + M + '». La sua pelle è già lucida di sudore e il respiro si fa corto appena le posi le mani sui fianchi.\n«Non andarci leggero, mio {Signore/Signora}…» sussurra {P} mordendosi il labbro, divisa tra brivido e sfida.'
+      : isBdsm
+      ? 'Prepari corde, cinghie e attrezzi sul banco del Rifugio e chiami {P} in ginocchio davanti a te per «' + M + '».\n{P} deglutisce guardando il cuoio e il ferro, ma non arretra: «Fammi sentire quanto fa male… o quanto mi farà godere.»'
+      : isMagic
+      ? 'Tracci un cerchio cremisi sul pavimento del Rifugio e fai entrare {P} al centro per testare «' + M + '». L\'aria si scalda subito di energia viva sulla sua pelle nuda.\n«Sento già la runa che mi pizzica sotto il ventre…» ansima {P}.'
+      : 'Chiami {P} al centro del Rifugio per collaudare «' + M + '» corpo a corpo. Ti studia con occhi attenti e muscoli tesi.\n«Colpisci sul serio, altrimenti non impari niente,» ti sfida {P}.';
+
+    const intro2 = isErotic
+      ? '{P} geme già sotto le tue mani, la pelle bollente e le cosce che tremano mentre spingi più a fondo con «' + M + '». È sul filo tra fatica dolce e abbandono totale.'
+      : isBdsm
+      ? 'I segni rossi iniziano ad accendersi sulla pelle di {P} sotto «' + M + '». Il suo respiro è rotto, gli occhi lucidi: soffre appena, ma senti chiaramente che si sta bagnando di eccitazione.'
+      : 'La pressione di «' + M + '» mette alle strette {P}: il sudore le riga le tempie e la sua guardia scricchiola sotto il tuo ritmo.';
+
+    const intro3 = isErotic || isBdsm
+      ? '{P} è ormai al limite, sudata, tremante e del tutto esposta sotto il tuo controllo. L\'ultimo gesto di «' + M + '» deciderà se crollerà in estasi o se il dolore prenderà il sopravvento.'
+      : 'Ultimo passaggio di «' + M + '»: {P} è senza fiato e aspetta il colpo finale per capire se hai davvero domato la tecnica.';
+
     return {
       phases: [
-        { titolo: 'Preparazione e postura', intro: { _generic: intro1 }, opts: [
-          { t: 'Imposta la postura con calma, spiegando ogni passaggio a {P}', sub: 'Approccio lucido e sicuro: crea fiducia e precisione', q: 'ok', r: '{P} annuisce e si dispone esattamente come vuoi tu: il primo movimento fila liscio e naturale.' },
-          { t: 'Prendi subito l\'iniziativa con tono fermo e contatto diretto', sub: 'Approccio dominante: accelera il ritmo se tieni il controllo', q: 'alt', suits: '_any', r: 'La fermezza della tua voce fa scattare subito il riflesso giusto in {P}: la sintonia cresce.' },
-          { t: 'Salta i preliminari e prova la mossa di slancio', sub: 'Fretta rischiosa: facile perdere misura', q: 'bad', r: 'Il movimento è troppo brusco: {P} si irrigidisce e devi fermarti un istante per riprendere la presa.' }
+        { titolo: isErotic ? 'Preludio carnale' : isBdsm ? 'Presa e disciplina' : 'Impostazione', intro: { _generic: intro1 }, opts: [
+          { t: isErotic ? 'Scalda {P} con carezze lente ma decise prima di affondare' : 'Imponi la presa con calma ferrea, leggendo ogni tremito di {P}', sub: 'Controllo saldo: trasforma la tensione in eccitazione', q: 'ok', r: '{P} lascia uscire un gemito basso e il corpo si scioglie sotto le tue mani: «Così… sì, continua così.»' },
+          { t: isErotic || isBdsm ? 'Spingi subito sul limite con uno schiaffo secco e un ordine sporco' : 'Aumenta subito l\'intensità senza darle tregua', sub: 'Approccio crudo e dominante: la scuote nel profondo', q: 'alt', suits: '_any', r: '{P} sussulta con un grido strozzato tra bruciore e calore: «Nghh… bastardo, mi fai impazzire!»' },
+          { t: 'Forza il gesto di colpo senza curarti della sua postura', sub: 'Troppo brusco: rischia di farle solo male', q: 'bad', r: '{P} si irrigidisce con una smorfia di dolore secco: «Ahi! Così mi fai male e basta!» Il ritmo si spezza.' }
         ] },
-        { titolo: 'Tecnica e ritmo', intro: { _generic: intro2 }, opts: [
-          { t: 'Mantieni un ritmo progressivo leggendo il respiro di {P}', sub: 'Calibrato: massimizza efficacia e controllo', q: 'ok', r: 'Il ritmo prende forma senza sforzo: {P} risponde a ogni tua variazione e senti la tecnica diventare tua.' },
-          { t: 'Alterna pause brevi e affondi decisi', sub: 'Variazione intensa: sorprende e affina i riflessi', q: 'alt', suits: '_any', r: 'Il cambio di tempo coglie il punto esatto: {P} trattiene il fiato e si abbandona alla tua guida.' },
-          { t: 'Forza la mano ignorando i segnali del corpo', sub: 'Troppa pressione: spezza la sintonia', q: 'bad', r: 'Spingi troppo presto e la sequenza si spezza: {P} scuote la testa, costringendoti a correggere.' }
+        { titolo: isErotic ? 'Ritmo profondo' : isBdsm ? 'Soglia del dolore dolce' : 'Pressione costante', intro: { _generic: intro2 }, opts: [
+          { t: 'Aumenta il ritmo seguendo i suoi gemiti e il suo respiro rotto', sub: 'Equilibrio letale tra pressione e piacere', q: 'ok', r: '{P} affonda le unghie nelle pelli e geme sempre più forte, ormai completamente in balia di «' + M + '».' },
+          { t: 'Bloccala sul punto più intenso e ordinale di reggere senza muoversi', sub: 'Dominio spietato che la fa tremare tutta', q: 'alt', suits: '_any', r: 'Le gambe di {P} vibrano dallo sforzo, gli occhi lucidi: «Non ce la faccio più… fammi venire, ti prego!»' },
+          { t: 'Esagera con la forza ignorando che si sta chiudendo', sub: 'Supera la soglia: il corpo si difende', q: 'bad', r: '{P} tira indietro il corpo ansimando di dolore: hai spinto troppo senza ascoltare il momento.' }
         ] },
-        { titolo: 'Sigillo della tecnica', intro: { _generic: intro3 }, opts: [
-          { t: 'Chiudi la sequenza con un gesto netto e una breve carezza di controllo', sub: 'Sigillo perfetto: fissa la mossa nella memoria', q: 'ok', r: 'Tutto combacia al millimetro: {P} espira lentamente mentre fissi l\'ultimo passaggio di «' + M + '».' },
-          { t: 'Mantieni la presa qualche secondo in più per testare il limite', sub: 'Rafforza il dominio e la tenuta sotto sforzo', q: 'alt', suits: '_any', r: 'Quei secondi extra rendono la chiusura ancora più incisiva: ora conosci la misura esatta di «' + M + '».' },
-          { t: 'Lascia andare di colpo appena finita la prova', sub: 'Chiusura brusca: lascia il gesto incompiuto', q: 'bad', r: 'Ti stacchi troppo in fretta e il ritmo svanisce prima di fissarsi del tutto.' }
+        { titolo: isErotic || isBdsm ? 'Crollo finale' : 'Chiusura netta', intro: { _generic: intro3 }, opts: [
+          { t: isErotic || isBdsm ? 'Porta {P} al culmine tenendola stretta sotto di te' : 'Chiudi il movimento con un colpo pulito e implacabile', sub: 'Sigillo perfetto: fissa «' + M + '» per sempre', q: 'ok', r: '{P} si inarca urlando in un orgasmo lungo e tremante, crollando poi svuotata e devota ai tuoi piedi.' },
+          { t: 'Spingi un ultimo secondo oltre il limite prima di lasciarla andare', sub: 'Estremo e memorabile', q: 'alt', suits: '_any', r: '{P} esplode in spasmi continui con la voce spezzata, lasciandoti il controllo totale di «' + M + '».' },
+          { t: 'Interrompi tutto bruscamente lasciandola dolorante e a metà', sub: 'Chiusura fredda: rovina la sessione', q: 'bad', r: '{P} resta stesa tremando e furiosa, col fiato corto e zero gratificazione.' }
         ] }
       ],
-      win: { _generic: '{P} riprende fiato con un sorriso complice: «Ora la sai usare sul serio.» Hai padroneggiato «' + M + '» ed è pronta per ogni scontro.' },
-      fail: { _generic: '{P} si massaggia le spalle, ancora calda dalla prova: «Ci sei quasi, ma serve un altro tentativo per renderla naturale.»' }
+      win: { _generic: '{P} giace sudata e ansimante sulle pelli, la pelle segnata dal calore: «Mi hai spezzata come si deve… «' + M + '» adesso è tua.»' },
+      fail: { _generic: '{P} si massaggia i lividi con una smorfia stanca: «Troppo dolore e poco ritmo stavolta. Riposa e riproviamo.»' }
     };
   }
+
   function mgText(map, pid, nm) { return resolveGender((map[pid] || map._generic).replace(/\{P\}|\{N\}/g, nm)); }
   function trainCostMiss(sid, pid) {
     const c = getTrainCost(sid); const miss = [];

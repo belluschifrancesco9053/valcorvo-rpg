@@ -1,4 +1,4 @@
-const CACHE_NAME = 'valcorvo-cathedral-v3-4';
+const CACHE_NAME = 'valcorvo-cathedral-v3-5';
 const CORE_ASSETS = [
   './',
   './index.html',
