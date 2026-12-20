@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#08070c" />
+  <meta name="theme-color" content="#0b0810" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="app.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <title>Valcorvo · RPG BDSM</title>
   <style>
 /* ==========================================================================
@@ -1172,6 +1176,203 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
 
 .training-bar { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .08em; color: var(--gold-bright); padding: 7px 10px; margin-bottom: 6px; border-radius: 10px; border: 1px solid rgba(224,82,151,.45); background: linear-gradient(90deg, rgba(90,20,60,.7), rgba(30,14,28,.7)); text-align: center; }
 
+
+/* ==========================================================================
+   FASE 1 — ANTICO GOTICO · MENU A SCOMPARSA · ANIMAZIONI PARAGRAFO · COMBAT FX
+   ========================================================================== */
+:root {
+  --bg-obsidian: #07050a;
+  --gold: #d4ad64;
+  --gold-bright: #f7dfb0;
+  --gold-hairline: rgba(212, 173, 100, 0.24);
+  --crimson: #d93b60;
+}
+
+.app-shell {
+  border-left: 1px solid rgba(212, 173, 100, 0.14);
+  border-right: 1px solid rgba(212, 173, 100, 0.14);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
+}
+
+.top-bar {
+  background: linear-gradient(180deg, rgba(16, 11, 22, 0.96), rgba(11, 8, 16, 0.93));
+  border-bottom: 1px solid rgba(212, 173, 100, 0.28);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(247, 223, 176, 0.08);
+  padding: 8px 10px 8px;
+  gap: 7px;
+}
+
+.top-actions-mini {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.btn-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 173, 100, 0.42);
+  background: linear-gradient(135deg, rgba(118, 22, 52, 0.52), rgba(26, 18, 36, 0.92));
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.btn-menu-toggle.open {
+  border-color: var(--gold-bright);
+  background: linear-gradient(135deg, rgba(154, 30, 68, 0.75), rgba(42, 24, 54, 0.95));
+  box-shadow: 0 0 14px rgba(212, 173, 100, 0.25);
+}
+.btn-prig-quick {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  border: 1px solid rgba(167, 125, 255, 0.36);
+  background: rgba(142, 92, 230, 0.16);
+  color: #e4d4ff;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Collapsible Gothic Nav Tray */
+.nav-tray {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 1px solid transparent;
+  transition: max-height 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-top 0.22s ease, padding-top 0.22s ease;
+}
+.nav-tray.open {
+  max-height: 200px;
+  opacity: 1;
+  margin-top: 3px;
+  padding-top: 7px;
+  border-top-color: rgba(212, 173, 100, 0.16);
+}
+.nav-tray .nav-pill {
+  padding: 8px 6px;
+  border-radius: 9px;
+  font-size: 11px;
+  gap: 5px;
+  background: linear-gradient(145deg, rgba(28, 21, 39, 0.92), rgba(16, 12, 24, 0.96));
+  border: 1px solid rgba(212, 173, 100, 0.22);
+  color: var(--text-ivory);
+}
+.nav-tray .nav-pill:hover, .nav-tray .nav-pill:active {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: linear-gradient(145deg, rgba(108, 22, 50, 0.55), rgba(26, 18, 38, 0.95));
+}
+.nav-tray-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 6px;
+}
+.nav-tray-footer .nav-pill {
+  flex: 1;
+  padding: 6px 8px;
+  font-size: 10.5px;
+}
+.btn-install-pwa {
+  border-color: rgba(247, 223, 176, 0.55) !important;
+  background: linear-gradient(135deg, rgba(132, 28, 60, 0.72), rgba(52, 20, 46, 0.92)) !important;
+  color: #fff3d6 !important;
+  font-weight: 700 !important;
+}
+
+/* Ancient Gothic Story Cards */
+.story-card {
+  background: linear-gradient(168deg, rgba(25, 18, 34, 0.90), rgba(13, 10, 20, 0.94));
+  border: 1px solid rgba(212, 173, 100, 0.24);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(247, 223, 176, 0.05), inset 0 1px 0 rgba(247, 223, 176, 0.12);
+}
+.story-card::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 173, 100, 0.07);
+  pointer-events: none;
+}
+.turn-divider-label {
+  color: var(--gold-bright);
+  text-shadow: 0 0 12px rgba(212, 173, 100, 0.25);
+}
+
+/* Option A: Smooth Paragraph-by-Paragraph Reveal (zero choice lock) */
+.story-prose.para-reveal p {
+  opacity: 0;
+  transform: translateY(7px);
+  animation: paraIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.story-prose.revealed p {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+@keyframes paraIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Enhanced Combat HUD & Floating Popups */
+.combat-hud {
+  position: relative;
+  overflow: visible;
+  border: 1px solid rgba(217, 59, 96, 0.45);
+  box-shadow: 0 6px 22px rgba(122, 24, 54, 0.30), inset 0 1px 0 rgba(255, 220, 230, 0.10);
+}
+.combat-hud.is-culmine-aura {
+  border-color: rgba(255, 126, 204, 0.85);
+  box-shadow: 0 0 22px rgba(224, 82, 151, 0.45), inset 0 0 14px rgba(224, 82, 151, 0.18);
+  animation: culPulse 1.5s ease-in-out infinite;
+}
+.combat-float-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 30;
+}
+.combat-float {
+  position: absolute;
+  right: 12px;
+  top: -6px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: rgba(16, 10, 22, 0.92);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  animation: floatUpFade 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.combat-float.cf-hp { border-color: #ff5c7c; color: #ffb3c4; }
+.combat-float.cf-lib { border-color: #ff77c8; color: #ffc6eb; }
+.combat-float.cf-weak { border-color: #f7dfb0; color: #fff3d6; background: rgba(122, 24, 54, 0.92); }
+@keyframes floatUpFade {
+  0% { opacity: 0; transform: translateY(8px) scale(0.92); }
+  20% { opacity: 1; transform: translateY(-6px) scale(1.04); }
+  100% { opacity: 0; transform: translateY(-34px) scale(0.98); }
+}
+
 </style>
 </head>
 <body data-scene="notte">
@@ -1266,6 +1467,9 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
             <span>Risvegliati sulle Colline</span>
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
+          <button type="button" id="btn-install-start" class="btn-ghost-subtle btn-install-pwa hidden">
+            Installa Valcorvo su Android
+          </button>
           <button type="button" id="btn-open-import-start" class="btn-ghost-subtle">
             Importa / Gestisci Salvataggi
           </button>
@@ -1281,7 +1485,7 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       <div class="top-row-identity">
         <div class="id-left">
           <span id="hud-name" class="hud-name">Vespera</span>
-          <span id="hud-meta" class="hud-meta-pill">Uomo · Lama d'Ombra</span>
+          <span id="hud-meta" class="hud-meta-pill">Uomo · Ombra</span>
         </div>
         <div class="id-right">
           <span id="hud-chapter" class="hud-chapter-pill">Cap. 1</span>
@@ -1289,6 +1493,16 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
           <span id="hud-time-icon" class="hud-time" title="Notte">
             <svg class="ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </span>
+        </div>
+        <div class="top-actions-mini">
+          <button type="button" class="btn-prig-quick" data-drawer="prigioniere" title="Prigioniere">
+            <svg class="ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/></svg>
+            <b id="badge-prig">0</b>
+          </button>
+          <button type="button" id="btn-menu-toggle" class="btn-menu-toggle" aria-expanded="false" aria-controls="nav-tray">
+            <span>Menu</span>
+            <svg class="ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
         </div>
       </div>
 
@@ -1348,34 +1562,40 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
         </div>
       </div>
 
-      <nav class="top-row-nav" aria-label="Strumenti di gioco">
-        <button type="button" class="nav-pill" data-drawer="cronaca" title="Cronaca della storia">
+      <nav id="nav-tray" class="nav-tray" aria-label="Menu del Grimorio">
+        <button type="button" class="nav-pill" data-drawer="cronaca">
           <svg class="ic-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
           <span>Cronaca</span>
         </button>
-        <button type="button" class="nav-pill" data-drawer="prigioniere" title="Prigioniere al seguito e nel Covo">
+        <button type="button" class="nav-pill" data-drawer="prigioniere">
           <svg class="ic-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 11a2.5 2.5 0 1 0 0-5M17.5 14.5c1.8.6 3 2.1 3.3 4.5"/></svg>
-          <span>Prig.<b id="badge-prig" class="pill-count">0</b></span>
+          <span>Prigioniere</span>
         </button>
-        <button type="button" class="nav-pill" data-drawer="borsa" title="Borsa e oggetti">
+        <button type="button" class="nav-pill" data-drawer="borsa">
           <svg class="ic-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 8h12l1.2 12H4.8L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
           <span>Borsa</span>
         </button>
-        <button type="button" class="nav-pill" data-drawer="stato" title="Scheda personaggio">
+        <button type="button" class="nav-pill" data-drawer="stato">
           <svg class="ic-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l7 4v6c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-4z"/></svg>
           <span>Stato</span>
         </button>
-        <button type="button" class="nav-pill" data-drawer="mappa" title="Mappa del Capitolo">
+        <button type="button" class="nav-pill" data-drawer="mappa">
           <svg class="ic-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/></svg>
           <span>Mappa</span>
         </button>
-        <button type="button" class="nav-pill" data-drawer="salva" title="Salva e carica">
+        <button type="button" class="nav-pill" data-drawer="salva">
           <svg class="ic-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h11l3 3v15H5V3z"/><path d="M8 3v6h8V3M8 15h8v6H8z"/></svg>
           <span>Salva</span>
         </button>
-        <button type="button" id="btn-speed-toggle" class="nav-pill nav-pill-icon" title="Velocità testo: Scorrevole / Rapido" aria-label="Velocità testo">
-          <svg class="ic-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-        </button>
+        <div class="nav-tray-footer">
+          <button type="button" id="btn-speed-toggle" class="nav-pill" title="Velocità testo">
+            <svg class="ic-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            <span id="speed-lbl">Testo: Fluido</span>
+          </button>
+          <button type="button" id="btn-install-menu" class="nav-pill btn-install-pwa hidden">
+            <span>Installa App</span>
+          </button>
+        </div>
       </nav>
     </header>
 
@@ -1887,26 +2107,19 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
 
       if (animate && !fastText && !REDUCED) {
         prose.innerHTML = fullHtml;
-        const words = wrapWords(prose);
-        const now = performance.now();
-        const base = Math.max(0, revealEnd - now);
-        words.forEach((w, i) => { w.style.animationDelay = Math.round(base + i * 34) + 'ms'; });
-        prose.classList.add('reveal');
-        revealEnd = now + base + words.length * 34 + 380;
-        elChoices.classList.add('choices-wait');
+        const paras = Array.from(prose.querySelectorAll('p'));
+        paras.forEach((p, i) => { p.style.animationDelay = (i * 150) + 'ms'; });
+        prose.classList.add('para-reveal');
+        const totalMs = paras.length * 150 + 420;
         const rec = { done: false, finish: null };
-        const sc = setInterval(() => { elFeed.scrollTop = elFeed.scrollHeight; }, 140);
         rec.finish = () => {
           if (rec.done) return;
           rec.done = true;
           clearTimeout(rec.t);
-          clearInterval(sc);
           prose.classList.add('revealed');
           pendingReveals = pendingReveals.filter(x => x !== rec);
-          if (!pendingReveals.length) { revealEnd = 0; elChoices.classList.remove('choices-wait'); }
-          scrollFeedToBottom();
         };
-        rec.t = setTimeout(rec.finish, revealEnd - now);
+        rec.t = setTimeout(rec.finish, totalMs);
         pendingReveals.push(rec);
         card.addEventListener('click', () => finishActiveTypewriter());
       } else {
@@ -2033,7 +2246,15 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     }
 
     if (cond.richiede_prigioniera) {
-      if (state.prigioniere_al_seguito.length > 0) {
+      if (typeof cond.richiede_prigioniera === 'string') {
+        const p = state.prigioniere_al_seguito.find(x => x.id === cond.richiede_prigioniera);
+        if (p) {
+          badges.push({ label: 'Prigioniera: ' + p.nome.split(' ')[0], cls: 'cond-prig' });
+        } else {
+          ok = false;
+          missing.push('Prigioniera richiesta');
+        }
+      } else if (state.prigioniere_al_seguito.length > 0) {
         badges.push({ label: 'Prigioniera: ' + state.prigioniere_al_seguito[0].nome.split(' ')[0], cls: 'cond-prig' });
       } else {
         ok = false;
@@ -2153,8 +2374,14 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
       badges.push({ label: 'Riposo completo (HP/MP al massimo)', cls: 'eff-pos' });
     }
     if (typeof eff.hp_percentuale === 'number') {
-      s.hp = Math.max(1, Math.round((s.hp_max * eff.hp_percentuale) / 100));
-      badges.push({ label: 'HP al ' + eff.hp_percentuale + '%', cls: 'eff-neg' });
+      if (eff.hp_percentuale < 0) {
+        const loss = Math.round((s.hp_max * Math.abs(eff.hp_percentuale)) / 100);
+        s.hp = Math.max(1, s.hp - loss);
+        badges.push({ label: '-' + loss + ' HP', cls: 'eff-neg' });
+      } else {
+        s.hp = Math.max(1, Math.round((s.hp_max * eff.hp_percentuale) / 100));
+        badges.push({ label: 'HP al ' + eff.hp_percentuale + '%', cls: eff.hp_percentuale >= 75 ? 'eff-pos' : 'eff-neg' });
+      }
     }
     if (typeof eff.libido === 'number' && eff.libido !== 0) {
       s.libido = clamp(s.libido + eff.libido, 0, s.libido_max);
@@ -2324,8 +2551,18 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     const pool = REVISIT[node.id] || [];
     const l = pickFresh(pool);
     if (l) return l;
-    const n = (state.revisitN = (state.revisitN || 0) + 1);
-    return 'Di nuovo qui (' + n + '): ' + (node.luogo || '');
+    const luogo = node.luogo || 'questo luogo';
+    const hasPrig = followersN() > 0;
+    const dynamicPool = [
+      'Rientri a ' + luogo + ': l\'aria qui ha già il peso delle scelte che hai lasciato dietro di te.',
+      'Torni tra queste mura di ' + luogo + '; Lyra ti sfiora la spalla con un\'occhiata rapida prima di lasciarti decidere.',
+      hasPrig
+        ? 'Riattraversi ' + luogo + ' con il tintinnio del guinzaglio che attira più di uno sguardo obliquo.'
+        : 'Rimetto piede a ' + luogo + ' con passo più sicuro: ormai conosci ogni ombra di questo passaggio.',
+      'Di nuovo a ' + luogo + ': il silenzio dura un battito, poi riprendi subito il filo di ciò che avevi lasciato in sospeso.',
+      'Torni a ' + luogo + ' mentre la luce delle lanterne taglia la pietra scura; qui hai ancora spazio per muoverti.'
+    ];
+    return pickFresh(dynamicPool) || dynamicPool[0];
   }
 
   async function enterNode(nodeId) {
@@ -2602,14 +2839,18 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     const enemyStatuses = [];
 
     if (bonus) {
-      if (typeof bonus.nemico_hp_iniziale_delta === 'number') {
-        enemyHp = clamp(enemyHp + bonus.nemico_hp_iniziale_delta, 8, def.hp_max);
-      }
-      if (typeof bonus.nemico_libido_iniziale_delta === 'number') {
-        enemyLib = clamp(enemyLib + bonus.nemico_libido_iniziale_delta, 0, def.libido_max - 5);
-      }
+      const hpDelta = typeof bonus.nemico_hp_iniziale_delta === 'number' ? bonus.nemico_hp_iniziale_delta
+        : typeof bonus.danni_iniziali === 'number' ? -Math.abs(bonus.danni_iniziali)
+        : typeof bonus.nemico_hp_malus === 'number' ? -Math.abs(bonus.nemico_hp_malus) : 0;
+      if (hpDelta) enemyHp = clamp(enemyHp + hpDelta, 8, def.hp_max);
+      const libDelta = typeof bonus.nemico_libido_iniziale_delta === 'number' ? bonus.nemico_libido_iniziale_delta
+        : typeof bonus.libido_nemico_iniziale === 'number' ? bonus.libido_nemico_iniziale
+        : typeof bonus.nemico_libido_bonus === 'number' ? bonus.nemico_libido_bonus : 0;
+      if (libDelta) enemyLib = clamp(enemyLib + libDelta, 0, def.libido_max - 5);
       if (typeof bonus.nemico_legato_turni === 'number' && bonus.nemico_legato_turni > 0) {
         enemyStatuses.push({ nome: 'Legata', turni: bonus.nemico_legato_turni });
+      } else if (typeof bonus.nemico_stato === 'string' && bonus.nemico_stato) {
+        enemyStatuses.push({ nome: bonus.nemico_stato, turni: 2 });
       }
     }
 
@@ -2719,7 +2960,9 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
           '<div class="bar-track"><div class="bar-fill fill-lib" style="width:' + libPct + '%"></div></div>' +
         '</div>' +
       '</div>' +
-      (chips.length ? '<div class="enemy-status-row">' + chips.join('') + '</div>' : '');
+      (chips.length ? '<div class="enemy-status-row">' + chips.join('') + '</div>' : '') +
+      '<div id="combat-float-layer" class="combat-float-layer"></div>';
+    elCombatHud.classList.toggle('is-culmine-aura', !!(e.culmine || c.playerCulmine));
   }
 
   function renderCombatUi() {
@@ -3118,6 +3361,19 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
     return m.categoria === 'mosse_erotiche' || m.categoria === 'azioni_bdsm' || m.tipo === 'Piacere' || ['spinta_dominante', 'bacio_collo', 'carezza_provocante', 'presa_polsi', 'frustata_rovi'].includes(m.id);
   }
 
+  function spawnCombatFloat(text, cls, delayMs) {
+    setTimeout(() => {
+      const layer = $('combat-float-layer');
+      if (!layer) return;
+      const el = document.createElement('span');
+      el.className = 'combat-float ' + (cls || '');
+      el.textContent = text;
+      el.style.right = (10 + Math.floor(Math.random() * 68)) + 'px';
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 1200);
+    }, delayMs || 0);
+  }
+
   function winCombat(c, def, lines, badges) {
     c.ended = 'vittoria';
     setTimeout(() => { fx('gold'); showToast('Vittoria!'); }, 60);
@@ -3218,9 +3474,9 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
         else e.statuses.push({ nome: move.stato_applicato.nome, turni: move.stato_applicato.turni });
         badges.push({ label: move.stato_applicato.nome + ' (' + move.stato_applicato.turni + 't)', cls: 'eff-prig' });
       }
-      if (hpDmg > 0) badges.push({ label: '-' + hpDmg + ' HP nemico', cls: 'eff-pos' });
-      if (libDmg > 0) badges.push({ label: '+' + libDmg + ' Libido nemico', cls: 'eff-lib' });
-      if (isWeak) badges.push({ label: 'Debolezza ' + move.tipo + '!', cls: '' });
+      if (hpDmg > 0) { badges.push({ label: '-' + hpDmg + ' HP nemico', cls: 'eff-pos' }); spawnCombatFloat('-' + hpDmg + ' HP', 'cf-hp', 0); }
+      if (libDmg > 0) { badges.push({ label: '+' + libDmg + ' Libido nemico', cls: 'eff-lib' }); spawnCombatFloat('+' + libDmg + ' LIB', 'cf-lib', 160); }
+      if (isWeak) { badges.push({ label: 'Debolezza ' + move.tipo + '!', cls: '' }); spawnCombatFloat('DEBOLEZZA!', 'cf-weak', 300); }
 
       const key = 'mv_' + move.id;
       let narr = POOLS[key] ? pickLine(key, N) : pickLine(move.categoria === 'magia' ? 'mv_catene_eteree' : 'mv_colpo_rapido', N);
@@ -4638,17 +4894,60 @@ body[data-scene="eros"] .embers i { background: #ff9ad8; box-shadow: 0 0 9px 2px
 
     $('btn-open-import-start').addEventListener('click', () => openDrawer('salva'));
 
-    document.querySelectorAll('.nav-pill[data-drawer]').forEach(btn => {
+    document.querySelectorAll('[data-drawer]').forEach(btn => {
       btn.addEventListener('click', () => openDrawer(btn.dataset.drawer));
     });
 
+    const navTray = $('nav-tray');
+    const menuToggle = $('btn-menu-toggle');
+    if (menuToggle && navTray) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navTray.classList.toggle('open');
+        menuToggle.classList.toggle('open', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      document.querySelectorAll('[data-drawer]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          navTray.classList.remove('open');
+          menuToggle.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
     const speedBtn = $('btn-speed-toggle');
+    const speedLbl = $('speed-lbl');
     speedBtn.addEventListener('click', () => {
       fastText = !fastText;
       speedBtn.classList.toggle('fast-on', fastText);
+      if (speedLbl) speedLbl.textContent = fastText ? 'Testo: Istantaneo' : 'Testo: Fluido';
       if (fastText) finishActiveTypewriter();
-      showToast(fastText ? 'Testo: Rapido (istantaneo)' : 'Testo: Scorrevole');
+      showToast(fastText ? 'Testo: Istantaneo' : 'Testo: Fluido (paragrafi)');
     });
+
+    // PWA Install Prompt (Android Chrome) & Service Worker
+    let deferredInstallPrompt = null;
+    const installBtns = [$('btn-install-start'), $('btn-install-menu')].filter(Boolean);
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installBtns.forEach(b => b.classList.remove('hidden'));
+    });
+    installBtns.forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('Valcorvo installata su Android!');
+          installBtns.forEach(b => b.classList.add('hidden'));
+        }
+        deferredInstallPrompt = null;
+      });
+    });
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
 
     $('btn-close-drawer').addEventListener('click', closeDrawer);
     elBackdrop.addEventListener('click', (e) => {
