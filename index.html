@@ -952,6 +952,94 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
   0% { transform: scale(1.0) translate(0, 0); }
   100% { transform: scale(1.09) translate(-1.5%, -1%); }
 }
+
+/* V6.1 MAIN MENU SCREEN (SEPARATED FROM CHARACTER CREATION) */
+.screen-start.mode-menu {
+  align-items: center;
+}
+.screen-start.mode-menu .start-shell {
+  max-width: 440px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+.main-menu-card {
+  width: 100%;
+  background: linear-gradient(180deg, rgba(19, 20, 26, 0.90) 0%, rgba(10, 10, 14, 0.94) 100%);
+  border: 1px solid var(--steel-border);
+  border-top: 2px solid var(--blood);
+  border-radius: var(--r-cut);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-heavy);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.menu-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 15px;
+  border-radius: var(--r-sharp);
+  border: 1px solid var(--steel-border);
+  border-left: 3px solid var(--silver-dim);
+  background: linear-gradient(90deg, #171923 0%, #0e0f15 100%);
+  color: var(--silver-bright);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.menu-btn:hover {
+  border-color: var(--blood-bright);
+  border-left-color: var(--blood-bright);
+  background: linear-gradient(90deg, #2b0d16 0%, #141219 100%);
+  color: #ffffff;
+}
+.menu-btn-sub {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.menu-btn.primary {
+  border-color: var(--blood-bright);
+  border-left: 4px solid var(--blood-bright);
+  background: linear-gradient(180deg, #c91e3a 0%, #820d22 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 24px var(--blood-glow);
+}
+.menu-btn.primary:hover {
+  background: linear-gradient(180deg, #dc2443 0%, #991129 100%);
+}
+.menu-btn.accent {
+  border-color: rgba(201, 30, 58, 0.55);
+  border-left-color: var(--blood-bright);
+}
+.btn-back-menu-top {
+  align-self: flex-start;
+  padding: 6px 11px;
+  border-radius: var(--r-sharp);
+  border: 1px solid var(--steel-border);
+  background: #14151c;
+  color: var(--silver);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-back-menu-top:hover { border-color: var(--blood-bright); color: #ffffff; }
+
 body.fx-off .screen-start::before, body.fx-off .embers, body.fx-off .ambient-orb { animation: none !important; }
 body.fx-off .embers { display: none !important; }
 body.font-lg .story-prose { font-size: 20px !important; }
@@ -998,8 +1086,8 @@ body.font-xl .story-prose { font-size: 22.5px !important; }
     <div class="ambient-grain"></div>
   </div>
 
-  <!-- START / CHARACTER CREATION SCREEN -->
-  <section id="screen-start" class="screen-start">
+  <!-- START / MAIN MENU & CHARACTER CREATION SCREEN -->
+  <section id="screen-start" class="screen-start mode-menu">
     <div class="start-shell">
       <header class="start-hero">
         <div class="crest-wrap" aria-hidden="true">
@@ -1022,22 +1110,51 @@ body.font-xl .story-prose { font-size: 22.5px !important; }
             </defs>
           </svg>
         </div>
-        <div class="start-eyebrow">GRIMORIO INTERATTIVO · EDIZIONE VERTICALE</div>
+        <div class="start-eyebrow">GRIMORIO INTERATTIVO · OPEN WORLD RPG</div>
         <h1 class="start-title">VALCORVO</h1>
-        <p class="start-subtitle">Prologo &amp; Capitolo I — Le Colline, la Forra e il Borgo</p>
+        <p class="start-subtitle">Le Colline, il Borgo e le Catene</p>
       </header>
 
-      <div id="continue-box" class="continue-box hidden">
-        <button id="btn-continue-save" class="btn-continue" type="button">
-          <div class="btn-continue-meta">
-            <span class="btn-continue-label">Continua partita salvata</span>
-            <span id="continue-summary" class="btn-continue-sub"></span>
-          </div>
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <!-- MENU PRINCIPALE -->
+      <div id="main-menu-card" class="main-menu-card">
+        <div id="continue-box" class="continue-box hidden">
+          <button id="btn-continue-save" class="btn-continue" type="button">
+            <div class="btn-continue-meta">
+              <span class="btn-continue-label">Continua Partita</span>
+              <span id="continue-summary" class="btn-continue-sub"></span>
+            </div>
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <button type="button" id="btn-open-new-game" class="menu-btn primary">
+          <span>Nuova Partita<span class="menu-btn-sub" style="color:rgba(255,255,255,0.8)">Forgia il tuo protagonista e inizia dalle Colline</span></span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+
+        <button type="button" id="btn-open-import-start" class="menu-btn">
+          <span>Carica Partita<span class="menu-btn-sub">Slot salvati &amp; Importa file JSON</span></span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h11l3 3v15H5V3z"/><path d="M8 3v6h8V3M8 15h8v6H8z"/></svg>
+        </button>
+
+        <button type="button" id="btn-open-collectibles-start" class="menu-btn accent">
+          <span>Collezionabili<span class="menu-btn-sub">Galleria · Bestiario · Bacheca Trofei · Reliquie</span></span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+        </button>
+
+        <button type="button" id="btn-open-options-start" class="menu-btn">
+          <span>Opzioni<span class="menu-btn-sub">Dimensione testo ed effetti visivi</span></span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+
+        <button type="button" id="btn-install-start" class="btn-ghost-subtle btn-install-pwa hidden">
+          Installa Valcorvo su Android
         </button>
       </div>
 
-      <form id="char-form" class="char-card" autocomplete="off">
+      <!-- CREAZIONE PERSONAGGIO (APERTA SOLO CLICCANDO NUOVA PARTITA) -->
+      <form id="char-form" class="char-card hidden" autocomplete="off">
+        <button type="button" id="btn-back-to-menu-from-char" class="btn-back-menu-top">← Torna al Menu Principale</button>
         <div class="card-section-title">Forgia il tuo Protagonista</div>
 
         <div class="field-group">
@@ -1070,26 +1187,18 @@ body.font-xl .story-prose { font-size: 22.5px !important; }
         <div class="field-group">
           <span class="field-label">Classe</span>
           <div class="class-grid" id="class-grid">
-<button type="button" class="class-card" data-class="cavaliere"><span class="class-name">Cavaliere del Giogo</span><span class="class-bonus">Forza, armatura e comando</span></button>
-<button type="button" class="class-card" data-class="arcanista"><span class="class-name">Arcanista Scarlatto</span><span class="class-bonus">Magia di vincolo e controllo</span></button>
-<button type="button" class="class-card active" data-class="ombra"><span class="class-name">Ombra Errante</span><span class="class-bonus">Agilità, lucchetti e seduzione</span></button>
-<button type="button" class="class-card" data-class="devoto"><span class="class-name">Devoto delle Catene</span><span class="class-bonus">Bondage, resistenza, Erotic Power</span></button>
-</div>
-<div id="class-preview" class="class-preview"></div>
+            <button type="button" class="class-card" data-class="cavaliere"><span class="class-name">Cavaliere del Giogo</span><span class="class-bonus">Forza, armatura e comando</span></button>
+            <button type="button" class="class-card" data-class="arcanista"><span class="class-name">Arcanista Scarlatto</span><span class="class-bonus">Magia di vincolo e controllo</span></button>
+            <button type="button" class="class-card active" data-class="ombra"><span class="class-name">Ombra Errante</span><span class="class-bonus">Agilità, lucchetti e seduzione</span></button>
+            <button type="button" class="class-card" data-class="devoto"><span class="class-name">Devoto delle Catene</span><span class="class-bonus">Bondage, resistenza, Erotic Power</span></button>
+          </div>
+          <div id="class-preview" class="class-preview"></div>
+        </div>
 
         <div class="start-actions">
           <button type="submit" id="btn-start-game" class="btn-primary-gold">
             <span>Risvegliati sulle Colline</span>
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <button type="button" id="btn-install-start" class="btn-ghost-subtle btn-install-pwa hidden">
-            Installa Valcorvo su Android
-          </button>
-          <button type="button" id="btn-open-collectibles-start" class="btn-ghost-subtle" style="border-color:var(--blood);color:#ffd4dc">
-            Collezionabili · Galleria · Bestiario · Trofei
-          </button>
-          <button type="button" id="btn-open-import-start" class="btn-ghost-subtle">
-            Importa / Gestisci Salvataggi
           </button>
         </div>
       </form>
@@ -1824,7 +1933,7 @@ body.font-xl .story-prose { font-size: 22.5px !important; }
         } else if (act === 'kit_tenda') {
           addItemToInventory({ id: 'tenda_viaggio', nome: 'Tenda da Spedizione (Accampamento)', quantita: 1, tipo: 'attrezzo', descrizione: 'Permette di accamparti durante i viaggi.' });
           addItemToInventory({ id: 'razioni_viaggio', nome: 'Razioni da Viaggio', quantita: 3, tipo: 'consumabile', descrizione: '+45 Sazietà, +20 HP.' });
-          addItemToInventory({ id: 'otre_sapone', nome: 'Otre d'Acqua & Sapone', quantita: 2, tipo: 'consumabile', descrizione: '+60 Igiene.' });
+          addItemToInventory({ id: 'otre_sapone', nome: 'Otre d\'Acqua & Sapone', quantita: 2, tipo: 'consumabile', descrizione: '+60 Igiene.' });
         } else if (act === 'unlock_coll') {
           const c = loadCollectibles();
           GALLERY_DEF.forEach(g => { if (!c.gallery.includes(g.id)) c.gallery.push(g.id); });
@@ -5916,38 +6025,34 @@ body.font-xl .story-prose { font-size: 22.5px !important; }
     wrap.style.flexDirection = 'column';
     wrap.style.gap = '10px';
 
-    if (state) {
-      const infoCard = document.createElement('div');
-      infoCard.className = 'drawer-card';
-      infoCard.innerHTML = '<div class="drawer-card-sub">Salvataggio automatico sempre attivo in <b>localStorage</b>.</div>';
-      wrap.appendChild(infoCard);
+    const infoCard = document.createElement('div');
+    infoCard.className = 'drawer-card';
+    infoCard.innerHTML = '<div class="drawer-card-sub">Salvataggio automatico sempre attivo. Puoi salvare o caricare fino a 4 Slot Manuali.</div>';
+    wrap.appendChild(infoCard);
 
-      const lbl = document.createElement('div');
-      lbl.className = 'drawer-section-lbl';
-      lbl.textContent = 'Slot Manuali';
-      wrap.appendChild(lbl);
+    const lbl = document.createElement('div');
+    lbl.className = 'drawer-section-lbl';
+    lbl.textContent = 'Slot Manuali';
+    wrap.appendChild(lbl);
 
-      for (const slotKey of ['1', '2', '3']) {
-        const saved = slots[slotKey];
-        const card = document.createElement('div');
-        card.className = 'drawer-card';
-        const info = saved ? escapeHtml(saved.nome) + ' · ' + escapeHtml(saved.luogo_corrente) : 'Slot libero';
-        card.innerHTML =
-          '<div class="save-slot-row">' +
-            '<div><div class="drawer-card-title">Slot ' + slotKey + '</div><div class="drawer-card-sub">' + info + '</div></div>' +
-            '<div class="save-actions">' +
-              '<button type="button" class="btn-sm" data-save="' + slotKey + '">Salva</button>' +
-              (saved ? '<button type="button" class="btn-sm" data-load="' + slotKey + '">Carica</button>' : '') +
-            '</div>' +
-          '</div>';
-        card.querySelector('[data-save="' + slotKey + '"]').addEventListener('click', () => {
-          saveManualSlot(slotKey);
-          renderDrawerSalva();
-        });
-        const lb = card.querySelector('[data-load="' + slotKey + '"]');
-        if (lb) lb.addEventListener('click', () => loadManualSlot(slotKey));
-        wrap.appendChild(card);
-      }
+    for (const slotKey of ['1', '2', '3', '4']) {
+      const saved = slots[slotKey];
+      const card = document.createElement('div');
+      card.className = 'drawer-card';
+      const info = saved ? escapeHtml(saved.nome) + ' · ' + escapeHtml(saved.luogo_corrente) : 'Slot libero';
+      card.innerHTML =
+        '<div class="save-slot-row">' +
+          '<div><div class="drawer-card-title">Slot ' + slotKey + '</div><div class="drawer-card-sub">' + info + '</div></div>' +
+          '<div class="save-actions">' +
+            (state ? '<button type="button" class="btn-sm" data-save="' + slotKey + '">Salva</button>' : '') +
+            (saved ? '<button type="button" class="btn-sm" data-load="' + slotKey + '">Carica</button>' : '') +
+          '</div>' +
+        '</div>';
+      const sb = card.querySelector('[data-save="' + slotKey + '"]');
+      if (sb) sb.addEventListener('click', () => { saveManualSlot(slotKey); renderDrawerSalva(); });
+      const lb = card.querySelector('[data-load="' + slotKey + '"]');
+      if (lb) lb.addEventListener('click', () => loadManualSlot(slotKey));
+      wrap.appendChild(card);
     }
 
     const ioCard = document.createElement('div');
@@ -6014,6 +6119,12 @@ body.font-xl .story-prose { font-size: 22.5px !important; }
         elGame.classList.add('hidden');
         elStart.classList.remove('hidden');
         refreshContinueBanner();
+      try {
+        const p = JSON.parse(localStorage.getItem(STORAGE_PREFS) || '{}');
+        if (p.font === 'lg') document.body.classList.add('font-lg');
+        if (p.font === 'xl') document.body.classList.add('font-xl');
+        if (p.fx === false) document.body.classList.add('fx-off');
+      } catch (_) {}
       });
     }
   }
@@ -6252,11 +6363,27 @@ body.font-xl .story-prose { font-size: 22.5px !important; }
     }
 
     $('btn-close-drawer').addEventListener('click', closeDrawer);
+    function showMainMenu() {
+      elStart.classList.add('mode-menu');
+      if ($('main-menu-card')) $('main-menu-card').classList.remove('hidden');
+      if ($('char-form')) $('char-form').classList.add('hidden');
+      refreshContinueBanner();
+    }
+    function showCharCreation() {
+      elStart.classList.remove('mode-menu');
+      if ($('main-menu-card')) $('main-menu-card').classList.add('hidden');
+      if ($('char-form')) $('char-form').classList.remove('hidden');
+      renderCreationHints();
+    }
+    if ($('btn-open-new-game')) $('btn-open-new-game').addEventListener('click', showCharCreation);
+    if ($('btn-back-to-menu-from-char')) $('btn-back-to-menu-from-char').addEventListener('click', showMainMenu);
+    if ($('btn-open-options-start')) $('btn-open-options-start').addEventListener('click', () => openDrawer('impostazioni'));
     if ($('btn-open-collectibles-start')) $('btn-open-collectibles-start').addEventListener('click', () => openCollectiblesDrawer(true));
     if ($('btn-back-main-menu')) $('btn-back-main-menu').addEventListener('click', () => {
       autoSave();
       elGame.classList.add('hidden');
       elStart.classList.remove('hidden');
+      showMainMenu();
       showToast('Partita salvata · Tornato al Menu Principale');
     });
     elBackdrop.addEventListener('click', (e) => {
