@@ -1,4 +1,4 @@
-const CACHE_NAME = 'valcorvo-cathedral-v5-0';
+const CACHE_NAME = 'valcorvo-cathedral-v6-0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,8 @@ const CORE_ASSETS = [
   './icon.svg',
   './manifest.json',
   './catalog.json',
+  './assets/intro_bg.jpg',
+  './assets/relics_table.jpg',
   './chapters/ch1.json',
   './chapters/ch2.json',
   './chapters/ch3.json',

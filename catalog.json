@@ -3181,5 +3181,47 @@
     "buff_txt": "+12 Slot Borsa PG, +1 MAG",
     "debuff_txt": "Nessuno",
     "desc": "Borsa leggera foderata di seta runica: tiene al sicuro pozioni, oli e giocattoli."
+  },
+  {
+    "id": "tenda_viaggio",
+    "nome": "Tenda da Spedizione (Accampamento)",
+    "cat": "borse",
+    "subcat": "Accampamento & Viaggio",
+    "slot": "attrezzo",
+    "shop": "fucina",
+    "prezzo": 140,
+    "slots": 3,
+    "buff": {},
+    "buff_txt": "Sblocca l'Accampamento sui percorsi",
+    "debuff_txt": "3 slot (leggera sul Ponyplay)",
+    "desc": "Tenda robusta in tela cerata: permette di accamparti durante i viaggi da 3–10 step per dormire, mangiare, lavarti e usare le prigioniere."
+  },
+  {
+    "id": "razioni_viaggio",
+    "nome": "Razioni da Viaggio (Carne Secca & Pane)",
+    "cat": "borse",
+    "subcat": "Accampamento & Viaggio",
+    "slot": "consumabile",
+    "shop": "fucina",
+    "prezzo": 22,
+    "slots": 1,
+    "buff": {},
+    "buff_txt": "+45 Sazietà, +20 HP",
+    "debuff_txt": "1 slot",
+    "desc": "Pasto completo da consumare in Tenda o lungo i sentieri per evitare la fame."
+  },
+  {
+    "id": "otre_sapone",
+    "nome": "Otre d'Acqua & Sapone Profumato",
+    "cat": "borse",
+    "subcat": "Accampamento & Viaggio",
+    "slot": "consumabile",
+    "shop": "isadora",
+    "prezzo": 25,
+    "slots": 1,
+    "buff": {},
+    "buff_txt": "+60 Igiene (lava fango, sangue e umori)",
+    "debuff_txt": "1 slot",
+    "desc": "Ti permette di lavarti in Tenda o sui sentieri prima di rientrare nei locali puliti di Valcorvo."
   }
 ]

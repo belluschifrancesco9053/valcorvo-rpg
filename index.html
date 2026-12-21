@@ -920,6 +920,69 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
 .equip-slot-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; background: #0a0b0f; border: 1px solid var(--steel-hairline); font-size: 12px; }
 .equip-slot-lbl { color: var(--text-muted); text-transform: uppercase; font-size: 10px; font-weight: 700; min-width: 72px; }
 
+
+/* ==========================================================================
+   V6 INTRO BACKGROUND, COLLEZIONABILI, SPEDIZIONE & IMPOSTAZIONI
+   ========================================================================== */
+.screen-start {
+  background: #050507;
+  overflow: hidden;
+}
+.screen-start::before {
+  content: '';
+  position: fixed;
+  inset: -4%;
+  z-index: 0;
+  background: url('assets/intro_bg.jpg') center center / cover no-repeat;
+  opacity: 0.44;
+  filter: contrast(1.08) saturate(1.1);
+  animation: kenBurnsIntro 28s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.screen-start::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(12, 8, 12, 0.25) 0%, rgba(5, 5, 7, 0.88) 78%);
+  pointer-events: none;
+}
+.start-shell { position: relative; z-index: 2; }
+@keyframes kenBurnsIntro {
+  0% { transform: scale(1.0) translate(0, 0); }
+  100% { transform: scale(1.09) translate(-1.5%, -1%); }
+}
+body.fx-off .screen-start::before, body.fx-off .embers, body.fx-off .ambient-orb { animation: none !important; }
+body.fx-off .embers { display: none !important; }
+body.font-lg .story-prose { font-size: 20px !important; }
+body.font-xl .story-prose { font-size: 22.5px !important; }
+
+.coll-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 640px) { .coll-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.coll-card {
+  background: #12131a; border: 1px solid var(--steel-hairline); border-radius: var(--r-sharp);
+  overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+}
+.coll-card.unlocked { border-color: var(--blood); }
+.coll-thumb {
+  width: 100%; aspect-ratio: 16 / 10; background: #08090d; position: relative;
+  display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--steel-hairline);
+}
+.coll-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.coll-placeholder { font-size: 10px; color: var(--text-dim); text-align: center; padding: 6px; line-height: 1.3; }
+.coll-body { padding: 7px 8px; display: flex; flex-direction: column; gap: 2px; }
+.coll-title { font-family: var(--font-display); font-size: 11px; font-weight: 700; color: var(--silver-bright); }
+.coll-sub { font-size: 10px; color: var(--text-muted); line-height: 1.25; }
+.relics-banner { width: 100%; height: 120px; object-fit: cover; border: 1px solid var(--blood); border-radius: var(--r-sharp); margin-bottom: 4px; }
+.surv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.surv-box { background: #0a0b0f; border: 1px solid var(--steel-hairline); padding: 7px 8px; text-align: center; }
+.surv-box span { display: block; font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; }
+.surv-box b { font-size: 13px; color: var(--silver-bright); }
+.journey-banner {
+  background: linear-gradient(135deg, #1f0c14, #0d0e14); border: 1px solid var(--blood);
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 5px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .embers, .scene-banner { display: none; }
   .story-prose.para-reveal p, .choice-btn, .shake { animation: none !important; opacity: 1 !important; transform: none !important; }
@@ -1021,6 +1084,9 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
           </button>
           <button type="button" id="btn-install-start" class="btn-ghost-subtle btn-install-pwa hidden">
             Installa Valcorvo su Android
+          </button>
+          <button type="button" id="btn-open-collectibles-start" class="btn-ghost-subtle" style="border-color:var(--blood);color:#ffd4dc">
+            Collezionabili · Galleria · Bestiario · Trofei
           </button>
           <button type="button" id="btn-open-import-start" class="btn-ghost-subtle">
             Importa / Gestisci Salvataggi
@@ -1148,9 +1214,24 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
           <svg class="ic-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/></svg>
           <span>Mappa</span>
         </button>
+        <button type="button" class="nav-pill" data-drawer="spedizione" title="Viaggi Open World (3-10 step)">
+          <span>Spedizione</span>
+        </button>
+        <button type="button" class="nav-pill" data-drawer="tenda" title="Accampamento & Sopravvivenza">
+          <span>Tenda ⛺</span>
+        </button>
+        <button type="button" class="nav-pill" data-drawer="collezionabili" title="Galleria, Bestiario, Trofei & Reliquie">
+          <span>Galleria</span>
+        </button>
         <button type="button" class="nav-pill" data-drawer="salva">
           <svg class="ic-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h11l3 3v15H5V3z"/><path d="M8 3v6h8V3M8 15h8v6H8z"/></svg>
           <span>Salva</span>
+        </button>
+        <button type="button" class="nav-pill" data-drawer="impostazioni">
+          <span>Opzioni</span>
+        </button>
+        <button type="button" id="btn-back-main-menu" class="nav-pill" style="border-color:var(--blood)">
+          <span>Menu Iniziale</span>
         </button>
         <div class="nav-tray-footer">
           <button type="button" class="nav-pill" data-drawer="mod" title="Menu Mod & Hack">
@@ -1713,6 +1794,8 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
         '<button type="button" class="btn-sm" data-mod="ora_notte">Ora: Notte</button>' +
         '<button type="button" class="btn-sm" data-mod="all_rooms">Sblocca Stanze Covo</button>' +
         '<button type="button" class="btn-sm" data-mod="max_ob">100% Obb. Prigioniere</button>' +
+        '<button type="button" class="btn-sm" data-mod="kit_tenda">Dai Tenda + Razioni + Otre</button>' +
+        '<button type="button" class="btn-sm" data-mod="unlock_coll">Sblocca Tutti Collezionabili</button>' +
       '</div>';
     elDrawerBody.querySelectorAll('[data-mod]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1738,6 +1821,17 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
         else if (act === 'max_ob') {
           state.prigioniere_al_seguito.forEach(p => { p.obbedienza = 100; p.rango = 'sottomessa'; });
           state.prigioniere_covo.forEach(p => { p.obbedienza = 100; p.rango = 'sottomessa'; });
+        } else if (act === 'kit_tenda') {
+          addItemToInventory({ id: 'tenda_viaggio', nome: 'Tenda da Spedizione (Accampamento)', quantita: 1, tipo: 'attrezzo', descrizione: 'Permette di accamparti durante i viaggi.' });
+          addItemToInventory({ id: 'razioni_viaggio', nome: 'Razioni da Viaggio', quantita: 3, tipo: 'consumabile', descrizione: '+45 Sazietà, +20 HP.' });
+          addItemToInventory({ id: 'otre_sapone', nome: 'Otre d'Acqua & Sapone', quantita: 2, tipo: 'consumabile', descrizione: '+60 Igiene.' });
+        } else if (act === 'unlock_coll') {
+          const c = loadCollectibles();
+          GALLERY_DEF.forEach(g => { if (!c.gallery.includes(g.id)) c.gallery.push(g.id); });
+          TROPHIES_DEF.forEach(t => { if (!c.trophies.includes(t.id)) c.trophies.push(t.id); });
+          RELICS_DEF.forEach(r => { if (!c.relics.includes(r.id)) c.relics.push(r.id); });
+          Object.keys(Object.assign({}, COMBAT_BY_ID, RANDOM_ENEMIES_V6)).forEach(k => { c.bestiary[k] = Math.max(1, c.bestiary[k] || 0); });
+          saveCollectibles(c);
         }
         updateHud(); autoSave(); showToast('Mod applicata: ' + btn.textContent);
       });
@@ -1858,6 +1952,418 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
     ['ch1_valcorvo_piazza', 'ch2_partenza_bosco'],
     ['ch1_valcorvo_piazza', 'ch3_ritorno_borgo']
   ];
+
+
+  /* ========================================================================
+     V6 ENGINE: OPEN WORLD (3-10 STEP) · METEO · SOPRAVVIVENZA · TENDA · COLLEZIONABILI · REPUTAZIONE
+     ======================================================================== */
+  const STORAGE_COLL = 'valcorvo_collectibles_v6';
+  const STORAGE_PREFS = 'valcorvo_prefs_v6';
+
+  const GALLERY_DEF = [
+    { id: 'gal_vexa', titolo: 'Vexa sulla Pelliccia', cat: 'Sentieri', file: 'gallery_01.jpg', flag: 'bandita_dominata', desc: 'Lezione di dominio sul bivacco nei rovi.' },
+    { id: 'gal_matilde', titolo: 'Matilde sui Sacchi di Farina', cat: 'Sentieri', file: 'gallery_02.jpg', flag: 'mulino_completato', desc: 'Paddle e dominio nel Mulino della Guardiana.' },
+    { id: 'gal_livia', titolo: 'Livia alla Gogna del Crocevia', cat: 'Sentieri', file: 'gallery_03.jpg', flag: 'gogna_completata', desc: 'Incontro CNC alla gogna di quercia.' },
+    { id: 'gal_nyxia', titolo: 'Nyxia sul Parapetto della Forra', cat: 'Sentieri', file: 'gallery_04.jpg', flag: 'ha_prig_succube', desc: 'Ali come redini sotto la luna piena.' },
+    { id: 'gal_malrik', titolo: 'Malrik nella Sorgente Calda', cat: 'Sentieri', file: 'gallery_05.jpg', flag: 'grotta_completata', desc: 'Dominio sull\'Incubo nel vapore termale.' },
+    { id: 'gal_lyra', titolo: 'Notte in Locanda con Lyra', cat: 'Valcorvo', file: 'gallery_06.jpg', flag: 'lyra_intima_ch1', desc: 'Lyra in forma umana nella Stanza 3.' },
+    { id: 'gal_club', titolo: 'Palco de «La Cera Rossa»', cat: 'Valcorvo', file: 'gallery_07.jpg', flag: 'club_visitato', desc: 'Spettacolo BDSM con femboy e padrone.' },
+    { id: 'gal_rhea', titolo: 'Rhea nella sua Rete', cat: 'Bosco', file: 'gallery_08.jpg', flag: 'rhea_completata', desc: 'La cacciatrice intrappolata tra i rovi.' },
+    { id: 'gal_seraphina', titolo: 'Seraphina sull\'Altare', cat: 'Bosco', file: 'gallery_09.jpg', flag: 'ha_prig_seraphina', desc: 'Sacerdotessa piegata tra le corde scarlatte.' },
+    { id: 'gal_kalyx', titolo: 'Kalyx sul Trono dei Rovi', cat: 'Bosco', file: 'gallery_10.jpg', flag: 'capitolo_2_completato', desc: 'La Matriarca del Veleno Dolce sconfitta.' },
+    { id: 'gal_kaelis', titolo: 'Capitana Kaelis alla Croce a X', cat: 'Passo', file: 'gallery_11.jpg', flag: 'kaelis_completata', desc: 'Amazzone legata alla sua stessa croce.' },
+    { id: 'gal_tenda', titolo: 'Notte Calda in Tenda', cat: 'Tenda', file: 'gallery_12.jpg', flag: 'scena_tenda_fatta', desc: 'Intimità e disciplina nell\'accampamento da viaggio.' }
+  ];
+
+  const TROPHIES_DEF = [
+    { id: 'tr_vexa', titolo: 'Frustino di Vexa', file: 'trophy_01.jpg', flag: 'bandita_dominata', desc: 'Hai piegato la Bandita dei Rovi.' },
+    { id: 'tr_matilde', titolo: 'Paddle di Matilde', file: 'trophy_02.jpg', flag: 'mulino_completato', desc: 'Hai conquistato il Mulino della Guardiana.' },
+    { id: 'tr_nyxia', titolo: 'Corno di Nyxia', file: 'trophy_03.jpg', flag: 'ha_prig_succube', desc: 'Hai domato la Succube della Forra.' },
+    { id: 'tr_malrik', titolo: 'Catene di Malrik', file: 'trophy_04.jpg', flag: 'grotta_completata', desc: 'Hai piegato l\'Incubo della Grotta.' },
+    { id: 'tr_kalyx', titolo: 'Sigillo del Bosco di Rovi', file: 'trophy_05.jpg', flag: 'capitolo_2_completato', desc: 'Hai abbattuto Kalyx nel Santuario.' },
+    { id: 'tr_grimm', titolo: 'Manette del Carceriere Grimm', file: 'trophy_06.jpg', flag: 'capitolo_3_completato', desc: 'Hai conquistato il Passo delle Catene.' }
+  ];
+
+  const RELICS_DEF = [
+    { id: 'rel_collare', titolo: 'Frammento del Collare Spezzato', file: 'relic_01.jpg', desc: 'Il metallo brunito con cui ti sei svegliato sulle Colline.' },
+    { id: 'rel_bilancia', titolo: 'Moneta della Bilancia Oscura', file: 'relic_02.jpg', desc: 'Pegno segreto della figura incappucciata del Santuario.' },
+    { id: 'rel_diario_ottavia', titolo: 'Lettera Proibita di Ottavia', file: 'relic_03.jpg', desc: 'Lista dei clienti nobili che frequentano il Club di notte.' },
+    { id: 'rel_chiave_gogna', titolo: 'Chiave Arrugginita della Gogna', file: 'relic_04.jpg', desc: 'Apre le vecchie gogne disseminate lungo i crocevia.' },
+    { id: 'rel_polline', titolo: 'Ampolla di Polline Cremisi', file: 'relic_05.jpg', desc: 'Essenza pura raccolta nel Bosco di Rovi.' },
+    { id: 'rel_sigillo_ferro', titolo: 'Sigillo dell\'Ordine del Ferro', file: 'relic_06.jpg', desc: 'Emblema dei carcerieri del Passo delle Catene.' },
+    { id: 'rel_anello_castita', titolo: 'Chiavetta d\'Argento della Castità', file: 'relic_07.jpg', desc: 'Una chiave universale perduta da un femboy della Corte.' },
+    { id: 'rel_pergamena_luna', titolo: 'Pergamena della Luna di Sangue', file: 'relic_08.jpg', desc: 'Racconta i riti estremi che si risvegliano nelle notti rosse.' }
+  ];
+
+  const RANDOM_ENEMIES_V6 = {
+    rand_brigante_giorno: { id: 'rand_brigante_giorno', nome: 'Brigantessa dei Sentieri', livello: 2, genere: 'donna', fascia: 'giorno', zona: 'colline', descrizione: 'Una predona agile in corpetto di cuoio e pugnale corto, pronta a derubare i viandanti alla luce del sole.', hp_max: 62, libido_max: 75, atk: 11, def: 8, erotic_pwr: 12, spd: 10, debolezze: ['Vincolo', 'Piacere'], resistenze: ['Fisico'], attacchi: [{ nome: 'Fendente Sporco', tipo: 'Fisico', danni_hp: 12, danni_libido: 6, precisione: 84, descrizione: 'Ti graffia il fianco cercando di tagliarti i lacci della borsa.' }], mosse_erotiche: [{ nome: 'Ginocchiata Maliziosa', tipo: 'Piacere', danni_hp: 4, danni_libido: 18, precisione: 85, descrizione: 'Ti blocca contro un albero premendoti la coscia tra le gambe.' }], ricompense: { xp: 48, oro: 28, bottino: [] } },
+    rand_cacciatrice_taglie: { id: 'rand_cacciatrice_taglie', nome: 'Cacciatrice di Taglie Corrotta', livello: 3, genere: 'donna', fascia: 'giorno', zona: 'colline', descrizione: 'Mercenaria in cuoio scuro con manette e corde alla cintura, sempre in cerca di prede da vendere all\'asta.', hp_max: 78, libido_max: 85, atk: 13, def: 10, erotic_pwr: 14, spd: 11, debolezze: ['Piacere', 'Vincolo'], resistenze: ['Fisico'], attacchi: [{ nome: 'Cappio da Taglia', tipo: 'Vincolo', danni_hp: 10, danni_libido: 10, precisione: 80, stato: { nome: 'Legato', turni: 1, probabilita: 60 }, descrizione: 'Ti lancia un cappio robusto attorno ai polsi.' }], mosse_erotiche: [{ nome: 'Perquisizione Brutale', tipo: 'Piacere', danni_hp: 5, danni_libido: 22, precisione: 86, descrizione: 'Ti fruga sotto gli abiti con mani sfacciate e ruvide.' }], ricompense: { xp: 68, oro: 40, bottino: [] } },
+    rand_femboy_ribelle: { id: 'rand_femboy_ribelle', nome: 'Kael, Femboy Fuggiasco', livello: 2, genere: 'uomo', fascia: 'giorno', zona: 'colline', descrizione: 'Un giovane femboy in parigine strappate e collare aperto, armato di frustino rubato al suo vecchio padrone.', hp_max: 60, libido_max: 72, atk: 10, def: 7, erotic_pwr: 16, spd: 13, debolezze: ['Vincolo', 'Piacere'], resistenze: ['Ombra'], attacchi: [{ nome: 'Schiocco Nervoso', tipo: 'Fisico', danni_hp: 11, danni_libido: 10, precisione: 86, descrizione: 'Fa schioccare il frustino corto ridendo nervoso.' }], mosse_erotiche: [{ nome: 'Provocazione Sfacciata', tipo: 'Piacere', danni_hp: 3, danni_libido: 22, precisione: 88, descrizione: 'Si piega davanti a te provocandoti con uno sguardo carico di calore.' }], ricompense: { xp: 52, oro: 32, bottino: [] } },
+    rand_succube_minore: { id: 'rand_succube_minore', nome: 'Succube Minore dei Rovi', livello: 3, genere: 'donna', fascia: 'notte', zona: 'bosco', descrizione: 'Demone alata dalla pelle lavanda e coda a picca, uscita a caccia nel buio.', hp_max: 80, libido_max: 90, atk: 13, def: 9, erotic_pwr: 18, spd: 12, debolezze: ['Sacro', 'Vincolo'], resistenze: ['Piacere'], attacchi: [{ nome: 'Frustata di Coda', tipo: 'Ombra', danni_hp: 14, danni_libido: 12, precisione: 85, descrizione: 'La coda nera ti avvolge la vita tirandoti contro il suo corpo bollente.' }], mosse_erotiche: [{ nome: 'Bacio di Zolfo', tipo: 'Piacere', danni_hp: 4, danni_libido: 26, precisione: 88, stato: { nome: 'Calore', turni: 2, probabilita: 70 }, descrizione: 'Ti soffia sul collo un vapore dolcissimo che ti infiamma.' }], ricompense: { xp: 78, oro: 46, bottino: [] } },
+    rand_incubo_notte: { id: 'rand_incubo_notte', nome: 'Incubo Errante della Notte', livello: 4, genere: 'uomo', fascia: 'notte', zona: 'bosco', descrizione: 'Demone maschio a torso nudo con catene sottili e sguardo predatorio.', hp_max: 94, libido_max: 95, atk: 15, def: 10, erotic_pwr: 19, spd: 12, debolezze: ['Sacro', 'Vincolo'], resistenze: ['Ombra'], attacchi: [{ nome: 'Catena d\'Ombra', tipo: 'Vincolo', danni_hp: 13, danni_libido: 14, precisione: 82, stato: { nome: 'Legato', turni: 1, probabilita: 65 }, descrizione: 'Ti avvolge le braccia con catene scure tirandoti al suo petto.' }], mosse_erotiche: [{ nome: 'Stretta Bollente', tipo: 'Piacere', danni_hp: 6, danni_libido: 28, precisione: 86, descrizione: 'Ti schiaccia contro un tronco premendoti il bacino duro addosso.' }], ricompense: { xp: 92, oro: 55, bottino: [] } },
+    rand_amazzone_ronda: { id: 'rand_amazzone_ronda', nome: 'Amazzone di Ronda del Passo', livello: 5, genere: 'donna', fascia: 'giorno', zona: 'passo', descrizione: 'Guerriera scolpita in pelliccia e cuoio dell\'Ordine del Ferro.', hp_max: 110, libido_max: 100, atk: 17, def: 12, erotic_pwr: 16, spd: 12, debolezze: ['Piacere', 'Vincolo'], resistenze: ['Fisico'], attacchi: [{ nome: 'Colpo di Lancia Smussata', tipo: 'Fisico', danni_hp: 19, danni_libido: 8, precisione: 85, descrizione: 'Ti colpisce secco al costato per farti inginocchiare.' }], mosse_erotiche: [{ nome: 'Presa di Cosce', tipo: 'Piacere', danni_hp: 6, danni_libido: 26, precisione: 86, descrizione: 'Ti stringe tra le gambe muscolose ridendo feroce.' }], ricompense: { xp: 115, oro: 68, bottino: [] } },
+    rand_carceriere_notte: { id: 'rand_carceriere_notte', nome: 'Carceriere Sbandato dell\'Ordine', livello: 5, genere: 'uomo', fascia: 'notte', zona: 'passo', descrizione: 'Guardia d\'élite in grembiule di cuoio e manette pesanti che pattuglia nel buio.', hp_max: 118, libido_max: 105, atk: 18, def: 13, erotic_pwr: 16, spd: 10, debolezze: ['Sacro', 'Piacere'], resistenze: ['Fisico'], attacchi: [{ nome: 'Manette di Ferro', tipo: 'Vincolo', danni_hp: 15, danni_libido: 12, precisione: 82, stato: { nome: 'Legato', turni: 2, probabilita: 70 }, descrizione: 'Prova a chiuderti i ferri ai polsi con uno scatto brutale.' }], mosse_erotiche: [{ nome: 'Disciplina del Ceppo', tipo: 'Piacere', danni_hp: 7, danni_libido: 26, precisione: 85, descrizione: 'Ti blocca le spalle imponendoti la sua forza.' }], ricompense: { xp: 125, oro: 75, bottino: [] } }
+  };
+
+  const ROUTES_V6 = [
+    { id: 'route_colline', nome: 'Pattuglia delle Colline di Valcorvo', steps: 3, zona: 'colline', lv: '1–2', rewardOro: 45, rewardXp: 45, desc: 'Percorso breve (3 step) ideale per allenarsi e raccogliere oro veloce.' },
+    { id: 'route_mulino', nome: 'Giro del Mulino & Crocevia', steps: 4, zona: 'colline', lv: '2–3', rewardOro: 65, rewardXp: 65, desc: 'Tratta media (4 step) tra briganti, cacciatrici e forzieri nascosti.' },
+    { id: 'route_bosco', nome: 'Spedizione nel Bosco di Rovi', steps: 6, zona: 'bosco', lv: '3–4', rewardOro: 110, rewardXp: 110, desc: 'Spedizione profonda (6 step) piena di succubi, incubi e reliquie rare.' },
+    { id: 'route_passo', nome: 'Marcia sul Passo delle Catene', steps: 8, zona: 'passo', lv: '4–6', rewardOro: 170, rewardXp: 160, desc: 'Lunga marcia (8 step) contro Amazzoni e Carcerieri: porta Tenda e Razioni!' },
+    { id: 'route_confine', nome: 'Caccia Estrema — Terre di Confine', steps: 10, zona: 'passo', lv: '5–7', rewardOro: 260, rewardXp: 240, desc: 'Spedizione epica da 10 step (Open World Infinito) con alto rischio Luna di Sangue e bottini enormi.' }
+  ];
+
+  function loadCollectibles() {
+    try {
+      const d = JSON.parse(localStorage.getItem(STORAGE_COLL) || '{}');
+      return { gallery: d.gallery || [], bestiary: d.bestiary || {}, trophies: d.trophies || [], relics: d.relics || [] };
+    } catch (_) { return { gallery: [], bestiary: {}, trophies: [], relics: [] }; }
+  }
+  function saveCollectibles(c) {
+    try { localStorage.setItem(STORAGE_COLL, JSON.stringify(c)); } catch (_) {}
+  }
+  function unlockCollectible(type, id) {
+    const c = loadCollectibles();
+    if (type === 'bestiary') {
+      c.bestiary[id] = (c.bestiary[id] || 0) + 1;
+    } else if (Array.isArray(c[type]) && !c[type].includes(id)) {
+      c[type].push(id);
+    }
+    saveCollectibles(c);
+  }
+  function syncCollectiblesFromState() {
+    if (!state) return;
+    const c = loadCollectibles();
+    let chg = false;
+    for (const g of GALLERY_DEF) {
+      if (hasFlag(g.flag) && !c.gallery.includes(g.id)) { c.gallery.push(g.id); chg = true; }
+    }
+    for (const t of TROPHIES_DEF) {
+      if (hasFlag(t.flag) && !c.trophies.includes(t.id)) { c.trophies.push(t.id); chg = true; }
+    }
+    if (hasFlag('esaminato_collare') || state.visitedNodes.includes('ch1_prologo_01')) {
+      if (!c.relics.includes('rel_collare')) { c.relics.push('rel_collare'); chg = true; }
+    }
+    if (chg) saveCollectibles(c);
+  }
+
+  function ensureV6Data() {
+    if (!state) return;
+    if (!state.survival) state.survival = { stanchezza: 0, sazieta: 100, igiene: 100 };
+    if (typeof state.reputazione !== 'number') state.reputazione = 0;
+    if (!state.meteo) state.meteo = 'sereno';
+    Object.assign(COMBAT_BY_ID, RANDOM_ENEMIES_V6);
+  }
+
+  function repTitle(r) {
+    if (r >= 80) return 'Signore di Valcorvo (-15% Negozi)';
+    if (r >= 50) return 'Temuto (-10% Negozi)';
+    if (r >= 20) return 'Noto nel Borgo (-5% Negozi)';
+    return 'Sconosciuto';
+  }
+
+  function rollWeather() {
+    const isNight = state.ora === 'notte' || state.ora === 'sera';
+    const r = Math.random();
+    if (isNight && r < 0.16) state.meteo = 'luna_sangue';
+    else if (r < 0.36) state.meteo = 'pioggia';
+    else if (r < 0.56) state.meteo = 'nebbia';
+    else state.meteo = 'sereno';
+  }
+  function weatherLabel(m) {
+    return m === 'pioggia' ? 'Pioggia (lava lo sporco, +fatica)' : m === 'nebbia' ? 'Nebbia (più imboscate e reliquie)' : m === 'luna_sangue' ? 'Luna di Sangue (2× XP e Oro!)' : 'Sereno';
+  }
+
+  function openCollectiblesDrawer(fromStart) {
+    if (state) syncCollectiblesFromState();
+    elBackdrop.classList.remove('hidden');
+    elBackdrop.setAttribute('aria-hidden', 'false');
+    elDrawerTitle.textContent = 'Collezionabili & Galleria';
+    renderDrawerCollectibles('gallery');
+  }
+
+  let currentCollTab = 'gallery';
+  function renderDrawerCollectibles(tab) {
+    if (tab) currentCollTab = tab;
+    const c = loadCollectibles();
+    elDrawerBody.innerHTML = '';
+
+    const tabs = document.createElement('div');
+    tabs.className = 'bag-tabs';
+    [['gallery','Galleria (' + c.gallery.length + '/' + GALLERY_DEF.length + ')'],
+     ['bestiary','Bestiario (' + Object.keys(c.bestiary).length + ')'],
+     ['trophies','Trofei (' + c.trophies.length + '/' + TROPHIES_DEF.length + ')'],
+     ['relics','Reliquie (' + c.relics.length + '/' + RELICS_DEF.length + ')']].forEach(([tid, tlbl]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bag-tab' + (currentCollTab === tid ? ' active' : '');
+      b.textContent = tlbl;
+      b.addEventListener('click', () => renderDrawerCollectibles(tid));
+      tabs.appendChild(b);
+    });
+    elDrawerBody.appendChild(tabs);
+
+    if (currentCollTab === 'relics') {
+      const ban = document.createElement('img');
+      ban.src = 'assets/relics_table.jpg';
+      ban.className = 'relics-banner';
+      ban.onerror = () => { ban.style.display = 'none'; };
+      elDrawerBody.appendChild(ban);
+    }
+
+    const grid = document.createElement('div');
+    grid.className = 'coll-grid';
+
+    if (currentCollTab === 'gallery') {
+      for (const g of GALLERY_DEF) {
+        const unl = c.gallery.includes(g.id);
+        const card = document.createElement('div');
+        card.className = 'coll-card' + (unl ? ' unlocked' : '');
+        card.innerHTML =
+          '<div class="coll-thumb">' +
+            (unl ? '<img src="assets/gallery/' + g.file + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="coll-placeholder" style="display:none">Sbloccata!<br>Metti: assets/gallery/' + g.file + '</div>'
+                 : '<div class="coll-placeholder">🔒 Bloccata<br>(' + g.cat + ')</div>') +
+          '</div>' +
+          '<div class="coll-body"><div class="coll-title">' + escapeHtml(unl ? g.titolo : '???') + '</div><div class="coll-sub">' + escapeHtml(unl ? g.desc : 'Sblocca questa scena giocando.') + '</div></div>';
+        grid.appendChild(card);
+      }
+    } else if (currentCollTab === 'bestiary') {
+      const allEnemies = Object.assign({}, COMBAT_BY_ID, RANDOM_ENEMIES_V6);
+      for (const [eid, e] of Object.entries(allEnemies)) {
+        const kills = c.bestiary[eid] || 0;
+        const card = document.createElement('div');
+        card.className = 'coll-card' + (kills > 0 ? ' unlocked' : '');
+        card.innerHTML =
+          '<div class="coll-thumb">' +
+            (kills > 0 ? '<img src="assets/bestiary/' + eid + '.jpg" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="coll-placeholder" style="display:none">Sconfitto ×' + kills + '<br>Metti: assets/bestiary/' + eid + '.jpg</div>'
+                       : '<div class="coll-placeholder">🔒 Non incontrato</div>') +
+          '</div>' +
+          '<div class="coll-body"><div class="coll-title">' + escapeHtml(kills > 0 ? e.nome.split(',')[0] : '???') + '</div><div class="coll-sub">' + (kills > 0 ? 'Lv.' + e.livello + ' · Debole: ' + (e.debolezze || []).join(', ') : 'Incontralo sui sentieri.') + '</div></div>';
+        grid.appendChild(card);
+      }
+    } else if (currentCollTab === 'trophies') {
+      for (const t of TROPHIES_DEF) {
+        const unl = c.trophies.includes(t.id);
+        const card = document.createElement('div');
+        card.className = 'coll-card' + (unl ? ' unlocked' : '');
+        card.innerHTML =
+          '<div class="coll-thumb">' +
+            (unl ? '<img src="assets/trophies/' + t.file + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="coll-placeholder" style="display:none">🏆 Trofeo Sbloccato<br>assets/trophies/' + t.file + '</div>'
+                 : '<div class="coll-placeholder">🔒 Trofeo Bloccato</div>') +
+          '</div>' +
+          '<div class="coll-body"><div class="coll-title">' + escapeHtml(unl ? t.titolo : '???') + '</div><div class="coll-sub">' + escapeHtml(t.desc) + '</div></div>';
+        grid.appendChild(card);
+      }
+    } else {
+      for (const r of RELICS_DEF) {
+        const unl = c.relics.includes(r.id);
+        const card = document.createElement('div');
+        card.className = 'coll-card' + (unl ? ' unlocked' : '');
+        card.innerHTML =
+          '<div class="coll-thumb">' +
+            (unl ? '<img src="assets/relics/' + r.file + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="coll-placeholder" style="display:none">Reliquia Trovata<br>assets/relics/' + r.file + '</div>'
+                 : '<div class="coll-placeholder">🔒 Reliquia Nascosta</div>') +
+          '</div>' +
+          '<div class="coll-body"><div class="coll-title">' + escapeHtml(unl ? r.titolo : '???') + '</div><div class="coll-sub">' + escapeHtml(unl ? r.desc : 'Esplora i percorsi da 3–10 step per trovarla.') + '</div></div>';
+        grid.appendChild(card);
+      }
+    }
+    elDrawerBody.appendChild(grid);
+  }
+
+  function renderDrawerTenda() {
+    ensureV6Data();
+    const hasTenda = !!getItem('tenda_viaggio') || isAtCovo();
+    const sv = state.survival;
+    elDrawerBody.innerHTML =
+      '<div class="drawer-card">' +
+        '<div class="drawer-card-row"><span class="drawer-card-title">Stato Fisico &amp; Sopravvivenza</span><span class="cond-pill">' + weatherLabel(state.meteo) + '</span></div>' +
+        '<div class="surv-grid">' +
+          '<div class="surv-box"><span>Stanchezza</span><b style="color:' + (sv.stanchezza >= 75 ? '#ff9cb0' : '#8af0c4') + '">' + sv.stanchezza + '%</b></div>' +
+          '<div class="surv-box"><span>Sazietà</span><b style="color:' + (sv.sazieta <= 25 ? '#ff9cb0' : '#8af0c4') + '">' + sv.sazieta + '%</b></div>' +
+          '<div class="surv-box"><span>Igiene</span><b style="color:' + (sv.igiene <= 35 ? '#ff9cb0' : '#8af0c4') + '">' + sv.igiene + '%</b></div>' +
+        '</div>' +
+        '<div class="drawer-card-sub">' + (sv.igiene <= 35 ? '<b>Segnato di sudore e umori:</b> +2 EP con Succubi/Club, ma sguardi storti nei locali puliti.' : 'Aspetto curato e presentabile a Valcorvo.') + '</div>' +
+      '</div>';
+
+    if (!hasTenda) {
+      elDrawerBody.innerHTML += '<div class="drawer-card" style="border-left-color:var(--blood-bright)"><div class="drawer-card-title">Nessuna Tenda in Borsa</div><div class="drawer-card-sub">Compra una <b>Tenda da Spedizione</b> alla Fucina di Valcorvo (o usa il Menu Mod) per piantare l\'accampamento durante i viaggi!</div></div>';
+      return;
+    }
+
+    const raz = getItem('razioni_viaggio');
+    const otre = getItem('otre_sapone');
+    const hasPrig = followersN() > 0;
+    elDrawerBody.innerHTML +=
+      '<div class="drawer-section-lbl">Azioni nell\'Accampamento</div>' +
+      '<div class="mod-grid">' +
+        '<button type="button" class="btn-sm" id="tenda-dormi">Dormi (Full HP/MP, 0% Fatica)</button>' +
+        '<button type="button" class="btn-sm" id="tenda-mangia"' + (raz ? '' : ' disabled') + '>Mangia Razione (' + (raz ? '×' + raz.quantita : '0') + ')</button>' +
+        '<button type="button" class="btn-sm" id="tenda-lava"' + (otre ? '' : ' disabled') + '>Lavati con Otre (' + (otre ? '×' + otre.quantita : '0') + ')</button>' +
+        '<button type="button" class="btn-sm" id="tenda-scena">' + (hasPrig ? 'Scopa Prigioniera in Tenda' : 'Notte in Tenda con Lyra') + '</button>' +
+      '</div>';
+
+    $('tenda-dormi').addEventListener('click', () => {
+      state.stats.hp = state.stats.hp_max;
+      state.stats.mp = state.stats.mp_max;
+      state.survival.stanchezza = 0;
+      advanceTimePhase(1, true);
+      rollWeather();
+      appendFeed({ kind: 'outcome', text: 'Pianti la tenda al riparo e dormi profondamente fino al cambio di luce: la stanchezza svanisce e le forze tornano al massimo.', badges: [{ label: 'Riposo in Tenda', cls: 'eff-pos' }, { label: 'Meteo: ' + state.meteo, cls: '' }] }, true);
+      updateHud(); autoSave(); renderDrawerTenda();
+    });
+    if (raz) $('tenda-mangia').addEventListener('click', () => {
+      removeItemFromInventory('razioni_viaggio');
+      state.survival.sazieta = clamp(state.survival.sazieta + 45, 0, 100);
+      state.stats.hp = clamp(state.stats.hp + 20, 1, state.stats.hp_max);
+      updateHud(); autoSave(); showToast('Pasto caldo: +45% Sazietà, +20 HP'); renderDrawerTenda();
+    });
+    if (otre) $('tenda-lava').addEventListener('click', () => {
+      removeItemFromInventory('otre_sapone');
+      state.survival.igiene = clamp(state.survival.igiene + 60, 0, 100);
+      updateHud(); autoSave(); showToast('Lavato: +60% Igiene'); renderDrawerTenda();
+    });
+    $('tenda-scena').addEventListener('click', () => {
+      state.stats.libido = 0;
+      state.survival.igiene = Math.max(0, state.survival.igiene - 20);
+      addFlag('scena_tenda_fatta');
+      unlockCollectible('gallery', 'gal_tenda');
+      const partner = hasPrig ? state.prigioniere_al_seguito[0].nome.split(' ')[0] : 'Lyra';
+      appendFeed({
+        kind: 'outcome',
+        text: 'Chiudi il telo della tenda lasciando fuori il vento della notte: sulle pelli strette ti prendi ' + partner + ' senza fretta, tra gemiti soffocati, pelle sudata e controllo assoluto finché entrambi non crollate senza fiato.',
+        badges: [{ label: 'Libido azzerata', cls: 'eff-lib' }, { label: 'Galleria Sbloccata!', cls: 'eff-prig' }]
+      }, true);
+      updateHud(); autoSave(); closeDrawer();
+    });
+  }
+
+  function renderDrawerSpedizione() {
+    ensureV6Data();
+    elDrawerBody.innerHTML = '';
+    const sp = state.spedizione;
+    if (sp) {
+      elDrawerBody.innerHTML =
+        '<div class="journey-banner">' +
+          '<div class="drawer-card-row"><span class="drawer-card-title">' + escapeHtml(sp.nome) + '</span><span class="cond-pill">Tappa ' + sp.step + ' / ' + sp.total + '</span></div>' +
+          '<div class="drawer-card-sub">Ora: <b>' + state.ora + '</b> · Meteo: <b>' + weatherLabel(state.meteo) + '</b></div>' +
+          '<div class="release-row">' +
+            '<button type="button" class="btn-primary-gold" id="btn-step-avanti">Avanza alla Tappa ' + (sp.step + 1) + '/' + sp.total + ' →</button>' +
+            '<button type="button" class="btn-sm" id="btn-step-tenda">Apri Tenda ⛺</button>' +
+            '<button type="button" class="btn-sm danger" id="btn-step-ritira">Rientra a Valcorvo</button>' +
+          '</div>' +
+        '</div>';
+      $('btn-step-avanti').addEventListener('click', () => advanceJourneyStep());
+      $('btn-step-tenda').addEventListener('click', () => openDrawer('tenda'));
+      $('btn-step-ritira').addEventListener('click', () => { state.spedizione = null; closeDrawer(); enterNode('ch1_valcorvo_piazza'); showToast('Rientrato a Valcorvo.'); });
+      return;
+    }
+
+    elDrawerBody.innerHTML = '<div class="drawer-card"><div class="drawer-card-title">Spedizioni Open World (3–10 Step)</div><div class="drawer-card-sub">Scegli un percorso: ogni tappa fa scorrere il tempo, cambia il meteo e genera incontri randomici diversi tra Giorno e Notte per livellare, farmare oro e trovare Reliquie.</div></div>';
+    for (const r of ROUTES_V6) {
+      const card = document.createElement('div');
+      card.className = 'drawer-card';
+      card.innerHTML =
+        '<div class="drawer-card-row"><span class="drawer-card-title">' + escapeHtml(r.nome) + '</span><span class="cond-pill">' + r.steps + ' step · Lv ' + r.lv + '</span></div>' +
+        '<div class="drawer-card-sub">' + escapeHtml(r.desc) + '</div>' +
+        '<div class="release-row"><button type="button" class="btn-sm" data-start-route="' + r.id + '">Parti (' + r.steps + ' step · Premio ' + r.rewardOro + ' Oro)</button></div>';
+      card.querySelector('[data-start-route]').addEventListener('click', () => {
+        state.spedizione = { id: r.id, nome: r.nome, step: 0, total: r.steps, zona: r.zona, rewardOro: r.rewardOro, rewardXp: r.rewardXp };
+        rollWeather();
+        showToast('Spedizione avviata: ' + r.nome);
+        renderDrawerSpedizione();
+      });
+      elDrawerBody.appendChild(card);
+    }
+  }
+
+  function advanceJourneyStep() {
+    ensureV6Data();
+    const sp = state.spedizione;
+    if (!sp) return;
+    sp.step += 1;
+    state.survival.stanchezza = clamp(state.survival.stanchezza + 10 + (state.meteo === 'pioggia' ? 5 : 0), 0, 100);
+    state.survival.sazieta = clamp(state.survival.sazieta - 8, 0, 100);
+    if (state.meteo === 'pioggia') state.survival.igiene = clamp(state.survival.igiene + 20, 0, 100);
+    else state.survival.igiene = clamp(state.survival.igiene - 7, 0, 100);
+
+    if (sp.step % 2 === 0) { advanceTimePhase(1, false); rollWeather(); }
+
+    if (sp.step >= sp.total) {
+      const mult = state.meteo === 'luna_sangue' ? 2 : 1;
+      const g = sp.rewardOro * mult;
+      const x = sp.rewardXp * mult;
+      state.stats.oro += g;
+      state.reputazione = clamp(state.reputazione + 6, 0, 100);
+      const badges = [{ label: '+' + g + ' Oro', cls: 'eff-pos' }, { label: '+6 Reputazione', cls: 'eff-prig' }];
+      awardXp(x, badges);
+      appendFeed({ kind: 'outcome', text: 'Completi l\'ultima tappa di «' + sp.nome + '»! Tornando verso Valcorvo incassi il bottino della spedizione e la tua fama nel Borgo cresce.', badges }, true);
+      state.spedizione = null;
+      closeDrawer();
+      updateHud(); autoSave();
+      return;
+    }
+
+    // Roll event: 65% random enemy (75% at night or nebbia), 35% road event/relic/spring
+    const isNight = state.ora === 'notte' || state.ora === 'sera';
+    const encChance = (isNight || state.meteo === 'nebbia') ? 0.72 : 0.58;
+    if (Math.random() < encChance) {
+      const pool = Object.values(RANDOM_ENEMIES_V6).filter(e => e.fascia === (isNight ? 'notte' : 'giorno'));
+      const pick = pool[Math.floor(Math.random() * pool.length)] || RANDOM_ENEMIES_V6.rand_brigante_giorno;
+      pick.nodo_vittoria = state.currentNodeId;
+      pick.nodo_sconfitta = state.currentNodeId;
+      closeDrawer();
+      startCombat(pick.id, null);
+      return;
+    } else {
+      const r = Math.random();
+      if (r < 0.35) {
+        const unownedRelics = RELICS_DEF.filter(x => !loadCollectibles().relics.includes(x.id));
+        if (unownedRelics.length) {
+          const rel = unownedRelics[Math.floor(Math.random() * unownedRelics.length)];
+          unlockCollectible('relics', rel.id);
+          appendFeed({ kind: 'outcome', text: 'Tappa ' + sp.step + '/' + sp.total + ': tra le radici a bordo sentiero trovi una Reliquia rara — **' + rel.titolo + '**! Aggiunta ai tuoi Collezionabili.', badges: [{ label: 'Reliquia: ' + rel.titolo, cls: 'eff-prig' }] }, true);
+        } else {
+          state.stats.oro += 30;
+          appendFeed({ kind: 'outcome', text: 'Tappa ' + sp.step + '/' + sp.total + ': trovi un vecchio sacchetto nascosto sotto una pietra (+30 Oro).', badges: [{ label: '+30 Oro', cls: 'eff-pos' }] }, true);
+        }
+      } else if (r < 0.7) {
+        state.survival.igiene = 100;
+        appendFeed({ kind: 'outcome', text: 'Tappa ' + sp.step + '/' + sp.total + ': incroci un ruscello d\'acqua limpida. Ti lavi via fango, sangue e sudore prima di rimetterti in marcia.', badges: [{ label: 'Igiene 100%', cls: 'eff-pos' }] }, true);
+      } else {
+        appendFeed({ kind: 'outcome', text: 'Tappa ' + sp.step + '/' + sp.total + ': il sentiero scorre silenzioso sotto il cielo (' + weatherLabel(state.meteo) + '). Nessun agguato in vista.', badges: [{ label: 'Tappa ' + sp.step + '/' + sp.total, cls: '' }] }, true);
+      }
+      updateHud(); autoSave(); renderDrawerSpedizione();
+    }
+  }
+
+  function renderDrawerImpostazioni() {
+    let prefs = { font: 'norm', fx: true };
+    try { prefs = Object.assign(prefs, JSON.parse(localStorage.getItem(STORAGE_PREFS) || '{}')); } catch (_) {}
+    elDrawerBody.innerHTML =
+      '<div class="drawer-card"><div class="drawer-card-title">Impostazioni Rapide</div><div class="drawer-card-sub">Personalizza leggibilità e prestazioni su PC e smartphone.</div></div>' +
+      '<div class="drawer-section-lbl">Dimensione Testo</div>' +
+      '<div class="mod-grid">' +
+        '<button type="button" class="btn-sm" data-font="norm">Normale</button>' +
+        '<button type="button" class="btn-sm" data-font="lg">Grande</button>' +
+        '<button type="button" class="btn-sm" data-font="xl">Molto Grande (XL)</button>' +
+        '<button type="button" class="btn-sm" id="btn-toggle-fx">Effetti Visivi: ' + (prefs.fx ? 'ON' : 'OFF') + '</button>' +
+      '</div>';
+    elDrawerBody.querySelectorAll('[data-font]').forEach(b => b.addEventListener('click', () => {
+      document.body.classList.remove('font-lg', 'font-xl');
+      if (b.dataset.font === 'lg') document.body.classList.add('font-lg');
+      if (b.dataset.font === 'xl') document.body.classList.add('font-xl');
+      prefs.font = b.dataset.font;
+      localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+      showToast('Testo impostato: ' + b.textContent);
+    }));
+    $('btn-toggle-fx').addEventListener('click', () => {
+      prefs.fx = !prefs.fx;
+      document.body.classList.toggle('fx-off', !prefs.fx);
+      localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+      renderDrawerImpostazioni();
+    });
+  }
 
   const $ = (id) => document.getElementById(id);
   const elStart = $('screen-start');
@@ -3604,6 +4110,10 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
   }
 
   function winCombat(c, def, lines, badges) {
+    unlockCollectible('bestiary', c.id);
+    ensureV6Data();
+    state.survival.stanchezza = clamp(state.survival.stanchezza + 8, 0, 100);
+    state.survival.igiene = clamp(state.survival.igiene - 12, 0, 100);
     c.ended = 'vittoria';
     setTimeout(() => { fx('gold'); showToast('Vittoria!'); }, 60);
     const rec = def.ricompense || {};
@@ -3992,6 +4502,19 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
     } else if (name === 'mod') {
       elDrawerTitle.textContent = 'Menu Mod & Hack';
       renderDrawerMod();
+    } else if (name === 'spedizione') {
+      elDrawerTitle.textContent = 'Spedizioni Open World';
+      renderDrawerSpedizione();
+    } else if (name === 'tenda') {
+      elDrawerTitle.textContent = 'Accampamento & Tenda';
+      renderDrawerTenda();
+    } else if (name === 'collezionabili') {
+      elDrawerTitle.textContent = 'Collezionabili & Galleria';
+      syncCollectiblesFromState();
+      renderDrawerCollectibles();
+    } else if (name === 'impostazioni') {
+      elDrawerTitle.textContent = 'Impostazioni';
+      renderDrawerImpostazioni();
     }
   }
 
@@ -5729,6 +6252,13 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
     }
 
     $('btn-close-drawer').addEventListener('click', closeDrawer);
+    if ($('btn-open-collectibles-start')) $('btn-open-collectibles-start').addEventListener('click', () => openCollectiblesDrawer(true));
+    if ($('btn-back-main-menu')) $('btn-back-main-menu').addEventListener('click', () => {
+      autoSave();
+      elGame.classList.add('hidden');
+      elStart.classList.remove('hidden');
+      showToast('Partita salvata · Tornato al Menu Principale');
+    });
     elBackdrop.addEventListener('click', (e) => {
       if (e.target === elBackdrop) closeDrawer();
     });
