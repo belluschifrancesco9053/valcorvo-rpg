@@ -12,7 +12,8 @@
     },
     "buff_txt": "+1 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Silicone morbido ma pieno, base a ventosa per panche e muri."
+    "desc": "Silicone morbido ma pieno, base a ventosa per panche e muri.",
+    "slots": 1
   },
   {
     "id": "dildo_silicone_xl",
@@ -28,7 +29,8 @@
     },
     "buff_txt": "+2 EP, +2 Dom",
     "debuff_txt": "Richiede lubrificazione",
-    "desc": "Grosso, pesante e scolpito nei dettagli: fa gemere anche i più esperti."
+    "desc": "Grosso, pesante e scolpito nei dettagli: fa gemere anche i più esperti.",
+    "slots": 2
   },
   {
     "id": "dildo_vetro_freddo",
@@ -44,7 +46,8 @@
     },
     "buff_txt": "+2 EP, +1 MAG",
     "debuff_txt": "Fragile",
-    "desc": "Vetro temperato che trattiene il ghiaccio o l'acqua bollente."
+    "desc": "Vetro temperato che trattiene il ghiaccio o l'acqua bollente.",
+    "slots": 1
   },
   {
     "id": "dildo_acciaio_pesante",
@@ -60,7 +63,8 @@
     },
     "buff_txt": "+2 EP, +1 ATK",
     "debuff_txt": "Freddo e rigido",
-    "desc": "Pesante e inesorabile: il peso stesso spinge dentro a ogni movimento."
+    "desc": "Pesante e inesorabile: il peso stesso spinge dentro a ogni movimento.",
+    "slots": 2
   },
   {
     "id": "dildo_curvo_g",
@@ -75,7 +79,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Angolazione chirurgica studiata per colpire dritto la prostata o il punto G."
+    "desc": "Angolazione chirurgica studiata per colpire dritto la prostata o il punto G.",
+    "slots": 1
   },
   {
     "id": "dildo_tentacolo_viola",
@@ -90,7 +95,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "-1 RES",
-    "desc": "Silicone violaceo cosparso di ventose che tirano la carne a ogni uscita."
+    "desc": "Silicone violaceo cosparso di ventose che tirano la carne a ogni uscita.",
+    "slots": 1
   },
   {
     "id": "dildo_equino_pony",
@@ -106,7 +112,8 @@
     },
     "buff_txt": "+4 EP, +3 Dom",
     "debuff_txt": "Estremo (-1 SPD)",
-    "desc": "Enorme e svasato in punta, nato per sfondare i limiti nelle sessioni ponyplay."
+    "desc": "Enorme e svasato in punta, nato per sfondare i limiti nelle sessioni ponyplay.",
+    "slots": 3
   },
   {
     "id": "dildo_demoniaco_nodi",
@@ -122,7 +129,8 @@
     },
     "buff_txt": "+3 EP, +2 Dom",
     "debuff_txt": "Difficile da sfilare",
-    "desc": "Dotato di rigonfiamento basale che blocca il giocattolo dentro una volta spinto a fondo."
+    "desc": "Dotato di rigonfiamento basale che blocca il giocattolo dentro una volta spinto a fondo.",
+    "slots": 1
   },
   {
     "id": "dildo_dragone_creste",
@@ -137,7 +145,8 @@
     },
     "buff_txt": "+4 EP",
     "debuff_txt": "Brucia senza olio",
-    "desc": "Creste morbide lungo tutta l'asta che stimolano ogni centimetro."
+    "desc": "Creste morbide lungo tutta l'asta che stimolano ogni centimetro.",
+    "slots": 1
   },
   {
     "id": "dildo_conico_stretching",
@@ -153,7 +162,8 @@
     },
     "buff_txt": "+2 EP, +2 Dom",
     "debuff_txt": "Lento",
-    "desc": "Si allarga gradualmente fino a misure estreme per preparare al fisting."
+    "desc": "Si allarga gradualmente fino a misure estreme per preparare al fisting.",
+    "slots": 1
   },
   {
     "id": "dildo_doppio_classico",
@@ -168,7 +178,8 @@
     },
     "buff_txt": "+3 EP (Scene a due)",
     "debuff_txt": "Nessuno",
-    "desc": "Lungo e flessibile per unire due corpi o doppia penetrazione."
+    "desc": "Lungo e flessibile per unire due corpi o doppia penetrazione.",
+    "slots": 2
   },
   {
     "id": "dildo_doppio_asimmetrico",
@@ -183,7 +194,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Un lato più pieno e uno affusolato per incastrarsi su entrambi i fronti."
+    "desc": "Un lato più pieno e uno affusolato per incastrarsi su entrambi i fronti.",
+    "slots": 2
   },
   {
     "id": "dildo_doppio_vibrante",
@@ -199,7 +211,8 @@
     },
     "buff_txt": "+4 EP, +1 MAG",
     "debuff_txt": "Consuma 2 MP",
-    "desc": "Doppia testa vibrante sincronizzata a cristallo d'ambra."
+    "desc": "Doppia testa vibrante sincronizzata a cristallo d'ambra.",
+    "slots": 2
   },
   {
     "id": "dildo_doppio_u",
@@ -214,7 +227,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "-1 SPD",
-    "desc": "Curvato a U per riempire contemporaneamente entrambi i fori."
+    "desc": "Curvato a U per riempire contemporaneamente entrambi i fori.",
+    "slots": 2
   },
   {
     "id": "strapon_cuoio_nero",
@@ -230,7 +244,8 @@
     },
     "buff_txt": "+3 EP, +3 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Imbracatura solida in cuoio con anello intercambiabile."
+    "desc": "Imbracatura solida in cuoio con anello intercambiabile.",
+    "slots": 2
   },
   {
     "id": "strapon_senza_cinghie",
@@ -245,7 +260,8 @@
     },
     "buff_txt": "+4 EP",
     "debuff_txt": "Richiede controllo",
-    "desc": "Si trattiene internamente con un bulbo vibrante mentre l'asta esterna penetra."
+    "desc": "Si trattiene internamente con un bulbo vibrante mentre l'asta esterna penetra.",
+    "slots": 2
   },
   {
     "id": "strapon_cavo_prolunga",
@@ -261,7 +277,8 @@
     },
     "buff_txt": "+3 EP, +2 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Aumenta spessore e lunghezza per un dominio schiacciante."
+    "desc": "Aumenta spessore e lunghezza per un dominio schiacciante.",
+    "slots": 2
   },
   {
     "id": "strapon_doppia_asta",
@@ -277,7 +294,8 @@
     },
     "buff_txt": "+5 EP, +3 Dom",
     "debuff_txt": "-1 SPD",
-    "desc": "Due aste unite sulla stessa imbracatura per una doppia penetrazione totale."
+    "desc": "Due aste unite sulla stessa imbracatura per una doppia penetrazione totale.",
+    "slots": 2
   },
   {
     "id": "strapon_bocca_bavaglio",
@@ -293,7 +311,8 @@
     },
     "buff_txt": "+4 EP, +3 Dom",
     "debuff_txt": "Imbavaglia chi lo porta",
-    "desc": "Cinghie sul volto con asta frontale: trasforma il viso del sottomesso in un attrezzo."
+    "desc": "Cinghie sul volto con asta frontale: trasforma il viso del sottomesso in un attrezzo.",
+    "slots": 2
   },
   {
     "id": "strapon_coscia",
@@ -309,7 +328,8 @@
     },
     "buff_txt": "+2 EP, +1 SPD",
     "debuff_txt": "Nessuno",
-    "desc": "Si fissa alla coscia per colpire mentre le mani restano libere di frustare."
+    "desc": "Si fissa alla coscia per colpire mentre le mani restano libere di frustare.",
+    "slots": 2
   },
   {
     "id": "plug_anale_s",
@@ -324,7 +344,8 @@
     },
     "buff_txt": "+1 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Liscio e con gemma rossa alla base, perfetto per iniziare."
+    "desc": "Liscio e con gemma rossa alla base, perfetto per iniziare.",
+    "slots": 1
   },
   {
     "id": "plug_anale_m",
@@ -339,7 +360,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "+5% Libido/turno",
-    "desc": "Si fa sentire a ogni passo, mantenendo l'anello sempre aperto."
+    "desc": "Si fa sentire a ogni passo, mantenendo l'anello sempre aperto.",
+    "slots": 1
   },
   {
     "id": "plug_anale_xl",
@@ -354,7 +376,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "-1 SPD, +10% Libido",
-    "desc": "Diametro impegnativo che costringe a camminare a passi corti."
+    "desc": "Diametro impegnativo che costringe a camminare a passi corti.",
+    "slots": 2
   },
   {
     "id": "plug_coda_volpe",
@@ -370,7 +393,8 @@
     },
     "buff_txt": "+2 EP (Petplay)",
     "debuff_txt": "Nessuno",
-    "desc": "Folla coda morbida fissata su un plug d'acciaio lucido."
+    "desc": "Folla coda morbida fissata su un plug d'acciaio lucido.",
+    "slots": 1
   },
   {
     "id": "plug_coda_cavallo",
@@ -385,7 +409,8 @@
     },
     "buff_txt": "+2 EP (Ponyplay)",
     "debuff_txt": "-1 SPD",
-    "desc": "Crine nero lucido che frusta le natiche durante il trotto."
+    "desc": "Crine nero lucido che frusta le natiche durante il trotto.",
+    "slots": 1
   },
   {
     "id": "plug_coda_demone",
@@ -401,7 +426,8 @@
     },
     "buff_txt": "+3 EP, +1 MAG",
     "debuff_txt": "Nessuno",
-    "desc": "Coda nera snodabile ispirata alle succubi del Bosco."
+    "desc": "Coda nera snodabile ispirata alle succubi del Bosco.",
+    "slots": 1
   },
   {
     "id": "plug_coda_coniglio",
@@ -416,7 +442,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Pon-pon bianco soffice che spunta sotto le gonne corte."
+    "desc": "Pon-pon bianco soffice che spunta sotto le gonne corte.",
+    "slots": 1
   },
   {
     "id": "plug_cavo_tunnel",
@@ -432,7 +459,8 @@
     },
     "buff_txt": "+3 EP, +2 Dom",
     "debuff_txt": "Esposizione totale",
-    "desc": "Tiene il foro completamente spalancato e visibile attraverso il tubo."
+    "desc": "Tiene il foro completamente spalancato e visibile attraverso il tubo.",
+    "slots": 1
   },
   {
     "id": "plug_vibrante_remoto",
@@ -447,7 +475,8 @@
     },
     "buff_txt": "+4 EP",
     "debuff_txt": "+15% Libido subita",
-    "desc": "Si attiva a distanza in mezzo alla piazza o durante gli incontri."
+    "desc": "Si attiva a distanza in mezzo alla piazza o durante gli incontri.",
+    "slots": 1
   },
   {
     "id": "plug_gancio_anale",
@@ -463,7 +492,8 @@
     },
     "buff_txt": "+3 EP, +3 Dom",
     "debuff_txt": "Solo con corde",
-    "desc": "Gancio curvo da collegare ai capelli o al collare per inarcare la schiena."
+    "desc": "Gancio curvo da collegare ai capelli o al collare per inarcare la schiena.",
+    "slots": 1
   },
   {
     "id": "vibratore_bacchetta",
@@ -478,7 +508,8 @@
     },
     "buff_txt": "+4 EP",
     "debuff_txt": "Rumoroso",
-    "desc": "Testa larga ad altissima vibrazione: spezza chiunque in pochi secondi."
+    "desc": "Testa larga ad altissima vibrazione: spezza chiunque in pochi secondi.",
+    "slots": 2
   },
   {
     "id": "vibratore_prostatico",
@@ -493,7 +524,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Doppia punta vibrante su prostata e perineo."
+    "desc": "Doppia punta vibrante su prostata e perineo.",
+    "slots": 1
   },
   {
     "id": "vibratore_ovetto",
@@ -508,7 +540,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "+10% Libido",
-    "desc": "Discreto sotto gli abiti, perfetto per torturare in pubblico."
+    "desc": "Discreto sotto gli abiti, perfetto per torturare in pubblico.",
+    "slots": 1
   },
   {
     "id": "vibratore_farfalla",
@@ -523,7 +556,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "-1 SPD",
-    "desc": "Si allaccia alle cosce tenendo la vibrazione fissa sul clitoride."
+    "desc": "Si allaccia alle cosce tenendo la vibrazione fissa sul clitoride.",
+    "slots": 1
   },
   {
     "id": "vibratore_coniglio",
@@ -538,7 +572,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Asta interna rotante e braccetto esterno vibrante."
+    "desc": "Asta interna rotante e braccetto esterno vibrante.",
+    "slots": 1
   },
   {
     "id": "sonda_estim_anale",
@@ -554,7 +589,8 @@
     },
     "buff_txt": "+4 EP, +2 MAG",
     "debuff_txt": "Rischio Shock",
-    "desc": "Scariche elettriche interne calibrate direttamente sul nervo pelvico."
+    "desc": "Scariche elettriche interne calibrate direttamente sul nervo pelvico.",
+    "slots": 2
   },
   {
     "id": "sonda_estim_uretrale",
@@ -570,7 +606,8 @@
     },
     "buff_txt": "+4 EP, +3 Dom",
     "debuff_txt": "Estremo",
-    "desc": "Asticella liscia d'argento sterile per stimolazione profonda e controllo assoluto."
+    "desc": "Asticella liscia d'argento sterile per stimolazione profonda e controllo assoluto.",
+    "slots": 2
   },
   {
     "id": "sonda_estim_vaginale",
@@ -586,7 +623,8 @@
     },
     "buff_txt": "+4 EP, +2 MAG",
     "debuff_txt": "Rischio Shock",
-    "desc": "Onde pulsanti in rame alchemico che mandano i muscoli in spasmo."
+    "desc": "Onde pulsanti in rame alchemico che mandano i muscoli in spasmo.",
+    "slots": 2
   },
   {
     "id": "catetere_alchemico",
@@ -601,7 +639,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Solo Covo",
-    "desc": "Inietta oli caldi afrodisiaci direttamente in profondità."
+    "desc": "Inietta oli caldi afrodisiaci direttamente in profondità.",
+    "slots": 1
   },
   {
     "id": "elettrodi_interni_coppia",
@@ -617,7 +656,8 @@
     },
     "buff_txt": "+5 EP, +2 MAG",
     "debuff_txt": "Consuma 3 MP",
-    "desc": "Due sonde collegate allo stesso generatore per doppia scossa."
+    "desc": "Due sonde collegate allo stesso generatore per doppia scossa.",
+    "slots": 1
   },
   {
     "id": "dildo_gonfiabile_m",
@@ -633,7 +673,8 @@
     },
     "buff_txt": "+3 EP, +2 Dom",
     "debuff_txt": "Lento da gonfiare",
-    "desc": "Entra sottile e si gonfia dentro fino a bloccarsi completamente."
+    "desc": "Entra sottile e si gonfia dentro fino a bloccarsi completamente.",
+    "slots": 2
   },
   {
     "id": "plug_gonfiabile_xl",
@@ -649,7 +690,8 @@
     },
     "buff_txt": "+4 EP, +2 Dom",
     "debuff_txt": "-2 SPD",
-    "desc": "Riempie fino all'orlo rendendo impossibile sedersi normalmente."
+    "desc": "Riempie fino all'orlo rendendo impossibile sedersi normalmente.",
+    "slots": 2
   },
   {
     "id": "speculum_acciaio",
@@ -665,7 +707,8 @@
     },
     "buff_txt": "+3 EP, +4 Dom",
     "debuff_txt": "Solo Covo/Club",
-    "desc": "Apre e blocca la carne per ispezioni, cera calda o giocattoli."
+    "desc": "Apre e blocca la carne per ispezioni, cera calda o giocattoli.",
+    "slots": 2
   },
   {
     "id": "sfere_benwa_pesanti",
@@ -680,7 +723,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "+8% Libido",
-    "desc": "Rotolano internamente a ogni passo tenendo i muscoli sempre tesi."
+    "desc": "Rotolano internamente a ogni passo tenendo i muscoli sempre tesi.",
+    "slots": 1
   },
   {
     "id": "perle_anali_graduali",
@@ -695,7 +739,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Da sfilare con uno strattone secco esattamente al culmine."
+    "desc": "Da sfilare con uno strattone secco esattamente al culmine.",
+    "slots": 1
   },
   {
     "id": "dildo_eiaculante",
@@ -710,7 +755,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "Ricaricabile",
-    "desc": "Spruzza olio caldo denso in profondità a comando."
+    "desc": "Spruzza olio caldo denso in profondità a comando.",
+    "slots": 1
   },
   {
     "id": "dildo_sella_panca",
@@ -726,7 +772,8 @@
     },
     "buff_txt": "+4 EP, +3 Dom",
     "debuff_txt": "Solo Covo",
-    "desc": "Si avvita alle panche del Covo per sessioni di cavalcata forzata."
+    "desc": "Si avvita alle panche del Covo per sessioni di cavalcata forzata.",
+    "slots": 3
   },
   {
     "id": "dildo_pugno_silicone",
@@ -742,7 +789,8 @@
     },
     "buff_txt": "+5 EP, +3 Dom",
     "debuff_txt": "Estremo",
-    "desc": "Replica realistica di una mano chiusa a cono per allenare all'apertura estrema."
+    "desc": "Replica realistica di una mano chiusa a cono per allenare all'apertura estrema.",
+    "slots": 3
   },
   {
     "id": "anello_vibrante_cazzo",
@@ -757,7 +805,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Ritarda il culmine",
-    "desc": "Stringe la base mantenendo l'erezione dura come acciaio."
+    "desc": "Stringe la base mantenendo l'erezione dura come acciaio.",
+    "slots": 1
   },
   {
     "id": "guaina_testurizzata",
@@ -772,7 +821,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Per mungitura rapida di prigionieri maschi e femboy."
+    "desc": "Per mungitura rapida di prigionieri maschi e femboy.",
+    "slots": 1
   },
   {
     "id": "dildo_ghiaccio_runico",
@@ -788,7 +838,8 @@
     },
     "buff_txt": "+4 EP, +2 MAG",
     "debuff_txt": "Freddo estremo",
-    "desc": "Non si scioglie mai: alterna gelo tagliente e bruciore afrodisiaco."
+    "desc": "Non si scioglie mai: alterna gelo tagliente e bruciore afrodisiaco.",
+    "slots": 1
   },
   {
     "id": "pistone_portatile_rame",
@@ -804,7 +855,8 @@
     },
     "buff_txt": "+6 EP, +3 Dom",
     "debuff_txt": "-2 SPD (Pesante)",
-    "desc": "Versione compatta da campo della Fuck Machine degli Alchimisti."
+    "desc": "Versione compatta da campo della Fuck Machine degli Alchimisti.",
+    "slots": 3
   },
   {
     "id": "corsetto_cuoio_base",
@@ -820,7 +872,8 @@
     },
     "buff_txt": "+2 DEF, +1 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Corsetto in Cuoio Semplice: cuoio lavorato di Valcorvo (+2 DEF, +1 EP; Nessuno)."
+    "desc": "Corsetto in Cuoio Semplice: cuoio lavorato di Valcorvo (+2 DEF, +1 EP; Nessuno).",
+    "slots": 2
   },
   {
     "id": "corsetto_sottoseno_nero",
@@ -836,7 +889,8 @@
     },
     "buff_txt": "+1 DEF, +3 EP",
     "debuff_txt": "Seno scoperto",
-    "desc": "Corsetto Sottoseno in Pelle Nera: cuoio lavorato di Valcorvo (+1 DEF, +3 EP; Seno scoperto)."
+    "desc": "Corsetto Sottoseno in Pelle Nera: cuoio lavorato di Valcorvo (+1 DEF, +3 EP; Seno scoperto).",
+    "slots": 2
   },
   {
     "id": "corsetto_fibbie_acciaio",
@@ -853,7 +907,8 @@
     },
     "buff_txt": "+3 DEF, +2 EP, +2 Dom",
     "debuff_txt": "-1 SPD",
-    "desc": "Corsetto a Fibbie d'Acciaio: cuoio lavorato di Valcorvo (+3 DEF, +2 EP, +2 Dom; -1 SPD)."
+    "desc": "Corsetto a Fibbie d'Acciaio: cuoio lavorato di Valcorvo (+3 DEF, +2 EP, +2 Dom; -1 SPD).",
+    "slots": 2
   },
   {
     "id": "imbracatura_petto_nudo",
@@ -869,7 +924,8 @@
     },
     "buff_txt": "+3 EP, +1 ATK",
     "debuff_txt": "-1 DEF",
-    "desc": "Imbracatura Petto Nudo (Uomo/Femboy): cuoio lavorato di Valcorvo (+3 EP, +1 ATK; -1 DEF)."
+    "desc": "Imbracatura Petto Nudo (Uomo/Femboy): cuoio lavorato di Valcorvo (+3 EP, +1 ATK; -1 DEF).",
+    "slots": 2
   },
   {
     "id": "imbracatura_cuoio_integrale",
@@ -885,7 +941,8 @@
     },
     "buff_txt": "+4 EP, +2 Dom",
     "debuff_txt": "-2 DEF",
-    "desc": "Imbracatura Integrale in Cuoio: cuoio lavorato di Valcorvo (+4 EP, +2 Dom; -2 DEF)."
+    "desc": "Imbracatura Integrale in Cuoio: cuoio lavorato di Valcorvo (+4 EP, +2 Dom; -2 DEF).",
+    "slots": 2
   },
   {
     "id": "pantaloni_cuoio_aperti",
@@ -901,7 +958,8 @@
     },
     "buff_txt": "+1 DEF, +3 EP",
     "debuff_txt": "Esposizione rapida",
-    "desc": "Pantaloni di Cuoio con Cerniera Inguinale: cuoio lavorato di Valcorvo (+1 DEF, +3 EP; Esposizione rapida)."
+    "desc": "Pantaloni di Cuoio con Cerniera Inguinale: cuoio lavorato di Valcorvo (+1 DEF, +3 EP; Esposizione rapida).",
+    "slots": 2
   },
   {
     "id": "chaps_cuoio_nudo",
@@ -916,7 +974,8 @@
     },
     "buff_txt": "+4 EP",
     "debuff_txt": "-2 DEF",
-    "desc": "Chaps di Cuoio (Natiche Scoperte): cuoio lavorato di Valcorvo (+4 EP; -2 DEF)."
+    "desc": "Chaps di Cuoio (Natiche Scoperte): cuoio lavorato di Valcorvo (+4 EP; -2 DEF).",
+    "slots": 2
   },
   {
     "id": "minigonna_cuoio_borchie",
@@ -932,7 +991,8 @@
     },
     "buff_txt": "+2 EP, +1 Dom",
     "debuff_txt": "-1 DEF",
-    "desc": "Minigonna di Cuoio Borchiata: cuoio lavorato di Valcorvo (+2 EP, +1 Dom; -1 DEF)."
+    "desc": "Minigonna di Cuoio Borchiata: cuoio lavorato di Valcorvo (+2 EP, +1 Dom; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "giacca_cuoio_corta",
@@ -949,7 +1009,8 @@
     },
     "buff_txt": "+2 DEF, +1 ATK, +1 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Giacca Corta in Pelle Spalle Scoperte: cuoio lavorato di Valcorvo (+2 DEF, +1 ATK, +1 EP; Nessuno)."
+    "desc": "Giacca Corta in Pelle Spalle Scoperte: cuoio lavorato di Valcorvo (+2 DEF, +1 ATK, +1 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "perizoma_cuoio_anelli",
@@ -964,7 +1025,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Perizoma in Cuoio con Anelli: cuoio lavorato di Valcorvo (+2 EP; Nessuno)."
+    "desc": "Perizoma in Cuoio con Anelli: cuoio lavorato di Valcorvo (+2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "reggiseno_cuoio_aperto",
@@ -979,7 +1041,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "-1 DEF",
-    "desc": "Reggiseno in Cuoio a Coppe Aperte: cuoio lavorato di Valcorvo (+3 EP; -1 DEF)."
+    "desc": "Reggiseno in Cuoio a Coppe Aperte: cuoio lavorato di Valcorvo (+3 EP; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "cintura_borchie_pesante",
@@ -995,7 +1058,8 @@
     },
     "buff_txt": "+2 Dom, +1 DEF",
     "debuff_txt": "Nessuno",
-    "desc": "Cintura Pesante con Anelli da Guinzaglio: cuoio lavorato di Valcorvo (+2 Dom, +1 DEF; Nessuno)."
+    "desc": "Cintura Pesante con Anelli da Guinzaglio: cuoio lavorato di Valcorvo (+2 Dom, +1 DEF; Nessuno).",
+    "slots": 1
   },
   {
     "id": "guanti_cuoio_lunghi",
@@ -1011,7 +1075,8 @@
     },
     "buff_txt": "+1 ATK, +2 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Guanti Lunghi in Pelle Nera: cuoio lavorato di Valcorvo (+1 ATK, +2 Dom; Nessuno)."
+    "desc": "Guanti Lunghi in Pelle Nera: cuoio lavorato di Valcorvo (+1 ATK, +2 Dom; Nessuno).",
+    "slots": 1
   },
   {
     "id": "guanti_cuoio_senza_dita",
@@ -1026,7 +1091,8 @@
     },
     "buff_txt": "+2 ATK",
     "debuff_txt": "Nessuno",
-    "desc": "Mezzi Guanti in Cuoio Borchiato: cuoio lavorato di Valcorvo (+2 ATK; Nessuno)."
+    "desc": "Mezzi Guanti in Cuoio Borchiato: cuoio lavorato di Valcorvo (+2 ATK; Nessuno).",
+    "slots": 1
   },
   {
     "id": "grembiule_macellaio_pelle",
@@ -1042,7 +1108,8 @@
     },
     "buff_txt": "+3 DEF, +4 Dom",
     "debuff_txt": "-1 SPD",
-    "desc": "Grembiule in Pelle Nera da Torturatore: cuoio lavorato di Valcorvo (+3 DEF, +4 Dom; -1 SPD)."
+    "desc": "Grembiule in Pelle Nera da Torturatore: cuoio lavorato di Valcorvo (+3 DEF, +4 Dom; -1 SPD).",
+    "slots": 1
   },
   {
     "id": "tunica_cuoio_spacchi",
@@ -1058,7 +1125,8 @@
     },
     "buff_txt": "+2 DEF, +2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Tunica in Cuoio a Spacchi Alti: cuoio lavorato di Valcorvo (+2 DEF, +2 EP; Nessuno)."
+    "desc": "Tunica in Cuoio a Spacchi Alti: cuoio lavorato di Valcorvo (+2 DEF, +2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "culotte_cuoio_lacci",
@@ -1074,7 +1142,8 @@
     },
     "buff_txt": "+2 EP, +1 DEF",
     "debuff_txt": "Nessuno",
-    "desc": "Culotte di Cuoio con Lacci Laterali: cuoio lavorato di Valcorvo (+2 EP, +1 DEF; Nessuno)."
+    "desc": "Culotte di Cuoio con Lacci Laterali: cuoio lavorato di Valcorvo (+2 EP, +1 DEF; Nessuno).",
+    "slots": 1
   },
   {
     "id": "mantello_pelle_foderato",
@@ -1091,7 +1160,8 @@
     },
     "buff_txt": "+2 DEF, +2 RES, +2 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Mantello Nero Foderato di Velluto Cremisi: cuoio lavorato di Valcorvo (+2 DEF, +2 RES, +2 Dom; Nessuno)."
+    "desc": "Mantello Nero Foderato di Velluto Cremisi: cuoio lavorato di Valcorvo (+2 DEF, +2 RES, +2 Dom; Nessuno).",
+    "slots": 3
   },
   {
     "id": "body_latex_aperto",
@@ -1106,7 +1176,8 @@
     },
     "buff_txt": "+5 EP",
     "debuff_txt": "-2 DEF, +15% Libido",
-    "desc": "Body in Latex Nero Aperto su Seno e Inguine: latex alchemico lucido del Mercato Nero (+5 EP; -2 DEF, +15% Libido)."
+    "desc": "Body in Latex Nero Aperto su Seno e Inguine: latex alchemico lucido del Mercato Nero (+5 EP; -2 DEF, +15% Libido).",
+    "slots": 2
   },
   {
     "id": "catsuit_latex_integrale",
@@ -1122,7 +1193,8 @@
     },
     "buff_txt": "+5 EP, +2 SPD",
     "debuff_txt": "-1 DEF, caldo intenso",
-    "desc": "Catsuit Integrale in Latex Lucido: latex alchemico lucido del Mercato Nero (+5 EP, +2 SPD; -1 DEF, caldo intenso)."
+    "desc": "Catsuit Integrale in Latex Lucido: latex alchemico lucido del Mercato Nero (+5 EP, +2 SPD; -1 DEF, caldo intenso).",
+    "slots": 3
   },
   {
     "id": "catsuit_latex_cerniere",
@@ -1137,7 +1209,8 @@
     },
     "buff_txt": "+6 EP",
     "debuff_txt": "-2 DEF",
-    "desc": "Catsuit in Latex a Tre Cerniere: latex alchemico lucido del Mercato Nero (+6 EP; -2 DEF)."
+    "desc": "Catsuit in Latex a Tre Cerniere: latex alchemico lucido del Mercato Nero (+6 EP; -2 DEF).",
+    "slots": 3
   },
   {
     "id": "corsetto_latex_rosso",
@@ -1153,7 +1226,8 @@
     },
     "buff_txt": "+4 EP, +2 Dom",
     "debuff_txt": "-1 DEF",
-    "desc": "Corsetto in Latex Rosso Sangue: latex alchemico lucido del Mercato Nero (+4 EP, +2 Dom; -1 DEF)."
+    "desc": "Corsetto in Latex Rosso Sangue: latex alchemico lucido del Mercato Nero (+4 EP, +2 Dom; -1 DEF).",
+    "slots": 2
   },
   {
     "id": "minigonna_latex_lucida",
@@ -1168,7 +1242,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "-1 DEF",
-    "desc": "Minigonna in Latex Attillata: latex alchemico lucido del Mercato Nero (+3 EP; -1 DEF)."
+    "desc": "Minigonna in Latex Attillata: latex alchemico lucido del Mercato Nero (+3 EP; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "leggings_latex_aperti",
@@ -1183,7 +1258,8 @@
     },
     "buff_txt": "+4 EP",
     "debuff_txt": "-1 DEF",
-    "desc": "Leggings in Latex con Inguine Aperto: latex alchemico lucido del Mercato Nero (+4 EP; -1 DEF)."
+    "desc": "Leggings in Latex con Inguine Aperto: latex alchemico lucido del Mercato Nero (+4 EP; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "calze_latex_autoreggenti",
@@ -1198,7 +1274,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Calze Autoreggenti in Latex Nero: latex alchemico lucido del Mercato Nero (+3 EP; Nessuno)."
+    "desc": "Calze Autoreggenti in Latex Nero: latex alchemico lucido del Mercato Nero (+3 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "guanti_latex_spalla",
@@ -1214,7 +1291,8 @@
     },
     "buff_txt": "+2 EP, +2 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Guanti in Latex fino alla Spalla: latex alchemico lucido del Mercato Nero (+2 EP, +2 Dom; Nessuno)."
+    "desc": "Guanti in Latex fino alla Spalla: latex alchemico lucido del Mercato Nero (+2 EP, +2 Dom; Nessuno).",
+    "slots": 1
   },
   {
     "id": "perizoma_latex_micro",
@@ -1229,7 +1307,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "Esposizione totale",
-    "desc": "Micro-Perizoma in Latex Trasparente: latex alchemico lucido del Mercato Nero (+3 EP; Esposizione totale)."
+    "desc": "Micro-Perizoma in Latex Trasparente: latex alchemico lucido del Mercato Nero (+3 EP; Esposizione totale).",
+    "slots": 1
   },
   {
     "id": "top_latex_stringato",
@@ -1244,7 +1323,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "-1 DEF",
-    "desc": "Top Corto in Latex Stringato: latex alchemico lucido del Mercato Nero (+3 EP; -1 DEF)."
+    "desc": "Top Corto in Latex Stringato: latex alchemico lucido del Mercato Nero (+3 EP; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "abito_vinile_cremisi",
@@ -1260,7 +1340,8 @@
     },
     "buff_txt": "+4 EP, +1 Dom",
     "debuff_txt": "-1 SPD",
-    "desc": "Abito Corto in Vinile Cremisi: latex alchemico lucido del Mercato Nero (+4 EP, +1 Dom; -1 SPD)."
+    "desc": "Abito Corto in Vinile Cremisi: latex alchemico lucido del Mercato Nero (+4 EP, +1 Dom; -1 SPD).",
+    "slots": 1
   },
   {
     "id": "pantaloncini_latex_femboy",
@@ -1276,7 +1357,8 @@
     },
     "buff_txt": "+3 EP, +1 SPD",
     "debuff_txt": "-1 DEF",
-    "desc": "Hotpants in Latex Lucido (Femboy/Unisex): latex alchemico lucido del Mercato Nero (+3 EP, +1 SPD; -1 DEF)."
+    "desc": "Hotpants in Latex Lucido (Femboy/Unisex): latex alchemico lucido del Mercato Nero (+3 EP, +1 SPD; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "reggicalze_latex",
@@ -1291,7 +1373,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Reggicalze Largo in Latex Nero: latex alchemico lucido del Mercato Nero (+3 EP; Nessuno)."
+    "desc": "Reggicalze Largo in Latex Nero: latex alchemico lucido del Mercato Nero (+3 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "mantellina_latex",
@@ -1307,7 +1390,8 @@
     },
     "buff_txt": "+2 EP, +2 RES",
     "debuff_txt": "Nessuno",
-    "desc": "Mantellina in Latex con Collare Alto: latex alchemico lucido del Mercato Nero (+2 EP, +2 RES; Nessuno)."
+    "desc": "Mantellina in Latex con Collare Alto: latex alchemico lucido del Mercato Nero (+2 EP, +2 RES; Nessuno).",
+    "slots": 1
   },
   {
     "id": "body_latex_trasparente",
@@ -1322,7 +1406,8 @@
     },
     "buff_txt": "+5 EP",
     "debuff_txt": "-2 DEF",
-    "desc": "Body in Latex Fumè Semitrasparente: latex alchemico lucido del Mercato Nero (+5 EP; -2 DEF)."
+    "desc": "Body in Latex Fumè Semitrasparente: latex alchemico lucido del Mercato Nero (+5 EP; -2 DEF).",
+    "slots": 2
   },
   {
     "id": "boxer_latex_aperto",
@@ -1337,7 +1422,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Boxer in Latex con Apertura Frontale/Posteriore: latex alchemico lucido del Mercato Nero (+3 EP; Nessuno)."
+    "desc": "Boxer in Latex con Apertura Frontale/Posteriore: latex alchemico lucido del Mercato Nero (+3 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "vestito_suora_latex",
@@ -1353,7 +1439,8 @@
     },
     "buff_txt": "+5 EP, +2 MAG",
     "debuff_txt": "-2 DEF",
-    "desc": "Abito da Suora Blasfema in Latex: latex alchemico lucido del Mercato Nero (+5 EP, +2 MAG; -2 DEF)."
+    "desc": "Abito da Suora Blasfema in Latex: latex alchemico lucido del Mercato Nero (+5 EP, +2 MAG; -2 DEF).",
+    "slots": 3
   },
   {
     "id": "tunica_corta_rete",
@@ -1369,7 +1456,8 @@
     },
     "buff_txt": "+3 EP, +1 SPD",
     "debuff_txt": "-1 DEF",
-    "desc": "Tunica Corta & Calze a Rete: capo sensuale e provocante (+3 EP, +1 SPD; -1 DEF)."
+    "desc": "Tunica Corta & Calze a Rete: capo sensuale e provocante (+3 EP, +1 SPD; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "gonna_pieghe_femboy",
@@ -1385,7 +1473,8 @@
     },
     "buff_txt": "+3 EP, +1 SPD",
     "debuff_txt": "-1 DEF",
-    "desc": "Gonnellino a Pieghe Cortissimo (Femboy): capo sensuale e provocante (+3 EP, +1 SPD; -1 DEF)."
+    "desc": "Gonnellino a Pieghe Cortissimo (Femboy): capo sensuale e provocante (+3 EP, +1 SPD; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "parigine_righe_femboy",
@@ -1400,7 +1489,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Calze Parigine Alte a Righe (Femboy): capo sensuale e provocante (+2 EP; Nessuno)."
+    "desc": "Calze Parigine Alte a Righe (Femboy): capo sensuale e provocante (+2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "parigine_pizzo_nero",
@@ -1415,7 +1505,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Calze Parigine in Pizzo Nero: capo sensuale e provocante (+2 EP; Nessuno)."
+    "desc": "Calze Parigine in Pizzo Nero: capo sensuale e provocante (+2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "perizoma_seta_nera",
@@ -1430,7 +1521,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Perizoma di Seta Nera: capo sensuale e provocante (+2 EP; Nessuno)."
+    "desc": "Perizoma di Seta Nera: capo sensuale e provocante (+2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "perizoma_pizzo_aperto",
@@ -1445,7 +1537,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Perizoma in Pizzo con Cavallo Aperto: capo sensuale e provocante (+3 EP; Nessuno)."
+    "desc": "Perizoma in Pizzo con Cavallo Aperto: capo sensuale e provocante (+3 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "perizoma_perle",
@@ -1460,7 +1553,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "+10% Libido",
-    "desc": "Perizoma a Filo di Perle Stimolanti: capo sensuale e provocante (+3 EP; +10% Libido)."
+    "desc": "Perizoma a Filo di Perle Stimolanti: capo sensuale e provocante (+3 EP; +10% Libido).",
+    "slots": 1
   },
   {
     "id": "babydoll_trasparente",
@@ -1475,7 +1569,8 @@
     },
     "buff_txt": "+4 EP",
     "debuff_txt": "-2 DEF",
-    "desc": "Babydoll di Velo Trasparente Cremisi: capo sensuale e provocante (+4 EP; -2 DEF)."
+    "desc": "Babydoll di Velo Trasparente Cremisi: capo sensuale e provocante (+4 EP; -2 DEF).",
+    "slots": 1
   },
   {
     "id": "vestaglia_seta_aperta",
@@ -1491,7 +1586,8 @@
     },
     "buff_txt": "+3 EP, +1 RES",
     "debuff_txt": "-1 DEF",
-    "desc": "Vestaglia di Seta Lunga Aperta sul Davanti: capo sensuale e provocante (+3 EP, +1 RES; -1 DEF)."
+    "desc": "Vestaglia di Seta Lunga Aperta sul Davanti: capo sensuale e provocante (+3 EP, +1 RES; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "body_rete_integrale",
@@ -1506,7 +1602,8 @@
     },
     "buff_txt": "+4 EP",
     "debuff_txt": "-2 DEF",
-    "desc": "Body a Rete Larga Integrale: capo sensuale e provocante (+4 EP; -2 DEF)."
+    "desc": "Body a Rete Larga Integrale: capo sensuale e provocante (+4 EP; -2 DEF).",
+    "slots": 1
   },
   {
     "id": "body_pizzo_femboy",
@@ -1521,7 +1618,8 @@
     },
     "buff_txt": "+4 EP",
     "debuff_txt": "-1 DEF",
-    "desc": "Body in Pizzo Rosa & Nero (Femboy): capo sensuale e provocante (+4 EP; -1 DEF)."
+    "desc": "Body in Pizzo Rosa & Nero (Femboy): capo sensuale e provocante (+4 EP; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "divisa_cameriera_corta",
@@ -1537,7 +1635,8 @@
     },
     "buff_txt": "+4 EP, -2 Dom",
     "debuff_txt": "-1 DEF",
-    "desc": "Divisa da Cameriera Cortissima (Maid): capo sensuale e provocante (+4 EP, -2 Dom; -1 DEF)."
+    "desc": "Divisa da Cameriera Cortissima (Maid): capo sensuale e provocante (+4 EP, -2 Dom; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "divisa_cameriera_aperta",
@@ -1553,7 +1652,8 @@
     },
     "buff_txt": "+5 EP, -3 Dom",
     "debuff_txt": "-2 DEF",
-    "desc": "Divisa Maid in Pizzo a Seno Scoperto: capo sensuale e provocante (+5 EP, -3 Dom; -2 DEF)."
+    "desc": "Divisa Maid in Pizzo a Seno Scoperto: capo sensuale e provocante (+5 EP, -3 Dom; -2 DEF).",
+    "slots": 1
   },
   {
     "id": "corsetto_raso_cremisi",
@@ -1569,7 +1669,8 @@
     },
     "buff_txt": "+3 EP, +1 MAG",
     "debuff_txt": "Nessuno",
-    "desc": "Corsetto in Raso Cremisi e Pizzo: capo sensuale e provocante (+3 EP, +1 MAG; Nessuno)."
+    "desc": "Corsetto in Raso Cremisi e Pizzo: capo sensuale e provocante (+3 EP, +1 MAG; Nessuno).",
+    "slots": 2
   },
   {
     "id": "reggicalze_pizzo_rosso",
@@ -1584,7 +1685,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Reggicalze in Pizzo Rosso: capo sensuale e provocante (+2 EP; Nessuno)."
+    "desc": "Reggicalze in Pizzo Rosso: capo sensuale e provocante (+2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "velo_danzatrice",
@@ -1600,7 +1702,8 @@
     },
     "buff_txt": "+4 EP, +2 SPD",
     "debuff_txt": "-2 DEF",
-    "desc": "Veli da Danzatrice del Ventre (Seminudo): capo sensuale e provocante (+4 EP, +2 SPD; -2 DEF)."
+    "desc": "Veli da Danzatrice del Ventre (Seminudo): capo sensuale e provocante (+4 EP, +2 SPD; -2 DEF).",
+    "slots": 1
   },
   {
     "id": "kimono_corto_seta",
@@ -1616,7 +1719,8 @@
     },
     "buff_txt": "+3 EP, +1 SPD",
     "debuff_txt": "-1 DEF",
-    "desc": "Kimono Corto di Seta Slegato: capo sensuale e provocante (+3 EP, +1 SPD; -1 DEF)."
+    "desc": "Kimono Corto di Seta Slegato: capo sensuale e provocante (+3 EP, +1 SPD; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "culotte_raso_fiocchi",
@@ -1631,7 +1735,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Culotte in Raso con Fiocchi Laterali: capo sensuale e provocante (+2 EP; Nessuno)."
+    "desc": "Culotte in Raso con Fiocchi Laterali: capo sensuale e provocante (+2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "fascia_seno_seta",
@@ -1646,7 +1751,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Benda di Seta Stretto-Seno: capo sensuale e provocante (+2 EP; Nessuno)."
+    "desc": "Benda di Seta Stretto-Seno: capo sensuale e provocante (+2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "perizoma_catene_oro",
@@ -1662,7 +1768,8 @@
     },
     "buff_txt": "+4 EP, +1 Dom",
     "debuff_txt": "Zero difesa",
-    "desc": "Perizoma di Catenelle d'Oro: capo sensuale e provocante (+4 EP, +1 Dom; Zero difesa)."
+    "desc": "Perizoma di Catenelle d'Oro: capo sensuale e provocante (+4 EP, +1 Dom; Zero difesa).",
+    "slots": 1
   },
   {
     "id": "set_pet_gattino",
@@ -1678,7 +1785,8 @@
     },
     "buff_txt": "+3 EP, -2 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Set Petplay Gattino (Orecchie + Collare Campanello): equipaggiamento da addestramento (+3 EP, -2 Dom; Nessuno)."
+    "desc": "Set Petplay Gattino (Orecchie + Collare Campanello): equipaggiamento da addestramento (+3 EP, -2 Dom; Nessuno).",
+    "slots": 1
   },
   {
     "id": "set_pet_cagnolino",
@@ -1694,7 +1802,8 @@
     },
     "buff_txt": "+3 EP, -3 Dom",
     "debuff_txt": "-1 RES",
-    "desc": "Set Petplay Cagnolino (Maschera Cuoio + Collare): equipaggiamento da addestramento (+3 EP, -3 Dom; -1 RES)."
+    "desc": "Set Petplay Cagnolino (Maschera Cuoio + Collare): equipaggiamento da addestramento (+3 EP, -3 Dom; -1 RES).",
+    "slots": 1
   },
   {
     "id": "guanti_zampa_pet",
@@ -1710,7 +1819,8 @@
     },
     "buff_txt": "+3 EP, -2 Dom",
     "debuff_txt": "-2 ATK",
-    "desc": "Guanti a Zampa Chiusi (Impediscono di afferrare): equipaggiamento da addestramento (+3 EP, -2 Dom; -2 ATK)."
+    "desc": "Guanti a Zampa Chiusi (Impediscono di afferrare): equipaggiamento da addestramento (+3 EP, -2 Dom; -2 ATK).",
+    "slots": 1
   },
   {
     "id": "ginocchiere_cuoio_pet",
@@ -1726,7 +1836,8 @@
     },
     "buff_txt": "+1 DEF, +2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Ginocchiere Imbottite da Petplay: equipaggiamento da addestramento (+1 DEF, +2 EP; Nessuno)."
+    "desc": "Ginocchiere Imbottite da Petplay: equipaggiamento da addestramento (+1 DEF, +2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "imbracatura_pet_anelli",
@@ -1742,7 +1853,8 @@
     },
     "buff_txt": "+3 EP, -2 Dom",
     "debuff_txt": "-1 SPD",
-    "desc": "Imbracatura Petplay a Quattro Zampe: equipaggiamento da addestramento (+3 EP, -2 Dom; -1 SPD)."
+    "desc": "Imbracatura Petplay a Quattro Zampe: equipaggiamento da addestramento (+3 EP, -2 Dom; -1 SPD).",
+    "slots": 2
   },
   {
     "id": "finimenti_pony_cuoio",
@@ -1758,7 +1870,8 @@
     },
     "buff_txt": "+4 EP, +1 DEF",
     "debuff_txt": "-2 SPD",
-    "desc": "Finimenti Completi da Ponyplay in Cuoio: equipaggiamento da addestramento (+4 EP, +1 DEF; -2 SPD)."
+    "desc": "Finimenti Completi da Ponyplay in Cuoio: equipaggiamento da addestramento (+4 EP, +1 DEF; -2 SPD).",
+    "slots": 3
   },
   {
     "id": "briglia_pony_morso",
@@ -1774,7 +1887,8 @@
     },
     "buff_txt": "+3 EP, -3 Dom",
     "debuff_txt": "Imbavaglia",
-    "desc": "Briglia da Ponyplay con Morso in Gomma: equipaggiamento da addestramento (+3 EP, -3 Dom; Imbavaglia)."
+    "desc": "Briglia da Ponyplay con Morso in Gomma: equipaggiamento da addestramento (+3 EP, -3 Dom; Imbavaglia).",
+    "slots": 1
   },
   {
     "id": "paraocchi_pony",
@@ -1790,7 +1904,8 @@
     },
     "buff_txt": "+2 EP, +1 RES",
     "debuff_txt": "-1 SPD",
-    "desc": "Paraocchi in Cuoio da Ponyplay: equipaggiamento da addestramento (+2 EP, +1 RES; -1 SPD)."
+    "desc": "Paraocchi in Cuoio da Ponyplay: equipaggiamento da addestramento (+2 EP, +1 RES; -1 SPD).",
+    "slots": 1
   },
   {
     "id": "pennacchio_pony_rosso",
@@ -1805,7 +1920,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Pennacchio Cremisi da Sfilata Pony: equipaggiamento da addestramento (+2 EP; Nessuno)."
+    "desc": "Pennacchio Cremisi da Sfilata Pony: equipaggiamento da addestramento (+2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "sella_umana_cuoio",
@@ -1821,7 +1937,8 @@
     },
     "buff_txt": "+4 EP, -4 Dom",
     "debuff_txt": "-2 SPD",
-    "desc": "Sella Umana in Cuoio con Staffe: equipaggiamento da addestramento (+4 EP, -4 Dom; -2 SPD)."
+    "desc": "Sella Umana in Cuoio con Staffe: equipaggiamento da addestramento (+4 EP, -4 Dom; -2 SPD).",
+    "slots": 3
   },
   {
     "id": "costume_mucca_hucow",
@@ -1837,7 +1954,8 @@
     },
     "buff_txt": "+4 EP, -2 Dom",
     "debuff_txt": "-2 DEF",
-    "desc": "Set Hucow (Corna, Campanaccio & Bikini a Macchie): equipaggiamento da addestramento (+4 EP, -2 Dom; -2 DEF)."
+    "desc": "Set Hucow (Corna, Campanaccio & Bikini a Macchie): equipaggiamento da addestramento (+4 EP, -2 Dom; -2 DEF).",
+    "slots": 1
   },
   {
     "id": "costume_coniglietta",
@@ -1852,7 +1970,8 @@
     },
     "buff_txt": "+4 EP",
     "debuff_txt": "-1 DEF",
-    "desc": "Body da Coniglietta con Orecchie & Papillon: equipaggiamento da addestramento (+4 EP; -1 DEF)."
+    "desc": "Body da Coniglietta con Orecchie & Papillon: equipaggiamento da addestramento (+4 EP; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "costume_volpe_kitsune",
@@ -1868,7 +1987,8 @@
     },
     "buff_txt": "+3 EP, +1 MAG",
     "debuff_txt": "Nessuno",
-    "desc": "Set Volpe (Orecchie, Collare Rosso & Nastro): equipaggiamento da addestramento (+3 EP, +1 MAG; Nessuno)."
+    "desc": "Set Volpe (Orecchie, Collare Rosso & Nastro): equipaggiamento da addestramento (+3 EP, +1 MAG; Nessuno).",
+    "slots": 1
   },
   {
     "id": "collare_guinzaglio_corto",
@@ -1884,7 +2004,8 @@
     },
     "buff_txt": "+2 EP, -2 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Collare Largo con Guinzaglio Corto d'Acciaio: equipaggiamento da addestramento (+2 EP, -2 Dom; Nessuno)."
+    "desc": "Collare Largo con Guinzaglio Corto d'Acciaio: equipaggiamento da addestramento (+2 EP, -2 Dom; Nessuno).",
+    "slots": 1
   },
   {
     "id": "guinzaglio_catena_lunga",
@@ -1899,7 +2020,8 @@
     },
     "buff_txt": "+2 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Guinzaglio a Catena Lunga da Passeggio: equipaggiamento da addestramento (+2 Dom; Nessuno)."
+    "desc": "Guinzaglio a Catena Lunga da Passeggio: equipaggiamento da addestramento (+2 Dom; Nessuno).",
+    "slots": 1
   },
   {
     "id": "corazza_bikini_acciaio",
@@ -1915,7 +2037,8 @@
     },
     "buff_txt": "+4 DEF, +3 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Armatura Bikini in Acciaio Brunito: protezione e provocazione (+4 DEF, +3 EP; Nessuno)."
+    "desc": "Armatura Bikini in Acciaio Brunito: protezione e provocazione (+4 DEF, +3 EP; Nessuno).",
+    "slots": 3
   },
   {
     "id": "spallacci_catene_nudo",
@@ -1932,7 +2055,8 @@
     },
     "buff_txt": "+2 ATK, +2 DEF, +2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Spallacci d'Acciaio & Torso Nudo: protezione e provocazione (+2 ATK, +2 DEF, +2 EP; Nessuno)."
+    "desc": "Spallacci d'Acciaio & Torso Nudo: protezione e provocazione (+2 ATK, +2 DEF, +2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "corpetto_amazzone",
@@ -1949,7 +2073,8 @@
     },
     "buff_txt": "+2 ATK, +3 DEF, +2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Corpetto da Amazzone con Pelliccia: protezione e provocazione (+2 ATK, +3 DEF, +2 EP; Nessuno)."
+    "desc": "Corpetto da Amazzone con Pelliccia: protezione e provocazione (+2 ATK, +3 DEF, +2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "armatura_succube_cremisi",
@@ -1966,7 +2091,8 @@
     },
     "buff_txt": "+3 DEF, +3 MAG, +4 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Armatura Leggera della Succube (Seno Aperto): protezione e provocazione (+3 DEF, +3 MAG, +4 EP; Nessuno)."
+    "desc": "Armatura Leggera della Succube (Seno Aperto): protezione e provocazione (+3 DEF, +3 MAG, +4 EP; Nessuno).",
+    "slots": 3
   },
   {
     "id": "tunica_inquisitrice",
@@ -1983,7 +2109,8 @@
     },
     "buff_txt": "+3 DEF, +2 MAG, +3 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Tunica da Inquisitrice con Spacco Inguinale: protezione e provocazione (+3 DEF, +2 MAG, +3 Dom; Nessuno)."
+    "desc": "Tunica da Inquisitrice con Spacco Inguinale: protezione e provocazione (+3 DEF, +2 MAG, +3 Dom; Nessuno).",
+    "slots": 1
   },
   {
     "id": "corazza_gladiatore_aperta",
@@ -2000,7 +2127,8 @@
     },
     "buff_txt": "+3 ATK, +2 DEF, +3 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Corazza da Gladiatore a Natiche Scoperte: protezione e provocazione (+3 ATK, +2 DEF, +3 EP; Nessuno)."
+    "desc": "Corazza da Gladiatore a Natiche Scoperte: protezione e provocazione (+3 ATK, +2 DEF, +3 EP; Nessuno).",
+    "slots": 3
   },
   {
     "id": "cotta_maglia_trasparente",
@@ -2016,7 +2144,8 @@
     },
     "buff_txt": "+4 DEF, +3 EP",
     "debuff_txt": "-1 SPD",
-    "desc": "Cotta di Maglia Sottile sulla Pelle Nuda: protezione e provocazione (+4 DEF, +3 EP; -1 SPD)."
+    "desc": "Cotta di Maglia Sottile sulla Pelle Nuda: protezione e provocazione (+4 DEF, +3 EP; -1 SPD).",
+    "slots": 3
   },
   {
     "id": "mantello_catene_regale",
@@ -2033,7 +2162,8 @@
     },
     "buff_txt": "+3 DEF, +3 MAG, +4 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Mantello di Catene Cremisi della Corte: protezione e provocazione (+3 DEF, +3 MAG, +4 Dom; Nessuno)."
+    "desc": "Mantello di Catene Cremisi della Corte: protezione e provocazione (+3 DEF, +3 MAG, +4 Dom; Nessuno).",
+    "slots": 3
   },
   {
     "id": "bracciali_acciaio_borchie",
@@ -2049,7 +2179,8 @@
     },
     "buff_txt": "+2 ATK, +1 DEF",
     "debuff_txt": "Nessuno",
-    "desc": "Bracciali d'Acciaio con Anelli da Vincolo: protezione e provocazione (+2 ATK, +1 DEF; Nessuno)."
+    "desc": "Bracciali d'Acciaio con Anelli da Vincolo: protezione e provocazione (+2 ATK, +1 DEF; Nessuno).",
+    "slots": 1
   },
   {
     "id": "gambali_ferro_coscia",
@@ -2065,7 +2196,8 @@
     },
     "buff_txt": "+3 DEF, +1 EP",
     "debuff_txt": "-1 SPD",
-    "desc": "Gambali in Ferro fino a Metà Coscia: protezione e provocazione (+3 DEF, +1 EP; -1 SPD)."
+    "desc": "Gambali in Ferro fino a Metà Coscia: protezione e provocazione (+3 DEF, +1 EP; -1 SPD).",
+    "slots": 1
   },
   {
     "id": "maschera_ferro_occhi",
@@ -2081,7 +2213,8 @@
     },
     "buff_txt": "+2 DEF, +2 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Maschera in Ferro Battuto (Mezzo Viso): protezione e provocazione (+2 DEF, +2 Dom; Nessuno)."
+    "desc": "Maschera in Ferro Battuto (Mezzo Viso): protezione e provocazione (+2 DEF, +2 Dom; Nessuno).",
+    "slots": 1
   },
   {
     "id": "corona_spine_ottone",
@@ -2097,7 +2230,8 @@
     },
     "buff_txt": "+3 MAG, +3 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Corona di Spine d'Ottone Smussate: protezione e provocazione (+3 MAG, +3 Dom; Nessuno)."
+    "desc": "Corona di Spine d'Ottone Smussate: protezione e provocazione (+3 MAG, +3 Dom; Nessuno).",
+    "slots": 1
   },
   {
     "id": "cinturone_carceriere",
@@ -2113,7 +2247,8 @@
     },
     "buff_txt": "+2 DEF, +3 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Cinturone del Carceriere con Mazzo Chiavi: protezione e provocazione (+2 DEF, +3 Dom; Nessuno)."
+    "desc": "Cinturone del Carceriere con Mazzo Chiavi: protezione e provocazione (+2 DEF, +3 Dom; Nessuno).",
+    "slots": 1
   },
   {
     "id": "armatura_valchiria_aperta",
@@ -2130,7 +2265,8 @@
     },
     "buff_txt": "+3 ATK, +4 DEF, +2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Pettorale da Valchiria in Argento: protezione e provocazione (+3 ATK, +4 DEF, +2 EP; Nessuno)."
+    "desc": "Pettorale da Valchiria in Argento: protezione e provocazione (+3 ATK, +4 DEF, +2 EP; Nessuno).",
+    "slots": 3
   },
   {
     "id": "saio_accolita_aperto",
@@ -2146,7 +2282,8 @@
     },
     "buff_txt": "+3 MAG, +3 EP",
     "debuff_txt": "-1 DEF",
-    "desc": "Saio d'Accolita Aperto sui Fianchi: protezione e provocazione (+3 MAG, +3 EP; -1 DEF)."
+    "desc": "Saio d'Accolita Aperto sui Fianchi: protezione e provocazione (+3 MAG, +3 EP; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "veste_strega_oscura",
@@ -2162,7 +2299,8 @@
     },
     "buff_txt": "+4 MAG, +3 EP",
     "debuff_txt": "-1 DEF",
-    "desc": "Veste da Strega Scollata fino all'Ombelico: protezione e provocazione (+4 MAG, +3 EP; -1 DEF)."
+    "desc": "Veste da Strega Scollata fino all'Ombelico: protezione e provocazione (+4 MAG, +3 EP; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "stivali_alti_tacco_nero",
@@ -2178,7 +2316,8 @@
     },
     "buff_txt": "+3 EP, +2 Dom",
     "debuff_txt": "-1 SPD",
-    "desc": "Stivali Alti alla Coscia con Tacco a Spillo: calzatura di stile Valcorvo (+3 EP, +2 Dom; -1 SPD)."
+    "desc": "Stivali Alti alla Coscia con Tacco a Spillo: calzatura di stile Valcorvo (+3 EP, +2 Dom; -1 SPD).",
+    "slots": 2
   },
   {
     "id": "stivali_latex_rossi",
@@ -2194,7 +2333,8 @@
     },
     "buff_txt": "+4 EP, +2 Dom",
     "debuff_txt": "-1 SPD",
-    "desc": "Stivali in Latex Rosso Fuoco: calzatura di stile Valcorvo (+4 EP, +2 Dom; -1 SPD)."
+    "desc": "Stivali in Latex Rosso Fuoco: calzatura di stile Valcorvo (+4 EP, +2 Dom; -1 SPD).",
+    "slots": 2
   },
   {
     "id": "stivali_zoccolo_pony",
@@ -2209,7 +2349,8 @@
     },
     "buff_txt": "+4 EP (Ponyplay)",
     "debuff_txt": "-3 SPD",
-    "desc": "Stivali a Zoccolo da Ponyplay (Senza Tacco): calzatura di stile Valcorvo (+4 EP (Ponyplay); -3 SPD)."
+    "desc": "Stivali a Zoccolo da Ponyplay (Senza Tacco): calzatura di stile Valcorvo (+4 EP (Ponyplay); -3 SPD).",
+    "slots": 2
   },
   {
     "id": "stivali_ballet_estremi",
@@ -2225,7 +2366,8 @@
     },
     "buff_txt": "+5 EP, -3 Dom",
     "debuff_txt": "-4 SPD",
-    "desc": "Stivali Ballet Estremi sulle Punte: calzatura di stile Valcorvo (+5 EP, -3 Dom; -4 SPD)."
+    "desc": "Stivali Ballet Estremi sulle Punte: calzatura di stile Valcorvo (+5 EP, -3 Dom; -4 SPD).",
+    "slots": 2
   },
   {
     "id": "stivali_stringati_cuoio",
@@ -2241,7 +2383,8 @@
     },
     "buff_txt": "+2 DEF, +1 ATK",
     "debuff_txt": "Nessuno",
-    "desc": "Stivali Militari Stringati al Ginocchio: calzatura di stile Valcorvo (+2 DEF, +1 ATK; Nessuno)."
+    "desc": "Stivali Militari Stringati al Ginocchio: calzatura di stile Valcorvo (+2 DEF, +1 ATK; Nessuno).",
+    "slots": 2
   },
   {
     "id": "stivali_zeppa_borchie",
@@ -2257,7 +2400,8 @@
     },
     "buff_txt": "+2 DEF, +2 Dom",
     "debuff_txt": "-1 SPD",
-    "desc": "Stivali con Zeppa Alta e Borchie: calzatura di stile Valcorvo (+2 DEF, +2 Dom; -1 SPD)."
+    "desc": "Stivali con Zeppa Alta e Borchie: calzatura di stile Valcorvo (+2 DEF, +2 Dom; -1 SPD).",
+    "slots": 2
   },
   {
     "id": "sandali_schiava_lacci",
@@ -2273,7 +2417,8 @@
     },
     "buff_txt": "+2 EP, +1 SPD",
     "debuff_txt": "Nessuno",
-    "desc": "Sandali alla Schiava con Lacci fino al Ginocchio: calzatura di stile Valcorvo (+2 EP, +1 SPD; Nessuno)."
+    "desc": "Sandali alla Schiava con Lacci fino al Ginocchio: calzatura di stile Valcorvo (+2 EP, +1 SPD; Nessuno).",
+    "slots": 1
   },
   {
     "id": "calze_rete_larga",
@@ -2288,7 +2433,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Calze a Rete Larga Nera: calzatura di stile Valcorvo (+2 EP; Nessuno)."
+    "desc": "Calze a Rete Larga Nera: calzatura di stile Valcorvo (+2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "calze_rete_stretta",
@@ -2303,7 +2449,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Calze a Rete Fitta con Cucitura: calzatura di stile Valcorvo (+2 EP; Nessuno)."
+    "desc": "Calze a Rete Fitta con Cucitura: calzatura di stile Valcorvo (+2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "calze_seta_bianche",
@@ -2318,7 +2465,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Calze di Seta Bianca da Sposa/Femboy: calzatura di stile Valcorvo (+2 EP; Nessuno)."
+    "desc": "Calze di Seta Bianca da Sposa/Femboy: calzatura di stile Valcorvo (+2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "calze_pizzo_cremisi",
@@ -2333,7 +2481,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Calze Autoreggenti Cremisi: calzatura di stile Valcorvo (+3 EP; Nessuno)."
+    "desc": "Calze Autoreggenti Cremisi: calzatura di stile Valcorvo (+3 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "cavigliere_catena_corta",
@@ -2349,7 +2498,8 @@
     },
     "buff_txt": "+3 EP, -2 Dom",
     "debuff_txt": "-3 SPD",
-    "desc": "Cavigliere in Pelle con Catena a Passo Corto: calzatura di stile Valcorvo (+3 EP, -2 Dom; -3 SPD)."
+    "desc": "Cavigliere in Pelle con Catena a Passo Corto: calzatura di stile Valcorvo (+3 EP, -2 Dom; -3 SPD).",
+    "slots": 1
   },
   {
     "id": "cavigliere_campanelli",
@@ -2364,7 +2514,8 @@
     },
     "buff_txt": "+2 EP",
     "debuff_txt": "Rumorose",
-    "desc": "Cavigliere d'Ottone con Campanelli: calzatura di stile Valcorvo (+2 EP; Rumorose)."
+    "desc": "Cavigliere d'Ottone con Campanelli: calzatura di stile Valcorvo (+2 EP; Rumorose).",
+    "slots": 1
   },
   {
     "id": "stivali_cacciatrice",
@@ -2380,7 +2531,8 @@
     },
     "buff_txt": "+2 SPD, +1 DEF",
     "debuff_txt": "Nessuno",
-    "desc": "Stivali Morbidi da Cacciatrice dei Rovi: calzatura di stile Valcorvo (+2 SPD, +1 DEF; Nessuno)."
+    "desc": "Stivali Morbidi da Cacciatrice dei Rovi: calzatura di stile Valcorvo (+2 SPD, +1 DEF; Nessuno).",
+    "slots": 2
   },
   {
     "id": "stivali_guardia_scarlatta",
@@ -2397,7 +2549,8 @@
     },
     "buff_txt": "+3 DEF, +1 ATK, +1 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Stivali Ferrati della Guardia Scarlatta: calzatura di stile Valcorvo (+3 DEF, +1 ATK, +1 Dom; Nessuno)."
+    "desc": "Stivali Ferrati della Guardia Scarlatta: calzatura di stile Valcorvo (+3 DEF, +1 ATK, +1 Dom; Nessuno).",
+    "slots": 2
   },
   {
     "id": "piedi_nudi_catene",
@@ -2412,7 +2565,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "-1 DEF",
-    "desc": "Catene da Piede Nudo in Argento: calzatura di stile Valcorvo (+3 EP; -1 DEF)."
+    "desc": "Catene da Piede Nudo in Argento: calzatura di stile Valcorvo (+3 EP; -1 DEF).",
+    "slots": 1
   },
   {
     "id": "scarpe_tacco_laccate",
@@ -2428,7 +2582,8 @@
     },
     "buff_txt": "+3 EP, +1 Dom",
     "debuff_txt": "-2 SPD",
-    "desc": "Décolleté Laccate Nere Tacco 14: calzatura di stile Valcorvo (+3 EP, +1 Dom; -2 SPD)."
+    "desc": "Décolleté Laccate Nere Tacco 14: calzatura di stile Valcorvo (+3 EP, +1 Dom; -2 SPD).",
+    "slots": 1
   },
   {
     "id": "stivali_plateau_latex",
@@ -2444,7 +2599,8 @@
     },
     "buff_txt": "+4 EP, +2 Dom",
     "debuff_txt": "-2 SPD",
-    "desc": "Stivali Plateau Estremi in Latex: calzatura di stile Valcorvo (+4 EP, +2 Dom; -2 SPD)."
+    "desc": "Stivali Plateau Estremi in Latex: calzatura di stile Valcorvo (+4 EP, +2 Dom; -2 SPD).",
+    "slots": 2
   },
   {
     "id": "gabbia_castita_acciaio",
@@ -2460,7 +2616,8 @@
     },
     "buff_txt": "+3 RES, +12% Obb. su Prig.",
     "debuff_txt": "+8 Libido/tappa se indossata",
-    "desc": "Gabbia di Castità in Acciaio Lucido: controllo della castità (+3 RES, +12% Obb. su Prig.; +8 Libido/tappa se indossata)."
+    "desc": "Gabbia di Castità in Acciaio Lucido: controllo della castità (+3 RES, +12% Obb. su Prig.; +8 Libido/tappa se indossata).",
+    "slots": 2
   },
   {
     "id": "gabbia_castita_piatta",
@@ -2477,7 +2634,8 @@
     },
     "buff_txt": "+3 EP, +2 RES",
     "debuff_txt": "+10 Libido/tappa",
-    "desc": "Gabbia di Castità Piatta (Femboy / Flat): controllo della castità (+3 EP, +2 RES; +10 Libido/tappa)."
+    "desc": "Gabbia di Castità Piatta (Femboy / Flat): controllo della castità (+3 EP, +2 RES; +10 Libido/tappa).",
+    "slots": 2
   },
   {
     "id": "gabbia_castita_silicone",
@@ -2494,7 +2652,8 @@
     },
     "buff_txt": "+2 EP, +2 RES",
     "debuff_txt": "+6 Libido/tappa",
-    "desc": "Gabbia di Castità in Silicone Rosa: controllo della castità (+2 EP, +2 RES; +6 Libido/tappa)."
+    "desc": "Gabbia di Castità in Silicone Rosa: controllo della castità (+2 EP, +2 RES; +6 Libido/tappa).",
+    "slots": 2
   },
   {
     "id": "gabbia_castita_punte",
@@ -2510,7 +2669,8 @@
     },
     "buff_txt": "+4 RES, +18% Obb. su Prig.",
     "debuff_txt": "Dolore ad ogni eccitazione",
-    "desc": "Gabbia di Castità con Punte Interne (Anti-Erezione): controllo della castità (+4 RES, +18% Obb. su Prig.; Dolore ad ogni eccitazione)."
+    "desc": "Gabbia di Castità con Punte Interne (Anti-Erezione): controllo della castità (+4 RES, +18% Obb. su Prig.; Dolore ad ogni eccitazione).",
+    "slots": 2
   },
   {
     "id": "gabbia_castita_catetere",
@@ -2526,7 +2686,8 @@
     },
     "buff_txt": "+4 EP, +3 RES",
     "debuff_txt": "Controllo totale",
-    "desc": "Gabbia di Castità con Sonda Interna: controllo della castità (+4 EP, +3 RES; Controllo totale)."
+    "desc": "Gabbia di Castità con Sonda Interna: controllo della castità (+4 EP, +3 RES; Controllo totale).",
+    "slots": 2
   },
   {
     "id": "gabbia_castita_runica",
@@ -2543,7 +2704,8 @@
     },
     "buff_txt": "+5 EP, +2 MAG, +3 RES",
     "debuff_txt": "+15 Libido/tappa",
-    "desc": "Gabbia di Castità Runica (Vibra al Comando): controllo della castità (+5 EP, +2 MAG, +3 RES; +15 Libido/tappa)."
+    "desc": "Gabbia di Castità Runica (Vibra al Comando): controllo della castità (+5 EP, +2 MAG, +3 RES; +15 Libido/tappa).",
+    "slots": 2
   },
   {
     "id": "cintura_castita_acciaio",
@@ -2560,7 +2722,8 @@
     },
     "buff_txt": "+3 DEF, +3 RES, +12% Obb.",
     "debuff_txt": "+8 Libido/tappa",
-    "desc": "Cintura di Castità in Acciaio Chiusa: controllo della castità (+3 DEF, +3 RES, +12% Obb.; +8 Libido/tappa)."
+    "desc": "Cintura di Castità in Acciaio Chiusa: controllo della castità (+3 DEF, +3 RES, +12% Obb.; +8 Libido/tappa).",
+    "slots": 2
   },
   {
     "id": "cintura_castita_plug",
@@ -2577,7 +2740,8 @@
     },
     "buff_txt": "+2 DEF, +4 EP, +15% Obb.",
     "debuff_txt": "-1 SPD, +12 Libido/tappa",
-    "desc": "Cintura di Castità con Plug Anale Fisso: controllo della castità (+2 DEF, +4 EP, +15% Obb.; -1 SPD, +12 Libido/tappa)."
+    "desc": "Cintura di Castità con Plug Anale Fisso: controllo della castità (+2 DEF, +4 EP, +15% Obb.; -1 SPD, +12 Libido/tappa).",
+    "slots": 2
   },
   {
     "id": "cintura_castita_aperta_anale",
@@ -2593,7 +2757,8 @@
     },
     "buff_txt": "+2 DEF, +3 EP",
     "debuff_txt": "Solo accesso anale",
-    "desc": "Cintura di Castità (Chiusa Davanti, Aperta Dietro): controllo della castità (+2 DEF, +3 EP; Solo accesso anale)."
+    "desc": "Cintura di Castità (Chiusa Davanti, Aperta Dietro): controllo della castità (+2 DEF, +3 EP; Solo accesso anale).",
+    "slots": 2
   },
   {
     "id": "cintura_castita_cuoio",
@@ -2609,7 +2774,8 @@
     },
     "buff_txt": "+2 DEF, +2 RES",
     "debuff_txt": "+6 Libido/tappa",
-    "desc": "Cintura di Castità in Cuoio e Lucchetto: controllo della castità (+2 DEF, +2 RES; +6 Libido/tappa)."
+    "desc": "Cintura di Castità in Cuoio e Lucchetto: controllo della castità (+2 DEF, +2 RES; +6 Libido/tappa).",
+    "slots": 2
   },
   {
     "id": "cintura_castita_vibrante",
@@ -2625,7 +2791,8 @@
     },
     "buff_txt": "+5 EP, +2 RES",
     "debuff_txt": "+15 Libido/tappa",
-    "desc": "Cintura di Castità con Vibratore Integrato: controllo della castità (+5 EP, +2 RES; +15 Libido/tappa)."
+    "desc": "Cintura di Castità con Vibratore Integrato: controllo della castità (+5 EP, +2 RES; +15 Libido/tappa).",
+    "slots": 2
   },
   {
     "id": "lucchetto_runico_castita",
@@ -2641,7 +2808,8 @@
     },
     "buff_txt": "+2 RES, +2 Dom",
     "debuff_txt": "Si apre solo al comando",
-    "desc": "Lucchetto Runico a Tempo (Senza Chiave): controllo della castità (+2 RES, +2 Dom; Si apre solo al comando)."
+    "desc": "Lucchetto Runico a Tempo (Senza Chiave): controllo della castità (+2 RES, +2 Dom; Si apre solo al comando).",
+    "slots": 1
   },
   {
     "id": "manette_pelle_foderate",
@@ -2656,7 +2824,8 @@
     },
     "buff_txt": "+2 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Manette in Pelle Foderate: attrezzo BDSM professionale (+2 Dom; Nessuno)."
+    "desc": "Manette in Pelle Foderate: attrezzo BDSM professionale (+2 Dom; Nessuno).",
+    "slots": 1
   },
   {
     "id": "manette_acciaio_barra",
@@ -2672,7 +2841,8 @@
     },
     "buff_txt": "+3 Dom, +2 EP",
     "debuff_txt": "-2 SPD su chi le porta",
-    "desc": "Manette d'Acciaio con Barra Divaricatrice: attrezzo BDSM professionale (+3 Dom, +2 EP; -2 SPD su chi le porta)."
+    "desc": "Manette d'Acciaio con Barra Divaricatrice: attrezzo BDSM professionale (+3 Dom, +2 EP; -2 SPD su chi le porta).",
+    "slots": 2
   },
   {
     "id": "collare_anello_d",
@@ -2688,7 +2858,8 @@
     },
     "buff_txt": "+2 EP, -1 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Collare in Cuoio con Anello a D: attrezzo BDSM professionale (+2 EP, -1 Dom; Nessuno)."
+    "desc": "Collare in Cuoio con Anello a D: attrezzo BDSM professionale (+2 EP, -1 Dom; Nessuno).",
+    "slots": 1
   },
   {
     "id": "collare_posturale_alto",
@@ -2705,7 +2876,8 @@
     },
     "buff_txt": "+3 EP, +2 RES",
     "debuff_txt": "Impedisce di abbassare la testa",
-    "desc": "Collare Posturale Alto in Cuoio Rigido: attrezzo BDSM professionale (+3 EP, +2 RES; Impedisce di abbassare la testa)."
+    "desc": "Collare Posturale Alto in Cuoio Rigido: attrezzo BDSM professionale (+3 EP, +2 RES; Impedisce di abbassare la testa).",
+    "slots": 1
   },
   {
     "id": "bavaglio_anello_oring",
@@ -2721,7 +2893,8 @@
     },
     "buff_txt": "+3 EP (Bocca aperta)",
     "debuff_txt": "Imbavaglia",
-    "desc": "Bavaglio ad Anello (O-Ring) Aperto: attrezzo BDSM professionale (+3 EP (Bocca aperta); Imbavaglia)."
+    "desc": "Bavaglio ad Anello (O-Ring) Aperto: attrezzo BDSM professionale (+3 EP (Bocca aperta); Imbavaglia).",
+    "slots": 1
   },
   {
     "id": "bavaglio_gonfiabile",
@@ -2737,7 +2910,8 @@
     },
     "buff_txt": "+3 EP (Silenzio assoluto)",
     "debuff_txt": "Imbavaglia",
-    "desc": "Bavaglio Gonfiabile Totale: attrezzo BDSM professionale (+3 EP (Silenzio assoluto); Imbavaglia)."
+    "desc": "Bavaglio Gonfiabile Totale: attrezzo BDSM professionale (+3 EP (Silenzio assoluto); Imbavaglia).",
+    "slots": 1
   },
   {
     "id": "benda_seta_nera",
@@ -2752,7 +2926,8 @@
     },
     "buff_txt": "+2 EP (Sblocca Benda Sensoriale)",
     "debuff_txt": "Toglie la vista",
-    "desc": "Benda di Seta Nera: attrezzo BDSM professionale (+2 EP (Sblocca Benda Sensoriale); Toglie la vista)."
+    "desc": "Benda di Seta Nera: attrezzo BDSM professionale (+2 EP (Sblocca Benda Sensoriale); Toglie la vista).",
+    "slots": 1
   },
   {
     "id": "cappuccio_latex_totale",
@@ -2769,7 +2944,8 @@
     },
     "buff_txt": "+4 EP, +2 RES",
     "debuff_txt": "Privazione sensoriale",
-    "desc": "Cappuccio Integrale in Latex con Cerniera: attrezzo BDSM professionale (+4 EP, +2 RES; Privazione sensoriale)."
+    "desc": "Cappuccio Integrale in Latex con Cerniera: attrezzo BDSM professionale (+4 EP, +2 RES; Privazione sensoriale).",
+    "slots": 2
   },
   {
     "id": "gatto_nove_code",
@@ -2786,7 +2962,8 @@
     },
     "buff_txt": "+2 ATK, +3 EP, +3 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Gatto a Nove Code in Cuoio Pesante: attrezzo BDSM professionale (+2 ATK, +3 EP, +3 Dom; Nessuno)."
+    "desc": "Gatto a Nove Code in Cuoio Pesante: attrezzo BDSM professionale (+2 ATK, +3 EP, +3 Dom; Nessuno).",
+    "slots": 2
   },
   {
     "id": "canna_rattan",
@@ -2802,7 +2979,8 @@
     },
     "buff_txt": "+2 ATK, +3 Dom",
     "debuff_txt": "Colpi secchi e precisi",
-    "desc": "Canna di Rattan Flessibile: attrezzo BDSM professionale (+2 ATK, +3 Dom; Colpi secchi e precisi)."
+    "desc": "Canna di Rattan Flessibile: attrezzo BDSM professionale (+2 ATK, +3 Dom; Colpi secchi e precisi).",
+    "slots": 1
   },
   {
     "id": "pinze_capezzoli_pesi",
@@ -2817,7 +2995,8 @@
     },
     "buff_txt": "+3 EP",
     "debuff_txt": "+10% Libido",
-    "desc": "Pinze per Capezzoli con Pesi d'Ottone: attrezzo BDSM professionale (+3 EP; +10% Libido)."
+    "desc": "Pinze per Capezzoli con Pesi d'Ottone: attrezzo BDSM professionale (+3 EP; +10% Libido).",
+    "slots": 1
   },
   {
     "id": "cera_calda_cremisi",
@@ -2832,7 +3011,8 @@
     },
     "buff_txt": "+2 EP (Solo Covo/Club)",
     "debuff_txt": "Nessuno",
-    "desc": "Kit Candele da Colata (Cera Cremisi): attrezzo BDSM professionale (+2 EP (Solo Covo/Club); Nessuno)."
+    "desc": "Kit Candele da Colata (Cera Cremisi): attrezzo BDSM professionale (+2 EP (Solo Covo/Club); Nessuno).",
+    "slots": 1
   },
   {
     "id": "imbracatura_shibari_rossa",
@@ -2848,7 +3028,8 @@
     },
     "buff_txt": "+3 EP, +2 Dom",
     "debuff_txt": "Nessuno",
-    "desc": "Matassa Shibari in Seta Rossa (10m): attrezzo BDSM professionale (+3 EP, +2 Dom; Nessuno)."
+    "desc": "Matassa Shibari in Seta Rossa (10m): attrezzo BDSM professionale (+3 EP, +2 Dom; Nessuno).",
+    "slots": 2
   },
   {
     "id": "sacco_contenimento_pelle",
@@ -2865,7 +3046,8 @@
     },
     "buff_txt": "+4 EP, +3 RES",
     "debuff_txt": "Immobilizza quasi del tutto",
-    "desc": "Sacco di Contenimento in Pelle (Sleep Sack): attrezzo BDSM professionale (+4 EP, +3 RES; Immobilizza quasi del tutto)."
+    "desc": "Sacco di Contenimento in Pelle (Sleep Sack): attrezzo BDSM professionale (+4 EP, +3 RES; Immobilizza quasi del tutto).",
+    "slots": 3
   },
   {
     "id": "morsa_polsi_caviglie",
@@ -2881,7 +3063,8 @@
     },
     "buff_txt": "+3 Dom, +2 EP",
     "debuff_txt": "Nessuno",
-    "desc": "Hogtie — Cinghia Polsi-Caviglie: attrezzo BDSM professionale (+3 Dom, +2 EP; Nessuno)."
+    "desc": "Hogtie — Cinghia Polsi-Caviglie: attrezzo BDSM professionale (+3 Dom, +2 EP; Nessuno).",
+    "slots": 1
   },
   {
     "id": "collare_shock_alchemico",
@@ -2898,6 +3081,105 @@
     },
     "buff_txt": "+4 EP, +2 MAG, +4 Dom",
     "debuff_txt": "Scossa istantanea",
-    "desc": "Collare E-Stim Alchemico a Distanza: attrezzo BDSM professionale (+4 EP, +2 MAG, +4 Dom; Scossa istantanea)."
+    "desc": "Collare E-Stim Alchemico a Distanza: attrezzo BDSM professionale (+4 EP, +2 MAG, +4 Dom; Scossa istantanea).",
+    "slots": 1
+  },
+  {
+    "id": "zaino_rinforzato",
+    "nome": "Zaino da Spedizione Rinforzato (+8 Slot PG)",
+    "cat": "borse",
+    "subcat": "Borse & Soma",
+    "slot": "borsa",
+    "shop": "fucina",
+    "prezzo": 110,
+    "slots": 0,
+    "cap_bonus": 8,
+    "buff": {},
+    "buff_txt": "+8 Slot Borsa PG",
+    "debuff_txt": "Nessuno",
+    "desc": "Zaino in cuoio spesso con fibbie d'ottone: espande subito la tua capacità di carico."
+  },
+  {
+    "id": "borsone_mercenario",
+    "nome": "Borsone Pesante da Carovana (+16 Slot PG)",
+    "cat": "borse",
+    "subcat": "Borse & Soma",
+    "slot": "borsa",
+    "shop": "fucina",
+    "prezzo": 230,
+    "slots": 0,
+    "cap_bonus": 16,
+    "buff": {
+      "spd": -1
+    },
+    "buff_txt": "+16 Slot Borsa PG",
+    "debuff_txt": "-1 SPD",
+    "desc": "Borsone capiente per lunghe spedizioni fuori dalle mura."
+  },
+  {
+    "id": "bisaccia_prigioniera",
+    "nome": "Bisaccia da Prigioniera (+10 Slot / Seguace)",
+    "cat": "borse",
+    "subcat": "Borse & Soma",
+    "slot": "borsa_prig",
+    "shop": "fucina",
+    "prezzo": 125,
+    "slots": 0,
+    "cap_bonus": 10,
+    "buff": {},
+    "buff_txt": "+10 Slot per Prigioniera al seguito",
+    "debuff_txt": "Richiede 1+ Prigioniera al seguito",
+    "desc": "Bisaccia agganciabile alle spalle di una prigioniera al guinzaglio."
+  },
+  {
+    "id": "bisacce_pony_doppie",
+    "nome": "Doppie Bisacce da Soma Ponyplay (+24 Slot)",
+    "cat": "borse",
+    "subcat": "Borse & Soma",
+    "slot": "borsa_pony",
+    "shop": "fucina",
+    "prezzo": 260,
+    "slots": 0,
+    "cap_bonus": 24,
+    "buff": {
+      "spd": -1
+    },
+    "buff_txt": "+24 Slot (con Finimenti Ponyplay)",
+    "debuff_txt": "-1 SPD",
+    "desc": "Due grosse borse laterali in cuoio da fissare ai finimenti da ponyplay o alla sella umana."
+  },
+  {
+    "id": "carico_pony_triplo",
+    "nome": "Basto da Soma Triplo Ponyplay (+36 Slot)",
+    "cat": "borse",
+    "subcat": "Borse & Soma",
+    "slot": "borsa_pony",
+    "shop": "mercato_nero",
+    "prezzo": 390,
+    "slots": 0,
+    "cap_bonus": 36,
+    "buff": {
+      "spd": -2
+    },
+    "buff_txt": "+36 Slot (con Finimenti Ponyplay)",
+    "debuff_txt": "-2 SPD",
+    "desc": "Tre borse da soma rinforzate per trasformare il tuo pony umano in un vero portatore da spedizione."
+  },
+  {
+    "id": "borsa_alchemica_isadora",
+    "nome": "Tracolla Alchemica di Isadora (+12 Slot)",
+    "cat": "borse",
+    "subcat": "Borse & Soma",
+    "slot": "borsa",
+    "shop": "isadora",
+    "prezzo": 195,
+    "slots": 0,
+    "cap_bonus": 12,
+    "buff": {
+      "mag": 1
+    },
+    "buff_txt": "+12 Slot Borsa PG, +1 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Borsa leggera foderata di seta runica: tiene al sicuro pozioni, oli e giocattoli."
   }
 ]

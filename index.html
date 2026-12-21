@@ -1744,6 +1744,121 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
     });
   }
 
+
+  /* ========================================================================
+     V5 ENGINE: BORSA A SLOT FINITI · BAULE COVO · VINCOLO LUOGO · LYRA PROFILE · MAPPA CLICCABILE
+     ======================================================================== */
+  function isAtCovo() {
+    if (!state) return false;
+    return PLAYER_COVO_NODES.has(state.currentNodeId) || /covo|rifugio/i.test(state.currentNodeId || '');
+  }
+  function isInValcorvo() {
+    if (!state) return false;
+    return /valcorvo|piazza|locanda|alambicco|fucina|mercato|club|asta|covo/i.test((state.currentNodeId || '') + ' ' + (state.luogo_corrente || ''));
+  }
+
+  function itemSlots(it) {
+    if (!it) return 1;
+    const catIt = CATALOG_BY_ID[it.id];
+    if (catIt && typeof catIt.slots === 'number') return catIt.slots;
+    if (it.slot && it.slot.startsWith('borsa')) return 0;
+    if (it.id === 'borsa_viaggio') return 0;
+    return 1;
+  }
+
+  function itemSellPrice(it) {
+    const catIt = CATALOG_BY_ID[it.id];
+    if (catIt && catIt.prezzo) return Math.max(5, Math.round(catIt.prezzo * 0.5));
+    if (it.tipo === 'consumabile') return 12;
+    if (it.tipo === 'attrezzo') return 20;
+    return 10;
+  }
+
+  function ensureBagData() {
+    if (!state) return;
+    if (!Array.isArray(state.baule_covo)) state.baule_covo = [];
+  }
+
+  function bagCapacityInfo() {
+    let base = 12, pgBags = 0, prigBonus = 0, ponyBonus = 0;
+    const inv = state ? (state.inventario || []) : [];
+    const followers = followersN();
+    const hasPonyGear = inv.some(i => /finimenti_pony|sella_umana/.test(i.id)) || (state && state.equip && /finimenti_pony|sella_umana/.test(state.equip.abito || ''));
+    for (const it of inv) {
+      const cat = CATALOG_BY_ID[it.id];
+      if (!cat || !cat.cap_bonus) continue;
+      if (cat.slot === 'borsa') pgBags += cat.cap_bonus;
+      else if (cat.slot === 'borsa_prig' && followers > 0) prigBonus += cat.cap_bonus * Math.min(followers, it.quantita || 1);
+      else if (cat.slot === 'borsa_pony' && (followers > 0 || hasPonyGear)) ponyBonus += cat.cap_bonus;
+    }
+    const followerBase = followers * 6;
+    return { base, pgBags, followerBase, prigBonus, ponyBonus, total: base + pgBags + followerBase + prigBonus + ponyBonus };
+  }
+
+  function bagUsedSlots() {
+    if (!state || !state.inventario) return 0;
+    return state.inventario.reduce((acc, it) => acc + itemSlots(it) * (it.quantita || 1), 0);
+  }
+
+  function moveItemToBaule(itemId) {
+    ensureBagData();
+    const idx = state.inventario.findIndex(i => i.id === itemId);
+    if (idx === -1) return;
+    const it = state.inventario[idx];
+    const ex = state.baule_covo.find(x => x.id === it.id);
+    if (ex) ex.quantita += 1;
+    else state.baule_covo.push(Object.assign({}, deepClone(it), { quantita: 1 }));
+    it.quantita -= 1;
+    if (it.quantita <= 0) state.inventario.splice(idx, 1);
+    updateHud(); autoSave(); showToast('Depositato nel Baule: ' + it.nome);
+  }
+
+  function takeItemFromBaule(itemId) {
+    ensureBagData();
+    const idx = state.baule_covo.findIndex(i => i.id === itemId);
+    if (idx === -1) return;
+    const it = state.baule_covo[idx];
+    if (bagUsedSlots() + itemSlots(it) > bagCapacityInfo().total) {
+      showToast('Borsa piena! Libera spazio o compra uno zaino.');
+      return;
+    }
+    addItemToInventory(Object.assign({}, deepClone(it), { quantita: 1 }));
+    it.quantita -= 1;
+    if (it.quantita <= 0) state.baule_covo.splice(idx, 1);
+    updateHud(); autoSave(); showToast('Preso dal Baule: ' + it.nome);
+  }
+
+  function lyraProfile() {
+    const f = (state && state.lyra) ? (state.lyra.fiducia || 0) : 15;
+    const ds = (state && state.stats) ? (state.stats.dom_sub || 0) : 0;
+    const rank = f >= 80 ? 'Legata a te' : f >= 55 ? 'Devota' : f >= 30 ? 'Complice' : 'Diffidente';
+    const att = ds <= -15 ? 'Dominante & Sfrontata' : ds >= 15 ? 'Obbediente & Provocante' : 'Alla Pari (Switch)';
+    const wings = (state && state.stats && state.stats.libido >= 50) ? 'Rosa Elettrico' : f >= 55 ? 'Cremisi Caldo' : 'Ambra';
+    const epBuff = f >= 60 ? 3 : f >= 30 ? 1 : f < 15 ? -1 : 0;
+    const buffTxt = f >= 60 ? '+3 EP in lotta · Supporto pieno' : f >= 30 ? '+1 EP in lotta · Consigli tattici' : f < 15 ? 'Dispettosa (-1 EP in lotta)' : 'Supporto base';
+    return { fiducia: f, rank, att, wings, epBuff, buffTxt };
+  }
+
+  const MAP_V5_NODES = [
+    { id: 'ch1_prologo_01', label: 'Colline', x: 48, y: 34, cap: 1, desc: 'Cresta del risveglio col collare spezzato e il Grimorio.', info: 'Prologo · Incontro con Lyra' },
+    { id: 'ch1_tratto1_imboscata', label: 'Sentiero Rovi', x: 145, y: 46, cap: 1, desc: 'Bivacco di Vexa, Bandita dei Rovi.', info: 'Nemico: Vexa (Lv 2 · Catturabile)' },
+    { id: 'ch1_tratto2_mulino_bivio', label: 'Mulino & Gogna', x: 252, y: 58, cap: 1, desc: 'Crocevia con il Mulino di Matilde e la Gogna di Livia.', info: 'Nemici: Matilde (Lv 2), Garrick & Imp (Lv 2)' },
+    { id: 'ch1_tratto2_bivio', label: 'Forra & Grotta', x: 270, y: 128, cap: 1, desc: 'Cengia di Nyxia e Grotta del Vento Caldo di Malrik.', info: 'Nemici: Nyxia (Lv 3), Malrik (Lv 3)' },
+    { id: 'ch1_ponte_pedaggio', label: 'Ponte Pedaggio', x: 165, y: 132, cap: 1, desc: 'Posto di blocco abusivo di Brando e la Frustatrice.', info: 'Nemici: Brando & Frustatrice (Lv 3)' },
+    { id: 'ch1_valcorvo_piazza', label: 'VALCORVO', x: 165, y: 205, cap: 1, desc: 'Borgo BDSM Vivo (Giorno/Notte): Locanda, Fucina, Isadora, Mercato Nero, Club, Asta, Vicoli e Covo.', info: 'Hub Principale · Giorno: Fucina · Notte: Mercato Nero, Club, Asta' },
+    { id: 'ch2_partenza_bosco', label: 'Bosco di Rovi', x: 75, y: 280, cap: 2, desc: 'Territorio della Congrega delle Succubi, Radura dei Salici e Santuario di Kalyx.', info: 'Cap. 2 · Nemici: Pattuglia, Dorian, Seraphina, Kalyx, Cacciatrici' },
+    { id: 'ch3_ritorno_borgo', label: 'Passo Catene', x: 255, y: 280, cap: 3, desc: 'Gole di montagna controllate dall\'Ordine del Ferro e dalle Amazzoni.', info: 'Cap. 3 · Nemici: Tessa, Corvo, Kaelis, Carceriere Grimm' }
+  ];
+  const MAP_V5_EDGES = [
+    ['ch1_prologo_01', 'ch1_tratto1_imboscata'],
+    ['ch1_tratto1_imboscata', 'ch1_tratto2_mulino_bivio'],
+    ['ch1_tratto2_mulino_bivio', 'ch1_tratto2_bivio'],
+    ['ch1_tratto2_bivio', 'ch1_ponte_pedaggio'],
+    ['ch1_ponte_pedaggio', 'ch1_valcorvo_piazza'],
+    ['ch1_valcorvo_piazza', 'ch2_partenza_bosco'],
+    ['ch1_valcorvo_piazza', 'ch3_ritorno_borgo']
+  ];
+
   const $ = (id) => document.getElementById(id);
   const elStart = $('screen-start');
   const elGame = $('screen-game');
@@ -3918,7 +4033,7 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
   }
 
   function followersN() { return (state && state.prigioniere_al_seguito) ? state.prigioniere_al_seguito.length : 0; }
-  function effEP() { return state.stats.erotic_pwr + Math.min(2, followersN()) + equipBonus('ep') + ((state && state.buff_attivo && state.buff_attivo.ep) ? state.buff_attivo.ep : 0); }
+  function effEP() { return Math.max(1, state.stats.erotic_pwr + Math.min(2, followersN()) + equipBonus('ep') + lyraProfile().epBuff + ((state && state.buff_attivo && state.buff_attivo.ep) ? state.buff_attivo.ep : 0)); }
   function effSPD() { return Math.max(1, state.stats.spd - followersN() + equipBonus('spd')); }
   const PUBLIC_ZONE = /Porte di Valcorvo|Borgo di Valcorvo|Locanda|Alambicco/;
   const GUARD_LINES = [
@@ -4878,83 +4993,119 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
 
   function renderDrawerBorsa() {
     ensureCovoData();
-    const tabs = [
-      { id: 'tutti', label: 'Tutti' },
-      { id: 'consumabili', label: 'Consumabili' },
-      { id: 'chiavi', label: 'Teletrasporto & Chiavi' },
-      { id: 'bdsm', label: 'Attrezzi BDSM' },
-      { id: 'equip', label: 'Equip & Materiali' }
-    ];
+    ensureBagData();
+    const cap = bagCapacityInfo();
+    const used = bagUsedSlots();
+    const pct = clamp(Math.round((used / Math.max(1, cap.total)) * 100), 0, 100);
+    const atCovo = isAtCovo();
+    const inTown = isInValcorvo();
+
     elDrawerBody.innerHTML = '';
-    const tabBar = document.createElement('div');
-    tabBar.className = 'bag-tabs';
-    tabs.forEach(t => {
+    const capCard = document.createElement('div');
+    capCard.className = 'drawer-card';
+    capCard.innerHTML =
+      '<div class="drawer-card-row"><span class="drawer-card-title">Capacità Borsa: ' + used + ' / ' + cap.total + ' slot</span><span class="cond-pill">' + state.stats.oro + ' Oro</span></div>' +
+      '<div class="bar-track"><div class="bar-fill ' + (pct > 90 ? 'fill-hp' : 'fill-dom') + '" style="width:' + pct + '%"></div></div>' +
+      '<div class="drawer-card-sub">Base PG: ' + cap.base + ' · Zaini PG: +' + cap.pgBags + ' · Prigioniere al seguito: +' + (cap.followerBase + cap.prigBonus) + (cap.ponyBonus ? ' · Soma Ponyplay: +' + cap.ponyBonus : '') + '</div>';
+    elDrawerBody.appendChild(capCard);
+
+    const tabs = document.createElement('div');
+    tabs.className = 'bag-tabs';
+    [['tutti','Tutti'],['consumabili','Pozioni & Oli'],['bdsm','BDSM & Giochi'],['equip','Vestiario & Borse'],['chiavi','Chiavi & Sigilli']].forEach(([tid, tlbl]) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'bag-tab' + (currentBagTab === t.id ? ' active' : '');
-      b.textContent = t.label;
-      b.addEventListener('click', () => { currentBagTab = t.id; renderDrawerBorsa(); });
-      tabBar.appendChild(b);
+      b.className = 'bag-tab' + (currentBagTab === tid ? ' active' : '');
+      b.textContent = tlbl;
+      b.addEventListener('click', () => { currentBagTab = tid; renderDrawerBorsa(); });
+      tabs.appendChild(b);
     });
-    elDrawerBody.appendChild(tabBar);
+    elDrawerBody.appendChild(tabs);
 
-    const items = state.inventario.filter(it => currentBagTab === 'tutti' || itemCategory(it) === currentBagTab);
+    const items = (state.inventario || []).filter(i => i.quantita > 0 && (currentBagTab === 'tutti' || itemCategory(i) === currentBagTab));
     if (!items.length) {
-      const emp = document.createElement('div');
-      emp.className = 'drawer-empty';
-      emp.textContent = 'Nessun oggetto in questo vano.';
-      elDrawerBody.appendChild(emp);
+      elDrawerBody.innerHTML += '<div class="drawer-empty">Nessun oggetto in questa categoria.</div>';
       return;
     }
 
     for (const it of items) {
+      const sl = itemSlots(it);
+      const sellVal = itemSellPrice(it);
       const card = document.createElement('div');
       card.className = 'drawer-card';
-      const isHeal = it.tipo === 'consumabile' && (it.id === 'pozione_cura_minore' || it.id === 'pozione_cura') && !state.combat;
-      const isTeleport = it.id === 'sigillo_ritorno' && !state.combat;
+      let btns = '';
+      if (it.tipo === 'consumabile' || it.tipo === 'teletrasporto') {
+        btns += '<button type="button" class="btn-use-item" data-use="' + escapeHtml(it.id) + '">Usa</button>';
+      }
+      if (atCovo && it.id !== 'borsa_viaggio') {
+        btns += '<button type="button" class="btn-sm" data-dep="' + escapeHtml(it.id) + '">Deposita nel Baule</button>';
+      }
+      if (inTown && it.id !== 'borsa_viaggio' && it.tipo !== 'chiave') {
+        btns += '<button type="button" class="btn-sm" data-sell="' + escapeHtml(it.id) + '">Vendi (+' + sellVal + ' Oro)</button>';
+      }
+      if (it.id !== 'borsa_viaggio' && it.tipo !== 'chiave') {
+        btns += '<button type="button" class="btn-sm danger" data-drop="' + escapeHtml(it.id) + '">Butta</button>';
+      }
       card.innerHTML =
         '<div class="drawer-card-row">' +
-          '<span class="drawer-card-title">' + escapeHtml(it.nome) + ' <span style="color:var(--text-muted);font-weight:400">×' + it.quantita + '</span></span>' +
-          '<span class="cond-pill">' + escapeHtml(it.tipo) + '</span>' +
+          '<span class="drawer-card-title">' + escapeHtml(it.nome) + ' ×' + it.quantita + '</span>' +
+          '<span class="cond-pill">' + (sl === 0 ? '0 slot (Contenitore)' : (sl * it.quantita) + ' slot (' + sl + '/cad)') + '</span>' +
         '</div>' +
-        '<div class="drawer-card-sub">' + escapeHtml(it.descrizione) + '</div>';
-      if (isHeal) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn-use-item';
-        btn.textContent = 'Usa ora';
-        btn.addEventListener('click', () => {
-          const healAmt = it.id === 'pozione_cura' ? 80 : 45;
-          const gained = Math.min(healAmt, state.stats.hp_max - state.stats.hp);
-          if (gained <= 0) { showToast('Hai già gli HP al massimo.'); return; }
-          removeItemFromInventory(it.id);
-          state.stats.hp += gained;
-          updateHud(); autoSave();
-          showToast('Usata ' + it.nome + ': +' + gained + ' HP');
-          renderDrawerBorsa();
-        });
-        card.appendChild(btn);
-      } else if (isTeleport) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn-use-item';
-        btn.textContent = 'Teletrasportati alla Piazza di Valcorvo';
-        btn.addEventListener('click', async () => {
+        '<div class="drawer-card-sub">' + escapeHtml(it.descrizione || '') + '</div>' +
+        (btns ? '<div class="release-row">' + btns + '</div>' : '');
+
+      const uBtn = card.querySelector('[data-use]');
+      if (uBtn) uBtn.addEventListener('click', () => {
+        if (it.tipo === 'teletrasporto') {
+          if (state.combat) { showToast('Non puoi teletrasportarti in combattimento!'); return; }
           removeItemFromInventory(it.id);
           closeDrawer();
-          appendFeed({ kind: 'outcome', text: 'Spezzi tra le dita il Sigillo di Richiamo: una vampata cremisi ti avvolge i piedi e in un battito di ciglia il vento del sentiero lascia spazio al selciato caldo della Piazza di Valcorvo.', badges: [{ label: 'Usato: Sigillo di Richiamo', cls: 'eff-neg' }], noEsito: true }, true);
-          showToast('Sigillo di Richiamo attivato: ritorno alla Piazza!');
-          const hubId = currentChapterNum() >= 4 && NODES_BY_ID['ch4_ritorno_borgo'] ? 'ch4_ritorno_borgo' : 'ch1_valcorvo_piazza';
-          await enterNode(hubId);
-        });
-        card.appendChild(btn);
-      }
+          enterNode('ch1_valcorvo_piazza');
+          showToast('Teletrasportato nella Piazza di Valcorvo!');
+          return;
+        }
+        if (state.combat) { showToast('Usa le pozioni dal menu Borsa/Tattica in lotta.'); return; }
+        if (/pozione_cura/.test(it.id)) {
+          removeItemFromInventory(it.id);
+          const h = it.id === 'pozione_cura' ? 80 : 45;
+          state.stats.hp = clamp(state.stats.hp + h, 1, state.stats.hp_max);
+          updateHud(); autoSave(); showToast('+' + h + ' HP recuperati'); renderDrawerBorsa();
+        } else {
+          showToast('Questo consumabile si usa in combattimento o nelle scene.');
+        }
+      });
+      const dBtn = card.querySelector('[data-dep]');
+      if (dBtn) dBtn.addEventListener('click', () => { moveItemToBaule(it.id); renderDrawerBorsa(); });
+      const sBtn = card.querySelector('[data-sell]');
+      if (sBtn) sBtn.addEventListener('click', () => {
+        removeItemFromInventory(it.id);
+        state.stats.oro += sellVal;
+        updateHud(); autoSave(); showToast('Venduto ' + it.nome + ' (+' + sellVal + ' Oro)'); renderDrawerBorsa();
+      });
+      const xBtn = card.querySelector('[data-drop]');
+      if (xBtn) xBtn.addEventListener('click', () => {
+        removeItemFromInventory(it.id);
+        updateHud(); autoSave(); showToast('Buttato: ' + it.nome); renderDrawerBorsa();
+      });
       elDrawerBody.appendChild(card);
     }
   }
 
   function renderDrawerCovo() {
     ensureCovoData();
+    ensureBagData();
+    const atCovo = isAtCovo();
+    elDrawerBody.innerHTML = '';
+    if (!atCovo) {
+      elDrawerBody.innerHTML += '<div class="drawer-card" style="border-left-color:var(--blood-bright)"><div class="drawer-card-title">Modalità Sola Lettura (In Viaggio)</div><div class="drawer-card-sub">Sei fuori dal Rifugio: puoi consultare le tue stanze e prigioniere, ma per costruire, arredare, usare il Baule o assegnare mansioni devi tornare al <b>Covo di Valcorvo</b>.</div></div>';
+    } else {
+      const baule = state.baule_covo || [];
+      let bHtml = '<div class="drawer-section-lbl">Baule del Covo (Illimitato · ' + baule.length + ' tipi)</div><div class="drawer-card">';
+      if (!baule.length) bHtml += '<div class="drawer-card-sub">Il baule è vuoto. Deposita oggetti dalla tua Borsa quando sei qui al Covo.</div>';
+      else bHtml += baule.map(it => '<div class="equip-slot-row"><span>' + escapeHtml(it.nome) + ' ×' + it.quantita + '</span><button type="button" class="btn-sm" data-take-baule="' + escapeHtml(it.id) + '">Prendi</button></div>').join('');
+      bHtml += '</div>';
+      elDrawerBody.innerHTML += bHtml;
+    }
+
     const atRif = isAtRifugio();
     let htmlOut = '<div class="drawer-card">' +
       '<div class="drawer-card-row">' +
@@ -5105,6 +5256,8 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       ATK: s.atk, DEF: s.def, MAG: s.mag, RES: s.res, SPD: effSPD() + (followersN() ? ' (−' + followersN() + ' prigioniere)' : ''), Dom_Sub: (s.dom_sub >= 0 ? '+' : '') + s.dom_sub };
     return '<div class="drawer-section-lbl">Statistiche ufficiali</div>' +
       STAT_LABELS.map(([k, n, d]) => '<div class="drawer-card" style="padding:9px 12px;gap:2px' + (k === 'Erotic_PWR' ? ';border-color:rgba(255,110,199,.5);background:rgba(224,82,151,.12)' : '') + '"><div class="drawer-card-row"><span class="drawer-card-title" style="font-size:12.5px">' + n + '</span><b style="color:var(--text-ivory)">' + vals[k] + '</b></div><div class="stat-explain">' + d + '</div></div>').join('');
+ 
+    elDrawerBody.querySelectorAll('[data-take-baule]').forEach(b => b.addEventListener('click', () => { takeItemFromBaule(b.dataset.takeBaule); renderDrawerCovo(); }));
   }
 
   function renderDrawerStato() {
@@ -5127,14 +5280,20 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       statsBlock() +
       '<div class="drawer-section-lbl">Equipaggiamento Indossato (Buff &amp; Debuff)</div>' +
       '<div class="drawer-card" id="pg-equip-box"></div>' +
-      '<div class="drawer-section-lbl">Compagna del Grimorio</div>' +
-      '<div class="drawer-card">' +
+      '<div class="drawer-section-lbl">Compagna del Grimorio (Tocca per aprire la scheda)</div>' +
+      '<div class="drawer-card" id="lyra-profile-card" style="cursor:pointer;border-left-color:var(--rose-libido)">' +
         '<div class="drawer-card-row">' +
-          '<span class="drawer-card-title">Lyra</span>' +
+          '<span class="drawer-card-title">Lyra — ' + lyraProfile().rank + '</span>' +
           '<span class="cond-pill">Fiducia ' + state.lyra.fiducia + '/100</span>' +
         '</div>' +
         '<div class="bar-track"><div class="bar-fill fill-oro" style="width:' + state.lyra.fiducia + '%"></div></div>' +
-        '<div class="drawer-card-sub">Forma: ' + escapeHtml(state.lyra.forma) + ' · Luce: ' + escapeHtml(state.lyra.colore_luce) + '</div>' +
+        '<div class="drawer-card-sub">Atteggiamento: <b>' + lyraProfile().att + '</b> · Ali: ' + lyraProfile().wings + '</div>' +
+        '<div class="drawer-card-sub" style="color:#8af0c4">Effetto in lotta: ' + lyraProfile().buffTxt + '</div>' +
+        '<div id="lyra-profile-extra" class="hidden" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--steel-hairline);font-size:12px;color:var(--text-soft)">' +
+          '<div>• <b>Forma:</b> Fata del Grimorio / Umana (negli eventi intimi)</div>' +
+          '<div>• <b>Dinamica Dom/Sub:</b> ' + lyraProfile().att + ' (calcolata dalle tue scelte e dagli incontri in forma umana)</div>' +
+          '<div>• <b>Confidenze:</b> ' + (hasFlag('lyra_confidenza_1') ? 'Passato del Grimorio' : 'Nessuna ancora') + (hasFlag('lyra_intima_ch1') ? ' · Notte in Locanda' : '') + '</div>' +
+        '</div>' +
       '</div>' +
       '<div class="drawer-section-lbl">Pratiche BDSM Apprese</div>' +
       '<div class="drawer-card"><div class="choice-cond-row">' + praticheHtml + '</div></div>' +
@@ -5144,6 +5303,7 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       '</div></div>';
 
     ensureEquipData();
+    const lyCard = $('lyra-profile-card'); if (lyCard) lyCard.addEventListener('click', () => { const ex = $('lyra-profile-extra'); if (ex) ex.classList.toggle('hidden'); });
     const eqBox = $('pg-equip-box');
     if (eqBox) {
       const slots = [['abito','Abito'],['intimo','Intimo/Cast.'],['gambe','Gambe/Stiv.'],['collo','Collo/Testa'],['accessorio','Accessorio']];
@@ -5171,78 +5331,59 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
   }
 
   function renderDrawerMappa() {
-    const chNum = currentChapterNum();
-    const chNodes = CHAPTER_NODES[chNum] || STORY.nodi;
-    const chVisited = chNodes.filter(n => state.visitedNodes.includes(n.id)).length;
-    const chMeta = CHAPTERS_META.find(c => c.num === chNum);
+    elDrawerBody.innerHTML = '';
+    const wrap = document.createElement('div');
+    wrap.className = 'map-svg-wrap';
+    const cur = state.currentNodeId || 'ch1_prologo_01';
+    const findNode = (id) => MAP_V5_NODES.find(n => n.id === id);
 
-    let svgHtml = '';
-    if (chNum === 1) {
-      const isVisited = (mn) => mn.group.some(id => state.visitedNodes.includes(id));
-      const isCurrent = (mn) => mn.group.includes(state.currentNodeId);
-      const edgesSvg = MAP_EDGES.map(([aId, bId]) => {
-        const a = MAP_NODES.find(x => x.id === aId);
-        const b = MAP_NODES.find(x => x.id === bId);
-        const lit = isVisited(a) && isVisited(b);
-        return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (lit ? '#d9b574' : 'rgba(217,181,116,0.2)') + '" stroke-width="' + (lit ? 2 : 1.2) + '" stroke-dasharray="' + (lit ? '' : '4 4') + '" />';
-      }).join('');
-      const nodesSvg = MAP_NODES.map(mn => {
-        const cur = isCurrent(mn);
-        const vis = isVisited(mn);
-        const r = cur ? 9 : 6;
-        const fill = cur ? '#e05297' : vis ? '#d9b574' : '#2b2438';
-        const stroke = cur ? '#fff0d0' : vis ? '#f4d89e' : 'rgba(217,181,116,0.35)';
-        return '<g>' +
-          (cur ? '<circle cx="' + mn.x + '" cy="' + mn.y + '" r="15" fill="rgba(224,82,151,0.24)" />' : '') +
-          '<circle cx="' + mn.x + '" cy="' + mn.y + '" r="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6" />' +
-          '<text x="' + mn.x + '" y="' + (mn.y + 19) + '" text-anchor="middle" fill="' + (cur ? '#fff3d6' : vis ? '#e5d8bd' : '#857a94') + '" font-size="9.5" font-weight="' + (cur ? '700' : '500') + '" font-family="sans-serif">' + escapeHtml(mn.label) + '</text>' +
-        '</g>';
-      }).join('');
-      svgHtml = '<svg class="map-svg" viewBox="0 0 340 400" role="img" aria-label="Mappa del Capitolo 1">' + edgesSvg + nodesSvg + '</svg>';
-    } else {
-      const places = [];
-      const seen = new Map();
-      for (const n of chNodes) {
-        const lbl = (n.luogo || 'Tappa').slice(0, 34);
-        if (!seen.has(lbl)) {
-          const entry = { label: lbl, ids: [n.id] };
-          seen.set(lbl, entry);
-          places.push(entry);
-        } else {
-          seen.get(lbl).ids.push(n.id);
-        }
-      }
-      const stepY = 44;
-      const h = Math.max(240, places.length * stepY + 40);
-      const pts = places.map((pl, idx) => ({ pl, x: idx % 2 === 0 ? 115 : 225, y: 28 + idx * stepY }));
-      const edges = pts.slice(0, -1).map((p, idx) => {
-        const nxt = pts[idx + 1];
-        const lit = p.pl.ids.some(id => state.visitedNodes.includes(id)) && nxt.pl.ids.some(id => state.visitedNodes.includes(id));
-        return '<line x1="' + p.x + '" y1="' + p.y + '" x2="' + nxt.x + '" y2="' + nxt.y + '" stroke="' + (lit ? '#d9b574' : 'rgba(217,181,116,0.22)') + '" stroke-width="' + (lit ? 2 : 1.2) + '" stroke-dasharray="' + (lit ? '' : '4 4') + '" />';
-      }).join('');
-      const nodes = pts.map(({ pl, x, y }) => {
-        const cur = pl.ids.includes(state.currentNodeId);
-        const vis = pl.ids.some(id => state.visitedNodes.includes(id));
-        const r = cur ? 8 : 5.5;
-        const fill = cur ? '#e05297' : vis ? '#d9b574' : '#2b2438';
-        const stroke = cur ? '#fff0d0' : vis ? '#f4d89e' : 'rgba(217,181,116,0.35)';
-        return '<g>' +
-          (cur ? '<circle cx="' + x + '" cy="' + y + '" r="14" fill="rgba(224,82,151,0.24)" />' : '') +
-          '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6" />' +
-          '<text x="' + x + '" y="' + (y + 18) + '" text-anchor="middle" fill="' + (cur ? '#fff3d6' : vis ? '#e5d8bd' : '#857a94') + '" font-size="9" font-weight="' + (cur ? '700' : '500') + '" font-family="sans-serif">' + escapeHtml(pl.label) + '</text>' +
-        '</g>';
-      }).join('');
-      svgHtml = '<svg class="map-svg" viewBox="0 0 340 ' + h + '" role="img" aria-label="Mappa del Capitolo ' + chNum + '">' + edges + nodes + '</svg>';
+    let edgesSvg = '';
+    for (const [a, b] of MAP_V5_EDGES) {
+      const na = findNode(a), nb = findNode(b);
+      if (!na || !nb) continue;
+      edgesSvg += '<line x1="' + na.x + '" y1="' + na.y + '" x2="' + nb.x + '" y2="' + nb.y + '" stroke="rgba(200,208,222,0.32)" stroke-width="2" stroke-dasharray="4 3"/>';
     }
 
-    elDrawerBody.innerHTML =
-      '<div class="map-svg-wrap">' + svgHtml + '</div>' +
-      '<div class="drawer-card"><div class="drawer-card-sub">' +
-        '<b style="color:#f6b6d3">● Capitolo ' + chNum + ':</b> ' + escapeHtml(chMeta ? chMeta.titolo : '') + '<br/>' +
-        '<b style="color:#e05297">● Posizione attuale:</b> ' + escapeHtml(state.luogo_corrente) + ' (' + escapeHtml(state.tratto_corrente) + ')<br/>' +
-        '<b style="color:#d9b574">● Tappe visitate:</b> ' + chVisited + ' su ' + chNodes.length + ' (Totale: ' + state.visitedNodes.length + ')<br/>' +
-        '<b style="color:#d9b574">● Rifugio:</b> ' + escapeHtml(covoName()) + ' (' + state.prigioniere_covo.length + '/' + capR() + ' posti)' +
-      '</div></div>';
+    let nodesSvg = '';
+    for (const n of MAP_V5_NODES) {
+      const visited = state.visitedNodes.some(v => v === n.id || (n.id === 'ch1_valcorvo_piazza' && /ch1_valcorvo/.test(v)));
+      const isCur = cur === n.id || (n.id === 'ch1_valcorvo_piazza' && /ch1_valcorvo/.test(cur));
+      const fill = isCur ? '#ff2e4c' : visited ? '#d99b43' : '#262936';
+      const r = isCur ? 10 : 7.5;
+      nodesSvg +=
+        '<g class="map-pt" data-map-id="' + n.id + '" style="cursor:pointer">' +
+          '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (r + 5) + '" fill="transparent"/>' +
+          '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + r + '" fill="' + fill + '" stroke="#f2f5fa" stroke-width="' + (isCur ? 2.2 : 1.2) + '"/>' +
+          '<text x="' + n.x + '" y="' + (n.y + 20) + '" text-anchor="middle" fill="' + (isCur ? '#ffffff' : '#c8d0de') + '" font-size="10.5" font-weight="' + (isCur ? '700' : '600') + '">' + escapeHtml(n.label) + '</text>' +
+        '</g>';
+    }
+
+    wrap.innerHTML =
+      '<svg class="map-svg" viewBox="0 0 320 325" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="2" y="2" width="316" height="321" rx="4" fill="#0b0c12" stroke="rgba(201,30,58,0.45)" stroke-width="1.2"/>' +
+        edgesSvg + nodesSvg +
+      '</svg>';
+    elDrawerBody.appendChild(wrap);
+
+    const legend = document.createElement('div');
+    legend.className = 'drawer-card';
+    legend.id = 'map-mini-legend';
+    legend.innerHTML = '<div class="drawer-card-title">Tocca un punto sulla mappa</div><div class="drawer-card-sub">Rosso = Posizione attuale · Oro = Visitato · Grigio = Non ancora esplorato.</div>';
+    elDrawerBody.appendChild(legend);
+
+    wrap.querySelectorAll('.map-pt').forEach(g => {
+      g.addEventListener('click', () => {
+        const n = findNode(g.dataset.mapId);
+        if (!n) return;
+        const visited = state.visitedNodes.some(v => v === n.id || (n.id === 'ch1_valcorvo_piazza' && /ch1_valcorvo/.test(v)));
+        const isCur = cur === n.id || (n.id === 'ch1_valcorvo_piazza' && /ch1_valcorvo/.test(cur));
+        const stTxt = isCur ? 'Sei qui adesso' : visited ? 'Luogo già visitato' : 'Non ancora esplorato';
+        legend.innerHTML =
+          '<div class="drawer-card-row"><span class="drawer-card-title">' + escapeHtml(n.label) + ' (Cap. ' + n.cap + ')</span><span class="cond-pill">' + stTxt + '</span></div>' +
+          '<div class="drawer-card-sub">' + escapeHtml(n.desc) + '</div>' +
+          '<div class="drawer-card-sub" style="color:#ffd6a5">' + escapeHtml(n.info) + '</div>';
+      });
+    });
   }
 
   function renderDrawerSalva() {
