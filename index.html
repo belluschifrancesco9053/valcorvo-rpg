@@ -686,6 +686,55 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
   .choice-sub { font-size: 9.8px; }
 }
 
+
+/* ==========================================================================
+   V4 RESPONSIVE LANDSCAPE & DESKTOP PC 2-COLUMN LAYOUT
+   ========================================================================== */
+@media (min-width: 760px), (orientation: landscape) and (min-width: 640px) {
+  .app-shell {
+    max-width: 1240px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 430px);
+    grid-template-rows: auto 1fr;
+    border-left: 1px solid var(--steel-hairline);
+    border-right: 1px solid var(--steel-hairline);
+  }
+  .chronicle-feed {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    height: 100dvh;
+    padding: 18px 22px 28px;
+    border-right: 1px solid var(--steel-hairline);
+  }
+  .top-bar {
+    grid-column: 2;
+    grid-row: 1;
+    border-bottom: 2px solid var(--blood);
+  }
+  .bottom-panel {
+    grid-column: 2;
+    grid-row: 2;
+    max-height: none;
+    height: 100%;
+    border-top: none;
+    padding: 10px 12px 16px;
+    box-shadow: none;
+  }
+  .btn-fold-choices { display: none; }
+  .drawer-backdrop { align-items: center; padding: 16px; }
+  .drawer-sheet { max-width: 620px; max-height: 88dvh; border-radius: 6px; border: 1px solid var(--blood); }
+}
+
+.shop-item-card { background: #14151c; border: 1px solid var(--steel-hairline); border-left: 3px solid var(--silver-dim); padding: 10px 11px; display: flex; flex-direction: column; gap: 5px; }
+.shop-item-card.owned-item { border-left-color: var(--emerald); }
+.shop-owned-badge { font-size: 9.5px; font-weight: 700; padding: 1.5px 6px; background: rgba(56,194,138,0.16); border: 1px solid var(--emerald); color: #8af0c4; }
+.shop-meta-row { display: flex; flex-wrap: wrap; gap: 5px; font-size: 10.5px; }
+.shop-buff { color: #8af0c4; }
+.shop-debuff { color: #ff9cb0; }
+.mod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.equip-slot-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; background: #0a0b0f; border: 1px solid var(--steel-hairline); font-size: 12px; }
+.equip-slot-lbl { color: var(--text-muted); text-transform: uppercase; font-size: 10px; font-weight: 700; min-width: 72px; }
+
 @media (prefers-reduced-motion: reduce) {
   .embers, .scene-banner { display: none; }
   .story-prose.para-reveal p, .choice-btn, .shake { animation: none !important; opacity: 1 !important; transform: none !important; }
@@ -919,6 +968,9 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
           <span>Salva</span>
         </button>
         <div class="nav-tray-footer">
+          <button type="button" class="nav-pill" data-drawer="mod" title="Menu Mod & Hack">
+            <span>Mod ⚙</span>
+          </button>
           <button type="button" id="btn-speed-toggle" class="nav-pill" title="Velocità testo">
             <svg class="ic-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
             <span id="speed-lbl">Testo: Fluido</span>
@@ -1231,11 +1283,22 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       } else {
         // Prigioniera
         if (p.mansione === 'cortile' && hasRoom('cortile')) {
-          const cGold = 15 + (hasFurn('palo_gogna_cortile') ? 12 : 0) + (hasFurn('croce_cortile') ? 18 : 0);
-          const cOb = 8 + (hasFurn('croce_cortile') ? 6 : 0);
+          const cGold = 18 + (hasFurn('palo_gogna_cortile') ? 14 : 0) + (hasFurn('croce_cortile') ? 22 : 0);
+          const cOb = 9 + (hasFurn('croce_cortile') ? 7 : 0);
           goldEarned += cGold;
           p.obbedienza = Math.min(100, (p.obbedienza || 0) + cOb);
           reports.push(nm + ' (Cortile): +' + cGold + ' Oro, +' + cOb + '% Obb.');
+          const abuseScenes = [
+            'Mentre eri fuori, due mercanti ubriachi si sono fermati davanti al tuo Cortile: hanno lasciato ' + cGold + ' monete nel piattino e hanno abusato a turno di ' + nm + ' legata alla struttura, lasciandola tremante, segnata e colante di umori.',
+            'Una pattuglia di guardie di passaggio ha approfittato di ' + nm + ' esposta nel Cortile: l\'hanno schiaffeggiata e usata senza pietà davanti al muretto prima di buttare ' + cGold + ' Oro nella ciotola.',
+            'Un gruppo di clienti del Borgo ha trovato ' + nm + ' bloccata nel Cortile: tra risate sporche, mani ovunque e spinte profonde l\'hanno svuotata d\'ogni orgoglio lasciandoti ' + cGold + ' Oro.'
+          ];
+          appendFeed({
+            kind: 'outcome',
+            text: abuseScenes[Math.floor(Math.random() * abuseScenes.length)],
+            badges: [{ label: 'Cortile: +' + cGold + ' Oro', cls: 'eff-pos' }, { label: nm + ' +' + cOb + '% Obb.', cls: 'eff-prig' }],
+            noEsito: true
+          }, true);
         } else {
           const gain = (hasSurveillance ? 8 : 2) + prisonBonus;
           if (gain > 0) {
@@ -1264,6 +1327,237 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
     return 'equip';
   }
 
+
+
+  /* ========================================================================
+     V4 ENGINE: CATALOGO (184+ ITEMS) · EQUIPAGGIAMENTO BUFF/DEBUFF · NEGOZI · ASTA · MOD · CORTILE
+     ======================================================================== */
+  let CATALOG = [];
+  let CATALOG_BY_ID = {};
+  let currentShopId = 'fucina';
+  let currentShopCat = 'tutti';
+
+  async function loadCatalog() {
+    try {
+      const resp = await fetch('catalog.json');
+      if (resp && resp.ok) {
+        CATALOG = await resp.json();
+        CATALOG_BY_ID = {};
+        for (const it of CATALOG) CATALOG_BY_ID[it.id] = it;
+      }
+    } catch (_) {}
+  }
+
+  function ensureEquipData() {
+    if (!state) return;
+    if (!state.equip || typeof state.equip !== 'object') {
+      state.equip = { abito: null, intimo: null, gambe: null, collo: null, accessorio: null };
+    }
+  }
+
+  function equipBonus(statKey) {
+    if (!state || !state.equip) return 0;
+    let sum = 0;
+    for (const id of Object.values(state.equip)) {
+      if (!id) continue;
+      const it = CATALOG_BY_ID[id];
+      if (it && it.buff && typeof it.buff[statKey] === 'number') sum += it.buff[statKey];
+    }
+    return sum;
+  }
+
+  function isPlayerChaste() {
+    if (!state || !state.equip || !state.equip.intimo) return false;
+    const it = CATALOG_BY_ID[state.equip.intimo];
+    return !!(it && it.cat === 'castita');
+  }
+
+  function openShopDrawer(shopId, title) {
+    currentShopId = shopId || 'fucina';
+    currentShopCat = 'tutti';
+    elBackdrop.classList.remove('hidden');
+    elBackdrop.setAttribute('aria-hidden', 'false');
+    elDrawerTitle.textContent = title || 'Bottega di Valcorvo';
+    renderShopDrawer();
+  }
+
+  function renderShopDrawer() {
+    const items = CATALOG.filter(it => currentShopId === 'tutti' || it.shop === currentShopId);
+    const subcats = ['tutti', ...Array.from(new Set(items.map(i => i.subcat)))];
+    elDrawerBody.innerHTML = '';
+
+    const topInfo = document.createElement('div');
+    topInfo.className = 'drawer-card';
+    topInfo.innerHTML = '<div class="drawer-card-row"><span class="drawer-card-title">Oro disponibile: ' + state.stats.oro + ' Oro</span><span class="cond-pill">' + items.length + ' articoli</span></div><div class="drawer-card-sub">Gli articoli già in tuo possesso mostrano la spunta <b>✓ Posseduto</b>, ma puoi ricomprarli per equipaggiare più sottomessi.</div>';
+    elDrawerBody.appendChild(topInfo);
+
+    const tabs = document.createElement('div');
+    tabs.className = 'bag-tabs';
+    subcats.forEach(sc => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bag-tab' + (currentShopCat === sc ? ' active' : '');
+      b.textContent = sc === 'tutti' ? 'Tutti' : sc;
+      b.addEventListener('click', () => { currentShopCat = sc; renderShopDrawer(); });
+      tabs.appendChild(b);
+    });
+    elDrawerBody.appendChild(tabs);
+
+    const filtered = items.filter(it => currentShopCat === 'tutti' || it.subcat === currentShopCat);
+    for (const it of filtered) {
+      const owned = getItem(it.id);
+      const card = document.createElement('div');
+      card.className = 'shop-item-card' + (owned ? ' owned-item' : '');
+      card.innerHTML =
+        '<div class="drawer-card-row">' +
+          '<span class="drawer-card-title">' + escapeHtml(it.nome) + '</span>' +
+          (owned ? '<span class="shop-owned-badge">✓ Posseduto (×' + owned.quantita + ')</span>' : '<span class="cond-pill">' + it.prezzo + ' Oro</span>') +
+        '</div>' +
+        '<div class="shop-meta-row"><span class="shop-buff">Buff: ' + escapeHtml(it.buff_txt) + '</span> · <span class="shop-debuff">Debuff: ' + escapeHtml(it.debuff_txt) + '</span></div>' +
+        '<div class="drawer-card-sub">' + escapeHtml(it.desc) + '</div>' +
+        '<div class="release-row"><button type="button" class="btn-sm" data-buy-cat="' + escapeHtml(it.id) + '"' + (state.stats.oro < it.prezzo ? ' disabled' : '') + '>' + (owned ? 'Ricompralo (' + it.prezzo + ' Oro)' : 'Compra (' + it.prezzo + ' Oro)') + '</button></div>';
+      card.querySelector('[data-buy-cat]').addEventListener('click', () => {
+        if (state.stats.oro < it.prezzo) return;
+        state.stats.oro -= it.prezzo;
+        addItemToInventory({
+          id: it.id, nome: it.nome, quantita: 1,
+          tipo: it.slot === 'giocattolo' ? 'attrezzo' : 'equipaggiamento',
+          slot: it.slot, descrizione: it.desc
+        });
+        updateHud(); autoSave();
+        showToast('Acquistato: ' + it.nome);
+        renderShopDrawer();
+      });
+      elDrawerBody.appendChild(card);
+    }
+  }
+
+  const AUCTION_BUY_POOL = [
+    { id: 'prig_femboy_loren', nome: 'Loren, Femboy in Gabbia di Castità', archetipo: 'Femboy Sottomesso', forza: 9, magia: 13, obbedienza: 76, prezzo: 240, ruolo: 'piacere / Club / servitù al Covo', stato: 'Al seguito (in gabbia di castità)', note: 'Snello, calze a rete e gabbia di castità in acciaio chiusa a chiave: obbediente e affamato di attenzioni.' },
+    { id: 'prig_pet_kuro', nome: 'Kuro, Pet Umano al Guinzaglio', archetipo: 'Pet Umano', forza: 13, magia: 6, obbedienza: 80, prezzo: 260, ruolo: 'petplay / esposizione Cortile / guardia', stato: 'Al seguito (a quattro zampe)', note: 'Addestrato al petplay con collare, guinzaglio corto e plug con coda: risponde solo a fischi e ordini secchi.' },
+    { id: 'prig_pony_elena', nome: 'Elena, Pony da Parata', archetipo: 'Ponygirl', forza: 16, magia: 5, obbedienza: 74, prezzo: 290, ruolo: 'ponyplay / forza / esibizioni al Club', stato: 'Al seguito (nei finimenti)', note: 'Gambe scolpite, finimenti di cuoio nero e morso in gomma: trotta e traina senza mai fiatare.' }
+  ];
+
+  function openAuctionDrawer() {
+    elBackdrop.classList.remove('hidden');
+    elBackdrop.setAttribute('aria-hidden', 'false');
+    elDrawerTitle.textContent = 'Asta Notturna dei Prigionieri';
+    renderAuctionDrawer();
+  }
+
+  function renderAuctionDrawer() {
+    elDrawerBody.innerHTML = '';
+    const allOwned = [].concat(
+      state.prigioniere_al_seguito.map(p => ({ p, where: 'seguito' })),
+      state.prigioniere_covo.map(p => ({ p, where: 'covo' }))
+    );
+
+    let htmlA = '<div class="drawer-section-lbl">Vendi Prigionieri / Sottomessi</div>';
+    if (!allOwned.length) {
+      htmlA += '<div class="drawer-empty">Non hai nessuno da mettere all\'asta al momento.</div>';
+    } else {
+      for (const { p, where } of allOwned) {
+        const val = Math.round(95 + (p.obbedienza || 40) * 3.2 + (isSottomessa(p) ? 60 : 0));
+        htmlA += '<div class="drawer-card">' +
+          '<div class="drawer-card-row"><span class="drawer-card-title">' + escapeHtml(p.nome) + '</span><span class="cond-pill">' + val + ' Oro</span></div>' +
+          '<div class="drawer-card-sub">Obbedienza: ' + (p.obbedienza || 0) + '% · Posizione: ' + (where === 'covo' ? 'Nel Covo' : 'Al seguito') + '</div>' +
+          '<div class="release-row"><button type="button" class="btn-sm danger" data-sell-prig="' + escapeHtml(p.id) + '" data-sell-val="' + val + '">Vendi all\'Asta (+' + val + ' Oro)</button></div>' +
+        '</div>';
+      }
+    }
+
+    htmlA += '<div class="drawer-section-lbl">Compra Nuovi Sottomessi</div>';
+    for (const cand of AUCTION_BUY_POOL) {
+      const already = allOwned.some(x => x.p.id === cand.id);
+      htmlA += '<div class="drawer-card">' +
+        '<div class="drawer-card-row"><span class="drawer-card-title">' + escapeHtml(cand.nome) + '</span><span class="cond-pill">' + cand.prezzo + ' Oro</span></div>' +
+        '<div class="drawer-card-sub">' + escapeHtml(cand.note) + '</div>' +
+        '<div class="release-row"><button type="button" class="btn-sm" data-buy-prig="' + escapeHtml(cand.id) + '"' + (already || state.stats.oro < cand.prezzo ? ' disabled' : '') + '>' + (already ? 'Già tuo' : 'Acquista (' + cand.prezzo + ' Oro)') + '</button></div>' +
+      '</div>';
+    }
+
+    elDrawerBody.innerHTML = htmlA;
+    elDrawerBody.querySelectorAll('[data-sell-prig]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.sellPrig;
+        const val = Number(btn.dataset.sellVal || 100);
+        let sold = null;
+        let idx = state.prigioniere_al_seguito.findIndex(x => x.id === id);
+        if (idx >= 0) sold = state.prigioniere_al_seguito.splice(idx, 1)[0];
+        else {
+          idx = state.prigioniere_covo.findIndex(x => x.id === id);
+          if (idx >= 0) sold = state.prigioniere_covo.splice(idx, 1)[0];
+        }
+        if (!sold) return;
+        state.stats.oro += val;
+        appendFeed({ kind: 'outcome', text: 'Fai salire ' + sold.nome + ' sul palco dell\'Asta Notturna: il banditore chiude l\'offerta in pochi istanti e un padrone del Borgo la porta via al guinzaglio lasciandoti una borsa pesante d\'oro.', badges: [{ label: '+' + val + ' Oro', cls: 'eff-pos' }, { label: 'Venduta: ' + sold.nome.split(' ')[0], cls: 'eff-neg' }] }, true);
+        updateHud(); autoSave(); showToast('Venduta per ' + val + ' Oro'); renderAuctionDrawer();
+      });
+    });
+
+    elDrawerBody.querySelectorAll('[data-buy-prig]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cand = AUCTION_BUY_POOL.find(x => x.id === btn.dataset.buyPrig);
+        if (!cand || state.stats.oro < cand.prezzo) return;
+        state.stats.oro -= cand.prezzo;
+        const copy = deepClone(cand);
+        delete copy.prezzo;
+        if (state.prigioniere_al_seguito.length < capS()) state.prigioniere_al_seguito.push(copy);
+        else { copy.stato = 'Sottomessa al Rifugio'; state.prigioniere_covo.push(copy); }
+        appendFeed({ kind: 'outcome', text: 'Batti tutti gli altri offerenti all\'Asta Notturna: ' + cand.nome + ' scende dal palco in ginocchio davanti a te e accetta subito il tuo guinzaglio.', badges: [{ label: '-' + cand.prezzo + ' Oro', cls: 'eff-neg' }, { label: 'Acquistato: ' + cand.nome.split(' ')[0], cls: 'eff-prig' }] }, true);
+        updateHud(); autoSave(); showToast('Acquistato: ' + cand.nome.split(' ')[0]); renderAuctionDrawer();
+      });
+    });
+  }
+
+  function renderDrawerMod() {
+    elDrawerBody.innerHTML =
+      '<div class="drawer-card"><div class="drawer-card-title">Menu Mod &amp; Hack</div><div class="drawer-card-sub">Modifica liberamente risorse, livello, orario e Covo per testare o giocare senza limiti.</div></div>' +
+      '<div class="mod-grid">' +
+        '<button type="button" class="btn-sm" data-mod="oro100">+100 Oro</button>' +
+        '<button type="button" class="btn-sm" data-mod="oro1000">+1000 Oro</button>' +
+        '<button type="button" class="btn-sm" data-mod="lv1">+1 Livello</button>' +
+        '<button type="button" class="btn-sm" data-mod="lv5">+5 Livelli</button>' +
+        '<button type="button" class="btn-sm" data-mod="full">Full HP &amp; MP</button>' +
+        '<button type="button" class="btn-sm" data-mod="lib0">Azzera Libido</button>' +
+        '<button type="button" class="btn-sm" data-mod="libmax">Max Libido</button>' +
+        '<button type="button" class="btn-sm" data-mod="dom50">Dom +50</button>' +
+        '<button type="button" class="btn-sm" data-mod="switch0">Switch 0</button>' +
+        '<button type="button" class="btn-sm" data-mod="sub50">Sub -50</button>' +
+        '<button type="button" class="btn-sm" data-mod="ora_giorno">Ora: Giorno</button>' +
+        '<button type="button" class="btn-sm" data-mod="ora_notte">Ora: Notte</button>' +
+        '<button type="button" class="btn-sm" data-mod="all_rooms">Sblocca Stanze Covo</button>' +
+        '<button type="button" class="btn-sm" data-mod="max_ob">100% Obb. Prigioniere</button>' +
+      '</div>';
+    elDrawerBody.querySelectorAll('[data-mod]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.mod;
+        const s = state.stats;
+        if (act === 'oro100') s.oro += 100;
+        else if (act === 'oro1000') s.oro += 1000;
+        else if (act === 'lv1' || act === 'lv5') {
+          const n = act === 'lv5' ? 5 : 1;
+          for (let i = 0; i < n; i++) {
+            s.lv += 1; s.hp_max += 12; s.mp_max += 6; s.hp = s.hp_max; s.mp = s.mp_max;
+            s.atk += 2; s.mag += 2; s.erotic_pwr += 2;
+          }
+        } else if (act === 'full') { s.hp = s.hp_max; s.mp = s.mp_max; }
+        else if (act === 'lib0') s.libido = 0;
+        else if (act === 'libmax') s.libido = s.libido_max;
+        else if (act === 'dom50') s.dom_sub = 50;
+        else if (act === 'switch0') s.dom_sub = 0;
+        else if (act === 'sub50') s.dom_sub = -50;
+        else if (act === 'ora_giorno') { state.ora = 'giorno'; if (!state.combat && NODES_BY_ID[state.currentNodeId]) renderNodeChoices(NODES_BY_ID[state.currentNodeId]); }
+        else if (act === 'ora_notte') { state.ora = 'notte'; if (!state.combat && NODES_BY_ID[state.currentNodeId]) renderNodeChoices(NODES_BY_ID[state.currentNodeId]); }
+        else if (act === 'all_rooms') { ensureCovoData(); state.covo.stanze = COVO_ROOMS_DEF.map(r => r.id); }
+        else if (act === 'max_ob') {
+          state.prigioniere_al_seguito.forEach(p => { p.obbedienza = 100; p.rango = 'sottomessa'; });
+          state.prigioniere_covo.forEach(p => { p.obbedienza = 100; p.rango = 'sottomessa'; });
+        }
+        updateHud(); autoSave(); showToast('Mod applicata: ' + btn.textContent);
+      });
+    });
+  }
 
   const $ = (id) => document.getElementById(id);
   const elStart = $('screen-start');
@@ -1396,6 +1690,7 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
   }
 
   async function loadStory() {
+    await loadCatalog();
     const embedded = $('embedded-story-data');
     if (embedded && embedded.textContent.trim().length > 10) {
       const parsed = JSON.parse(embedded.textContent);
@@ -1919,6 +2214,11 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
     if (typeof eff.avanza_tempo === 'number' && eff.avanza_tempo > 0) {
       advanceTimePhase(eff.avanza_tempo, true);
     }
+    if (typeof eff.imposta_ora === 'string' && eff.imposta_ora) {
+      state.ora = eff.imposta_ora;
+      runCovoCycle();
+      badges.push({ label: 'Fascia oraria: ' + eff.imposta_ora, cls: '' });
+    }
     if (typeof eff.hp_percentuale === 'number') {
       if (eff.hp_percentuale < 0) {
         const loss = Math.round((s.hp_max * Math.abs(eff.hp_percentuale)) / 100);
@@ -2361,6 +2661,14 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
 
     updateHud();
 
+    if (choice.effetti && choice.effetti.apri_negozio) {
+      const sh = choice.effetti.apri_negozio;
+      const titles = { fucina: 'Fucina & Bottega del Cuoio', isadora: 'Alambicco di Isadora — Catalogo', mercato_nero: 'Mercato Nero Notturno' };
+      openShopDrawer(sh, titles[sh] || 'Bottega');
+    }
+    if (choice.effetti && choice.effetti.apri_asta) {
+      openAuctionDrawer();
+    }
     if (startCombatId) {
       startCombat(startCombatId, combatBonus);
       return;
@@ -3381,6 +3689,9 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
     } else if (name === 'salva') {
       elDrawerTitle.textContent = 'Salva & Carica';
       renderDrawerSalva();
+    } else if (name === 'mod') {
+      elDrawerTitle.textContent = 'Menu Mod & Hack';
+      renderDrawerMod();
     }
   }
 
@@ -3422,8 +3733,8 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
   }
 
   function followersN() { return (state && state.prigioniere_al_seguito) ? state.prigioniere_al_seguito.length : 0; }
-  function effEP() { return state.stats.erotic_pwr + Math.min(2, followersN()) + ((state && state.buff_attivo && state.buff_attivo.ep) ? state.buff_attivo.ep : 0); }
-  function effSPD() { return Math.max(1, state.stats.spd - followersN()); }
+  function effEP() { return state.stats.erotic_pwr + Math.min(2, followersN()) + equipBonus('ep') + ((state && state.buff_attivo && state.buff_attivo.ep) ? state.buff_attivo.ep : 0); }
+  function effSPD() { return Math.max(1, state.stats.spd - followersN() + equipBonus('spd')); }
   const PUBLIC_ZONE = /Porte di Valcorvo|Borgo di Valcorvo|Locanda|Alambicco/;
   const GUARD_LINES = [
     'Due guardie con la cotta di maglia smettono di parlare quando passi, e seguono con gli occhi il guinzaglio che tieni in mano.',
@@ -4629,6 +4940,8 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
         '<div class="bar-track"><div class="bar-fill fill-dom" style="width:' + xpPct + '%"></div></div>' +
       '</div>' +
       statsBlock() +
+      '<div class="drawer-section-lbl">Equipaggiamento Indossato (Buff &amp; Debuff)</div>' +
+      '<div class="drawer-card" id="pg-equip-box"></div>' +
       '<div class="drawer-section-lbl">Compagna del Grimorio</div>' +
       '<div class="drawer-card">' +
         '<div class="drawer-card-row">' +
@@ -4644,6 +4957,32 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
       '<div class="drawer-card"><div class="choice-cond-row">' +
         (state.flag.length ? state.flag.map(f => '<span class="status-chip">' + escapeHtml(f.replace(/_/g, ' ')) + '</span>').join('') : '<span class="drawer-card-sub">Nessun traguardo ancora.</span>') +
       '</div></div>';
+
+    ensureEquipData();
+    const eqBox = $('pg-equip-box');
+    if (eqBox) {
+      const slots = [['abito','Abito'],['intimo','Intimo/Cast.'],['gambe','Gambe/Stiv.'],['collo','Collo/Testa'],['accessorio','Accessorio']];
+      eqBox.innerHTML = slots.map(([sk, sl]) => {
+        const curId = state.equip[sk];
+        const cur = curId ? CATALOG_BY_ID[curId] : null;
+        const ownedForSlot = state.inventario.filter(i => CATALOG_BY_ID[i.id] && CATALOG_BY_ID[i.id].slot === sk);
+        return '<div class="equip-slot-row"><span class="equip-slot-lbl">' + sl + '</span><span style="flex:1">' + (cur ? escapeHtml(cur.nome) + ' <small style="color:#8af0c4">(' + escapeHtml(cur.buff_txt) + ')</small>' : '<i style="color:var(--text-dim)">Vuoto</i>') + '</span>' +
+          (cur ? '<button type="button" class="btn-sm danger" data-unequip="' + sk + '">Togli</button>' : (ownedForSlot.length ? '<button type="button" class="btn-sm" data-pick-slot="' + sk + '">Indossa</button>' : '')) +
+        '</div>';
+      }).join('');
+      eqBox.querySelectorAll('[data-unequip]').forEach(b => b.addEventListener('click', () => {
+        state.equip[b.dataset.unequip] = null; updateHud(); autoSave(); renderDrawerStato();
+      }));
+      eqBox.querySelectorAll('[data-pick-slot]').forEach(b => b.addEventListener('click', () => {
+        const sk = b.dataset.pickSlot;
+        const owned = state.inventario.filter(i => CATALOG_BY_ID[i.id] && CATALOG_BY_ID[i.id].slot === sk);
+        if (!owned.length) return;
+        state.equip[sk] = owned[0].id;
+        showToast('Indossato: ' + owned[0].nome);
+        updateHud(); autoSave(); renderDrawerStato();
+      }));
+    }
+
   }
 
   function renderDrawerMappa() {

@@ -1,0 +1,2903 @@
+[
+  {
+    "id": "dildo_silicone_m",
+    "nome": "Dildo in Silicone Nero (Medio)",
+    "cat": "penetrazione",
+    "subcat": "Dildo & Falli",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 65,
+    "buff": {
+      "ep": 1
+    },
+    "buff_txt": "+1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Silicone morbido ma pieno, base a ventosa per panche e muri."
+  },
+  {
+    "id": "dildo_silicone_xl",
+    "nome": "Dildo XL Venato d'Ebano",
+    "cat": "penetrazione",
+    "subcat": "Dildo & Falli",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 130,
+    "buff": {
+      "ep": 2,
+      "dom": 2
+    },
+    "buff_txt": "+2 EP, +2 Dom",
+    "debuff_txt": "Richiede lubrificazione",
+    "desc": "Grosso, pesante e scolpito nei dettagli: fa gemere anche i più esperti."
+  },
+  {
+    "id": "dildo_vetro_freddo",
+    "nome": "Falli in Vetro Soffiato (Termico)",
+    "cat": "penetrazione",
+    "subcat": "Dildo & Falli",
+    "slot": "giocattolo",
+    "shop": "isadora",
+    "prezzo": 110,
+    "buff": {
+      "ep": 2,
+      "mag": 1
+    },
+    "buff_txt": "+2 EP, +1 MAG",
+    "debuff_txt": "Fragile",
+    "desc": "Vetro temperato che trattiene il ghiaccio o l'acqua bollente."
+  },
+  {
+    "id": "dildo_acciaio_pesante",
+    "nome": "Fallo d'Acciaio Brunito",
+    "cat": "penetrazione",
+    "subcat": "Dildo & Falli",
+    "slot": "giocattolo",
+    "shop": "fucina",
+    "prezzo": 160,
+    "buff": {
+      "ep": 2,
+      "atk": 1
+    },
+    "buff_txt": "+2 EP, +1 ATK",
+    "debuff_txt": "Freddo e rigido",
+    "desc": "Pesante e inesorabile: il peso stesso spinge dentro a ogni movimento."
+  },
+  {
+    "id": "dildo_curvo_g",
+    "nome": "Dildo Curvo Punto G / Prostata",
+    "cat": "penetrazione",
+    "subcat": "Dildo & Falli",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 95,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Angolazione chirurgica studiata per colpire dritto la prostata o il punto G."
+  },
+  {
+    "id": "dildo_tentacolo_viola",
+    "nome": "Tentacolo Flessibile con Ventose",
+    "cat": "penetrazione",
+    "subcat": "Dildo & Falli",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 185,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "-1 RES",
+    "desc": "Silicone violaceo cosparso di ventose che tirano la carne a ogni uscita."
+  },
+  {
+    "id": "dildo_equino_pony",
+    "nome": "Fallo Equino da Ponyplay",
+    "cat": "penetrazione",
+    "subcat": "Dildo & Falli",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 240,
+    "buff": {
+      "ep": 4,
+      "dom": 3
+    },
+    "buff_txt": "+4 EP, +3 Dom",
+    "debuff_txt": "Estremo (-1 SPD)",
+    "desc": "Enorme e svasato in punta, nato per sfondare i limiti nelle sessioni ponyplay."
+  },
+  {
+    "id": "dildo_demoniaco_nodi",
+    "nome": "Fallo Demoniaco con Nodo alla Base",
+    "cat": "penetrazione",
+    "subcat": "Dildo & Falli",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 220,
+    "buff": {
+      "ep": 3,
+      "dom": 2
+    },
+    "buff_txt": "+3 EP, +2 Dom",
+    "debuff_txt": "Difficile da sfilare",
+    "desc": "Dotato di rigonfiamento basale che blocca il giocattolo dentro una volta spinto a fondo."
+  },
+  {
+    "id": "dildo_dragone_creste",
+    "nome": "Fallo Crestato del Dragone",
+    "cat": "penetrazione",
+    "subcat": "Dildo & Falli",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 260,
+    "buff": {
+      "ep": 4
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "Brucia senza olio",
+    "desc": "Creste morbide lungo tutta l'asta che stimolano ogni centimetro."
+  },
+  {
+    "id": "dildo_conico_stretching",
+    "nome": "Cono Dilatatore Progressivo",
+    "cat": "penetrazione",
+    "subcat": "Dildo & Falli",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 145,
+    "buff": {
+      "ep": 2,
+      "dom": 2
+    },
+    "buff_txt": "+2 EP, +2 Dom",
+    "debuff_txt": "Lento",
+    "desc": "Si allarga gradualmente fino a misure estreme per preparare al fisting."
+  },
+  {
+    "id": "dildo_doppio_classico",
+    "nome": "Dildo Doppio Flessibile",
+    "cat": "penetrazione",
+    "subcat": "Dildo Doppi & Strap-on",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 150,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP (Scene a due)",
+    "debuff_txt": "Nessuno",
+    "desc": "Lungo e flessibile per unire due corpi o doppia penetrazione."
+  },
+  {
+    "id": "dildo_doppio_asimmetrico",
+    "nome": "Dildo Doppio Asimmetrico (Vaginale/Anale)",
+    "cat": "penetrazione",
+    "subcat": "Dildo Doppi & Strap-on",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 175,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Un lato più pieno e uno affusolato per incastrarsi su entrambi i fronti."
+  },
+  {
+    "id": "dildo_doppio_vibrante",
+    "nome": "Dildo Doppio Alchemico Vibrante",
+    "cat": "penetrazione",
+    "subcat": "Dildo Doppi & Strap-on",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 290,
+    "buff": {
+      "ep": 4,
+      "mag": 1
+    },
+    "buff_txt": "+4 EP, +1 MAG",
+    "debuff_txt": "Consuma 2 MP",
+    "desc": "Doppia testa vibrante sincronizzata a cristallo d'ambra."
+  },
+  {
+    "id": "dildo_doppio_u",
+    "nome": "Dildo a U per Doppia Penetrazione Solitaria",
+    "cat": "penetrazione",
+    "subcat": "Dildo Doppi & Strap-on",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 210,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Curvato a U per riempire contemporaneamente entrambi i fori."
+  },
+  {
+    "id": "strapon_cuoio_nero",
+    "nome": "Strap-on in Cuoio Nero Borchiato",
+    "cat": "penetrazione",
+    "subcat": "Dildo Doppi & Strap-on",
+    "slot": "giocattolo",
+    "shop": "fucina",
+    "prezzo": 180,
+    "buff": {
+      "ep": 3,
+      "dom": 3
+    },
+    "buff_txt": "+3 EP, +3 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Imbracatura solida in cuoio con anello intercambiabile."
+  },
+  {
+    "id": "strapon_senza_cinghie",
+    "nome": "Strap-on Senza Cinghie (Doppio Bulbo)",
+    "cat": "penetrazione",
+    "subcat": "Dildo Doppi & Strap-on",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 230,
+    "buff": {
+      "ep": 4
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "Richiede controllo",
+    "desc": "Si trattiene internamente con un bulbo vibrante mentre l'asta esterna penetra."
+  },
+  {
+    "id": "strapon_cavo_prolunga",
+    "nome": "Strap-on Cavo di Prolunga",
+    "cat": "penetrazione",
+    "subcat": "Dildo Doppi & Strap-on",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 195,
+    "buff": {
+      "ep": 3,
+      "dom": 2
+    },
+    "buff_txt": "+3 EP, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Aumenta spessore e lunghezza per un dominio schiacciante."
+  },
+  {
+    "id": "strapon_doppia_asta",
+    "nome": "Strap-on a Doppia Asta Parallela",
+    "cat": "penetrazione",
+    "subcat": "Dildo Doppi & Strap-on",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 310,
+    "buff": {
+      "ep": 5,
+      "dom": 3
+    },
+    "buff_txt": "+5 EP, +3 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Due aste unite sulla stessa imbracatura per una doppia penetrazione totale."
+  },
+  {
+    "id": "strapon_bocca_bavaglio",
+    "nome": "Bavaglio con Fallo Esterno (Face-Strap)",
+    "cat": "penetrazione",
+    "subcat": "Dildo Doppi & Strap-on",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 250,
+    "buff": {
+      "ep": 4,
+      "dom": 3
+    },
+    "buff_txt": "+4 EP, +3 Dom",
+    "debuff_txt": "Imbavaglia chi lo porta",
+    "desc": "Cinghie sul volto con asta frontale: trasforma il viso del sottomesso in un attrezzo."
+  },
+  {
+    "id": "strapon_coscia",
+    "nome": "Imbracatura Fallo da Coscia",
+    "cat": "penetrazione",
+    "subcat": "Dildo Doppi & Strap-on",
+    "slot": "giocattolo",
+    "shop": "fucina",
+    "prezzo": 165,
+    "buff": {
+      "ep": 2,
+      "spd": 1
+    },
+    "buff_txt": "+2 EP, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Si fissa alla coscia per colpire mentre le mani restano libere di frustare."
+  },
+  {
+    "id": "plug_anale_s",
+    "nome": "Plug Anale in Acciaio (Piccolo)",
+    "cat": "penetrazione",
+    "subcat": "Plug & Code",
+    "slot": "giocattolo",
+    "shop": "fucina",
+    "prezzo": 55,
+    "buff": {
+      "ep": 1
+    },
+    "buff_txt": "+1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Liscio e con gemma rossa alla base, perfetto per iniziare."
+  },
+  {
+    "id": "plug_anale_m",
+    "nome": "Plug Anale Pesante (Medio)",
+    "cat": "penetrazione",
+    "subcat": "Plug & Code",
+    "slot": "giocattolo",
+    "shop": "fucina",
+    "prezzo": 95,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "+5% Libido/turno",
+    "desc": "Si fa sentire a ogni passo, mantenendo l'anello sempre aperto."
+  },
+  {
+    "id": "plug_anale_xl",
+    "nome": "Plug Anale XL Dilatatore",
+    "cat": "penetrazione",
+    "subcat": "Plug & Code",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 170,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "-1 SPD, +10% Libido",
+    "desc": "Diametro impegnativo che costringe a camminare a passi corti."
+  },
+  {
+    "id": "plug_coda_volpe",
+    "nome": "Plug con Coda di Volpe (Petplay)",
+    "cat": "penetrazione",
+    "subcat": "Plug & Code",
+    "slot": "giocattolo",
+    "shop": "fucina",
+    "prezzo": 140,
+    "buff": {
+      "ep": 2,
+      "dom": -2
+    },
+    "buff_txt": "+2 EP (Petplay)",
+    "debuff_txt": "Nessuno",
+    "desc": "Folla coda morbida fissata su un plug d'acciaio lucido."
+  },
+  {
+    "id": "plug_coda_cavallo",
+    "nome": "Plug con Coda Equina Lunga (Ponyplay)",
+    "cat": "penetrazione",
+    "subcat": "Plug & Code",
+    "slot": "giocattolo",
+    "shop": "fucina",
+    "prezzo": 155,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP (Ponyplay)",
+    "debuff_txt": "-1 SPD",
+    "desc": "Crine nero lucido che frusta le natiche durante il trotto."
+  },
+  {
+    "id": "plug_coda_demone",
+    "nome": "Plug con Coda Demoniaca a Picca",
+    "cat": "penetrazione",
+    "subcat": "Plug & Code",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 190,
+    "buff": {
+      "ep": 3,
+      "mag": 1
+    },
+    "buff_txt": "+3 EP, +1 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Coda nera snodabile ispirata alle succubi del Bosco."
+  },
+  {
+    "id": "plug_coda_coniglio",
+    "nome": "Plug con Codino da Coniglio (Femboy)",
+    "cat": "penetrazione",
+    "subcat": "Plug & Code",
+    "slot": "giocattolo",
+    "shop": "fucina",
+    "prezzo": 120,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Pon-pon bianco soffice che spunta sotto le gonne corte."
+  },
+  {
+    "id": "plug_cavo_tunnel",
+    "nome": "Plug Tunnel Cavo in Silicone",
+    "cat": "penetrazione",
+    "subcat": "Plug & Code",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 215,
+    "buff": {
+      "ep": 3,
+      "dom": 2
+    },
+    "buff_txt": "+3 EP, +2 Dom",
+    "debuff_txt": "Esposizione totale",
+    "desc": "Tiene il foro completamente spalancato e visibile attraverso il tubo."
+  },
+  {
+    "id": "plug_vibrante_remoto",
+    "nome": "Plug Vibrante a Cristallo Remoto",
+    "cat": "penetrazione",
+    "subcat": "Plug & Code",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 245,
+    "buff": {
+      "ep": 4
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "+15% Libido subita",
+    "desc": "Si attiva a distanza in mezzo alla piazza o durante gli incontri."
+  },
+  {
+    "id": "plug_gancio_anale",
+    "nome": "Gancio Anale in Acciaio con Anello",
+    "cat": "penetrazione",
+    "subcat": "Plug & Code",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 205,
+    "buff": {
+      "ep": 3,
+      "dom": 3
+    },
+    "buff_txt": "+3 EP, +3 Dom",
+    "debuff_txt": "Solo con corde",
+    "desc": "Gancio curvo da collegare ai capelli o al collare per inarcare la schiena."
+  },
+  {
+    "id": "vibratore_bacchetta",
+    "nome": "Bacchetta Vibrante Alchemica (Wand)",
+    "cat": "penetrazione",
+    "subcat": "Vibratori & E-Stim",
+    "slot": "giocattolo",
+    "shop": "isadora",
+    "prezzo": 180,
+    "buff": {
+      "ep": 4
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "Rumoroso",
+    "desc": "Testa larga ad altissima vibrazione: spezza chiunque in pochi secondi."
+  },
+  {
+    "id": "vibratore_prostatico",
+    "nome": "Massaggiatore Prostatico Vibrante",
+    "cat": "penetrazione",
+    "subcat": "Vibratori & E-Stim",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 195,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Doppia punta vibrante su prostata e perineo."
+  },
+  {
+    "id": "vibratore_ovetto",
+    "nome": "Ovetto Vibrante a Filo d'Argento",
+    "cat": "penetrazione",
+    "subcat": "Vibratori & E-Stim",
+    "slot": "giocattolo",
+    "shop": "isadora",
+    "prezzo": 115,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "+10% Libido",
+    "desc": "Discreto sotto gli abiti, perfetto per torturare in pubblico."
+  },
+  {
+    "id": "vibratore_farfalla",
+    "nome": "Farfalla Vibrante con Cinghie",
+    "cat": "penetrazione",
+    "subcat": "Vibratori & E-Stim",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 160,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Si allaccia alle cosce tenendo la vibrazione fissa sul clitoride."
+  },
+  {
+    "id": "vibratore_coniglio",
+    "nome": "Vibratore a Doppia Stimolazione",
+    "cat": "penetrazione",
+    "subcat": "Vibratori & E-Stim",
+    "slot": "giocattolo",
+    "shop": "isadora",
+    "prezzo": 175,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Asta interna rotante e braccetto esterno vibrante."
+  },
+  {
+    "id": "sonda_estim_anale",
+    "nome": "Sonda E-Stim Anale Bipolare",
+    "cat": "penetrazione",
+    "subcat": "Vibratori & E-Stim",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 270,
+    "buff": {
+      "ep": 4,
+      "mag": 2
+    },
+    "buff_txt": "+4 EP, +2 MAG",
+    "debuff_txt": "Rischio Shock",
+    "desc": "Scariche elettriche interne calibrate direttamente sul nervo pelvico."
+  },
+  {
+    "id": "sonda_estim_uretrale",
+    "nome": "Sonda Uretrale d'Argento (Sounding)",
+    "cat": "penetrazione",
+    "subcat": "Vibratori & E-Stim",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 285,
+    "buff": {
+      "ep": 4,
+      "dom": 3
+    },
+    "buff_txt": "+4 EP, +3 Dom",
+    "debuff_txt": "Estremo",
+    "desc": "Asticella liscia d'argento sterile per stimolazione profonda e controllo assoluto."
+  },
+  {
+    "id": "sonda_estim_vaginale",
+    "nome": "Sonda E-Stim Vaginale a Rame",
+    "cat": "penetrazione",
+    "subcat": "Vibratori & E-Stim",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 265,
+    "buff": {
+      "ep": 4,
+      "mag": 2
+    },
+    "buff_txt": "+4 EP, +2 MAG",
+    "debuff_txt": "Rischio Shock",
+    "desc": "Onde pulsanti in rame alchemico che mandano i muscoli in spasmo."
+  },
+  {
+    "id": "catetere_alchemico",
+    "nome": "Tubo d'Infusione Calda",
+    "cat": "penetrazione",
+    "subcat": "Vibratori & E-Stim",
+    "slot": "giocattolo",
+    "shop": "isadora",
+    "prezzo": 150,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Solo Covo",
+    "desc": "Inietta oli caldi afrodisiaci direttamente in profondità."
+  },
+  {
+    "id": "elettrodi_interni_coppia",
+    "nome": "Coppia Elettrodi Interni Sincronizzati",
+    "cat": "penetrazione",
+    "subcat": "Vibratori & E-Stim",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 320,
+    "buff": {
+      "ep": 5,
+      "mag": 2
+    },
+    "buff_txt": "+5 EP, +2 MAG",
+    "debuff_txt": "Consuma 3 MP",
+    "desc": "Due sonde collegate allo stesso generatore per doppia scossa."
+  },
+  {
+    "id": "dildo_gonfiabile_m",
+    "nome": "Dildo Gonfiabile a Pompetta",
+    "cat": "penetrazione",
+    "subcat": "Gonfiabili & Estremi",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 210,
+    "buff": {
+      "ep": 3,
+      "dom": 2
+    },
+    "buff_txt": "+3 EP, +2 Dom",
+    "debuff_txt": "Lento da gonfiare",
+    "desc": "Entra sottile e si gonfia dentro fino a bloccarsi completamente."
+  },
+  {
+    "id": "plug_gonfiabile_xl",
+    "nome": "Plug Anale Gonfiabile Estremo",
+    "cat": "penetrazione",
+    "subcat": "Gonfiabili & Estremi",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 240,
+    "buff": {
+      "ep": 4,
+      "dom": 2
+    },
+    "buff_txt": "+4 EP, +2 Dom",
+    "debuff_txt": "-2 SPD",
+    "desc": "Riempie fino all'orlo rendendo impossibile sedersi normalmente."
+  },
+  {
+    "id": "speculum_acciaio",
+    "nome": "Speculum d'Acciaio con Blocco a Vite",
+    "cat": "penetrazione",
+    "subcat": "Gonfiabili & Estremi",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 225,
+    "buff": {
+      "ep": 3,
+      "dom": 4
+    },
+    "buff_txt": "+3 EP, +4 Dom",
+    "debuff_txt": "Solo Covo/Club",
+    "desc": "Apre e blocca la carne per ispezioni, cera calda o giocattoli."
+  },
+  {
+    "id": "sfere_benwa_pesanti",
+    "nome": "Sfere Ben-Wa in Piombo Dorato",
+    "cat": "penetrazione",
+    "subcat": "Gonfiabili & Estremi",
+    "slot": "giocattolo",
+    "shop": "isadora",
+    "prezzo": 105,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "+8% Libido",
+    "desc": "Rotolano internamente a ogni passo tenendo i muscoli sempre tesi."
+  },
+  {
+    "id": "perle_anali_graduali",
+    "nome": "Catena di Perle Anali Graduali (7 sfere)",
+    "cat": "penetrazione",
+    "subcat": "Gonfiabili & Estremi",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 125,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Da sfilare con uno strattone secco esattamente al culmine."
+  },
+  {
+    "id": "dildo_eiaculante",
+    "nome": "Fallo Alchemico a Siringa (Olio Caldo)",
+    "cat": "penetrazione",
+    "subcat": "Gonfiabili & Estremi",
+    "slot": "giocattolo",
+    "shop": "isadora",
+    "prezzo": 230,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Ricaricabile",
+    "desc": "Spruzza olio caldo denso in profondità a comando."
+  },
+  {
+    "id": "dildo_sella_panca",
+    "nome": "Fallo Fisso da Sella (per Panca/Covo)",
+    "cat": "penetrazione",
+    "subcat": "Gonfiabili & Estremi",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 295,
+    "buff": {
+      "ep": 4,
+      "dom": 3
+    },
+    "buff_txt": "+4 EP, +3 Dom",
+    "debuff_txt": "Solo Covo",
+    "desc": "Si avvita alle panche del Covo per sessioni di cavalcata forzata."
+  },
+  {
+    "id": "dildo_pugno_silicone",
+    "nome": "Fallo a Forma di Pugno (Fisting Trainer)",
+    "cat": "penetrazione",
+    "subcat": "Gonfiabili & Estremi",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 340,
+    "buff": {
+      "ep": 5,
+      "dom": 3
+    },
+    "buff_txt": "+5 EP, +3 Dom",
+    "debuff_txt": "Estremo",
+    "desc": "Replica realistica di una mano chiusa a cono per allenare all'apertura estrema."
+  },
+  {
+    "id": "anello_vibrante_cazzo",
+    "nome": "Anello Vibrante Strozzatore",
+    "cat": "penetrazione",
+    "subcat": "Gonfiabili & Estremi",
+    "slot": "giocattolo",
+    "shop": "isadora",
+    "prezzo": 90,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Ritarda il culmine",
+    "desc": "Stringe la base mantenendo l'erezione dura come acciaio."
+  },
+  {
+    "id": "guaina_testurizzata",
+    "nome": "Guaina Masturbatrice a Coste Interne",
+    "cat": "penetrazione",
+    "subcat": "Gonfiabili & Estremi",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 135,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Per mungitura rapida di prigionieri maschi e femboy."
+  },
+  {
+    "id": "dildo_ghiaccio_runico",
+    "nome": "Stalattite Runica del Brivido",
+    "cat": "penetrazione",
+    "subcat": "Gonfiabili & Estremi",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 275,
+    "buff": {
+      "ep": 4,
+      "mag": 2
+    },
+    "buff_txt": "+4 EP, +2 MAG",
+    "debuff_txt": "Freddo estremo",
+    "desc": "Non si scioglie mai: alterna gelo tagliente e bruciore afrodisiaco."
+  },
+  {
+    "id": "pistone_portatile_rame",
+    "nome": "Pistone a Molla in Rame (Mini Fuck-Machine)",
+    "cat": "penetrazione",
+    "subcat": "Gonfiabili & Estremi",
+    "slot": "giocattolo",
+    "shop": "mercato_nero",
+    "prezzo": 420,
+    "buff": {
+      "ep": 6,
+      "dom": 3
+    },
+    "buff_txt": "+6 EP, +3 Dom",
+    "debuff_txt": "-2 SPD (Pesante)",
+    "desc": "Versione compatta da campo della Fuck Machine degli Alchimisti."
+  },
+  {
+    "id": "corsetto_cuoio_base",
+    "nome": "Corsetto in Cuoio Semplice",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 75,
+    "buff": {
+      "def": 2,
+      "ep": 1
+    },
+    "buff_txt": "+2 DEF, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Corsetto in Cuoio Semplice: cuoio lavorato di Valcorvo (+2 DEF, +1 EP; Nessuno)."
+  },
+  {
+    "id": "corsetto_sottoseno_nero",
+    "nome": "Corsetto Sottoseno in Pelle Nera",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 115,
+    "buff": {
+      "def": 1,
+      "ep": 3
+    },
+    "buff_txt": "+1 DEF, +3 EP",
+    "debuff_txt": "Seno scoperto",
+    "desc": "Corsetto Sottoseno in Pelle Nera: cuoio lavorato di Valcorvo (+1 DEF, +3 EP; Seno scoperto)."
+  },
+  {
+    "id": "corsetto_fibbie_acciaio",
+    "nome": "Corsetto a Fibbie d'Acciaio",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 165,
+    "buff": {
+      "def": 3,
+      "ep": 2,
+      "dom": 2
+    },
+    "buff_txt": "+3 DEF, +2 EP, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Corsetto a Fibbie d'Acciaio: cuoio lavorato di Valcorvo (+3 DEF, +2 EP, +2 Dom; -1 SPD)."
+  },
+  {
+    "id": "imbracatura_petto_nudo",
+    "nome": "Imbracatura Petto Nudo (Uomo/Femboy)",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 90,
+    "buff": {
+      "ep": 3,
+      "atk": 1
+    },
+    "buff_txt": "+3 EP, +1 ATK",
+    "debuff_txt": "-1 DEF",
+    "desc": "Imbracatura Petto Nudo (Uomo/Femboy): cuoio lavorato di Valcorvo (+3 EP, +1 ATK; -1 DEF)."
+  },
+  {
+    "id": "imbracatura_cuoio_integrale",
+    "nome": "Imbracatura Integrale in Cuoio",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 180,
+    "buff": {
+      "ep": 4,
+      "dom": 2
+    },
+    "buff_txt": "+4 EP, +2 Dom",
+    "debuff_txt": "-2 DEF",
+    "desc": "Imbracatura Integrale in Cuoio: cuoio lavorato di Valcorvo (+4 EP, +2 Dom; -2 DEF)."
+  },
+  {
+    "id": "pantaloni_cuoio_aperti",
+    "nome": "Pantaloni di Cuoio con Cerniera Inguinale",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "gambe",
+    "shop": "mercato_nero",
+    "prezzo": 150,
+    "buff": {
+      "def": 1,
+      "ep": 3
+    },
+    "buff_txt": "+1 DEF, +3 EP",
+    "debuff_txt": "Esposizione rapida",
+    "desc": "Pantaloni di Cuoio con Cerniera Inguinale: cuoio lavorato di Valcorvo (+1 DEF, +3 EP; Esposizione rapida)."
+  },
+  {
+    "id": "chaps_cuoio_nudo",
+    "nome": "Chaps di Cuoio (Natiche Scoperte)",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "gambe",
+    "shop": "fucina",
+    "prezzo": 135,
+    "buff": {
+      "ep": 4
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "-2 DEF",
+    "desc": "Chaps di Cuoio (Natiche Scoperte): cuoio lavorato di Valcorvo (+4 EP; -2 DEF)."
+  },
+  {
+    "id": "minigonna_cuoio_borchie",
+    "nome": "Minigonna di Cuoio Borchiata",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "gambe",
+    "shop": "fucina",
+    "prezzo": 95,
+    "buff": {
+      "ep": 2,
+      "dom": 1
+    },
+    "buff_txt": "+2 EP, +1 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Minigonna di Cuoio Borchiata: cuoio lavorato di Valcorvo (+2 EP, +1 Dom; -1 DEF)."
+  },
+  {
+    "id": "giacca_cuoio_corta",
+    "nome": "Giacca Corta in Pelle Spalle Scoperte",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 140,
+    "buff": {
+      "def": 2,
+      "atk": 1,
+      "ep": 1
+    },
+    "buff_txt": "+2 DEF, +1 ATK, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Giacca Corta in Pelle Spalle Scoperte: cuoio lavorato di Valcorvo (+2 DEF, +1 ATK, +1 EP; Nessuno)."
+  },
+  {
+    "id": "perizoma_cuoio_anelli",
+    "nome": "Perizoma in Cuoio con Anelli",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "intimo",
+    "shop": "fucina",
+    "prezzo": 65,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Perizoma in Cuoio con Anelli: cuoio lavorato di Valcorvo (+2 EP; Nessuno)."
+  },
+  {
+    "id": "reggiseno_cuoio_aperto",
+    "nome": "Reggiseno in Cuoio a Coppe Aperte",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 110,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Reggiseno in Cuoio a Coppe Aperte: cuoio lavorato di Valcorvo (+3 EP; -1 DEF)."
+  },
+  {
+    "id": "cintura_borchie_pesante",
+    "nome": "Cintura Pesante con Anelli da Guinzaglio",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "accessorio",
+    "shop": "fucina",
+    "prezzo": 85,
+    "buff": {
+      "dom": 2,
+      "def": 1
+    },
+    "buff_txt": "+2 Dom, +1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Cintura Pesante con Anelli da Guinzaglio: cuoio lavorato di Valcorvo (+2 Dom, +1 DEF; Nessuno)."
+  },
+  {
+    "id": "guanti_cuoio_lunghi",
+    "nome": "Guanti Lunghi in Pelle Nera",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "accessorio",
+    "shop": "fucina",
+    "prezzo": 70,
+    "buff": {
+      "atk": 1,
+      "dom": 2
+    },
+    "buff_txt": "+1 ATK, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Guanti Lunghi in Pelle Nera: cuoio lavorato di Valcorvo (+1 ATK, +2 Dom; Nessuno)."
+  },
+  {
+    "id": "guanti_cuoio_senza_dita",
+    "nome": "Mezzi Guanti in Cuoio Borchiato",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "accessorio",
+    "shop": "fucina",
+    "prezzo": 60,
+    "buff": {
+      "atk": 2
+    },
+    "buff_txt": "+2 ATK",
+    "debuff_txt": "Nessuno",
+    "desc": "Mezzi Guanti in Cuoio Borchiato: cuoio lavorato di Valcorvo (+2 ATK; Nessuno)."
+  },
+  {
+    "id": "grembiule_macellaio_pelle",
+    "nome": "Grembiule in Pelle Nera da Torturatore",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 190,
+    "buff": {
+      "def": 3,
+      "dom": 4
+    },
+    "buff_txt": "+3 DEF, +4 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Grembiule in Pelle Nera da Torturatore: cuoio lavorato di Valcorvo (+3 DEF, +4 Dom; -1 SPD)."
+  },
+  {
+    "id": "tunica_cuoio_spacchi",
+    "nome": "Tunica in Cuoio a Spacchi Alti",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 130,
+    "buff": {
+      "def": 2,
+      "ep": 2
+    },
+    "buff_txt": "+2 DEF, +2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Tunica in Cuoio a Spacchi Alti: cuoio lavorato di Valcorvo (+2 DEF, +2 EP; Nessuno)."
+  },
+  {
+    "id": "culotte_cuoio_lacci",
+    "nome": "Culotte di Cuoio con Lacci Laterali",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "intimo",
+    "shop": "fucina",
+    "prezzo": 80,
+    "buff": {
+      "ep": 2,
+      "def": 1
+    },
+    "buff_txt": "+2 EP, +1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Culotte di Cuoio con Lacci Laterali: cuoio lavorato di Valcorvo (+2 EP, +1 DEF; Nessuno)."
+  },
+  {
+    "id": "mantello_pelle_foderato",
+    "nome": "Mantello Nero Foderato di Velluto Cremisi",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 210,
+    "buff": {
+      "def": 2,
+      "res": 2,
+      "dom": 2
+    },
+    "buff_txt": "+2 DEF, +2 RES, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Mantello Nero Foderato di Velluto Cremisi: cuoio lavorato di Valcorvo (+2 DEF, +2 RES, +2 Dom; Nessuno)."
+  },
+  {
+    "id": "body_latex_aperto",
+    "nome": "Body in Latex Nero Aperto su Seno e Inguine",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 240,
+    "buff": {
+      "ep": 5
+    },
+    "buff_txt": "+5 EP",
+    "debuff_txt": "-2 DEF, +15% Libido",
+    "desc": "Body in Latex Nero Aperto su Seno e Inguine: latex alchemico lucido del Mercato Nero (+5 EP; -2 DEF, +15% Libido)."
+  },
+  {
+    "id": "catsuit_latex_integrale",
+    "nome": "Catsuit Integrale in Latex Lucido",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 310,
+    "buff": {
+      "ep": 5,
+      "spd": 2
+    },
+    "buff_txt": "+5 EP, +2 SPD",
+    "debuff_txt": "-1 DEF, caldo intenso",
+    "desc": "Catsuit Integrale in Latex Lucido: latex alchemico lucido del Mercato Nero (+5 EP, +2 SPD; -1 DEF, caldo intenso)."
+  },
+  {
+    "id": "catsuit_latex_cerniere",
+    "nome": "Catsuit in Latex a Tre Cerniere",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 350,
+    "buff": {
+      "ep": 6
+    },
+    "buff_txt": "+6 EP",
+    "debuff_txt": "-2 DEF",
+    "desc": "Catsuit in Latex a Tre Cerniere: latex alchemico lucido del Mercato Nero (+6 EP; -2 DEF)."
+  },
+  {
+    "id": "corsetto_latex_rosso",
+    "nome": "Corsetto in Latex Rosso Sangue",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 210,
+    "buff": {
+      "ep": 4,
+      "dom": 2
+    },
+    "buff_txt": "+4 EP, +2 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Corsetto in Latex Rosso Sangue: latex alchemico lucido del Mercato Nero (+4 EP, +2 Dom; -1 DEF)."
+  },
+  {
+    "id": "minigonna_latex_lucida",
+    "nome": "Minigonna in Latex Attillata",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "gambe",
+    "shop": "mercato_nero",
+    "prezzo": 145,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Minigonna in Latex Attillata: latex alchemico lucido del Mercato Nero (+3 EP; -1 DEF)."
+  },
+  {
+    "id": "leggings_latex_aperti",
+    "nome": "Leggings in Latex con Inguine Aperto",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "gambe",
+    "shop": "mercato_nero",
+    "prezzo": 185,
+    "buff": {
+      "ep": 4
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Leggings in Latex con Inguine Aperto: latex alchemico lucido del Mercato Nero (+4 EP; -1 DEF)."
+  },
+  {
+    "id": "calze_latex_autoreggenti",
+    "nome": "Calze Autoreggenti in Latex Nero",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "gambe",
+    "shop": "mercato_nero",
+    "prezzo": 125,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Calze Autoreggenti in Latex Nero: latex alchemico lucido del Mercato Nero (+3 EP; Nessuno)."
+  },
+  {
+    "id": "guanti_latex_spalla",
+    "nome": "Guanti in Latex fino alla Spalla",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "accessorio",
+    "shop": "mercato_nero",
+    "prezzo": 115,
+    "buff": {
+      "ep": 2,
+      "dom": 2
+    },
+    "buff_txt": "+2 EP, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Guanti in Latex fino alla Spalla: latex alchemico lucido del Mercato Nero (+2 EP, +2 Dom; Nessuno)."
+  },
+  {
+    "id": "perizoma_latex_micro",
+    "nome": "Micro-Perizoma in Latex Trasparente",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 95,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Esposizione totale",
+    "desc": "Micro-Perizoma in Latex Trasparente: latex alchemico lucido del Mercato Nero (+3 EP; Esposizione totale)."
+  },
+  {
+    "id": "top_latex_stringato",
+    "nome": "Top Corto in Latex Stringato",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 130,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Top Corto in Latex Stringato: latex alchemico lucido del Mercato Nero (+3 EP; -1 DEF)."
+  },
+  {
+    "id": "abito_vinile_cremisi",
+    "nome": "Abito Corto in Vinile Cremisi",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 220,
+    "buff": {
+      "ep": 4,
+      "dom": 1
+    },
+    "buff_txt": "+4 EP, +1 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Abito Corto in Vinile Cremisi: latex alchemico lucido del Mercato Nero (+4 EP, +1 Dom; -1 SPD)."
+  },
+  {
+    "id": "pantaloncini_latex_femboy",
+    "nome": "Hotpants in Latex Lucido (Femboy/Unisex)",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "gambe",
+    "shop": "mercato_nero",
+    "prezzo": 130,
+    "buff": {
+      "ep": 3,
+      "spd": 1
+    },
+    "buff_txt": "+3 EP, +1 SPD",
+    "debuff_txt": "-1 DEF",
+    "desc": "Hotpants in Latex Lucido (Femboy/Unisex): latex alchemico lucido del Mercato Nero (+3 EP, +1 SPD; -1 DEF)."
+  },
+  {
+    "id": "reggicalze_latex",
+    "nome": "Reggicalze Largo in Latex Nero",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 120,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Reggicalze Largo in Latex Nero: latex alchemico lucido del Mercato Nero (+3 EP; Nessuno)."
+  },
+  {
+    "id": "mantellina_latex",
+    "nome": "Mantellina in Latex con Collare Alto",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "collo",
+    "shop": "mercato_nero",
+    "prezzo": 160,
+    "buff": {
+      "ep": 2,
+      "res": 2
+    },
+    "buff_txt": "+2 EP, +2 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Mantellina in Latex con Collare Alto: latex alchemico lucido del Mercato Nero (+2 EP, +2 RES; Nessuno)."
+  },
+  {
+    "id": "body_latex_trasparente",
+    "nome": "Body in Latex Fumè Semitrasparente",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 270,
+    "buff": {
+      "ep": 5
+    },
+    "buff_txt": "+5 EP",
+    "debuff_txt": "-2 DEF",
+    "desc": "Body in Latex Fumè Semitrasparente: latex alchemico lucido del Mercato Nero (+5 EP; -2 DEF)."
+  },
+  {
+    "id": "boxer_latex_aperto",
+    "nome": "Boxer in Latex con Apertura Frontale/Posteriore",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 115,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Boxer in Latex con Apertura Frontale/Posteriore: latex alchemico lucido del Mercato Nero (+3 EP; Nessuno)."
+  },
+  {
+    "id": "vestito_suora_latex",
+    "nome": "Abito da Suora Blasfema in Latex",
+    "cat": "vestiario",
+    "subcat": "Latex & Vinile",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 290,
+    "buff": {
+      "ep": 5,
+      "mag": 2
+    },
+    "buff_txt": "+5 EP, +2 MAG",
+    "debuff_txt": "-2 DEF",
+    "desc": "Abito da Suora Blasfema in Latex: latex alchemico lucido del Mercato Nero (+5 EP, +2 MAG; -2 DEF)."
+  },
+  {
+    "id": "tunica_corta_rete",
+    "nome": "Tunica Corta & Calze a Rete",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "abito",
+    "shop": "isadora",
+    "prezzo": 110,
+    "buff": {
+      "ep": 3,
+      "spd": 1
+    },
+    "buff_txt": "+3 EP, +1 SPD",
+    "debuff_txt": "-1 DEF",
+    "desc": "Tunica Corta & Calze a Rete: capo sensuale e provocante (+3 EP, +1 SPD; -1 DEF)."
+  },
+  {
+    "id": "gonna_pieghe_femboy",
+    "nome": "Gonnellino a Pieghe Cortissimo (Femboy)",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "gambe",
+    "shop": "isadora",
+    "prezzo": 85,
+    "buff": {
+      "ep": 3,
+      "spd": 1
+    },
+    "buff_txt": "+3 EP, +1 SPD",
+    "debuff_txt": "-1 DEF",
+    "desc": "Gonnellino a Pieghe Cortissimo (Femboy): capo sensuale e provocante (+3 EP, +1 SPD; -1 DEF)."
+  },
+  {
+    "id": "parigine_righe_femboy",
+    "nome": "Calze Parigine Alte a Righe (Femboy)",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "gambe",
+    "shop": "isadora",
+    "prezzo": 60,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Calze Parigine Alte a Righe (Femboy): capo sensuale e provocante (+2 EP; Nessuno)."
+  },
+  {
+    "id": "parigine_pizzo_nero",
+    "nome": "Calze Parigine in Pizzo Nero",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "gambe",
+    "shop": "isadora",
+    "prezzo": 70,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Calze Parigine in Pizzo Nero: capo sensuale e provocante (+2 EP; Nessuno)."
+  },
+  {
+    "id": "perizoma_seta_nera",
+    "nome": "Perizoma di Seta Nera",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "intimo",
+    "shop": "isadora",
+    "prezzo": 55,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Perizoma di Seta Nera: capo sensuale e provocante (+2 EP; Nessuno)."
+  },
+  {
+    "id": "perizoma_pizzo_aperto",
+    "nome": "Perizoma in Pizzo con Cavallo Aperto",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "intimo",
+    "shop": "isadora",
+    "prezzo": 85,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Perizoma in Pizzo con Cavallo Aperto: capo sensuale e provocante (+3 EP; Nessuno)."
+  },
+  {
+    "id": "perizoma_perle",
+    "nome": "Perizoma a Filo di Perle Stimolanti",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 130,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "+10% Libido",
+    "desc": "Perizoma a Filo di Perle Stimolanti: capo sensuale e provocante (+3 EP; +10% Libido)."
+  },
+  {
+    "id": "babydoll_trasparente",
+    "nome": "Babydoll di Velo Trasparente Cremisi",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "abito",
+    "shop": "isadora",
+    "prezzo": 125,
+    "buff": {
+      "ep": 4
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "-2 DEF",
+    "desc": "Babydoll di Velo Trasparente Cremisi: capo sensuale e provocante (+4 EP; -2 DEF)."
+  },
+  {
+    "id": "vestaglia_seta_aperta",
+    "nome": "Vestaglia di Seta Lunga Aperta sul Davanti",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "abito",
+    "shop": "isadora",
+    "prezzo": 140,
+    "buff": {
+      "ep": 3,
+      "res": 1
+    },
+    "buff_txt": "+3 EP, +1 RES",
+    "debuff_txt": "-1 DEF",
+    "desc": "Vestaglia di Seta Lunga Aperta sul Davanti: capo sensuale e provocante (+3 EP, +1 RES; -1 DEF)."
+  },
+  {
+    "id": "body_rete_integrale",
+    "nome": "Body a Rete Larga Integrale",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "abito",
+    "shop": "isadora",
+    "prezzo": 105,
+    "buff": {
+      "ep": 4
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "-2 DEF",
+    "desc": "Body a Rete Larga Integrale: capo sensuale e provocante (+4 EP; -2 DEF)."
+  },
+  {
+    "id": "body_pizzo_femboy",
+    "nome": "Body in Pizzo Rosa & Nero (Femboy)",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "abito",
+    "shop": "isadora",
+    "prezzo": 135,
+    "buff": {
+      "ep": 4
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Body in Pizzo Rosa & Nero (Femboy): capo sensuale e provocante (+4 EP; -1 DEF)."
+  },
+  {
+    "id": "divisa_cameriera_corta",
+    "nome": "Divisa da Cameriera Cortissima (Maid)",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "abito",
+    "shop": "isadora",
+    "prezzo": 175,
+    "buff": {
+      "ep": 4,
+      "dom": -2
+    },
+    "buff_txt": "+4 EP, -2 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Divisa da Cameriera Cortissima (Maid): capo sensuale e provocante (+4 EP, -2 Dom; -1 DEF)."
+  },
+  {
+    "id": "divisa_cameriera_aperta",
+    "nome": "Divisa Maid in Pizzo a Seno Scoperto",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 220,
+    "buff": {
+      "ep": 5,
+      "dom": -3
+    },
+    "buff_txt": "+5 EP, -3 Dom",
+    "debuff_txt": "-2 DEF",
+    "desc": "Divisa Maid in Pizzo a Seno Scoperto: capo sensuale e provocante (+5 EP, -3 Dom; -2 DEF)."
+  },
+  {
+    "id": "corsetto_raso_cremisi",
+    "nome": "Corsetto in Raso Cremisi e Pizzo",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "abito",
+    "shop": "isadora",
+    "prezzo": 150,
+    "buff": {
+      "ep": 3,
+      "mag": 1
+    },
+    "buff_txt": "+3 EP, +1 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Corsetto in Raso Cremisi e Pizzo: capo sensuale e provocante (+3 EP, +1 MAG; Nessuno)."
+  },
+  {
+    "id": "reggicalze_pizzo_rosso",
+    "nome": "Reggicalze in Pizzo Rosso",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "intimo",
+    "shop": "isadora",
+    "prezzo": 80,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Reggicalze in Pizzo Rosso: capo sensuale e provocante (+2 EP; Nessuno)."
+  },
+  {
+    "id": "velo_danzatrice",
+    "nome": "Veli da Danzatrice del Ventre (Seminudo)",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "abito",
+    "shop": "isadora",
+    "prezzo": 160,
+    "buff": {
+      "ep": 4,
+      "spd": 2
+    },
+    "buff_txt": "+4 EP, +2 SPD",
+    "debuff_txt": "-2 DEF",
+    "desc": "Veli da Danzatrice del Ventre (Seminudo): capo sensuale e provocante (+4 EP, +2 SPD; -2 DEF)."
+  },
+  {
+    "id": "kimono_corto_seta",
+    "nome": "Kimono Corto di Seta Slegato",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "abito",
+    "shop": "isadora",
+    "prezzo": 155,
+    "buff": {
+      "ep": 3,
+      "spd": 1
+    },
+    "buff_txt": "+3 EP, +1 SPD",
+    "debuff_txt": "-1 DEF",
+    "desc": "Kimono Corto di Seta Slegato: capo sensuale e provocante (+3 EP, +1 SPD; -1 DEF)."
+  },
+  {
+    "id": "culotte_raso_fiocchi",
+    "nome": "Culotte in Raso con Fiocchi Laterali",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "intimo",
+    "shop": "isadora",
+    "prezzo": 75,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Culotte in Raso con Fiocchi Laterali: capo sensuale e provocante (+2 EP; Nessuno)."
+  },
+  {
+    "id": "fascia_seno_seta",
+    "nome": "Benda di Seta Stretto-Seno",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "intimo",
+    "shop": "isadora",
+    "prezzo": 65,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Benda di Seta Stretto-Seno: capo sensuale e provocante (+2 EP; Nessuno)."
+  },
+  {
+    "id": "perizoma_catene_oro",
+    "nome": "Perizoma di Catenelle d'Oro",
+    "cat": "vestiario",
+    "subcat": "Pizzo, Seta & Femboy",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 195,
+    "buff": {
+      "ep": 4,
+      "dom": 1
+    },
+    "buff_txt": "+4 EP, +1 Dom",
+    "debuff_txt": "Zero difesa",
+    "desc": "Perizoma di Catenelle d'Oro: capo sensuale e provocante (+4 EP, +1 Dom; Zero difesa)."
+  },
+  {
+    "id": "set_pet_gattino",
+    "nome": "Set Petplay Gattino (Orecchie + Collare Campanello)",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "collo",
+    "shop": "fucina",
+    "prezzo": 120,
+    "buff": {
+      "ep": 3,
+      "dom": -2
+    },
+    "buff_txt": "+3 EP, -2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Set Petplay Gattino (Orecchie + Collare Campanello): equipaggiamento da addestramento (+3 EP, -2 Dom; Nessuno)."
+  },
+  {
+    "id": "set_pet_cagnolino",
+    "nome": "Set Petplay Cagnolino (Maschera Cuoio + Collare)",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "collo",
+    "shop": "fucina",
+    "prezzo": 145,
+    "buff": {
+      "ep": 3,
+      "dom": -3
+    },
+    "buff_txt": "+3 EP, -3 Dom",
+    "debuff_txt": "-1 RES",
+    "desc": "Set Petplay Cagnolino (Maschera Cuoio + Collare): equipaggiamento da addestramento (+3 EP, -3 Dom; -1 RES)."
+  },
+  {
+    "id": "guanti_zampa_pet",
+    "nome": "Guanti a Zampa Chiusi (Impediscono di afferrare)",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "accessorio",
+    "shop": "mercato_nero",
+    "prezzo": 130,
+    "buff": {
+      "ep": 3,
+      "dom": -2
+    },
+    "buff_txt": "+3 EP, -2 Dom",
+    "debuff_txt": "-2 ATK",
+    "desc": "Guanti a Zampa Chiusi (Impediscono di afferrare): equipaggiamento da addestramento (+3 EP, -2 Dom; -2 ATK)."
+  },
+  {
+    "id": "ginocchiere_cuoio_pet",
+    "nome": "Ginocchiere Imbottite da Petplay",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "gambe",
+    "shop": "fucina",
+    "prezzo": 95,
+    "buff": {
+      "def": 1,
+      "ep": 2
+    },
+    "buff_txt": "+1 DEF, +2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Ginocchiere Imbottite da Petplay: equipaggiamento da addestramento (+1 DEF, +2 EP; Nessuno)."
+  },
+  {
+    "id": "imbracatura_pet_anelli",
+    "nome": "Imbracatura Petplay a Quattro Zampe",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 160,
+    "buff": {
+      "ep": 3,
+      "dom": -2
+    },
+    "buff_txt": "+3 EP, -2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Imbracatura Petplay a Quattro Zampe: equipaggiamento da addestramento (+3 EP, -2 Dom; -1 SPD)."
+  },
+  {
+    "id": "finimenti_pony_cuoio",
+    "nome": "Finimenti Completi da Ponyplay in Cuoio",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 230,
+    "buff": {
+      "ep": 4,
+      "def": 1
+    },
+    "buff_txt": "+4 EP, +1 DEF",
+    "debuff_txt": "-2 SPD",
+    "desc": "Finimenti Completi da Ponyplay in Cuoio: equipaggiamento da addestramento (+4 EP, +1 DEF; -2 SPD)."
+  },
+  {
+    "id": "briglia_pony_morso",
+    "nome": "Briglia da Ponyplay con Morso in Gomma",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "collo",
+    "shop": "fucina",
+    "prezzo": 165,
+    "buff": {
+      "ep": 3,
+      "dom": -3
+    },
+    "buff_txt": "+3 EP, -3 Dom",
+    "debuff_txt": "Imbavaglia",
+    "desc": "Briglia da Ponyplay con Morso in Gomma: equipaggiamento da addestramento (+3 EP, -3 Dom; Imbavaglia)."
+  },
+  {
+    "id": "paraocchi_pony",
+    "nome": "Paraocchi in Cuoio da Ponyplay",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "collo",
+    "shop": "fucina",
+    "prezzo": 110,
+    "buff": {
+      "ep": 2,
+      "res": 1
+    },
+    "buff_txt": "+2 EP, +1 RES",
+    "debuff_txt": "-1 SPD",
+    "desc": "Paraocchi in Cuoio da Ponyplay: equipaggiamento da addestramento (+2 EP, +1 RES; -1 SPD)."
+  },
+  {
+    "id": "pennacchio_pony_rosso",
+    "nome": "Pennacchio Cremisi da Sfilata Pony",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "collo",
+    "shop": "isadora",
+    "prezzo": 95,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Pennacchio Cremisi da Sfilata Pony: equipaggiamento da addestramento (+2 EP; Nessuno)."
+  },
+  {
+    "id": "sella_umana_cuoio",
+    "nome": "Sella Umana in Cuoio con Staffe",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 280,
+    "buff": {
+      "ep": 4,
+      "dom": -4
+    },
+    "buff_txt": "+4 EP, -4 Dom",
+    "debuff_txt": "-2 SPD",
+    "desc": "Sella Umana in Cuoio con Staffe: equipaggiamento da addestramento (+4 EP, -4 Dom; -2 SPD)."
+  },
+  {
+    "id": "costume_mucca_hucow",
+    "nome": "Set Hucow (Corna, Campanaccio & Bikini a Macchie)",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 190,
+    "buff": {
+      "ep": 4,
+      "dom": -2
+    },
+    "buff_txt": "+4 EP, -2 Dom",
+    "debuff_txt": "-2 DEF",
+    "desc": "Set Hucow (Corna, Campanaccio & Bikini a Macchie): equipaggiamento da addestramento (+4 EP, -2 Dom; -2 DEF)."
+  },
+  {
+    "id": "costume_coniglietta",
+    "nome": "Body da Coniglietta con Orecchie & Papillon",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "abito",
+    "shop": "isadora",
+    "prezzo": 175,
+    "buff": {
+      "ep": 4
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Body da Coniglietta con Orecchie & Papillon: equipaggiamento da addestramento (+4 EP; -1 DEF)."
+  },
+  {
+    "id": "costume_volpe_kitsune",
+    "nome": "Set Volpe (Orecchie, Collare Rosso & Nastro)",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "collo",
+    "shop": "isadora",
+    "prezzo": 140,
+    "buff": {
+      "ep": 3,
+      "mag": 1
+    },
+    "buff_txt": "+3 EP, +1 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Set Volpe (Orecchie, Collare Rosso & Nastro): equipaggiamento da addestramento (+3 EP, +1 MAG; Nessuno)."
+  },
+  {
+    "id": "collare_guinzaglio_corto",
+    "nome": "Collare Largo con Guinzaglio Corto d'Acciaio",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "collo",
+    "shop": "fucina",
+    "prezzo": 115,
+    "buff": {
+      "ep": 2,
+      "dom": -2
+    },
+    "buff_txt": "+2 EP, -2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Collare Largo con Guinzaglio Corto d'Acciaio: equipaggiamento da addestramento (+2 EP, -2 Dom; Nessuno)."
+  },
+  {
+    "id": "guinzaglio_catena_lunga",
+    "nome": "Guinzaglio a Catena Lunga da Passeggio",
+    "cat": "vestiario",
+    "subcat": "Petplay & Ponyplay",
+    "slot": "accessorio",
+    "shop": "fucina",
+    "prezzo": 90,
+    "buff": {
+      "dom": 2
+    },
+    "buff_txt": "+2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Guinzaglio a Catena Lunga da Passeggio: equipaggiamento da addestramento (+2 Dom; Nessuno)."
+  },
+  {
+    "id": "corazza_bikini_acciaio",
+    "nome": "Armatura Bikini in Acciaio Brunito",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 240,
+    "buff": {
+      "def": 4,
+      "ep": 3
+    },
+    "buff_txt": "+4 DEF, +3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Armatura Bikini in Acciaio Brunito: protezione e provocazione (+4 DEF, +3 EP; Nessuno)."
+  },
+  {
+    "id": "spallacci_catene_nudo",
+    "nome": "Spallacci d'Acciaio & Torso Nudo",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 185,
+    "buff": {
+      "atk": 2,
+      "def": 2,
+      "ep": 2
+    },
+    "buff_txt": "+2 ATK, +2 DEF, +2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Spallacci d'Acciaio & Torso Nudo: protezione e provocazione (+2 ATK, +2 DEF, +2 EP; Nessuno)."
+  },
+  {
+    "id": "corpetto_amazzone",
+    "nome": "Corpetto da Amazzone con Pelliccia",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 210,
+    "buff": {
+      "atk": 2,
+      "def": 3,
+      "ep": 2
+    },
+    "buff_txt": "+2 ATK, +3 DEF, +2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Corpetto da Amazzone con Pelliccia: protezione e provocazione (+2 ATK, +3 DEF, +2 EP; Nessuno)."
+  },
+  {
+    "id": "armatura_succube_cremisi",
+    "nome": "Armatura Leggera della Succube (Seno Aperto)",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 320,
+    "buff": {
+      "def": 3,
+      "mag": 3,
+      "ep": 4
+    },
+    "buff_txt": "+3 DEF, +3 MAG, +4 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Armatura Leggera della Succube (Seno Aperto): protezione e provocazione (+3 DEF, +3 MAG, +4 EP; Nessuno)."
+  },
+  {
+    "id": "tunica_inquisitrice",
+    "nome": "Tunica da Inquisitrice con Spacco Inguinale",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 260,
+    "buff": {
+      "def": 3,
+      "mag": 2,
+      "dom": 3
+    },
+    "buff_txt": "+3 DEF, +2 MAG, +3 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Tunica da Inquisitrice con Spacco Inguinale: protezione e provocazione (+3 DEF, +2 MAG, +3 Dom; Nessuno)."
+  },
+  {
+    "id": "corazza_gladiatore_aperta",
+    "nome": "Corazza da Gladiatore a Natiche Scoperte",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 225,
+    "buff": {
+      "atk": 3,
+      "def": 2,
+      "ep": 3
+    },
+    "buff_txt": "+3 ATK, +2 DEF, +3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Corazza da Gladiatore a Natiche Scoperte: protezione e provocazione (+3 ATK, +2 DEF, +3 EP; Nessuno)."
+  },
+  {
+    "id": "cotta_maglia_trasparente",
+    "nome": "Cotta di Maglia Sottile sulla Pelle Nuda",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 275,
+    "buff": {
+      "def": 4,
+      "ep": 3
+    },
+    "buff_txt": "+4 DEF, +3 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cotta di Maglia Sottile sulla Pelle Nuda: protezione e provocazione (+4 DEF, +3 EP; -1 SPD)."
+  },
+  {
+    "id": "mantello_catene_regale",
+    "nome": "Mantello di Catene Cremisi della Corte",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 380,
+    "buff": {
+      "def": 3,
+      "mag": 3,
+      "dom": 4
+    },
+    "buff_txt": "+3 DEF, +3 MAG, +4 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Mantello di Catene Cremisi della Corte: protezione e provocazione (+3 DEF, +3 MAG, +4 Dom; Nessuno)."
+  },
+  {
+    "id": "bracciali_acciaio_borchie",
+    "nome": "Bracciali d'Acciaio con Anelli da Vincolo",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "accessorio",
+    "shop": "fucina",
+    "prezzo": 110,
+    "buff": {
+      "atk": 2,
+      "def": 1
+    },
+    "buff_txt": "+2 ATK, +1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Bracciali d'Acciaio con Anelli da Vincolo: protezione e provocazione (+2 ATK, +1 DEF; Nessuno)."
+  },
+  {
+    "id": "gambali_ferro_coscia",
+    "nome": "Gambali in Ferro fino a Metà Coscia",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "gambe",
+    "shop": "fucina",
+    "prezzo": 170,
+    "buff": {
+      "def": 3,
+      "ep": 1
+    },
+    "buff_txt": "+3 DEF, +1 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Gambali in Ferro fino a Metà Coscia: protezione e provocazione (+3 DEF, +1 EP; -1 SPD)."
+  },
+  {
+    "id": "maschera_ferro_occhi",
+    "nome": "Maschera in Ferro Battuto (Mezzo Viso)",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "collo",
+    "shop": "fucina",
+    "prezzo": 145,
+    "buff": {
+      "def": 2,
+      "dom": 2
+    },
+    "buff_txt": "+2 DEF, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Maschera in Ferro Battuto (Mezzo Viso): protezione e provocazione (+2 DEF, +2 Dom; Nessuno)."
+  },
+  {
+    "id": "corona_spine_ottone",
+    "nome": "Corona di Spine d'Ottone Smussate",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "collo",
+    "shop": "mercato_nero",
+    "prezzo": 250,
+    "buff": {
+      "mag": 3,
+      "dom": 3
+    },
+    "buff_txt": "+3 MAG, +3 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Corona di Spine d'Ottone Smussate: protezione e provocazione (+3 MAG, +3 Dom; Nessuno)."
+  },
+  {
+    "id": "cinturone_carceriere",
+    "nome": "Cinturone del Carceriere con Mazzo Chiavi",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "accessorio",
+    "shop": "fucina",
+    "prezzo": 160,
+    "buff": {
+      "def": 2,
+      "dom": 3
+    },
+    "buff_txt": "+2 DEF, +3 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Cinturone del Carceriere con Mazzo Chiavi: protezione e provocazione (+2 DEF, +3 Dom; Nessuno)."
+  },
+  {
+    "id": "armatura_valchiria_aperta",
+    "nome": "Pettorale da Valchiria in Argento",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "abito",
+    "shop": "fucina",
+    "prezzo": 295,
+    "buff": {
+      "atk": 3,
+      "def": 4,
+      "ep": 2
+    },
+    "buff_txt": "+3 ATK, +4 DEF, +2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Pettorale da Valchiria in Argento: protezione e provocazione (+3 ATK, +4 DEF, +2 EP; Nessuno)."
+  },
+  {
+    "id": "saio_accolita_aperto",
+    "nome": "Saio d'Accolita Aperto sui Fianchi",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "abito",
+    "shop": "isadora",
+    "prezzo": 145,
+    "buff": {
+      "mag": 3,
+      "ep": 3
+    },
+    "buff_txt": "+3 MAG, +3 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Saio d'Accolita Aperto sui Fianchi: protezione e provocazione (+3 MAG, +3 EP; -1 DEF)."
+  },
+  {
+    "id": "veste_strega_oscura",
+    "nome": "Veste da Strega Scollata fino all'Ombelico",
+    "cat": "vestiario",
+    "subcat": "Armature Scoperte",
+    "slot": "abito",
+    "shop": "isadora",
+    "prezzo": 195,
+    "buff": {
+      "mag": 4,
+      "ep": 3
+    },
+    "buff_txt": "+4 MAG, +3 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Veste da Strega Scollata fino all'Ombelico: protezione e provocazione (+4 MAG, +3 EP; -1 DEF)."
+  },
+  {
+    "id": "stivali_alti_tacco_nero",
+    "nome": "Stivali Alti alla Coscia con Tacco a Spillo",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "fucina",
+    "prezzo": 150,
+    "buff": {
+      "ep": 3,
+      "dom": 2
+    },
+    "buff_txt": "+3 EP, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Stivali Alti alla Coscia con Tacco a Spillo: calzatura di stile Valcorvo (+3 EP, +2 Dom; -1 SPD)."
+  },
+  {
+    "id": "stivali_latex_rossi",
+    "nome": "Stivali in Latex Rosso Fuoco",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "mercato_nero",
+    "prezzo": 185,
+    "buff": {
+      "ep": 4,
+      "dom": 2
+    },
+    "buff_txt": "+4 EP, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Stivali in Latex Rosso Fuoco: calzatura di stile Valcorvo (+4 EP, +2 Dom; -1 SPD)."
+  },
+  {
+    "id": "stivali_zoccolo_pony",
+    "nome": "Stivali a Zoccolo da Ponyplay (Senza Tacco)",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "mercato_nero",
+    "prezzo": 220,
+    "buff": {
+      "ep": 4
+    },
+    "buff_txt": "+4 EP (Ponyplay)",
+    "debuff_txt": "-3 SPD",
+    "desc": "Stivali a Zoccolo da Ponyplay (Senza Tacco): calzatura di stile Valcorvo (+4 EP (Ponyplay); -3 SPD)."
+  },
+  {
+    "id": "stivali_ballet_estremi",
+    "nome": "Stivali Ballet Estremi sulle Punte",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "mercato_nero",
+    "prezzo": 260,
+    "buff": {
+      "ep": 5,
+      "dom": -3
+    },
+    "buff_txt": "+5 EP, -3 Dom",
+    "debuff_txt": "-4 SPD",
+    "desc": "Stivali Ballet Estremi sulle Punte: calzatura di stile Valcorvo (+5 EP, -3 Dom; -4 SPD)."
+  },
+  {
+    "id": "stivali_stringati_cuoio",
+    "nome": "Stivali Militari Stringati al Ginocchio",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "fucina",
+    "prezzo": 130,
+    "buff": {
+      "def": 2,
+      "atk": 1
+    },
+    "buff_txt": "+2 DEF, +1 ATK",
+    "debuff_txt": "Nessuno",
+    "desc": "Stivali Militari Stringati al Ginocchio: calzatura di stile Valcorvo (+2 DEF, +1 ATK; Nessuno)."
+  },
+  {
+    "id": "stivali_zeppa_borchie",
+    "nome": "Stivali con Zeppa Alta e Borchie",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "fucina",
+    "prezzo": 160,
+    "buff": {
+      "def": 2,
+      "dom": 2
+    },
+    "buff_txt": "+2 DEF, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Stivali con Zeppa Alta e Borchie: calzatura di stile Valcorvo (+2 DEF, +2 Dom; -1 SPD)."
+  },
+  {
+    "id": "sandali_schiava_lacci",
+    "nome": "Sandali alla Schiava con Lacci fino al Ginocchio",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "isadora",
+    "prezzo": 95,
+    "buff": {
+      "ep": 2,
+      "spd": 1
+    },
+    "buff_txt": "+2 EP, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Sandali alla Schiava con Lacci fino al Ginocchio: calzatura di stile Valcorvo (+2 EP, +1 SPD; Nessuno)."
+  },
+  {
+    "id": "calze_rete_larga",
+    "nome": "Calze a Rete Larga Nera",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "isadora",
+    "prezzo": 55,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Calze a Rete Larga Nera: calzatura di stile Valcorvo (+2 EP; Nessuno)."
+  },
+  {
+    "id": "calze_rete_stretta",
+    "nome": "Calze a Rete Fitta con Cucitura",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "isadora",
+    "prezzo": 65,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Calze a Rete Fitta con Cucitura: calzatura di stile Valcorvo (+2 EP; Nessuno)."
+  },
+  {
+    "id": "calze_seta_bianche",
+    "nome": "Calze di Seta Bianca da Sposa/Femboy",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "isadora",
+    "prezzo": 75,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Calze di Seta Bianca da Sposa/Femboy: calzatura di stile Valcorvo (+2 EP; Nessuno)."
+  },
+  {
+    "id": "calze_pizzo_cremisi",
+    "nome": "Calze Autoreggenti Cremisi",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "isadora",
+    "prezzo": 85,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Calze Autoreggenti Cremisi: calzatura di stile Valcorvo (+3 EP; Nessuno)."
+  },
+  {
+    "id": "cavigliere_catena_corta",
+    "nome": "Cavigliere in Pelle con Catena a Passo Corto",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "mercato_nero",
+    "prezzo": 140,
+    "buff": {
+      "ep": 3,
+      "dom": -2
+    },
+    "buff_txt": "+3 EP, -2 Dom",
+    "debuff_txt": "-3 SPD",
+    "desc": "Cavigliere in Pelle con Catena a Passo Corto: calzatura di stile Valcorvo (+3 EP, -2 Dom; -3 SPD)."
+  },
+  {
+    "id": "cavigliere_campanelli",
+    "nome": "Cavigliere d'Ottone con Campanelli",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "isadora",
+    "prezzo": 70,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Rumorose",
+    "desc": "Cavigliere d'Ottone con Campanelli: calzatura di stile Valcorvo (+2 EP; Rumorose)."
+  },
+  {
+    "id": "stivali_cacciatrice",
+    "nome": "Stivali Morbidi da Cacciatrice dei Rovi",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "fucina",
+    "prezzo": 145,
+    "buff": {
+      "spd": 2,
+      "def": 1
+    },
+    "buff_txt": "+2 SPD, +1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Stivali Morbidi da Cacciatrice dei Rovi: calzatura di stile Valcorvo (+2 SPD, +1 DEF; Nessuno)."
+  },
+  {
+    "id": "stivali_guardia_scarlatta",
+    "nome": "Stivali Ferrati della Guardia Scarlatta",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "fucina",
+    "prezzo": 190,
+    "buff": {
+      "def": 3,
+      "atk": 1,
+      "dom": 1
+    },
+    "buff_txt": "+3 DEF, +1 ATK, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Stivali Ferrati della Guardia Scarlatta: calzatura di stile Valcorvo (+3 DEF, +1 ATK, +1 Dom; Nessuno)."
+  },
+  {
+    "id": "piedi_nudi_catene",
+    "nome": "Catene da Piede Nudo in Argento",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "isadora",
+    "prezzo": 90,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Catene da Piede Nudo in Argento: calzatura di stile Valcorvo (+3 EP; -1 DEF)."
+  },
+  {
+    "id": "scarpe_tacco_laccate",
+    "nome": "Décolleté Laccate Nere Tacco 14",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "isadora",
+    "prezzo": 120,
+    "buff": {
+      "ep": 3,
+      "dom": 1
+    },
+    "buff_txt": "+3 EP, +1 Dom",
+    "debuff_txt": "-2 SPD",
+    "desc": "Décolleté Laccate Nere Tacco 14: calzatura di stile Valcorvo (+3 EP, +1 Dom; -2 SPD)."
+  },
+  {
+    "id": "stivali_plateau_latex",
+    "nome": "Stivali Plateau Estremi in Latex",
+    "cat": "vestiario",
+    "subcat": "Calzature & Calze",
+    "slot": "gambe",
+    "shop": "mercato_nero",
+    "prezzo": 210,
+    "buff": {
+      "ep": 4,
+      "dom": 2
+    },
+    "buff_txt": "+4 EP, +2 Dom",
+    "debuff_txt": "-2 SPD",
+    "desc": "Stivali Plateau Estremi in Latex: calzatura di stile Valcorvo (+4 EP, +2 Dom; -2 SPD)."
+  },
+  {
+    "id": "gabbia_castita_acciaio",
+    "nome": "Gabbia di Castità in Acciaio Lucido",
+    "cat": "castita",
+    "subcat": "Gabbie di Castità",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 180,
+    "buff": {
+      "res": 3,
+      "dom": -3
+    },
+    "buff_txt": "+3 RES, +12% Obb. su Prig.",
+    "debuff_txt": "+8 Libido/tappa se indossata",
+    "desc": "Gabbia di Castità in Acciaio Lucido: controllo della castità (+3 RES, +12% Obb. su Prig.; +8 Libido/tappa se indossata)."
+  },
+  {
+    "id": "gabbia_castita_piatta",
+    "nome": "Gabbia di Castità Piatta (Femboy / Flat)",
+    "cat": "castita",
+    "subcat": "Gabbie di Castità",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 220,
+    "buff": {
+      "ep": 3,
+      "res": 2,
+      "dom": -4
+    },
+    "buff_txt": "+3 EP, +2 RES",
+    "debuff_txt": "+10 Libido/tappa",
+    "desc": "Gabbia di Castità Piatta (Femboy / Flat): controllo della castità (+3 EP, +2 RES; +10 Libido/tappa)."
+  },
+  {
+    "id": "gabbia_castita_silicone",
+    "nome": "Gabbia di Castità in Silicone Rosa",
+    "cat": "castita",
+    "subcat": "Gabbie di Castità",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 140,
+    "buff": {
+      "ep": 2,
+      "res": 2,
+      "dom": -2
+    },
+    "buff_txt": "+2 EP, +2 RES",
+    "debuff_txt": "+6 Libido/tappa",
+    "desc": "Gabbia di Castità in Silicone Rosa: controllo della castità (+2 EP, +2 RES; +6 Libido/tappa)."
+  },
+  {
+    "id": "gabbia_castita_punte",
+    "nome": "Gabbia di Castità con Punte Interne (Anti-Erezione)",
+    "cat": "castita",
+    "subcat": "Gabbie di Castità",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 260,
+    "buff": {
+      "res": 4,
+      "dom": -4
+    },
+    "buff_txt": "+4 RES, +18% Obb. su Prig.",
+    "debuff_txt": "Dolore ad ogni eccitazione",
+    "desc": "Gabbia di Castità con Punte Interne (Anti-Erezione): controllo della castità (+4 RES, +18% Obb. su Prig.; Dolore ad ogni eccitazione)."
+  },
+  {
+    "id": "gabbia_castita_catetere",
+    "nome": "Gabbia di Castità con Sonda Interna",
+    "cat": "castita",
+    "subcat": "Gabbie di Castità",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 310,
+    "buff": {
+      "ep": 4,
+      "res": 3
+    },
+    "buff_txt": "+4 EP, +3 RES",
+    "debuff_txt": "Controllo totale",
+    "desc": "Gabbia di Castità con Sonda Interna: controllo della castità (+4 EP, +3 RES; Controllo totale)."
+  },
+  {
+    "id": "gabbia_castita_runica",
+    "nome": "Gabbia di Castità Runica (Vibra al Comando)",
+    "cat": "castita",
+    "subcat": "Gabbie di Castità",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 380,
+    "buff": {
+      "ep": 5,
+      "mag": 2,
+      "res": 3
+    },
+    "buff_txt": "+5 EP, +2 MAG, +3 RES",
+    "debuff_txt": "+15 Libido/tappa",
+    "desc": "Gabbia di Castità Runica (Vibra al Comando): controllo della castità (+5 EP, +2 MAG, +3 RES; +15 Libido/tappa)."
+  },
+  {
+    "id": "cintura_castita_acciaio",
+    "nome": "Cintura di Castità in Acciaio Chiusa",
+    "cat": "castita",
+    "subcat": "Cinture di Castità",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 210,
+    "buff": {
+      "def": 3,
+      "res": 3,
+      "dom": -3
+    },
+    "buff_txt": "+3 DEF, +3 RES, +12% Obb.",
+    "debuff_txt": "+8 Libido/tappa",
+    "desc": "Cintura di Castità in Acciaio Chiusa: controllo della castità (+3 DEF, +3 RES, +12% Obb.; +8 Libido/tappa)."
+  },
+  {
+    "id": "cintura_castita_plug",
+    "nome": "Cintura di Castità con Plug Anale Fisso",
+    "cat": "castita",
+    "subcat": "Cinture di Castità",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 270,
+    "buff": {
+      "def": 2,
+      "ep": 4,
+      "dom": -4
+    },
+    "buff_txt": "+2 DEF, +4 EP, +15% Obb.",
+    "debuff_txt": "-1 SPD, +12 Libido/tappa",
+    "desc": "Cintura di Castità con Plug Anale Fisso: controllo della castità (+2 DEF, +4 EP, +15% Obb.; -1 SPD, +12 Libido/tappa)."
+  },
+  {
+    "id": "cintura_castita_aperta_anale",
+    "nome": "Cintura di Castità (Chiusa Davanti, Aperta Dietro)",
+    "cat": "castita",
+    "subcat": "Cinture di Castità",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 240,
+    "buff": {
+      "def": 2,
+      "ep": 3
+    },
+    "buff_txt": "+2 DEF, +3 EP",
+    "debuff_txt": "Solo accesso anale",
+    "desc": "Cintura di Castità (Chiusa Davanti, Aperta Dietro): controllo della castità (+2 DEF, +3 EP; Solo accesso anale)."
+  },
+  {
+    "id": "cintura_castita_cuoio",
+    "nome": "Cintura di Castità in Cuoio e Lucchetto",
+    "cat": "castita",
+    "subcat": "Cinture di Castità",
+    "slot": "intimo",
+    "shop": "fucina",
+    "prezzo": 150,
+    "buff": {
+      "def": 2,
+      "res": 2
+    },
+    "buff_txt": "+2 DEF, +2 RES",
+    "debuff_txt": "+6 Libido/tappa",
+    "desc": "Cintura di Castità in Cuoio e Lucchetto: controllo della castità (+2 DEF, +2 RES; +6 Libido/tappa)."
+  },
+  {
+    "id": "cintura_castita_vibrante",
+    "nome": "Cintura di Castità con Vibratore Integrato",
+    "cat": "castita",
+    "subcat": "Cinture di Castità",
+    "slot": "intimo",
+    "shop": "mercato_nero",
+    "prezzo": 340,
+    "buff": {
+      "ep": 5,
+      "res": 2
+    },
+    "buff_txt": "+5 EP, +2 RES",
+    "debuff_txt": "+15 Libido/tappa",
+    "desc": "Cintura di Castità con Vibratore Integrato: controllo della castità (+5 EP, +2 RES; +15 Libido/tappa)."
+  },
+  {
+    "id": "lucchetto_runico_castita",
+    "nome": "Lucchetto Runico a Tempo (Senza Chiave)",
+    "cat": "castita",
+    "subcat": "Accessori Castità",
+    "slot": "accessorio",
+    "shop": "mercato_nero",
+    "prezzo": 160,
+    "buff": {
+      "res": 2,
+      "dom": 2
+    },
+    "buff_txt": "+2 RES, +2 Dom",
+    "debuff_txt": "Si apre solo al comando",
+    "desc": "Lucchetto Runico a Tempo (Senza Chiave): controllo della castità (+2 RES, +2 Dom; Si apre solo al comando)."
+  },
+  {
+    "id": "manette_pelle_foderate",
+    "nome": "Manette in Pelle Foderate",
+    "cat": "restrizioni",
+    "subcat": "Restrizioni",
+    "slot": "accessorio",
+    "shop": "fucina",
+    "prezzo": 75,
+    "buff": {
+      "dom": 2
+    },
+    "buff_txt": "+2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Manette in Pelle Foderate: attrezzo BDSM professionale (+2 Dom; Nessuno)."
+  },
+  {
+    "id": "manette_acciaio_barra",
+    "nome": "Manette d'Acciaio con Barra Divaricatrice",
+    "cat": "restrizioni",
+    "subcat": "Restrizioni",
+    "slot": "accessorio",
+    "shop": "fucina",
+    "prezzo": 165,
+    "buff": {
+      "dom": 3,
+      "ep": 2
+    },
+    "buff_txt": "+3 Dom, +2 EP",
+    "debuff_txt": "-2 SPD su chi le porta",
+    "desc": "Manette d'Acciaio con Barra Divaricatrice: attrezzo BDSM professionale (+3 Dom, +2 EP; -2 SPD su chi le porta)."
+  },
+  {
+    "id": "collare_anello_d",
+    "nome": "Collare in Cuoio con Anello a D",
+    "cat": "restrizioni",
+    "subcat": "Collo & Testa",
+    "slot": "collo",
+    "shop": "fucina",
+    "prezzo": 65,
+    "buff": {
+      "ep": 2,
+      "dom": -1
+    },
+    "buff_txt": "+2 EP, -1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Collare in Cuoio con Anello a D: attrezzo BDSM professionale (+2 EP, -1 Dom; Nessuno)."
+  },
+  {
+    "id": "collare_posturale_alto",
+    "nome": "Collare Posturale Alto in Cuoio Rigido",
+    "cat": "restrizioni",
+    "subcat": "Collo & Testa",
+    "slot": "collo",
+    "shop": "mercato_nero",
+    "prezzo": 140,
+    "buff": {
+      "ep": 3,
+      "res": 2,
+      "dom": -3
+    },
+    "buff_txt": "+3 EP, +2 RES",
+    "debuff_txt": "Impedisce di abbassare la testa",
+    "desc": "Collare Posturale Alto in Cuoio Rigido: attrezzo BDSM professionale (+3 EP, +2 RES; Impedisce di abbassare la testa)."
+  },
+  {
+    "id": "bavaglio_anello_oring",
+    "nome": "Bavaglio ad Anello (O-Ring) Aperto",
+    "cat": "restrizioni",
+    "subcat": "Collo & Testa",
+    "slot": "collo",
+    "shop": "mercato_nero",
+    "prezzo": 110,
+    "buff": {
+      "ep": 3,
+      "dom": -2
+    },
+    "buff_txt": "+3 EP (Bocca aperta)",
+    "debuff_txt": "Imbavaglia",
+    "desc": "Bavaglio ad Anello (O-Ring) Aperto: attrezzo BDSM professionale (+3 EP (Bocca aperta); Imbavaglia)."
+  },
+  {
+    "id": "bavaglio_gonfiabile",
+    "nome": "Bavaglio Gonfiabile Totale",
+    "cat": "restrizioni",
+    "subcat": "Collo & Testa",
+    "slot": "collo",
+    "shop": "mercato_nero",
+    "prezzo": 155,
+    "buff": {
+      "ep": 3,
+      "res": 1
+    },
+    "buff_txt": "+3 EP (Silenzio assoluto)",
+    "debuff_txt": "Imbavaglia",
+    "desc": "Bavaglio Gonfiabile Totale: attrezzo BDSM professionale (+3 EP (Silenzio assoluto); Imbavaglia)."
+  },
+  {
+    "id": "benda_seta_nera",
+    "nome": "Benda di Seta Nera",
+    "cat": "restrizioni",
+    "subcat": "Collo & Testa",
+    "slot": "collo",
+    "shop": "mercato_nero",
+    "prezzo": 65,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP (Sblocca Benda Sensoriale)",
+    "debuff_txt": "Toglie la vista",
+    "desc": "Benda di Seta Nera: attrezzo BDSM professionale (+2 EP (Sblocca Benda Sensoriale); Toglie la vista)."
+  },
+  {
+    "id": "cappuccio_latex_totale",
+    "nome": "Cappuccio Integrale in Latex con Cerniera",
+    "cat": "restrizioni",
+    "subcat": "Collo & Testa",
+    "slot": "collo",
+    "shop": "mercato_nero",
+    "prezzo": 190,
+    "buff": {
+      "ep": 4,
+      "res": 2,
+      "dom": -4
+    },
+    "buff_txt": "+4 EP, +2 RES",
+    "debuff_txt": "Privazione sensoriale",
+    "desc": "Cappuccio Integrale in Latex con Cerniera: attrezzo BDSM professionale (+4 EP, +2 RES; Privazione sensoriale)."
+  },
+  {
+    "id": "gatto_nove_code",
+    "nome": "Gatto a Nove Code in Cuoio Pesante",
+    "cat": "restrizioni",
+    "subcat": "Disciplina",
+    "slot": "giocattolo",
+    "shop": "fucina",
+    "prezzo": 175,
+    "buff": {
+      "atk": 2,
+      "ep": 3,
+      "dom": 3
+    },
+    "buff_txt": "+2 ATK, +3 EP, +3 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Gatto a Nove Code in Cuoio Pesante: attrezzo BDSM professionale (+2 ATK, +3 EP, +3 Dom; Nessuno)."
+  },
+  {
+    "id": "canna_rattan",
+    "nome": "Canna di Rattan Flessibile",
+    "cat": "restrizioni",
+    "subcat": "Disciplina",
+    "slot": "giocattolo",
+    "shop": "fucina",
+    "prezzo": 120,
+    "buff": {
+      "atk": 2,
+      "dom": 3
+    },
+    "buff_txt": "+2 ATK, +3 Dom",
+    "debuff_txt": "Colpi secchi e precisi",
+    "desc": "Canna di Rattan Flessibile: attrezzo BDSM professionale (+2 ATK, +3 Dom; Colpi secchi e precisi)."
+  },
+  {
+    "id": "pinze_capezzoli_pesi",
+    "nome": "Pinze per Capezzoli con Pesi d'Ottone",
+    "cat": "restrizioni",
+    "subcat": "Disciplina",
+    "slot": "accessorio",
+    "shop": "mercato_nero",
+    "prezzo": 130,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "+10% Libido",
+    "desc": "Pinze per Capezzoli con Pesi d'Ottone: attrezzo BDSM professionale (+3 EP; +10% Libido)."
+  },
+  {
+    "id": "cera_calda_cremisi",
+    "nome": "Kit Candele da Colata (Cera Cremisi)",
+    "cat": "restrizioni",
+    "subcat": "Disciplina",
+    "slot": "giocattolo",
+    "shop": "isadora",
+    "prezzo": 85,
+    "buff": {
+      "ep": 2
+    },
+    "buff_txt": "+2 EP (Solo Covo/Club)",
+    "debuff_txt": "Nessuno",
+    "desc": "Kit Candele da Colata (Cera Cremisi): attrezzo BDSM professionale (+2 EP (Solo Covo/Club); Nessuno)."
+  },
+  {
+    "id": "imbracatura_shibari_rossa",
+    "nome": "Matassa Shibari in Seta Rossa (10m)",
+    "cat": "restrizioni",
+    "subcat": "Restrizioni",
+    "slot": "accessorio",
+    "shop": "isadora",
+    "prezzo": 110,
+    "buff": {
+      "ep": 3,
+      "dom": 2
+    },
+    "buff_txt": "+3 EP, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Matassa Shibari in Seta Rossa (10m): attrezzo BDSM professionale (+3 EP, +2 Dom; Nessuno)."
+  },
+  {
+    "id": "sacco_contenimento_pelle",
+    "nome": "Sacco di Contenimento in Pelle (Sleep Sack)",
+    "cat": "restrizioni",
+    "subcat": "Restrizioni",
+    "slot": "abito",
+    "shop": "mercato_nero",
+    "prezzo": 290,
+    "buff": {
+      "ep": 4,
+      "res": 3,
+      "dom": -5
+    },
+    "buff_txt": "+4 EP, +3 RES",
+    "debuff_txt": "Immobilizza quasi del tutto",
+    "desc": "Sacco di Contenimento in Pelle (Sleep Sack): attrezzo BDSM professionale (+4 EP, +3 RES; Immobilizza quasi del tutto)."
+  },
+  {
+    "id": "morsa_polsi_caviglie",
+    "nome": "Hogtie — Cinghia Polsi-Caviglie",
+    "cat": "restrizioni",
+    "subcat": "Restrizioni",
+    "slot": "accessorio",
+    "shop": "fucina",
+    "prezzo": 125,
+    "buff": {
+      "dom": 3,
+      "ep": 2
+    },
+    "buff_txt": "+3 Dom, +2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Hogtie — Cinghia Polsi-Caviglie: attrezzo BDSM professionale (+3 Dom, +2 EP; Nessuno)."
+  },
+  {
+    "id": "collare_shock_alchemico",
+    "nome": "Collare E-Stim Alchemico a Distanza",
+    "cat": "restrizioni",
+    "subcat": "Collo & Testa",
+    "slot": "collo",
+    "shop": "mercato_nero",
+    "prezzo": 310,
+    "buff": {
+      "ep": 4,
+      "mag": 2,
+      "dom": 4
+    },
+    "buff_txt": "+4 EP, +2 MAG, +4 Dom",
+    "debuff_txt": "Scossa istantanea",
+    "desc": "Collare E-Stim Alchemico a Distanza: attrezzo BDSM professionale (+4 EP, +2 MAG, +4 Dom; Scossa istantanea)."
+  }
+]
