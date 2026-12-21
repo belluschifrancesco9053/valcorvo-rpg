@@ -688,41 +688,226 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
 
 
 /* ==========================================================================
-   V4 RESPONSIVE LANDSCAPE & DESKTOP PC 2-COLUMN LAYOUT
+   V4.1 RESPONSIVE OVERHAUL — PHONE LANDSCAPE & FULL DESKTOP PC CATHEDRAL UI
    ========================================================================== */
-@media (min-width: 760px), (orientation: landscape) and (min-width: 640px) {
-  .app-shell {
-    max-width: 1240px;
+
+/* A) PHONE LANDSCAPE (wide but short viewport: e.g. 640-940px x 320-560px) */
+@media (orientation: landscape) and (max-height: 560px) and (min-width: 560px) {
+  .screen-start { padding: 14px 16px 24px; }
+  .start-shell {
+    max-width: 840px;
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 430px);
-    grid-template-rows: auto 1fr;
-    border-left: 1px solid var(--steel-hairline);
-    border-right: 1px solid var(--steel-hairline);
+    grid-template-columns: 0.82fr 1.18fr;
+    gap: 16px;
+    align-items: start;
   }
-  .chronicle-feed {
-    grid-column: 1;
-    grid-row: 1 / 3;
+  .start-hero { padding: 12px 6px; }
+  .continue-box { grid-column: 1; }
+  .char-card { grid-column: 2; grid-row: 1 / 3; }
+
+  .app-shell {
+    max-width: 100vw;
+    width: 100%;
     height: 100dvh;
-    padding: 18px 22px 28px;
-    border-right: 1px solid var(--steel-hairline);
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(260px, 0.92fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    border-left: none;
+    border-right: none;
   }
   .top-bar {
-    grid-column: 2;
+    grid-column: 1 / -1;
     grid-row: 1;
-    border-bottom: 2px solid var(--blood);
+    padding: 4px 10px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  .top-row-identity { flex: 1 1 auto; gap: 6px; }
+  .top-row-stats { flex: 1.4 1 320px; gap: 3px; }
+  .stat-meter { padding: 2.5px 4px; gap: 2px; }
+  .stat-tendina { flex-basis: 100%; }
+  .nav-tray { flex-basis: 100%; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+  .chronicle-feed {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    height: 100%;
+    padding: 10px 14px 18px;
+    border-right: 1px solid var(--steel-border);
   }
   .bottom-panel {
     grid-column: 2;
     grid-row: 2;
-    max-height: none;
+    min-height: 0;
     height: 100%;
+    max-height: none;
     border-top: none;
-    padding: 10px 12px 16px;
+    padding: 7px 10px 12px;
     box-shadow: none;
+    background: linear-gradient(180deg, #101118 0%, #08090d 100%);
   }
   .btn-fold-choices { display: none; }
-  .drawer-backdrop { align-items: center; padding: 16px; }
-  .drawer-sheet { max-width: 620px; max-height: 88dvh; border-radius: 6px; border: 1px solid var(--blood); }
+  .drawer-backdrop { align-items: center; padding: 10px; }
+  .drawer-sheet { max-width: 680px; max-height: 92dvh; border-radius: 6px; border: 1px solid var(--blood); }
+  .drawer-handle { display: none; }
+}
+
+/* B) TABLET & FULL DESKTOP PC (min-width: 820px and min-height: 561px) */
+@media (min-width: 820px) and (min-height: 561px) {
+  .screen-start {
+    align-items: center;
+    padding: 32px 28px;
+  }
+  .start-shell {
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: 0.88fr 1.15fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .start-hero { text-align: center; padding: 16px 12px; }
+  .crest-wrap { width: 92px; height: 92px; margin-bottom: 18px; }
+  .crest-svg { width: 66px; height: 66px; }
+  .start-title { font-size: 48px; letter-spacing: 0.22em; }
+  .start-subtitle { font-size: 18px; margin-top: 8px; }
+  .continue-box { grid-column: 1; margin-top: 8px; }
+  .char-card {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding: 24px 24px;
+    gap: 15px;
+  }
+
+  .app-shell {
+    max-width: 1620px;
+    width: 100%;
+    height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(370px, 470px);
+    grid-template-rows: auto minmax(0, 1fr);
+    border-left: 1px solid var(--steel-hairline);
+    border-right: 1px solid var(--steel-hairline);
+  }
+
+  /* Full-width Cathedral Command Header */
+  .top-bar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 10px 22px 9px;
+    gap: 8px;
+    background: linear-gradient(180deg, #161822 0%, #0b0c11 100%);
+    border-bottom: 2px solid var(--blood);
+  }
+  .top-row-identity { gap: 12px; }
+  .hud-name { font-size: 16px; letter-spacing: 0.1em; }
+  .hud-meta-pill { font-size: 11px; padding: 2px 9px; max-width: none; }
+  .hud-chapter-pill { font-size: 10.5px; padding: 2.5px 9px; }
+  .hud-location { font-size: 12.5px; max-width: none; color: var(--silver-bright); }
+  .hud-time { width: 26px; height: 26px; }
+  #btn-menu-toggle, .btn-prig-quick { display: none; }
+
+  .top-row-stats { gap: 8px; }
+  .stat-meter { padding: 5.5px 9px; gap: 4px; background: #090a0f; }
+  .stat-lbl { font-size: 10px; letter-spacing: 0.08em; }
+  .stat-num { font-size: 12.5px; }
+  .bar-track { height: 4px; }
+
+  /* Always-visible Desktop Navigation Toolbar */
+  .nav-tray {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    max-height: none !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    margin-top: 2px;
+    padding-top: 7px;
+    border-top: 1px solid var(--steel-hairline);
+  }
+  .nav-tray .nav-pill {
+    padding: 5.5px 11px;
+    font-size: 11.5px;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+  .nav-tray-footer {
+    display: contents;
+  }
+  .nav-tray-footer .nav-pill {
+    flex: 0 0 auto;
+    padding: 5.5px 11px;
+    font-size: 11.5px;
+  }
+  #btn-speed-toggle { margin-left: auto; }
+
+  /* Left Reading Column: Book-like measure inside wide cathedral hall */
+  .chronicle-feed {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    height: 100%;
+    padding: 22px 34px 40px;
+    gap: 14px;
+    border-right: 1px solid var(--steel-border);
+    background: radial-gradient(90% 40% at 50% 0%, rgba(160, 18, 42, 0.08) 0%, transparent 70%);
+  }
+  .chronicle-feed > * {
+    width: 100%;
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .story-card { padding: 18px 22px; }
+  .story-prose { font-size: 19px; line-height: 1.68; }
+  .turn-divider-label { font-size: 10.5px; }
+  .choice-bubble { font-size: 13.5px; padding: 8px 13px; }
+
+  /* Right Tactical Command Panel */
+  .bottom-panel {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 0;
+    height: 100%;
+    max-height: none;
+    border-top: none;
+    padding: 16px 18px 24px;
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.03);
+    background: linear-gradient(180deg, #101118 0%, #07080c 100%);
+  }
+  .choices-bar-head { margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--steel-hairline); }
+  .choices-bar-lbl { font-size: 11px; letter-spacing: 0.2em; color: var(--silver-bright); }
+  .btn-fold-choices { display: none; }
+  .choices-container { gap: 8px; }
+  .choice-btn { padding: 11px 13px; gap: 11px; }
+  .choice-seal { width: 24px; height: 24px; font-size: 11px; }
+  .choice-title { font-size: 13.5px; line-height: 1.32; }
+  .choice-sub { font-size: 11.5px; line-height: 1.36; -webkit-line-clamp: 3; }
+  .cond-pill { font-size: 9.8px; padding: 2px 7px; }
+  .combat-hud { padding: 11px 13px; margin-bottom: 10px; gap: 7px; }
+  .enemy-name { font-size: 13.5px; }
+  .combat-grid-l1 { gap: 7px; }
+  .combat-cat-btn { padding: 10px 11px; gap: 8px; }
+  .cat-name { font-size: 12.5px; }
+  .cat-desc { font-size: 10.5px; }
+
+  /* Spacious Centered Desktop Modals */
+  .drawer-backdrop { align-items: center; padding: 24px; }
+  .drawer-sheet {
+    max-width: 780px;
+    max-height: 86dvh;
+    border-radius: 6px;
+    border: 1px solid var(--blood);
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.92);
+  }
+  .drawer-handle { display: none; }
+  .drawer-header { padding: 13px 20px; }
+  .drawer-title { font-size: 16px; }
+  .drawer-body { padding: 16px 20px 24px; gap: 11px; }
 }
 
 .shop-item-card { background: #14151c; border: 1px solid var(--steel-hairline); border-left: 3px solid var(--silver-dim); padding: 10px 11px; display: flex; flex-direction: column; gap: 5px; }
@@ -5375,6 +5560,11 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
 
     // PWA Install Prompt (Android Chrome) & Service Worker
     let deferredInstallPrompt = null;
+    const isDesktopEnv = !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    if ($('btn-install-start')) $('btn-install-start').textContent = isDesktopEnv ? 'Installa Valcorvo su PC' : 'Installa Valcorvo su Android';
+    if ($('btn-install-menu') && $('btn-install-menu').querySelector('span')) {
+      $('btn-install-menu').querySelector('span').textContent = isDesktopEnv ? 'Installa su PC' : 'Installa App';
+    }
     const installBtns = [$('btn-install-start'), $('btn-install-menu')].filter(Boolean);
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -5387,7 +5577,7 @@ body[data-scene="combat"] .orb-burgundy { background: radial-gradient(circle, rg
         deferredInstallPrompt.prompt();
         const choice = await deferredInstallPrompt.userChoice;
         if (choice && choice.outcome === 'accepted') {
-          showToast('Valcorvo installata su Android!');
+          showToast(isDesktopEnv ? 'Valcorvo installata su PC!' : 'Valcorvo installata su Android!');
           installBtns.forEach(b => b.classList.add('hidden'));
         }
         deferredInstallPrompt = null;
