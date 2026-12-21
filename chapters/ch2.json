@@ -367,6 +367,79 @@
       },
       "nodo_vittoria": "ch2_boss_vittoria",
       "nodo_sconfitta": "ch2_boss_sconfitta"
+    },
+    "scontro_rhea_cacciatrice": {
+      "id": "scontro_rhea_cacciatrice",
+      "nome": "Rhea, Cacciatrice dei Rovi",
+      "livello": 4,
+      "genere": "donna",
+      "descrizione": "Una cacciatrice spietata in armatura leggera di cuoio e spine, cosce muscolose fasciate di lacci e una rete zavorrata pronta a chiuderti come una preda. Ti sorride fredda: «Nel bosco o cacci o finisci appeso per le caviglie.»",
+      "hp_max": 98,
+      "libido_max": 95,
+      "atk": 15,
+      "def": 11,
+      "erotic_pwr": 16,
+      "spd": 13,
+      "debolezze": [
+        "Vincolo",
+        "Piacere"
+      ],
+      "resistenze": [
+        "Fisico"
+      ],
+      "attacchi": [
+        {
+          "nome": "Rete di Spine",
+          "tipo": "Vincolo",
+          "danni_hp": 12,
+          "danni_libido": 14,
+          "precisione": 82,
+          "stato": {
+            "nome": "Legato",
+            "turni": 1,
+            "probabilita": 70
+          },
+          "descrizione": "Rhea lancia la rete zavorrata avvolgendoti busto e braccia con uno strattone secco."
+        },
+        {
+          "nome": "Colpo d'Arco Corto",
+          "tipo": "Fisico",
+          "danni_hp": 18,
+          "danni_libido": 6,
+          "precisione": 85,
+          "descrizione": "Usa il legno rinforzato dell'arco per colpirti secco sul fianco scoperto."
+        }
+      ],
+      "mosse_erotiche": [
+        {
+          "nome": "Presa della Preda",
+          "tipo": "Piacere",
+          "danni_hp": 6,
+          "danni_libido": 26,
+          "precisione": 86,
+          "stato": {
+            "nome": "Calore",
+            "turni": 2,
+            "probabilita": 70
+          },
+          "descrizione": "Ti blocca contro un tronco e ti preme il ginocchio caldo tra le cosce ridendo sul tuo collo."
+        }
+      ],
+      "ricompense": {
+        "xp": 95,
+        "oro": 65,
+        "bottino": [
+          {
+            "id": "rete_cacciatrice",
+            "nome": "Rete da Caccia dei Rovi",
+            "quantita": 1,
+            "tipo": "attrezzo",
+            "descrizione": "Rete robusta per immobilizzare prede veloci."
+          }
+        ]
+      },
+      "nodo_vittoria": "ch2_rhea_vittoria",
+      "nodo_sconfitta": "ch2_rhea_sconfitta"
     }
   },
   "nodi": [
@@ -547,6 +620,16 @@
             "xp": 10
           },
           "next_node": "ch2_sentiero_spine"
+        },
+        {
+          "id": "ch2_vai_tana_cacciatrici",
+          "etichetta": "Segui le tracce di sangue e corde verso la Tana della Cacciatrice (Ramo Extra)",
+          "sottotitolo": "Nuova zona — scontro con Rhea (Lv 4), bottino raro e cattura",
+          "condizioni": {
+            "vieta_flag": "rhea_completata"
+          },
+          "esito": "Ti infili tra i rovi fitti seguendo le corde tese tra gli alberi fino a una radura nascosta piena di trappole.",
+          "next_node": "ch2_tana_cacciatrice"
         },
         {
           "id": "ch2_biv_fiuta_prig",
@@ -1973,6 +2056,115 @@
             "riposo_completo": true
           },
           "next_node": "ch2_fine_capitolo"
+        }
+      ]
+    },
+    {
+      "id": "ch2_tana_cacciatrice",
+      "capitolo": 2,
+      "luogo": "Tana della Cacciatrice",
+      "tratto": "Bosco di Rovi — Ramo Nascosto",
+      "ora": "notte",
+      "blocca_navigazione": true,
+      "cronaca_voce": "Scoperta della Tana di Rhea, Cacciatrice dei Rovi.",
+      "testo": "Tra gli alberi contorti si apre un bivacco da caccia con reti appese ai rami e un forziere incastrato tra le radici. **Rhea, la Cacciatrice dei Rovi**, balza giù da un ramo atterrando davanti a te con la rete in pugno.\n\n«Un'altra preda che si infila dritta nella mia tana,» ghigna. «Vuoi arrenderti subito o preferisci che ti stenda prima?»",
+      "scelte": [
+        {
+          "id": "rhea_combatti",
+          "etichetta": "Affronta Rhea, Cacciatrice dei Rovi!",
+          "sottotitolo": "Scontro §33 — Rhea (Lv 4)",
+          "esito": "Rhea fa roteare la rete zavorrata e scatta verso di te!",
+          "effetti": {
+            "avvia_scontro": "scontro_rhea_cacciatrice"
+          },
+          "next_node": null
+        },
+        {
+          "id": "rhea_torna",
+          "etichetta": "Arretra e torna al Bivio dei Sospiri",
+          "sottotitolo": "Evita lo scontro per ora",
+          "esito": "Torni indietro lungo i rovi fino al Bivio dei Sospiri.",
+          "next_node": "ch2_bivio_sospiri"
+        }
+      ]
+    },
+    {
+      "id": "ch2_rhea_vittoria",
+      "capitolo": 2,
+      "luogo": "Tana della Cacciatrice",
+      "tratto": "Bosco di Rovi — Rhea nella sua Rete",
+      "ora": "notte",
+      "blocca_navigazione": true,
+      "cronaca_voce": "Vittoria su Rhea, Cacciatrice dei Rovi.",
+      "testo": "Rhea crolla sul muschio avvolta nella sua stessa rete di corde, il petto che si solleva rapido e gli occhi accesi di rabbia e eccitazione. «Cazzo… mi hai fregata con la mia stessa rete,» ansima. «E adesso cosa mi fai?»",
+      "scelte": [
+        {
+          "id": "rhea_domina_cattura",
+          "etichetta": "Piegalo nella sua rete sul muschio, svuota il forziere e mettila al guinzaglio!",
+          "sottotitolo": "Scena hard + 70 Oro + Rhea si unisce come Prigioniera al seguito",
+          "esito_uomo": "Le strappi i lacci dei pantaloni attraverso le maglie della rete, la giri prona sul muschio e le affondi il cazzo duro dentro fino alla base. Rhea urla strozzata contro le foglie mentre la scopi con colpi pesanti e ritmici finché non viene tremando nella rete proprio mentre ti svuoti caldo dentro di lei. Poi svuoti il forziere (+70 oro) e le agganci il guinzaglio al collo.",
+          "esito_donna": "Le strappi i lacci attraverso le maglie della rete, la schiacci sul muschio e le lavori la figa bollente con tre dita e la bocca finché la fiera cacciatrice non esplode in uno spasmo furioso. Svuoti il forziere (+70 oro) e le chiudi il guinzaglio al collo.",
+          "esito": "Domini Rhea nella sua rete, svuoti il forziere e la metti al tuo guinzaglio.",
+          "effetti": {
+            "oro": 70,
+            "libido": -100,
+            "dom_sub": 9,
+            "xp": 35,
+            "flag_add": [
+              "rhea_completata",
+              "ha_prig_rhea"
+            ],
+            "prigioniera_add": {
+              "id": "prig_rhea",
+              "nome": "Rhea, Cacciatrice dei Rovi",
+              "archetipo": "Cacciatrice",
+              "forza": 18,
+              "magia": 8,
+              "obbedienza": 60,
+              "ruolo": "caccia / trappole / forza",
+              "stato": "Al seguito (al guinzaglio)",
+              "note": "Catturata nella sua stessa rete nel Bosco di Rovi; forte e letale."
+            }
+          },
+          "next_node": "ch2_bivio_sospiri"
+        },
+        {
+          "id": "rhea_forziere_vai",
+          "etichetta": "Prendi i 70 Oro dal forziere, lasciala legata nella rete e torna al Bivio",
+          "sottotitolo": "+70 Oro e strada libera",
+          "esito": "Svuoti il forziere tra le radici e lasci Rhea a sbollire nella rete fino all'alba.",
+          "effetti": {
+            "oro": 70,
+            "xp": 20,
+            "flag_add": "rhea_completata"
+          },
+          "next_node": "ch2_bivio_sospiri"
+        }
+      ]
+    },
+    {
+      "id": "ch2_rhea_sconfitta",
+      "capitolo": 2,
+      "luogo": "Tana della Cacciatrice",
+      "tratto": "Bosco di Rovi — Preda nella Rete",
+      "ora": "notte",
+      "blocca_navigazione": true,
+      "cronaca_voce": "Rhea ti ha catturato nella sua rete nel Bosco di Rovi.",
+      "testo": "Rhea ti chiude nella rete pesante, ti spoglia mezzo corpo e si prende il suo piacere con calma spietata finché non cedi sfinit{o/a}. Poi ti taglia una maglia della rete lasciandoti tornare al Bivio.",
+      "scelte": [
+        {
+          "id": "rheasconf_via",
+          "etichetta": "Liberati e torna al Bivio dei Sospiri",
+          "sottotitolo": "Recuperi parte degli HP",
+          "esito": "Ti rivesti tra i rovi e rientri al Bivio dei Sospiri.",
+          "effetti": {
+            "hp_percentuale": 40,
+            "libido": -100,
+            "oro": -15,
+            "dom_sub": -8,
+            "flag_add": "rhea_completata"
+          },
+          "next_node": "ch2_bivio_sospiri"
         }
       ]
     }
