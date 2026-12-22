@@ -1,8 +1,8 @@
 {
   "meta": {
-    "titolo": "KHARVEN v1.0 — Il Trono d'Ossidiana",
+    "titolo": "KHARVEN v1.2 — Il Trono d'Ossidiana",
     "capitolo": 1,
-    "sottotitolo": "Capitolo I — La Camera di Ottavia e i Bassifondi",
+    "sottotitolo": "Capitolo I — Percorsi Narrativi, 100+ Interazioni & S26 Mobile",
     "hub_iniziale": "stanza_ottavia"
   },
   "mosse_base": [
@@ -389,7 +389,9 @@
           ]
         }
       ],
-      "intro_lotta": "Ti alzi dal bancone facendo scricchiolare il legno sotto gli stivali e avanzi dritto verso il tavolo in fondo alla Lanterna Spenta. Uno degli strozzini tiene una cameriera piegata sul legno per i capelli mentre l'altra le strappa il corsetto ridendo. Appena gli pianti una mano pesante sulla spalla, **Bram** si volta ringhiando e **Nira** fa schioccare il frustino corto contro il tuo fianco: «Guarda chi fa l'eroe… adesso ti spogliamo davanti a tutta la sala e ti facciamo strisciare tra i tavoli!»"
+      "intro_lotta": "Ti alzi dal bancone facendo scricchiolare il legno sotto gli stivali e avanzi dritto verso il tavolo in fondo alla Lanterna Spenta. Uno degli strozzini tiene una cameriera piegata sul legno per i capelli mentre l'altra le strappa il corsetto ridendo. Appena gli pianti una mano pesante sulla spalla, **Bram** si volta ringhiando e **Nira** fa schioccare il frustino corto contro il tuo fianco: «Guarda chi fa l'eroe… adesso ti spogliamo davanti a tutta la sala e ti facciamo strisciare tra i tavoli!»",
+      "nodo_vittoria": "rissa_taverna_vittoria",
+      "nodo_sconfitta": "rissa_taverna_sconfitta"
     },
     "magazzino_rossa": {
       "id": "magazzino_rossa",
@@ -512,7 +514,9 @@
           ]
         }
       ],
-      "intro_lotta": "Spalanchi il portone cigolante del **Magazzino del Sale**. Tra le casse marchiate con il simbolo di Ottavia, **Rossa la Tagliagole** sta seduta a gambe larghe su un sacco squarciato, leccando la lama corta con un ghigno feroce mentre il suo sgherro ti chiude la porta alle spalle facendo tintinnare una catena corta: «Ottavia manda un cagnolino senza memoria a riprendersi la roba? Bene… ti sbatto sui sacchi di sale e ti tengo al guinzaglio fino a domani.»"
+      "intro_lotta": "Spalanchi il portone cigolante del **Magazzino del Sale**. Tra le casse marchiate con il simbolo di Ottavia, **Rossa la Tagliagole** sta seduta a gambe larghe su un sacco squarciato, leccando la lama corta con un ghigno feroce mentre il suo sgherro ti chiude la porta alle spalle facendo tintinnare una catena corta: «Ottavia manda un cagnolino senza memoria a riprendersi la roba? Bene… ti sbatto sui sacchi di sale e ti tengo al guinzaglio fino a domani.»",
+      "nodo_vittoria": "mag_rossa_vittoria",
+      "nodo_sconfitta": "mag_rossa_sconfitta"
     },
     "bagni_coppia": {
       "id": "bagni_coppia",
@@ -635,7 +639,9 @@
           ]
         }
       ],
-      "intro_lotta": "Attraversi la cortina di vapore bollente dei **Bagni di Cenere**. Sul bordo della vasca principale, **Kora la Frustatrice** — pelle lucida d'acqua, corsetto slacciato e frusta a doppia coda in mano — incrocia il tuo sguardo e fischia al suo gigante a torso nudo **Dren**: «Carne fresca in cerca di guai! Dren, bloccalo sul marmo caldo che gli faccio vedere come si tratta chi ficca il naso qui dentro.»"
+      "intro_lotta": "Attraversi la cortina di vapore bollente dei **Bagni di Cenere**. Sul bordo della vasca principale, **Kora la Frustatrice** — pelle lucida d'acqua, corsetto slacciato e frusta a doppia coda in mano — incrocia il tuo sguardo e fischia al suo gigante a torso nudo **Dren**: «Carne fresca in cerca di guai! Dren, bloccalo sul marmo caldo che gli faccio vedere come si tratta chi ficca il naso qui dentro.»",
+      "nodo_vittoria": "bagni_vittoria",
+      "nodo_sconfitta": "bagni_sconfitta"
     },
     "bagni_pattuglia_3": {
       "id": "bagni_pattuglia_3",
@@ -778,7 +784,9 @@
           ]
         }
       ],
-      "intro_lotta": "Nel corridoio stretto dietro le vasche sbucano **tre mercenari di cenere** armati fino ai denti: Galt il picchiatore, Syla con le corde da caccia e una Novizia d'Ombra dagli occhi accesi. Ti chiudono ogni via d'uscita ridendo: «Tre contro uno… vediamo quanto reggi prima di finire al nostro guinzaglio!»"
+      "intro_lotta": "Nel corridoio stretto dietro le vasche sbucano **tre mercenari di cenere** armati fino ai denti: Galt il picchiatore, Syla con le corde da caccia e una Novizia d'Ombra dagli occhi accesi. Ti chiudono ogni via d'uscita ridendo: «Tre contro uno… vediamo quanto reggi prima di finire al nostro guinzaglio!»",
+      "nodo_vittoria": "bagni_ronda3_vittoria",
+      "nodo_sconfitta": "bagni_ronda3_sconfitta"
     },
     "ponte_chiuse": {
       "id": "ponte_chiuse",
@@ -897,7 +905,9 @@
           ]
         }
       ],
-      "intro_lotta": "Avanzi a passo fermo fino alla sbarra ferrata del **Ponte delle Chiuse**. **Caporale Vance** sputa nel canale impugnando il manganello, mentre **Leda l'Inquisitrice** fa scattare due manette d'acciaio con un sorriso gelido: «Non vuoi pagare il dazio? Perfetto: ti spogliamo sul ponte davanti ai mercanti e vediamo se ti piace la nostra perquisizione.»"
+      "intro_lotta": "Avanzi a passo fermo fino alla sbarra ferrata del **Ponte delle Chiuse**. **Caporale Vance** sputa nel canale impugnando il manganello, mentre **Leda l'Inquisitrice** fa scattare due manette d'acciaio con un sorriso gelido: «Non vuoi pagare il dazio? Perfetto: ti spogliamo sul ponte davanti ai mercanti e vediamo se ti piace la nostra perquisizione.»",
+      "nodo_vittoria": "ponte_vittoria",
+      "nodo_sconfitta": "ponte_sconfitta"
     },
     "boss_marrok": {
       "id": "boss_marrok",
@@ -1009,7 +1019,9 @@
           ]
         }
       ],
-      "intro_lotta": "Le torce della **Darsena dei Mastini** tingono di rosso sangue l'acqua nera. In fondo al molo **Marrok, Capo dei Mastini**, poggia l'ancora a catena sulle assi facendole tremare; sul suo petto brilla il **Primo Sigillo d'Ossidiana**. Al suo fianco la sua **Guardia Scelta** fa tintinnare manette e bavaglio: «Così sei tu il fantasma tornato dall'oblio? Stanotte ti spezzo di nuovo e ti butto nel canale!»"
+      "intro_lotta": "Le torce della **Darsena dei Mastini** tingono di rosso sangue l'acqua nera. In fondo al molo **Marrok, Capo dei Mastini**, poggia l'ancora a catena sulle assi facendole tremare; sul suo petto brilla il **Primo Sigillo d'Ossidiana**. Al suo fianco la sua **Guardia Scelta** fa tintinnare manette e bavaglio: «Così sei tu il fantasma tornato dall'oblio? Stanotte ti spezzo di nuovo e ti butto nel canale!»",
+      "nodo_vittoria": "boss_marrok_vittoria",
+      "nodo_sconfitta": "boss_marrok_sconfitta"
     },
     "taglia_vicoli_lv1": {
       "id": "taglia_vicoli_lv1",
@@ -1063,7 +1075,9 @@
             }
           ]
         }
-      ]
+      ],
+      "nodo_vittoria": "taglia_vicoli_vittoria",
+      "nodo_sconfitta": "taglia_vicoli_sconfitta"
     },
     "taglia_pattuglia_lv2": {
       "id": "taglia_pattuglia_lv2",
@@ -1158,7 +1172,9 @@
             }
           ]
         }
-      ]
+      ],
+      "nodo_vittoria": "taglia_pattuglia_vittoria",
+      "nodo_sconfitta": "taglia_pattuglia_sconfitta"
     }
   },
   "hubs": {
@@ -1369,9 +1385,9 @@
         {
           "id": "pz_magazzino",
           "titolo": "Pista 1 — Il Magazzino del Sale",
-          "sottotitolo": "I banditi di Rossa che bloccano i carichi di Ottavia",
+          "sottotitolo": "Percorso a 3 Tratti reversibili · Vicoli del Sale, Imboscata & Rossa",
           "tipo": "missione",
-          "vai_a": "magazzino_sale"
+          "azione": "avvia_rotta_magazzino"
         },
         {
           "id": "pz_bagni",
@@ -1383,9 +1399,9 @@
         {
           "id": "pz_ponte",
           "titolo": "Pista 3 — Il Ponte delle Chiuse",
-          "sottotitolo": "Dogana corrotta di Vance & Leda (1 vs 2)",
+          "sottotitolo": "Percorso a 3 Tratti · Perquisizione Multi-Fase, Cattura & Vance/Leda",
           "tipo": "missione",
-          "vai_a": "ponte_chiuse"
+          "azione": "avvia_rotta_ponte"
         },
         {
           "id": "pz_darsena",

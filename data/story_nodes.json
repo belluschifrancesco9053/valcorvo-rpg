@@ -1,0 +1,1045 @@
+{
+  "ottavia_dopo_rissa": {
+    "id": "ottavia_dopo_rissa",
+    "luogo": "Taverna «La Lanterna Spenta»",
+    "tratto": "Ricompensa di Ottavia — Sala Liberata",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Quando rientri al bancone scrollandoti la polvere dalle nocche, l'intera sala della **Lanterna Spenta** esplode in un fischio d'approvazione. Le cameriere che Bram e Nira stavano molestando corrono a raddrizzare le sedie lanciandoti occhiate cariche di sollievo e desiderio mal celato, mentre due vecchi scaricatori battono i boccali sul legno.\n\n**Ottavia** esce da dietro il bancone con un sorriso largo e pericoloso, ti piazza in mano una pinta colma di birra scura speziata — gratis — e ti fa scivolare sul legno un sacchetto pesante che tintinna di metallo vero (**+45 Oro**). «Per tutti gli dèi dei canali, allora quello che porti al collo non è davvero un collare da schiavo,» ride passandoti una mano calda sulla spalla. «Hai buttato fuori i due cani peggiori dei Mastini senza nemmeno sudare. Bevi pure: da stasera qui la birra non la paghi più.»\n\nPoi il suo sguardo si fa serio e si china vicino al tuo orecchio per non farsi sentire dai tavoli: «Ma adesso viene il vero guaio. **Rossa la Tagliagole** ha occupato il **Magazzino del Sale** lungo i moli e mi sta bloccando tre carri di scorte. Se percorri i Vicoli del Sale, la sistemi e mi riporti il **Registro dei Carichi**, il tuo debito è saldato per sempre e ti consegno le chiavi del **Sotterraneo** qui sotto come tuo Covo privato.»",
+    "scelte": [
+      {
+        "id": "ott_rissa_accetta",
+        "titolo": "Bevi la birra scura, incassa i 45 Oro e accetta la missione del Magazzino (+45 Oro, +35 XP, +25 HP)",
+        "sub": "Ottavia ricompensa la tua vittoria e aggiorna la questline",
+        "esito": "Mandi giù la birra speziata sentendo le ferite calmarsi subito, poi intaschi le 45 monete d'oro. Ottavia ti strizza l'occhio tornando dietro il bancone: «Fatti valere al Magazzino del Sale, tesoro. E se metti Rossa al guinzaglio, portamela a far vedere!»",
+        "effetti": {
+          "oro": 45,
+          "xp": 35,
+          "hp": 25,
+          "flag": "ottavia_ricompensa_rissa"
+        },
+        "return_hub": "taverna_ottavia"
+      },
+      {
+        "id": "ott_rissa_provoca",
+        "titolo": "Afferrale il polso sul bancone: «Un bicchiere e 45 monete vanno bene… ma prima o poi il premio vero me lo prendo su di te, Ottavia.»",
+        "sub": "+45 Oro, +35 XP, +25 HP, +5 Dom · Reazione provocante di Ottavia",
+        "esito": "Ottavia non ritira il polso; anzi, si sporge ancora più vicina lasciandoti intravedere la scollatura calda con una risata bassa: «Porta a casa i miei carichi dal Magazzino e dimostrati padrone di questo quartiere, e vedremo chi finisce piegato sul bancone, mio {Signore/Signora}.»",
+        "effetti": {
+          "oro": 45,
+          "xp": 35,
+          "hp": 25,
+          "dom_sub": 5,
+          "flag": "ottavia_ricompensa_rissa"
+        },
+        "return_hub": "taverna_ottavia"
+      }
+    ]
+  },
+  "ottavia_dopo_magazzino": {
+    "id": "ottavia_dopo_magazzino",
+    "luogo": "Taverna «La Lanterna Spenta»",
+    "tratto": "Debito Saldato — Le Chiavi del Covo",
+    "bg": "assets/relics_table.jpg",
+    "testo": "Appoggi il **Registro dei Carichi Rubati** sul legno scuro del bancone con un colpo secco. **Ottavia** lo sfoglia rapidamente, poi alza gli occhi su di te con un misto di incredulità e ammirazione autentica: «I miei carri sono già rientrati al molo dieci minuti fa… i facchini mi hanno raccontato come hai smontato il covo di Rossa.»\n\nSfila da sotto il bancone un grosso mazzo di chiavi di ferro nero e un borsello gonfio di monete (**+90 Oro**), facendoli scivolare verso di te. «Il tuo debito è chiuso, estinto, dimenticato. Queste aprono il **Sotterraneo** sotto la taverna: pietra spessa, anelli già murati, nessuna guardia che ficca il naso. Da stanotte è il tuo **Primo Covo** — puoi tenerci prigioniere, costruire la Stanza BDSM o la Sala Clinica e riposare gratis quando vuoi.»\n\nSi appoggia al legno abbassando la voce: «Ma adesso **Marrok**, il Capo dei Mastini, sa che sei vivo e che gli hai pestato i piedi. Prima di andare a cercarlo sulla Darsena, fai un salto al **Ponte delle Chiuse** e ai **Bagni di Cenere**: spezzagli le gambe una alla volta.»",
+    "scelte": [
+      {
+        "id": "ott_mag_prendi",
+        "titolo": "Prendi le Chiavi del Sotterraneo e i 90 Oro (+90 Oro, +50 XP, Covo Sbloccato!)",
+        "sub": "Sblocca definitivamente il tuo Covo Sotterraneo sotto la taverna",
+        "esito": "Chiudi le dita sulle chiavi fredde del Sotterraneo e intaschi le 90 monete. **Sera** ti sorride sulla spalla: «Finalmente un posto tutto nostro dove giocare senza testimoni!»",
+        "effetti": {
+          "oro": 90,
+          "xp": 50,
+          "hp": 35,
+          "flag": [
+            "ottavia_ricompensa_mag",
+            "covo_sbloccato"
+          ]
+        },
+        "return_hub": "taverna_ottavia"
+      }
+    ]
+  },
+  "ottavia_dopo_ponte": {
+    "id": "ottavia_dopo_ponte",
+    "luogo": "Taverna «La Lanterna Spenta»",
+    "tratto": "La Voce del Quartiere — Ponte Liberato",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Appena entri, Ottavia ti viene incontro ridendo di cuore: «I mercanti del molo non parlano d'altro! Hai fatto saltare la sbarra del **Ponte delle Chiuse** e messo al tappeto Vance e Leda davanti a mezza Kharven. Tieni: i carrettieri hanno fatto una colletta per te e io ci aggiungo una Fiala di Sangue Dolce fresca.»",
+    "scelte": [
+      {
+        "id": "ott_ponte_ok",
+        "titolo": "Incassa il ringraziamento (+45 Oro, +1 Fiala di Sangue Dolce, +30 XP)",
+        "sub": "Il tuo nome cresce nei Bassifondi",
+        "esito": "Intaschi le 45 monete e la fiala curativa mentre la sala brinda alla tua salute.",
+        "effetti": {
+          "oro": 45,
+          "xp": 30,
+          "item": "pozione_cura",
+          "flag": "ottavia_ricompensa_ponte"
+        },
+        "return_hub": "taverna_ottavia"
+      }
+    ]
+  },
+  "rissa_taverna_vittoria": {
+    "id": "rissa_taverna_vittoria",
+    "luogo": "Taverna «La Lanterna Spenta»",
+    "tratto": "Dopo la Rissa — Bram e Nira al Tappeto",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Bram giace steso lungo un tavolo spaccato gemendo tra i cocci di boccale, mentre **Nira** è crollata in ginocchio proprio davanti ai tuoi stivali, il corsetto strappato, il seno sudato che sale e scende furioso e il frustino corto rotolato lontano sul pavimento di legno.\n\nTutta la sala della Lanterna Spenta trattiene il fiato guardandoti dall'ombra delle travi. Nira alza lo sguardo lucido di rabbia umiliata e di un'eccitazione che non riesce a nascondere: «Basta… hai vinto, cazzo… adesso lasciaci andare prima che arrivi Marrok!»\n\nOttavia dal bancone incrocia le braccia senza intervenire: «La pelle è tua, forestier{o/a}. Fai di lei quello che ti pare, poi vieni qui che ti pago il disturbo.»",
+    "scelte": [
+      {
+        "id": "rt_domina_cattura_nira",
+        "titolo": "Piega Nira sul tavolo davanti a tutta la taverna e mettila al guinzaglio! (Scena Esplicita + Cattura Nira)",
+        "sub": "Prendi Nira come tua prima Prigioniera · +8 Dom · Libido 0",
+        "esito_uomo": "Afferri **Nira** per i capelli tirandola su di peso e la sbatti prona sopra il tavolo scuro davanti agli occhi spalancati dei clienti e di Bram stordito a terra. Le strappi via i pantaloni fino alle caviglie lasciandole scoperte le chiappe sode e la figa già zuppa per la foga dello scontro: «Avevi tanta voglia di schiacciarmela in faccia prima, troia dei Mastini.» Ti liberi il cazzo duro e la sfondi da dietro in un colpo secco che fa scricchiolare il legno del tavolo. Nira urla roco tra i fischi della taverna mentre la scopi con colpi pesanti, schiaffeggiandole il culo a ogni spinta finché non viene tremando attorno a te proprio mentre ti svuoti caldo dentro di lei. Quando le chiudi una corda al collo, si alza sulle gambe molli e ti segue docile al guinzaglio!",
+        "esito_donna": "Afferri **Nira** per i capelli e la rovesci di schiena sul tavolo davanti a tutta la taverna ammutolita, inchiodandole i polsi con una mano e sedendoti a cavalcioni del suo viso con la tua figa calda dritta sulle sue labbra: «Prima volevi farmi leccare a forza, adesso tocca a te, troia dei Mastini!» Sotto il peso delle tue cosce Nira cede e lavora di lingua con una foga disperata finché non ti fa esplodere sul suo viso, poi le affondi le dita dentro facendola schizzare tremante sul legno. Quando le chiudi il guinzaglio al collo, china il capo sconfitta e si unisce a te!",
+        "esito": "Domini Nira sul tavolo davanti a tutta la taverna e la metti al tuo guinzaglio.",
+        "effetti": {
+          "libido": -100,
+          "dom_sub": 8,
+          "xp": 20,
+          "flag": "rissa_taverna_vinta",
+          "cattura": {
+            "id": "prig_nira",
+            "nome": "Nira, Esattrice dei Mastini",
+            "archetipo": "Esattrice",
+            "genere": "donna",
+            "forza": 11,
+            "magia": 7,
+            "obbedienza": 52,
+            "stress": 10,
+            "rango": "prigioniera",
+            "ruolo": "Servizio Taverna / Disciplina / Raccolta Crediti",
+            "note": "Piegata sul tavolo della Lanterna Spenta davanti a tutti: lingua lunga ma obbediente sotto il guinzaglio."
+          }
+        },
+        "next_node": "ottavia_dopo_rissa"
+      },
+      {
+        "id": "rt_umilia_lascia",
+        "titolo": "Svuota le loro borse (+20 Oro extra), sbattili fuori nel canale e vai da Ottavia",
+        "sub": "Niente prigioniera · +20 Oro extra · Vai subito alla ricompensa di Ottavia",
+        "esito": "Frughi la cintura di Bram e il corsetto di Nira recuperando altre 20 monete d'oro, poi li prendi entrambi per la collottola e li scaraventi fuori nel fango del canale tra gli applausi della taverna.",
+        "effetti": {
+          "oro": 20,
+          "dom_sub": 4,
+          "flag": "rissa_taverna_vinta"
+        },
+        "next_node": "ottavia_dopo_rissa"
+      }
+    ]
+  },
+  "rissa_taverna_sconfitta": {
+    "id": "rissa_taverna_sconfitta",
+    "luogo": "Taverna «La Lanterna Spenta»",
+    "tratto": "Sconfitta — Umiliat{o/a} sul Tavolo della Taverna",
+    "bg": "assets/intro_bg.jpg",
+    "testo_uomo": "Un colpo pesante di **Bram** ti toglie l'aria dai polmoni e ti manda faccia in giù sopra uno dei tavoli della Lanterna Spenta. Prima che tu possa rialzarti, il bruto ti blocca entrambi i polsi dietro la schiena stringendoti addosso delle **Polsiere in Cuoio**, mentre **Nira** scoppia in una risata crudele davanti ai clienti che guardano senza osare intervenire.\n\n«Guarda che bel giocattolo ha raccolto Ottavia!» ti sfotte Nira strappandoti giù i pantaloni fino agli stivali. Ti afferra il cazzo già gonfio di adrenalina e ci sputa sopra prima di salirti a cavalcioni o schiacciarti la faccia tra le sue cosce bagnate mentre Bram ti tiene fermo le spalle e ti schiaffeggia le chiappe nude: ti mungono e ti umiliano in mezzo alla sala finché non vieni tremando e svuotato davanti a tutti. Solo quando Bram cerca di trascinarti fuori come trofeo, Ottavia salta il bancone con una bottiglia pesante e li caccia via a bastonate!",
+    "testo_donna": "Una spallata di **Bram** ti schiaccia a pancia in giù sul tavolo della taverna e in due secondi il bruto ti chiude le **Polsiere in Cuoio** dietro la schiena. **Nira** ride cattiva strappandoti gli abiti e scoprendoti seno e cosce davanti ai clienti ubriachi della sala.\n\n«Adesso impari a non ficcare il naso negli affari dei Mastini!» ti sibila pizzicandoti i capezzoli mentre ti affonda le dita ruvide nella figa già calda e Bram ti palpa le natiche senza vergogna. Ti tormentano fino a strapparti un orgasmo forzato e umiliante sul legno del tavolo finché Ottavia non scavalca il bancone col randello mettendoli in fuga!",
+    "testo": "Bram e Nira ti bloccano sul tavolo della taverna stringendoti le polsiere dietro la schiena e ti umiliano davanti a tutti finché Ottavia non li caccia via.",
+    "scelte": [
+      {
+        "id": "rts_rialzati",
+        "titolo": "Raccogli i tuoi vestiti tremando — Ottavia ti aiuta a rialzarti (-15 Oro, Polsiere lasciate addosso)",
+        "sub": "Puoi farti togliere le Polsiere da Modifica PG (Chiedi Aiuto) e riprovare quando sei pronto",
+        "esito": "Ottavia ti lancia una coperta sulle spalle guardandoti con aria dura: «Ti hanno lasciato persino le polsiere addosso… rimettiti in sesto, fai un po' di esperienza alla Bacheca delle Taglie e fagliela pagare!»",
+        "effetti": {
+          "hp_pct": 45,
+          "libido": -100,
+          "oro": -15,
+          "dom_sub": -7,
+          "force_equip": "polsiere_cuoio"
+        },
+        "return_hub": "taverna_ottavia"
+      }
+    ]
+  },
+  "mag_tratto1": {
+    "id": "mag_tratto1",
+    "luogo": "Vicoli del Sale",
+    "tratto": "Tratto 1/3 — Verso il Magazzino del Sale",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Lasci le lanterne rumorose della Piazza dei Canali e ti infili nello stretto dedalo dei **Vicoli del Sale**. L'aria qui puzza di salamoia, legno marcio e ferro bagnato; la nebbia sale lenta dall'acqua nera inghiottendo i pontili. Sui muri umidi spicca il marchio rozzo dei **Mastini del Canale** — tre zanne tracciate col catrame.\n\nA cinquanta passi davanti a te, oltre un arco basso, si apre il **Cortile delle Casse** che precede il magazzino occupato da **Rossa la Tagliagole**. Una vedetta mezza addormentata fuma appoggiata a una botte accanto a un vicolo laterale coperto di teli cerati. **Sera** scende a sfiorarti la spalla sussurrando: «Se passi allo scoperto ci vedono arrivare da un miglio. Se invece sgattaioli sotto i teli potremmo rubare qualche scorta o preparare una trappola nel cortile.»",
+    "scelte": [
+      {
+        "id": "m1_sgattaiola",
+        "titolo": "Scivola silenzioso sotto i teli cerati aggirando la vedetta",
+        "sub": "Esplorazione furtiva · Trovi un nascondiglio dei Mastini (+15 Oro, +1 Olio Afrodisiaco)",
+        "esito": "Abbassi le spalle strisciando lungo il muro umido mentre la vedetta tossisce nel fumo. Sotto un telo trovi una cassetta nascosta dei Mastini con 15 monete e una boccetta d'**Olio Afrodisiaco di Kharven**, poi raggiungi il margine del Cortile delle Casse senza farti notare!",
+        "effetti": {
+          "oro": 15,
+          "item": "olio_caldo",
+          "xp": 15,
+          "flag": "mag_approccio_furtivo"
+        },
+        "next_node": "mag_tratto2"
+      },
+      {
+        "id": "m1_avanza_dritto",
+        "titolo": "Avanza a passo fermo lungo il molo principale fino al Cortile delle Casse",
+        "sub": "Via diretta senza perdere tempo",
+        "esito": "Cammini allo scoperto con gli stivali che risuonano sulla pietra bagnata. La vedetta ti squadra un secondo, impreca a mezza voce e corre via nel buio verso il magazzino ad avvisare Rossa.",
+        "effetti": {
+          "dom_sub": 2
+        },
+        "next_node": "mag_tratto2"
+      },
+      {
+        "id": "m1_torna_piazza",
+        "titolo": "Torna indietro alla Piazza dei Canali",
+        "sub": "Percorso reversibile: rientra in città quando vuoi",
+        "esito": "Decidi di fare prima un altro giro in Piazza dei Canali e ripercorri a ritroso i vicoli nebbiosi.",
+        "return_hub": "piazza_canali"
+      }
+    ]
+  },
+  "mag_tratto2": {
+    "id": "mag_tratto2",
+    "luogo": "Cortile delle Casse",
+    "tratto": "Tratto 2/3 — I Carri Bloccati di Ottavia",
+    "bg": "assets/relics_table.jpg",
+    "testo": "Il **Cortile delle Casse** è un piazzale fangoso chiuso tra due mura di pietra grigia. Al centro giacciono di traverso due carri di **Ottavia** con le ruote bloccate da catene e i sacchi di sale squarciati. Sopra l'ingresso del **Capannone di Rossa** pende una pesante carrucola da carico tenuta tesa da una corda legata a una bitta d'ottone.\n\nDa dentro il portone socchiuso filtrano luce rossa di braciere, risate sguaiate e il tintinnio metallico di una catena trascinata sul pavimento. **Sera** indica la carrucola sopra il portone con gli occhi lucidi di malizia: «Se allenti quella corda e la fai scattare quando escono, gli fai piombare addosso una rete di sacchi prima ancora che tirino fuori le armi!»",
+    "scelte": [
+      {
+        "id": "m2_trappola_carrucola",
+        "titolo": "Sabota la carrucola sopra il portone per preparare un'imboscata a Rossa!",
+        "sub": "Vantaggio tattico enorme nello scontro (nemici partono feriti & sbilanciati!)",
+        "condizioni": {
+          "vieta_flag": "mag_trappola_pronta"
+        },
+        "esito": "Lavori in silenzio sui nodi della bitta finché basta un solo calcio per far precipitare il carico di reti e sacchi davanti alla porta. Hai preparato la trappola perfetta!",
+        "effetti": {
+          "xp": 20,
+          "flag": "mag_trappola_pronta"
+        },
+        "next_node": "mag_tratto3"
+      },
+      {
+        "id": "m2_entra_capannone",
+        "titolo": "Avvicinati subito al portone socchiuso del Capannone di Rossa",
+        "sub": "Tratto 3/3 — Confronto con Rossa la Tagliagole",
+        "esito": "Attraversi il fango tra i carri rovesciati di Ottavia e arrivi davanti alle assi socchiuse del Capannone.",
+        "next_node": "mag_tratto3"
+      },
+      {
+        "id": "m2_torna_tratto1",
+        "titolo": "Torna indietro ai Vicoli del Sale (Tratto 1/3)",
+        "sub": "Percorso reversibile",
+        "esito": "Arretri nell'ombra del cortile rientrando nei Vicoli del Sale.",
+        "next_node": "mag_tratto1"
+      }
+    ]
+  },
+  "mag_tratto3": {
+    "id": "mag_tratto3",
+    "luogo": "Capannone del Sale",
+    "tratto": "Tratto 3/3 — Rossa la Tagliagole",
+    "bg": "assets/relics_table.jpg",
+    "testo": "Dentro il **Capannone del Sale** l'aria è satura di sudore, brace e polvere bianca. Sopra una montagna di sacchi di tela rubati a Ottavia siede **Rossa la Tagliagole**: capelli ramati sciolti sulle spalle muscolose, corsetto di cuoio nero slacciato quanto basta per mettere in mostra il seno pieno, stivali infangati e pugnale corto che danza tra le dita. Accanto a lei un grosso **Sgherro del Sale** fa schioccare una catena pesante.\n\nAppena spingi il portone, Rossa ti squadra dall'alto in basso con un sorriso predatorio fermandosi sul tuo collare spezzato: «Guarda un po'… il cagnolino senza memoria della vecchia Ottavia! Hai sbagliato indirizzo, tesoro: qui i carri restano fermi, e tu puoi scegliere se metterti subito a pecora sui sacchi o farti spogliare a forza.»",
+    "scelte": [
+      {
+        "id": "m3_scatta_trappola",
+        "titolo": "Fai scattare la trappola della carrucola sopra di loro e carica! (Vantaggio Tattico)",
+        "sub": "Hai sabotato la carrucola: Rossa e Sgherro partono con -18 HP e Legati!",
+        "condizioni": {
+          "richiede_flag": "mag_trappola_pronta"
+        },
+        "esito": "Dai un calcio secco alla bitta prima che possano muoversi: la rete carica di sacchi piomba giù dal soffitto travolgendo entrambi in una nuvola bianca! Approfitti subito del caos per lanciarti all'attacco!",
+        "effetti": {
+          "avvia_scontro": "magazzino_rossa",
+          "bonus_scontro": {
+            "hp_delta": -18,
+            "lib_delta": 14,
+            "legato": 1
+          }
+        }
+      },
+      {
+        "id": "m3_provoca_rossa",
+        "titolo": "«Sul sale ci finisci tu a gambe aperte, troia dei Mastini.» — Provoca Rossa e combatti!",
+        "sub": "Accende subito la Libido di Rossa (+22 Libido iniziale) · +4 Dom",
+        "esito": "Le guance di Rossa si incendiano di rabbia sporca mentre scatta giù dai sacchi col pugnale basso: «Ti strappo i pantaloni a morsi e ti faccio vedere io chi urla prima!»",
+        "effetti": {
+          "dom_sub": 4,
+          "avvia_scontro": "magazzino_rossa",
+          "bonus_scontro": {
+            "lib_delta": 22
+          }
+        }
+      },
+      {
+        "id": "m3_combatti_diretto",
+        "titolo": "Estrai l'arma e affronta Rossa e il suo Sgherro faccia a faccia",
+        "sub": "Scontro 1 vs 2 — Rossa la Tagliagole & Sgherro del Sale",
+        "esito": "Pianti gli stivali sul legno cosparso di sale. Rossa ride feroce mentre lo sgherro ti chiude il fianco con la catena!",
+        "effetti": {
+          "avvia_scontro": "magazzino_rossa"
+        }
+      },
+      {
+        "id": "m3_ritira",
+        "titolo": "Arretra prima che chiudano il portone e torna al Cortile delle Casse",
+        "sub": "Evita lo scontro per ora",
+        "esito": "Riesci a sganciarti prima che ti accerchino, tornando al riparo del Cortile delle Casse.",
+        "next_node": "mag_tratto2"
+      }
+    ]
+  },
+  "mag_rossa_vittoria": {
+    "id": "mag_rossa_vittoria",
+    "luogo": "Capannone del Sale",
+    "tratto": "Vittoria — Rossa ai Tuoi Piedi",
+    "bg": "assets/relics_table.jpg",
+    "testo": "Lo Sgherro giace svenuto tra le casse spezzate e il pugnale di **Rossa** vola lontano sulla pietra. La tagliagole crolla sulle ginocchia in mezzo al sale sparso, il corsetto di cuoio completamente slacciato, i seni pieni lucidi di sudore che salgono e scendono furiosi a ogni respiro rotto.\n\n**Flashback II — La Lama e la Catena:** Mentre la guardi dall'alto, una fitta gelida ti squarcia la memoria: *ti rivedi in cima alla gradinata d'ossidiana della Guglia di Kharven, mantello cremisi sulle spalle, mentre decine di capitani in ginocchio ti porgono le loro catene.* Il ricordo dura un battito, poi svanisce lasciandoti addosso una sicurezza fredda e assoluta (**+1 EP Permanente**).\n\nRossa ti fissa dal basso con gli occhi spalancati e le labbra umide: «Cazzo… chi sei davvero? Nessuno nei Bassifondi combatte così… il Registro di Ottavia è dietro quella cassa. Adesso dimmi che vuoi farmi.»",
+    "scelte": [
+      {
+        "id": "mrv_domina",
+        "titolo": "Trascinala sui sacchi di sale e dalle una lezione che non dimenticherà (Scena Esplicita a 2 Fasi)",
+        "sub": "Piega Rossa completamente, strappale i segreti di Marrok e scegli se catturarla",
+        "esito": "Le afferri i capelli ramati alla radice costringendola ad alzare il viso sudato, poi la butti di peso sopra i sacchi di tela morbida.",
+        "effetti": {
+          "dom_sub": 6,
+          "flag": [
+            "magazzino_ripulito",
+            "fb_magazzino_rossa"
+          ],
+          "ep_perm": 1,
+          "mossa": "schiaffo_dominio",
+          "reliquia": "rel_registro_sale",
+          "trofeo": "tr_rossa",
+          "galleria": "gal_rossa"
+        },
+        "next_node": "mag_rossa_scena_1"
+      },
+      {
+        "id": "mrv_cattura_subito",
+        "titolo": "Legale subito i polsi, recupera il Registro di Ottavia e metti Rossa al guinzaglio!",
+        "sub": "Aggiunge Rossa alle Prigioniere · +55 Oro · Schiaffo di Dominio sbloccato",
+        "esito": "Le serri le mani dietro la schiena con la sua stessa cinghia e le chiudi il guinzaglio attorno al collo. Rossa tira una volta sola poi abbassa gli occhi mordendosi il labbro: «Va bene… portami pure via, padrone.» Recuperi il Registro dei Carichi per Ottavia!",
+        "effetti": {
+          "oro": 55,
+          "xp": 75,
+          "dom_sub": 6,
+          "ep_perm": 1,
+          "mossa": "schiaffo_dominio",
+          "reliquia": "rel_registro_sale",
+          "trofeo": "tr_rossa",
+          "galleria": "gal_rossa",
+          "flag": [
+            "magazzino_ripulito",
+            "fb_magazzino_rossa"
+          ],
+          "cattura": {
+            "id": "prig_rossa",
+            "nome": "Rossa, Tagliagole del Sale",
+            "archetipo": "Brigantessa",
+            "genere": "donna",
+            "forza": 15,
+            "magia": 6,
+            "obbedienza": 50,
+            "stress": 10,
+            "rango": "prigioniera",
+            "ruolo": "Forza / Ricognizione / Lavoro in Taverna",
+            "note": "Orgogliosa e calda, catturata nel Magazzino del Sale."
+          }
+        },
+        "return_hub": "magazzino_sale"
+      }
+    ]
+  },
+  "mag_rossa_scena_1": {
+    "id": "mag_rossa_scena_1",
+    "luogo": "Capannone del Sale",
+    "tratto": "Sui Sacchi di Sale — Parte 1",
+    "bg": "assets/relics_table.jpg",
+    "testo_uomo": "La spingi prona sui sacchi di sale e le strappi via ciò che resta del corsetto e dei pantaloni: le natiche muscolose e la figa già lucida di calore restano completamente esposte nella luce rossa del braciere. Le annodi i polsi davanti al viso con la cinghia del suo stesso cinturone e le molli due schiaffi secchi sulle chiappe che la fanno sussultare gemendo nella tela.\n\n«Tutta quella boria da tagliagole, e sei già zuppa come una cagna,» le ringhi scivolando due dita dentro la sua figa bollente e stretta. «V-vaffanculo…» ansima Rossa con la voce che le si spezza, ma le sue cosce tremano già mentre ti sbottoni i pantaloni e liberi il cazzo duro dietro di lei. Come inizi a piegarla?",
+    "testo_donna": "La rovesci di schiena sui sacchi di sale, le incroci i polsi sopra la testa stringendoglieli con la sua stessa cinghia e le strappi via i vestiti lasciandola nuda sotto la luce del braciere. I capezzoli duri tremano nell'aria fredda mentre le sali a cavalcioni del bacino schiaffeggiandole l'interno coscia.\n\n«Avevi tanta fretta di spogliarmi prima, troia dei Mastini,» le sussurri sentendo il calore umido che sale tra le sue gambe. «Adesso vediamo cosa sai fare quando sei legata sotto di me.» Come inizi a piegarla?",
+    "testo": "Rossa è completamente nuda e bloccata sui sacchi di sale davanti a te, tremante di rabbia e calore.",
+    "scelte": [
+      {
+        "id": "mrs1_dietro",
+        "titolo": "Afferrale i capelli ramati come redini e sfondala subito da dietro senza tregua",
+        "sub": "Ritmo crudo e profondo sui sacchi di sale",
+        "esito_uomo": "Le punti la cappella gonfia all'ingresso fradicio e affondi fino alle palle in una spinta sola: Rossa lancia un urlo strozzato affondando la guancia nei sacchi. Prendi un ritmo pesante e padrone tirandole indietro i capelli a ogni colpo finché la carne schiocca forte nel capannone e la sua figa non si contrae in un primo orgasmo feroce attorno al tuo cazzo.",
+        "esito_donna": "La giri prona sui gomiti, le spalanchi le cosce e le affondi tre dita dure dritta nella figa fradicia curvandole forte contro il punto più sensibile mentre le tiri i capelli ramati e le schiaffeggi il culo finché non esplode in un primo orgasmo bagnato.",
+        "esito": "La pieghi a pancia in giù e imponi un ritmo implacabile finché non crolla nel primo orgasmo.",
+        "effetti": {
+          "dom_sub": 5
+        },
+        "next_node": "mag_rossa_scena_2"
+      },
+      {
+        "id": "mrs1_bocca",
+        "titolo": "Costringila in ginocchio sul sale e falle usare quella bocca arrogante",
+        "sub": "Umiliazione orale diretta prima della chiusura",
+        "esito_uomo": "La tiri giù dai sacchi per i capelli costringendola in ginocchio e le spingi il cazzo duro tra le labbra carnose fino in fondo alla gola: Rossa mugola sporca attorno alla tua asta, gli occhi lucidi inchiodati sui tuoi mentre la saliva le cola sul seno nudo e le guidi la testa avanti e indietro.",
+        "esito_donna": "Ti siedi sul bordo dei sacchi, la tiri in ginocchio per i capelli e le schiacci la tua figa bollente sulla bocca: «Lecca come si deve, Rossa!» Lei affonda subito la lingua sul tuo clitoride lavorandoti con foga disperata finché non ti strappa un gemito lungo.",
+        "esito": "La pieghi in ginocchio a servirti con la bocca finché la sua arroganza non si scioglie del tutto.",
+        "effetti": {
+          "dom_sub": 6
+        },
+        "next_node": "mag_rossa_scena_2"
+      }
+    ]
+  },
+  "mag_rossa_scena_2": {
+    "id": "mag_rossa_scena_2",
+    "luogo": "Capannone del Sale",
+    "tratto": "La Resa di Rossa — Parte 2",
+    "bg": "assets/relics_table.jpg",
+    "testo": "Ogni traccia della tagliagole spavalda di prima è sparita. Rossa trema stesa sui sacchi di sale col respiro a pezzi e la pelle accesa di rosso: «B-basta… hai vinto davvero, cazzo… ascolta: **Marrok** paga mazzette al **Ponte delle Chiuse** e fa sparire i debitori nei **Bagni di Cenere** per venderli alla **Corte di Velluto**! C'è anche una cassa con 40 monete nascosta sotto questo sacco… dimmi solo come vuoi finirmi, mio {Signore/Signora}!»",
+    "scelte": [
+      {
+        "id": "mrs2_anale_cattura",
+        "titolo": "Spostati nel suo culo stretto fino al culmine, prendi il Registro e mettila al guinzaglio! (Cattura Rossa)",
+        "sub": "+55 Oro · +75 XP · Rossa al seguito con 68% Obbedienza · Libido 0",
+        "esito_uomo": "Spalmi i suoi stessi umori bollenti tra le sue natiche rosse e spingi la punta del cazzo contro l'anello stretto: «Adesso ti prendo anche qui, così non dimentichi a chi appartieni.» Rossa geme acuto inarcandosi sotto di te mentre affondi un centimetro alla volta e le lavori il clitoride con la mano libera: in pochi colpi esplode in un secondo orgasmo squassante proprio mentre ti svuoti caldo dentro il suo culo. Quando le chiudi il guinzaglio al collo, ti bacia lo stivale ansimando: «Sono tua, mio Signore.»",
+        "esito_donna": "Spalmi i suoi umori tra le chiappe arrossate e le affondi le dita unte nel culo stretto mentre premi il pollice sul clitoride gonfio finché Rossa non crolla in uno spasmo furioso sui sacchi. Quando le chiudi il guinzaglio al collo, abbassa lo sguardo devota: «Ti seguo dovunque, mia Signora.»",
+        "esito": "La pieghi fino all'ultimo limite, recuperi il Registro di Ottavia e metti Rossa al tuo guinzaglio.",
+        "effetti": {
+          "oro": 55,
+          "xp": 75,
+          "libido": -100,
+          "dom_sub": 8,
+          "cattura": {
+            "id": "prig_rossa",
+            "nome": "Rossa, Tagliagole del Sale",
+            "archetipo": "Brigantessa",
+            "genere": "donna",
+            "forza": 15,
+            "magia": 6,
+            "obbedienza": 68,
+            "stress": 12,
+            "rango": "prigioniera",
+            "ruolo": "Forza / Ricognizione / Lavoro in Taverna",
+            "note": "Spezzata sui sacchi di sale: obbediente, calda e già vicina alla Consacrazione."
+          }
+        },
+        "return_hub": "magazzino_sale"
+      },
+      {
+        "id": "mrs2_finisci_oro",
+        "titolo": "Portala al culmine, svuota anche la cassa nascosta (+95 Oro totali) e lasciala legata qui",
+        "sub": "Niente prigioniera · +95 Oro · +75 XP · Registro recuperato per Ottavia",
+        "esito": "Scarichi l'ultimo brivido lasciandola tremante e svuotata sui sacchi di sale, recuperi il Registro dei Carichi per Ottavia e svuoti anche la cassa nascosta sotto i teli (+95 Oro totali)!",
+        "effetti": {
+          "oro": 95,
+          "xp": 75,
+          "libido": -100,
+          "dom_sub": 5
+        },
+        "return_hub": "magazzino_sale"
+      }
+    ]
+  },
+  "mag_rossa_sconfitta": {
+    "id": "mag_rossa_sconfitta",
+    "luogo": "Capannone del Sale — Retrobottega",
+    "tratto": "CATTURAT{O/A} — Sui Sacchi di Rossa",
+    "bg": "assets/relics_table.jpg",
+    "testo_uomo": "Una catena dello Sgherro ti fa inciampare e in due secondi ti ritrovi schiacciato pancia in giù sopra i sacchi di sale. **Rossa** ti serra le **Manette d'Acciaio** ai polsi dietro la schiena e ti strappa giù i pantaloni ridendo feroce: «Avevi proprio voglia di fare la nostra troia stasera, eh? Guarda com'è già duro nonostante le botte!»\n\nMentre lo Sgherro ti tiene la faccia premuta nella tela, Rossa ti unge le chiappe d'olio freddo e ti spinge dentro un **Plug Anale Piccolo** fino alla base strappandoti un gemito strozzato, poi ti gira di schiena e ti monta addosso a cavalcioni prendendoti dentro la sua figa bollente e cavalcandoti senza pietà finché non ti svuota completamente. Soddisfatti, ti trascinano nel retrobottega chiudendoti dentro al buio con le manette ai polsi e il plug ancora infilato!",
+    "testo_donna": "La catena dello Sgherro ti manda lunga distesa sui sacchi e **Rossa** ti chiude le **Manette d'Acciaio** dietro la schiena strappandoti via gli abiti ridendo cattiva: «Ottavia ci ha mandato un bel regalo!»\n\nTi spalanca le cosce infilandoti un **Plug Anale Piccolo** unto d'olio fino alla base, poi ti inchioda a terra mentre lei e lo Sgherro ti lavorano con mani ruvide e bocca finché non ti strappano due orgasmi forzati e umilianti. Alla fine ti chiudono a chiave nel retrobottega al buio, ancora ammanettata e col plug addosso!",
+    "testo": "Rossa e il suo Sgherro ti catturano sui sacchi di sale, ti ammanettano, ti usano senza pietà e ti chiudono nel retrobottega del magazzino!",
+    "scelte": [
+      {
+        "id": "mrc_chiama_sera",
+        "titolo": "Chiama Sera dal Marchio Spezzato per far saltare la serratura e scappare!",
+        "sub": "Sera sfonda il catenaccio in un lampo d'ombra (tieni il Plug/Manette finché non te li fai togliere)",
+        "esito": "Appena sussurri il suo nome, **Sera** esplode fuori dal Marchio ridendo sarcastica: «Che figura pessima, mio {Signore/Signora}…» Con una scarica cremisi fa saltare il lucchetto della finestra posteriore lasciandoti sgusciare fuori nella nebbia dei canali verso la Piazza.",
+        "effetti": {
+          "hp_pct": 45,
+          "libido": -100,
+          "oro": -15,
+          "dom_sub": -8,
+          "force_equip": "plug_piccolo"
+        },
+        "return_hub": "piazza_canali"
+      },
+      {
+        "id": "mrc_forza_porta",
+        "titolo": "Sfrutta la distrazione delle guardie e forza la finestra sul canale con le spalle",
+        "sub": "Fuga rocambolesca (-10 HP, ma +2 Dom per non esserti arreso)",
+        "esito": "Quando senti Rossa ridere lontano col vino, dai due spallate secche alle assi marce della finestra posteriore, ti butti sul molo umido e sparisci nella nebbia tornando in Piazza.",
+        "effetti": {
+          "hp_pct": 35,
+          "libido": -100,
+          "oro": -15,
+          "dom_sub": -4,
+          "force_equip": "manette_acciaio"
+        },
+        "return_hub": "piazza_canali"
+      }
+    ]
+  },
+  "ponte_tratto1": {
+    "id": "ponte_tratto1",
+    "luogo": "Banchina delle Chiuse",
+    "tratto": "Tratto 1/3 — Verso il Ponte delle Chiuse",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "La strada lastricata costeggia le grandi chiuse di ferro dove l'acqua scura ribolle schiumosa. Sotto una tettoia di legno tre carrettieri aspettano imprecando a bassa voce: nessuno osa salire sul **Ponte delle Chiuse** senza oro pesante.\n\n«**Caporale Vance** e quella sadica di **Leda l'Inquisitrice** hanno raddoppiato il dazio a 25 monete,» ti sussurra un vecchio mercante vedendoti arrivare. «E chi non paga finisce appoggiato al parapetto per la loro *perquisizione corporale*… metà di quelli che accettano spariscono dentro il **Corpo di Guardia** per ore e escono che non si reggono in piedi.»",
+    "scelte": [
+      {
+        "id": "p1_arco_sotto",
+        "titolo": "Scendi lungo le scale umide sotto l'Arco del Canale per aggirarli",
+        "sub": "Tratto 2/3 — Cerca un punto d'imboscata sotto il ponte",
+        "esito": "Ti cali lungo i gradini viscidi di muschio fino alle grandi arcate di pietra sotto la campata del ponte, dove il fragore dell'acqua copre i tuoi passi.",
+        "next_node": "ponte_tratto2"
+      },
+      {
+        "id": "p1_sali_dritto",
+        "titolo": "Sali subito sulla campata illuminata verso il Posto di Blocco",
+        "sub": "Tratto 3/3 — Affronta direttamente Vance & Leda",
+        "esito": "Ignori gli sguardi preoccupati dei mercanti e sali dritto verso le lanterne rosse del posto di blocco.",
+        "next_node": "ponte_tratto3"
+      },
+      {
+        "id": "p1_torna_piazza",
+        "titolo": "Torna alla Piazza dei Canali",
+        "sub": "Percorso reversibile",
+        "esito": "Rientri verso le luci della Piazza dei Canali.",
+        "return_hub": "piazza_canali"
+      }
+    ]
+  },
+  "ponte_tratto2": {
+    "id": "ponte_tratto2",
+    "luogo": "Sotto l'Arco del Canale",
+    "tratto": "Tratto 2/3 — Passaggio dei Contrabbandieri",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Sotto l'arcata buia scorre una passerella stretta usata dai contrabbandieri. Proprio sopra la tua testa, tra le fessure della grata di ferro del ponte, vedi gli stivali di **Vance** e **Leda** e senti la donna ridere mentre fa schioccare le sue manette.\n\nAppoggiato a un pilastro trovi un vecchio rampino con corda e una fiala dimenticata da un contrabbandiere: da qui puoi risalire alle loro spalle cogliendoli completamente di sorpresa!",
+    "scelte": [
+      {
+        "id": "p2_prepara_imboscata",
+        "titolo": "Prendi la corda, issati sul bordo nascosto e preparati all'imboscata! (+1 Fiala di Sangue Dolce)",
+        "sub": "Vantaggio tattico sul Posto di Blocco (nemici partono feriti & sorpresi)",
+        "esito": "Recuperi la Fiala di Sangue Dolce e ti arrampichi silenzioso lungo la pietra umida fino a spuntare proprio dietro la garitta di guardia, a due passi dalle loro spalle scoperte!",
+        "effetti": {
+          "item": "pozione_cura",
+          "xp": 15,
+          "flag": "ponte_imboscata_pronta"
+        },
+        "next_node": "ponte_tratto3"
+      },
+      {
+        "id": "p2_torna_banchina",
+        "titolo": "Torna indietro alla Banchina delle Chiuse (Tratto 1/3)",
+        "sub": "Percorso reversibile",
+        "esito": "Ripercorri la passerella umida fino alla banchina.",
+        "next_node": "ponte_tratto1"
+      }
+    ]
+  },
+  "ponte_tratto3": {
+    "id": "ponte_tratto3",
+    "luogo": "Il Ponte delle Chiuse",
+    "tratto": "Tratto 3/3 — Il Posto di Blocco di Vance & Leda",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Due bracieri illuminano la sbarra ferrata piantata a metà del **Ponte delle Chiuse**. **Caporale Vance** — tarchiato, manganello ferrato in pugno e sguardo da macellaio — ti squadra sputando nel canale, mentre **Leda l'Inquisitrice** avanza lenta in uniforme di cuoio nero scollata, facendo scattare un paio di manette d'acciaio lucido tra le dita.\n\n«Alt, bellezza,» sorride fredda Leda fermandosi a un respiro dal tuo viso. «Pedaggio straordinario dei Mastini: 25 monete sull'unghia… oppure appoggi subito le mani sul parapetto e ti sottoponi alla mia **perquisizione corporale completa**. Sempre che tu non voglia provare a passare con la forza.»",
+    "scelte": [
+      {
+        "id": "p3_imboscata",
+        "titolo": "Scatta dalle loro spalle e colpisci d'anticipo! (Imboscata dall'Arco)",
+        "sub": "Vance e Leda partono con -18 HP e Sbilanciati!",
+        "condizioni": {
+          "richiede_flag": "ponte_imboscata_pronta"
+        },
+        "esito": "Prima che Leda possa voltarsi, la colpisci alle spalle rovesciando il braciere tra gli stivali di Vance: lo scontro inizia con la loro guardia completamente aperta!",
+        "effetti": {
+          "avvia_scontro": "ponte_chiuse",
+          "bonus_scontro": {
+            "hp_delta": -18,
+            "lib_delta": 14,
+            "legato": 1
+          }
+        }
+      },
+      {
+        "id": "p3_combatti",
+        "titolo": "«Il dazio ve lo pago spaccandovi la sbarra in testa.» — Affronta Vance & Leda (1 vs 2)",
+        "sub": "Scontro tattico · Leda catturabile + Frustata Incrociata",
+        "esito": "Spacchi la sbarra con un calcio secco: Vance carica col manganello mentre Leda srotola il frustino da ronda!",
+        "effetti": {
+          "avvia_scontro": "ponte_chiuse"
+        }
+      },
+      {
+        "id": "p3_perquisizione",
+        "titolo": "Appoggia le mani sul parapetto e accetta la «Perquisizione Corporale» di Leda (Scena Multi-Fase!)",
+        "sub": "Scelta Sub/Rischiosa · Leda ti spoglia davanti a Vance (puoi resistere, reagire o finire catturat{o/a}!)",
+        "esito": "Leda sorride con crudeltà gelida facendoti cenno verso la pietra fredda del ponte: «Brav{o/a}. Gambe larghe e mani in vista… vediamo cosa nascondi sotto i vestiti.»",
+        "effetti": {
+          "dom_sub": -4
+        },
+        "next_node": "ponte_perq_1"
+      },
+      {
+        "id": "p3_torna",
+        "titolo": "Arretra e torna alla Banchina delle Chiuse",
+        "sub": "Evita il posto di blocco per ora",
+        "esito": "Fai dietrofront lungo il selciato tornando alla Banchina.",
+        "next_node": "ponte_tratto1"
+      }
+    ]
+  },
+  "ponte_perq_1": {
+    "id": "ponte_perq_1",
+    "luogo": "Il Ponte delle Chiuse",
+    "tratto": "Perquisizione Corporale — Fase 1",
+    "bg": "assets/intro_bg.jpg",
+    "testo_uomo": "Appoggi i palmi sul parapetto gelido mentre due mercanti in coda sul ponte allungano il collo per guardare. **Leda** si piazza dietro di te, slaccia la tua cintura con un gesto pratico e ti tira giù i pantaloni fino a metà coscia lasciandoti le natiche e il cazzo esposti al vento umido del canale.\n\n«Guarda che bel contrabbando, Vance,» ride lei mentre le sue dita guantate di cuoio freddo scivolano sotto il ventre per stringerti le palle e accarezzarti lentamente l'asta finché non inizi a indurirti contro la sua mano. Vance sbuffa divertito appoggiato alla sbarra: «Ispezionalo bene anche dietro, Leda — quelli col collare rotto nascondono sempre qualcosa.» Senti le dita fredde della donna scivolare tra le tue chiappe mentre il sangue ti sale in fiamme alla faccia.",
+    "testo_donna": "Appoggi i palmi sul parapetto gelido sotto gli sguardi avidi dei mercanti in fila. **Leda** ti slaccia il corpetto da dietro facendoti scivolare fuori il seno nell'aria fredda, poi ti tira giù i pantaloni fino alle ginocchia lasciandoti completamente esposta.\n\n«Pulita sopra… vediamo sotto,» sussurra sarcastica mentre ti pizzica i capezzoli con una mano e fa scivolare due dita guantate tra le tue labbra intime già umide di tensione, strofinandoti il clitoride davanti a Vance che ghigna appoggiato alla sbarra. «Controllala fino in fondo, Leda…»",
+    "testo": "Leda ti spoglia a metà contro il parapetto del ponte e inizia a palparti in modo sfacciato e umiliante davanti a Vance e ai passanti.",
+    "scelte": [
+      {
+        "id": "pp1_subisci",
+        "titolo": "Stringi i denti, allarga di più le gambe e lascia che Leda continui fino in fondo",
+        "sub": "+35 Voglia · -6 Dom · Fase 2 della Perquisizione (alto rischio di essere trascinat{o/a} nel Corpo di Guardia!)",
+        "esito": "Trattieni un gemito appoggiando la fronte sulla pietra fredda. Leda ride contro il tuo orecchio sentendoti cedere: «Così mi piaci… adesso facciamo il controllo interno.»",
+        "effetti": {
+          "libido": 35,
+          "dom_sub": -6,
+          "galleria": "gal_ponte"
+        },
+        "next_node": "ponte_perq_2"
+      },
+      {
+        "id": "pp1_reagisci",
+        "titolo": "«Giù le mani, troia!» — Ribaltati di colpo e inizia lo scontro ora!",
+        "sub": "Interrompi la perquisizione e combatti Vance & Leda (parti con abiti Scomposti!)",
+        "esito": "Ti giri di scatto sferrando una gomitata che fa saltare indietro Leda mentre ti tiri su alla meglio i vestiti: Vance urla caricando col manganello!",
+        "effetti": {
+          "dom_sub": 4,
+          "avvia_scontro": "ponte_chiuse"
+        }
+      }
+    ]
+  },
+  "ponte_perq_2": {
+    "id": "ponte_perq_2",
+    "luogo": "Il Ponte delle Chiuse",
+    "tratto": "Perquisizione Corporale — Fase 2",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Le mani di **Leda** diventano spietate: ti tiene piegat{o/a} sul parapetto lavorandoti il sesso con ritmo crudele mentre con l'altra mano ti esplora senza riguardi dietro, strappandoti gemiti che non riesci più a soffocare davanti a Vance e ai passanti.\n\nProprio quando le tue gambe tremano sul filo del culmine, **Vance** scatta in avanti con un ghigno feroce facendo tintinnare le sue manette pesanti: «Questo qui è troppo caldo per lasciarlo andare via gratis, Leda. Portiamolo dentro il **Corpo di Guardia** per un'ora di interrogatorio vero!»",
+    "scelte": [
+      {
+        "id": "pp2_catturato",
+        "titolo": "Sei troppo eccitat{o/a} per reagire: lasciati ammanettare e trascinare nel Corpo di Guardia! (Scena Cattura)",
+        "sub": "Apre la sequenza completa di Cattura & Fuga nel Corpo di Guardia",
+        "esito": "CLACK! Le manette d'acciaio di Vance ti si chiudono ai polsi mentre Leda ti afferra per il collare spezzato e ti trascina seminud{o/a} dentro la stanza di pietra del Corpo di Guardia!",
+        "effetti": {
+          "dom_sub": -8,
+          "force_equip": "manette_acciaio"
+        },
+        "next_node": "ponte_cattura_guardia"
+      },
+      {
+        "id": "pp2_paga_scappa",
+        "titolo": "Lancia 15 Oro ai piedi di Vance e sguscia via oltre il ponte prima che ti chiuda i ferri",
+        "sub": "Eviti la cattura pagando 15 Oro · Torni in Piazza con la Voglia alle stelle",
+        "condizioni": {
+          "richiede_oro": 15
+        },
+        "esito": "Sfili 15 monete e le getti sul selciato: Vance impreca chinandosi a raccoglierle e sfrutti quel secondo per tirarti su i pantaloni e sparire nella nebbia oltre il ponte con le gambe ancora molli.",
+        "effetti": {
+          "oro": -15,
+          "libido": 25
+        },
+        "return_hub": "piazza_canali"
+      }
+    ]
+  },
+  "ponte_cattura_guardia": {
+    "id": "ponte_cattura_guardia",
+    "luogo": "Corpo di Guardia delle Chiuse",
+    "tratto": "CATTURAT{O/A} — Sulla Panca di Ferro di Vance & Leda",
+    "bg": "assets/relics_table.jpg",
+    "testo_uomo": "La porta ferrata del **Corpo di Guardia** si chiude alle tue spalle. **Vance** ti scaraventa nudo sulla panca d'acciaio legandoti le caviglie divaricate agli anelli bassi mentre **Leda** ti infila un **Bavaglio a Sfera** tra i denti per godersi i tuoi mugolii strozzati.\n\n«Adesso vediamo quanto reggi un vero interrogatorio dei Mastini,» ride Leda salendoti a cavalcioni sul petto e schiacciandoti la sua figa fradicia sul viso sopra il bavaglio mentre con le dita unte d'olio ti stimola la **prostata** da sotto e ti munge il cazzo duro. Vance ride versandoti acqua fredda sul petto e schiaffeggiandoti le cosce finché non esplodi in un orgasmo bruciante e umiliante legato come un animale. Alla fine, prima di uscire a cambiare turno, Leda ti chiude addosso una **Gabbia di Castità** (tenendosi la chiave!) lasciandoti solo al buio nella cella di guardia.",
+    "testo_donna": "La porta ferrata del **Corpo di Guardia** si chiude con un tonfo. **Vance** ti inchioda nuda alla panca di ferro con le cosce spalancate e le manette strette sopra la testa, mentre **Leda** ti serra un **Bavaglio a Sfera** tra i denti ridendo gelida.\n\nAlternano frustrate leggere sui capezzoli, dita ruvide e un vibratore freddo premuto sul tuo clitoride finché non urli dietro il cuoio in due orgasmi squassanti uno dietro l'altro. Quando escono a cambiare la ronda, Leda ti chiude addosso una **Cintura di Castità** (tenendosi la chiave!) lasciandoti ansimante nella stanza di pietra.",
+    "testo": "Vance e Leda ti incatenano alla panca di ferro del Corpo di Guardia, ti usano senza pietà fino a farti venire tremando e ti lasciano chiuso in cella.",
+    "scelte": [
+      {
+        "id": "pcg_fuga_sera",
+        "titolo": "Richiama Sera dal Marchio Spezzato per sciogliere le catene della panca e fuggire!",
+        "sub": "Sera ti libera dalle catene della cella (ma la Castità resta chiusa finché non batti Leda o convinci Sera!)",
+        "esito": "**Sera** scivola attraverso la grata in una nuvola cremisi, ti sfila il bavaglio ridendo bassa («Ma guarda in che stato ti ritrovo…») e fa saltare il catenaccio della porta posteriore. Ti rivesti in fretta e scappi lungo i canali verso la Piazza giurando vendetta!",
+        "effetti": {
+          "hp_pct": 45,
+          "libido": -100,
+          "oro": -15,
+          "dom_sub": -8,
+          "force_castita_enemy": "ponte_chiuse"
+        },
+        "return_hub": "piazza_canali"
+      }
+    ]
+  },
+  "ponte_vittoria": {
+    "id": "ponte_vittoria",
+    "luogo": "Il Ponte delle Chiuse",
+    "tratto": "Vittoria — Leda Ammanettata alla Sua Sbarra",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Il Caporale Vance giace stordito contro la garitta con il manganello spezzato, mentre **Leda l'Inquisitrice** è piegata sul parapetto con le sue stesse manette d'acciaio chiuse dietro la schiena. I mercanti sul ponte scoppiano in un applauso mentre la sbarra crolla nel canale.\n\nLeda volta appena il viso sudato verso di te, i capelli sciolti e gli occhi scuri che bruciano di umiliazione e di una strana arrendevolezza: «Maledizione… mi hai piegata sul mio stesso ponte. La cassa del dazio ha 75 monete d'oro. Adesso dimmi cosa vuoi fare della tua Inquisitrice.»",
+    "scelte": [
+      {
+        "id": "pv_domina_cattura",
+        "titolo": "Piega Leda sul parapetto davanti a Vance, svuota la cassa e mettila al guinzaglio! (Scena Esplicita + Cattura)",
+        "sub": "+75 Oro · +100 XP · Frustata Incrociata · Cattura Leda l'Inquisitrice!",
+        "esito_uomo": "Le tiri giù i pantaloni d'ordinanza davanti agli occhi sbarrati di Vance ammanettato e le spalanchi le cosce muscolose contro la pietra del ponte. «Adesso la perquisizione la faccio io, Inquisitrice.» Le affondi il cazzo duro nella figa bollente fino alla base strappandole un urlo roco che rimbalza sull'acqua del canale: la scopi con colpi secchi e profondi finché la fiera guardia non esplode in un orgasmo tremante proprio mentre ti svuoti caldo dentro di lei. Quando le chiudi il guinzaglio al collo, china la testa sconfitta e ti segue docile!",
+        "esito_donna": "Le strappi via la divisa sul parapetto davanti a Vance impotente e la costringi in ginocchio a usare la bocca sulla tua figa bollente finché non ti fa venire forte contro le sue labbra, poi la lavori a fondo con le dita finché non cede tremando sul selciato. Quando le chiudi il guinzaglio al collo, accetta il suo nuovo padrone senza fiatare!",
+        "esito": "Domini Leda sul parapetto, svuoti la cassa del ponte e la metti al tuo guinzaglio.",
+        "effetti": {
+          "oro": 75,
+          "xp": 100,
+          "libido": -100,
+          "dom_sub": 10,
+          "mossa": "frustata_canale",
+          "trofeo": "tr_ponte",
+          "galleria": "gal_ponte",
+          "flag": "ponte_liberato",
+          "cattura": {
+            "id": "prig_leda",
+            "nome": "Leda, Inquisitrice del Ponte",
+            "archetipo": "Guardia",
+            "genere": "donna",
+            "forza": 17,
+            "magia": 10,
+            "obbedienza": 56,
+            "stress": 10,
+            "rango": "prigioniera",
+            "ruolo": "Guardia Covo / Disciplina / Scorta",
+            "note": "Ex Inquisitrice del Ponte delle Chiuse, domata davanti al suo Caporale."
+          }
+        },
+        "return_hub": "ponte_chiuse"
+      },
+      {
+        "id": "pv_solo_oro",
+        "titolo": "Lasciali entrambi ammanettati alla sbarra, prendi i 95 Oro e libera il ponte",
+        "sub": "+95 Oro · +100 XP · Frustata Incrociata sbloccata",
+        "esito": "Svuoti completamente la cassa del dazio (+95 Oro) lasciando Vance e Leda ammanettati alla sbarra a farsi insultare dai mercanti finalmente liberi.",
+        "effetti": {
+          "oro": 95,
+          "xp": 100,
+          "dom_sub": 5,
+          "mossa": "frustata_canale",
+          "trofeo": "tr_ponte",
+          "flag": "ponte_liberato"
+        },
+        "return_hub": "ponte_chiuse"
+      }
+    ]
+  },
+  "ponte_sconfitta": {
+    "id": "ponte_sconfitta",
+    "luogo": "Il Ponte delle Chiuse",
+    "tratto": "Sconfitta — Trascinat{o/a} nel Corpo di Guardia",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Il manganello di Vance ti manda in ginocchio sul selciato e Leda ti blocca subito i polsi dietro la schiena con uno scatto metallico: «Bella resistenza… adesso vieni dentro con noi nel **Corpo di Guardia**!»",
+    "scelte": [
+      {
+        "id": "ps_vai_cella",
+        "titolo": "Subisci il trascinamento nel Corpo di Guardia…",
+        "sub": "Scena di Cattura & Fuga",
+        "esito": "Ti sollevano di peso gettandoti oltre la porta ferrata del posto di blocco.",
+        "next_node": "ponte_cattura_guardia"
+      }
+    ]
+  },
+  "taglia_vicoli_vittoria": {
+    "id": "taglia_vicoli_vittoria",
+    "luogo": "Vicolo Cieco dei Bassifondi",
+    "tratto": "Taglia Completata — Vex al Tappeto",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "**Vex, la Tagliagole dei Vicoli**, crolla nel fango con il pugnale spezzato e il corpetto strappato, fissandoti dal basso ansimando: «Maledizione… la taglia è tua, lasciami andare o fai quello che devi fare!»",
+    "scelte": [
+      {
+        "id": "tv_cattura_vex",
+        "titolo": "Piega Vex nel vicolo, incassa la taglia (+38 Oro) e mettila al guinzaglio! (Cattura Vex)",
+        "sub": "Puoi catturare anche Vex (se non l'hai già) · +38 Oro · +45 XP",
+        "condizioni": {
+          "vieta_flag": "ha_prig_vex"
+        },
+        "esito": "La sbatti contro il muro del vicolo piegandola sotto il tuo ritmo finché non smette di ringhiare, poi le chiudi il guinzaglio al collo e raccogli la sua taglia (+38 Oro).",
+        "effetti": {
+          "oro": 38,
+          "xp": 45,
+          "libido": -100,
+          "dom_sub": 5,
+          "flag": "ha_prig_vex",
+          "cattura": {
+            "id": "prig_vex",
+            "nome": "Vex, Tagliagole dei Vicoli",
+            "archetipo": "Ladra",
+            "genere": "donna",
+            "forza": 12,
+            "magia": 6,
+            "obbedienza": 46,
+            "stress": 8,
+            "rango": "prigioniera",
+            "ruolo": "Ricognizione / Taverna / Furti",
+            "note": "Agile e sfrontata, presa in un vicolo cieco durante una taglia."
+          }
+        },
+        "return_hub": "piazza_canali"
+      },
+      {
+        "id": "tv_incassa",
+        "titolo": "Prendi il suo medaglione di taglia (+38 Oro, +45 XP) e torna in Piazza",
+        "sub": "Chiudi rapidamente il contratto",
+        "esito": "Sfili la prova della sconfitta e il borsello rubato, poi rientri nella Piazza dei Canali a riscuotere.",
+        "effetti": {
+          "oro": 38,
+          "xp": 45
+        },
+        "return_hub": "piazza_canali"
+      }
+    ]
+  },
+  "taglia_vicoli_sconfitta": {
+    "id": "taglia_vicoli_sconfitta",
+    "luogo": "Vicolo Cieco dei Bassifondi",
+    "tratto": "Sconfitta — Legat{o/a} nel Vicolo da Vex",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "**Vex** ti sbatte contro il muro del vicolo, ti lega i polsi a un tubo arrugginito e ti infila una **Benda Scura** sugli occhi ridendo cattiva: «Credevi di incassare la mia taglia? Prima mi diverto io con te al buio!» Le sue mani fredde ti spogliano e ti lavorano senza pietà finché non cedi tremando, poi ti sfila 12 monete e sparisce lasciando a Sera il compito di scioglierti.",
+    "scelte": [
+      {
+        "id": "tvs_torna",
+        "titolo": "Rialzati nel vicolo e torna in Piazza (-12 Oro, Benda lasciata addosso)",
+        "sub": "Recupera le forze prima di riprovare",
+        "esito": "Sera recide la corda ridacchiando del tuo orgoglio ferito mentre rientri in Piazza.",
+        "effetti": {
+          "hp_pct": 50,
+          "libido": -100,
+          "oro": -12,
+          "dom_sub": -5,
+          "force_equip": "benda_stoffa"
+        },
+        "return_hub": "piazza_canali"
+      }
+    ]
+  },
+  "taglia_pattuglia_vittoria": {
+    "id": "taglia_pattuglia_vittoria",
+    "luogo": "Arco degli Esattori",
+    "tratto": "Taglia Lv.2 Completata",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Tark e Lyssa giacciono sconfitti sotto l'arco di pietra tra le borse del pizzo che avevano appena estorto alle botteghe. Recuperi il contrassegno della Bacheca (+65 Oro, +75 XP).",
+    "scelte": [
+      {
+        "id": "tpv_ok",
+        "titolo": "Incassa la Taglia Lv.2 (+65 Oro, +75 XP) e rientra in Piazza",
+        "sub": "Bottino incassato",
+        "esito": "Intaschi le 65 monete e rientri nella Piazza dei Canali.",
+        "effetti": {
+          "oro": 65,
+          "xp": 75
+        },
+        "return_hub": "piazza_canali"
+      }
+    ]
+  },
+  "taglia_pattuglia_sconfitta": {
+    "id": "taglia_pattuglia_sconfitta",
+    "luogo": "Arco degli Esattori",
+    "tratto": "Sconfitta — Usat{o/a} sotto l'Arco",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Tark ti blocca contro il muro di pietra mentre Lyssa ti strappa i pantaloni, ti spinge il **Bavaglio a Sfera** tra i denti e ti usa con arroganza davanti all'altro esattore finché non crolli senza fiato. Alla fine ti prendono 18 monete e ti lasciano a terra nel vicolo.",
+    "scelte": [
+      {
+        "id": "tps_ok",
+        "titolo": "Riprendi fiato e torna in Piazza (-18 Oro, Bavaglio lasciato addosso)",
+        "sub": "Sera ti aiuta a rimetterti in piedi",
+        "esito": "Torni malconcio nella Piazza dei Canali.",
+        "effetti": {
+          "hp_pct": 45,
+          "libido": -100,
+          "oro": -18,
+          "dom_sub": -6,
+          "force_equip": "bavaglio_sfera"
+        },
+        "return_hub": "piazza_canali"
+      }
+    ]
+  },
+  "bagni_vittoria": {
+    "id": "bagni_vittoria",
+    "luogo": "I Bagni di Cenere",
+    "tratto": "Vittoria — Kora & Dren Piegati nel Vapore",
+    "bg": "assets/relics_table.jpg",
+    "testo": "Nel vapore bollente dei **Bagni di Cenere**, Dren il Bruto crolla privo di forze sul bordo di pietra mentre **Kora la Frustatrice** resta inginocchiata davanti a te con la pelle lucida d'acqua calda e la frusta a doppia coda spezzata ai suoi piedi.\n\n**Flashback III — Il Tradimento dell'Eclissi:** Il calore sulfureo squarcia di nuovo la nebbia nella tua testa: *la notte dell'Eclissi di Cenere, i Quattro Vicari ti circondano nella Cattedrale mentre il tuo collare si spezza in una tempesta d'ombra.* Ora ricordi perché sei qui (**+1 EP Permanente**).\n\nKora alza gli occhi lucidi verso di te: «Hai domato anche i Bagni… prendi quello che vuoi, o mettimi il collare.»",
+    "scelte": [
+      {
+        "id": "bgv_cattura",
+        "titolo": "Domina Kora sul bordo della vasca calda e mettila al guinzaglio! (Cattura Kora)",
+        "sub": "+65 Oro · +90 XP · Morso e Respiro Caldo · Kora si unisce come Prigioniera",
+        "esito": "La pieghi sul marmo caldo nel vapore denso prendendoti tutto il piacere che ti deve finché non trema arresa sotto di te, poi le agganci il guinzaglio al collo!",
+        "effetti": {
+          "oro": 65,
+          "xp": 90,
+          "libido": -100,
+          "dom_sub": 8,
+          "ep_perm": 1,
+          "mossa": "morso_collo",
+          "trofeo": "tr_bagni",
+          "galleria": "gal_bagni",
+          "flag": [
+            "bagni_ripuliti",
+            "fb_bagni_coppia"
+          ],
+          "cattura": {
+            "id": "prig_kora",
+            "nome": "Kora, Frustatrice di Cenere",
+            "archetipo": "Domatrice",
+            "genere": "donna",
+            "forza": 14,
+            "magia": 11,
+            "obbedienza": 54,
+            "stress": 12,
+            "rango": "prigioniera",
+            "ruolo": "Disciplina / Club / Addestramento",
+            "note": "Domata nel vapore dei Bagni di Cenere."
+          }
+        },
+        "return_hub": "bagni_cenere"
+      },
+      {
+        "id": "bgv_lascia",
+        "titolo": "Prendi il bottino (+85 Oro, +90 XP) e lascia Kora legata alle colonne",
+        "sub": "Senza prigioniera · Libera l'accesso a Vael e alla Ronda 1 vs 3",
+        "esito": "Svuoti la cassa dei Bagni (+85 Oro) e torni padrone delle vasche termali.",
+        "effetti": {
+          "oro": 85,
+          "xp": 90,
+          "ep_perm": 1,
+          "mossa": "morso_collo",
+          "trofeo": "tr_bagni",
+          "flag": [
+            "bagni_ripuliti",
+            "fb_bagni_coppia"
+          ]
+        },
+        "return_hub": "bagni_cenere"
+      }
+    ]
+  },
+  "bagni_sconfitta": {
+    "id": "bagni_sconfitta",
+    "luogo": "I Bagni di Cenere",
+    "tratto": "CATTURAT{O/A} — Incatenat{o/a} nel Vapore",
+    "bg": "assets/relics_table.jpg",
+    "testo": "Dren ti solleva di peso incatenandoti nudo alla colonna di pietra bollente dei Bagni, mentre **Kora** ti serra un **Collare di Ferro** attorno al collo e ti frusta e stimola nel vapore soffocante finché non crolli in un orgasmo forzato. Solo quando escono a controllare i debitori, Sera scioglie gli anelli permettendoti di scappare verso la Piazza.",
+    "scelte": [
+      {
+        "id": "bgs_fuga",
+        "titolo": "Fuggi nel vapore verso la Piazza (-20 Oro, Collare di Ferro addosso)",
+        "sub": "Rientra in Piazza per rimetterti in sesto",
+        "esito": "Scappi mezzo vestito fuori dai Bagni di Cenere con il collare di ferro ancora freddo sulla pelle.",
+        "effetti": {
+          "hp_pct": 45,
+          "libido": -100,
+          "oro": -20,
+          "dom_sub": -8,
+          "force_equip": "collare_ferro"
+        },
+        "return_hub": "piazza_canali"
+      }
+    ]
+  },
+  "bagni_ronda3_vittoria": {
+    "id": "bagni_ronda3_vittoria",
+    "luogo": "I Bagni di Cenere — Corridoio Sul Retro",
+    "tratto": "Vittoria — Tutti e Tre i Mercenari Abbattuti!",
+    "bg": "assets/relics_table.jpg",
+    "testo": "Hai resistito a un vero scontro 1 contro 3: Galt, Syla e la Novizia d'Ombra giacciono stesi sul pavimento umido. Dal talismano della Novizia assorbi il potere arcano di **Onda dell'Eclissi** (mossa ad area che colpisce tutti i nemici in campo!) insieme a 85 monete d'oro.",
+    "scelte": [
+      {
+        "id": "br3v_ok",
+        "titolo": "Assorbi Onda dell'Eclissi (+85 Oro, +120 XP) e torna ai Bagni",
+        "sub": "Nuova magia ad area sbloccata!",
+        "esito": "Il Marchio Spezzato vibra di nuova potenza mentre rientri nella sala delle vasche.",
+        "effetti": {
+          "oro": 85,
+          "xp": 120,
+          "mossa": "onda_eclissi",
+          "flag": "bagni_ronda3_vinta"
+        },
+        "return_hub": "bagni_cenere"
+      }
+    ]
+  },
+  "bagni_ronda3_sconfitta": {
+    "id": "bagni_ronda3_sconfitta",
+    "luogo": "I Bagni di Cenere — Corridoio Sul Retro",
+    "tratto": "Sconfitta — Sopraffatt{o/a} dai Tre Mercenari",
+    "bg": "assets/relics_table.jpg",
+    "testo": "In tre ti chiudono contro il muro umido: Galt ti tiene le braccia bloccate, Syla ti chiude delle **Polsiere** e la Novizia ti tormenta con la sua magia d'ombra finché non cedi sfinit{o/a}. Ti lasciano steso nel corridoio alleggerito di 20 monete.",
+    "scelte": [
+      {
+        "id": "br3s_ok",
+        "titolo": "Rialzati e rientra in Piazza (-20 Oro)",
+        "sub": "Preparati meglio prima di ritentare l'1 vs 3",
+        "esito": "Ti trascini fuori dai Bagni di Cenere verso la Piazza.",
+        "effetti": {
+          "hp_pct": 40,
+          "libido": -100,
+          "oro": -20,
+          "dom_sub": -7
+        },
+        "return_hub": "piazza_canali"
+      }
+    ]
+  },
+  "boss_marrok_vittoria": {
+    "id": "boss_marrok_vittoria",
+    "luogo": "La Darsena dei Mastini",
+    "tratto": "TRIONFO — Il Primo Sigillo d'Ossidiana!",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "La pesante catena d'ancora di **Marrok** piomba nelle acque nere con uno schianto assordante. Il Capo dei Mastini crolla sulle ginocchia sulle assi bruciate della Darsena mentre la sua Guardia Scelta lascia cadere le armi al tuo sguardo.\n\nStrappi dal collo di Marrok il **Primo Sigillo d'Ossidiana**. Appena il ferro freddo tocca il tuo Marchio Spezzato, la tua memoria esplode in luce pura (**Flashback IV — Il Trono d'Ossidiana**): *rivedi la Guglia di Kharven e il Trono vuoto. Eri tu il legittimo Signore prima che i Quattro Vicari ti tradissero nella notte dell'Eclissi.* (**+2 EP Permanenti**).\n\nCon il primo dei quattro Sigilli in pugno, la salita verso la **Corte di Velluto (Capitolo 2)** è aperta — e tutti i Bassifondi ora si inchinano al tuo passaggio.",
+    "scelte": [
+      {
+        "id": "bmv_fine",
+        "titolo": "Reclama il Sigillo dei Bassifondi (+160 Oro, +180 XP, Sottomissione Forzata)",
+        "sub": "Capitolo 1 Completato · Puoi continuare a giocare liberamente a Kharven!",
+        "esito": "Alzi il Sigillo tra le fiamme dei bracieri mentre **Sera** ti abbraccia in forma umana ridendo trionfante: «Un Vicario andato… ne restano tre, mio {Signore/Signora}!»",
+        "effetti": {
+          "oro": 160,
+          "xp": 180,
+          "ep_perm": 2,
+          "mossa": "spinta_sottomissione",
+          "reliquia": "rel_sigillo_bassifondi",
+          "trofeo": "tr_marrok",
+          "galleria": "gal_marrok",
+          "flag": [
+            "capitolo_1_completato",
+            "fb_boss_marrok"
+          ]
+        },
+        "return_hub": "darsena_mastini"
+      }
+    ]
+  },
+  "boss_marrok_sconfitta": {
+    "id": "boss_marrok_sconfitta",
+    "luogo": "La Darsena dei Mastini",
+    "tratto": "Sconfitta — Salvato da Sera sulla Darsena",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Marrok ti schiaccia sulle assi del molo con lo stivale sul petto mentre la sua Guardia ti spoglia e ti umilia davanti ai bracieri ridendo feroce: «Questo è il tuo limite, fantasma!» Proprio prima che Marrok ti getti incatenato nel canale, **Sera** esplode in un vortice cremisi accecando entrambi e trascinandoti via nell'ombra fino alla porta della Taverna.",
+    "scelte": [
+      {
+        "id": "bms_ok",
+        "titolo": "Riprendi fiato davanti alla Lanterna Spenta (-25 Oro)",
+        "sub": "Sali di livello, migliora l'equipaggiamento e torna a prenderti il Sigillo!",
+        "esito": "Cadi sulle ginocchia davanti alla porta di Ottavia col fiato corto ma vivo.",
+        "effetti": {
+          "hp_pct": 45,
+          "libido": -100,
+          "oro": -25,
+          "dom_sub": -8
+        },
+        "return_hub": "taverna_ottavia"
+      }
+    ]
+  }
+}
