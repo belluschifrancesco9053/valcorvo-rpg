@@ -1,0 +1,1182 @@
+[
+  {
+    "id": "tunica_logora",
+    "nome": "Tunica da Viaggio Logora",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "base",
+    "prezzo": 25,
+    "buff": {
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Stoffa scura rammendata alla meglio. Copre le ferite e ti rende presentabile in taverna.",
+    "slots": 2
+  },
+  {
+    "id": "corsetto_cuoio",
+    "nome": "Corsetto in Cuoio di Kharven",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "prezzo": 85,
+    "buff": {
+      "def": 2,
+      "ep": 2,
+      "ctrl": 10
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+2 DEF, +2 EP, +10% Controllo",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio nero oliato con fibbie d'ottone: slancia la figura e protegge il busto.",
+    "slots": 2
+  },
+  {
+    "id": "busto_rigido",
+    "nome": "Busto da Sola (Corsetto Rigido)",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "prezzo": 130,
+    "buff": {
+      "def": 2,
+      "ep": 3,
+      "ctrl": 20
+    },
+    "debuff": {
+      "stress": 10,
+      "spd": -1
+    },
+    "buff_txt": "+20% Controllo, +3 EP, +2 DEF",
+    "debuff_txt": "+10% Stress, -1 SPD",
+    "desc": "Stecche d'acciaio e cuoio stretto: impone postura rigida. Se liberi chi lo indossa, torna in Borsa.",
+    "slots": 2
+  },
+  {
+    "id": "imbracatura_cuoio",
+    "nome": "Imbracatura a Cinghie Aperte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "prezzo": 110,
+    "buff": {
+      "ep": 4,
+      "atk": 1,
+      "fuga": -15
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+4 EP, +1 ATK, -15% Fuga",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Cinghie incrociate sulla pelle nuda con anelli d'acciaio sul petto e sulla schiena.",
+    "slots": 2
+  },
+  {
+    "id": "catsuit_latex",
+    "nome": "Catsuit in Latex Lucido a Cerniere",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "prezzo": 240,
+    "buff": {
+      "ep": 6,
+      "spd": 2
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 8
+    },
+    "buff_txt": "+6 EP, +2 SPD",
+    "debuff_txt": "-2 DEF, +8% Stress",
+    "desc": "Latex alchemico nero aderente come una seconda pelle, con cerniere strategiche.",
+    "slots": 3
+  },
+  {
+    "id": "corazza_canale",
+    "nome": "Corazza Leggera dei Bassifondi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "prezzo": 165,
+    "buff": {
+      "def": 5,
+      "atk": 2
+    },
+    "debuff": {
+      "ep": -1,
+      "spd": -1
+    },
+    "buff_txt": "+5 DEF, +2 ATK",
+    "debuff_txt": "-1 EP, -1 SPD",
+    "desc": "Piastre brunite su cuoio spesso: ottima per sopravvivere agli scontri multipli.",
+    "slots": 3
+  },
+  {
+    "id": "intimo_lino",
+    "nome": "Biancheria di Lino Scuro",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "base",
+    "prezzo": 15,
+    "buff": {
+      "res": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Semplice e comoda sotto gli abiti da viaggio.",
+    "slots": 1
+  },
+  {
+    "id": "perizoma_pizzo",
+    "nome": "Perizoma in Pizzo Aperto",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "prezzo": 65,
+    "buff": {
+      "ep": 3
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Pizzo nero lavorato con apertura centrale per accesso immediato.",
+    "slots": 1
+  },
+  {
+    "id": "perizoma_catene",
+    "nome": "Perizoma di Catenelle d'Argento",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "prezzo": 140,
+    "buff": {
+      "ep": 4,
+      "ctrl": 10
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 6
+    },
+    "buff_txt": "+4 EP, +10% Controllo",
+    "debuff_txt": "-1 DEF, +6% Stress",
+    "desc": "Maglie fredde e tintinnanti che scivolano sulla carne a ogni passo.",
+    "slots": 1
+  },
+  {
+    "id": "pantaloni_viaggio",
+    "nome": "Pantaloni di Cuoio Leggeri",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "base",
+    "prezzo": 25,
+    "buff": {
+      "def": 1,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Pantaloni scuri consumati ma resistenti, adatti ai vicoli fangosi.",
+    "slots": 1
+  },
+  {
+    "id": "chaps_aperti",
+    "nome": "Chaps di Cuoio (Natiche Scoperte)",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "prezzo": 115,
+    "buff": {
+      "ep": 4,
+      "ctrl": 10
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+4 EP, +10% Controllo",
+    "debuff_txt": "-2 DEF",
+    "desc": "Fasciano le gambe lasciando completamente scoperte le natiche e l'inguine.",
+    "slots": 1
+  },
+  {
+    "id": "calze_rete",
+    "nome": "Calze Parigine a Rete Nera",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "prezzo": 55,
+    "buff": {
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Rete fitta fino a metà coscia: un classico della Corte di Velluto.",
+    "slots": 1
+  },
+  {
+    "id": "stivali_consumati",
+    "nome": "Stivali da Viaggio Consumati",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "base",
+    "prezzo": 20,
+    "buff": {
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Suola spessa contro il fango dei canali di Kharven.",
+    "slots": 1
+  },
+  {
+    "id": "stivali_tacco_alto",
+    "nome": "Stivali alla Coscia Tacco a Spillo",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "prezzo": 125,
+    "buff": {
+      "ep": 3,
+      "dom": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+3 EP, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio lucido fino alla coscia: impongono presenza ma rallentano la corsa.",
+    "slots": 1
+  },
+  {
+    "id": "stivali_ballet",
+    "nome": "Stivali Ballet Estremi sulle Punte",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "prezzo": 210,
+    "buff": {
+      "ep": 5,
+      "fuga": -25,
+      "ctrl": 15
+    },
+    "debuff": {
+      "spd": -3,
+      "stress": 12
+    },
+    "buff_txt": "+5 EP, -25% Fuga, +15% Controllo",
+    "debuff_txt": "-3 SPD, +12% Stress",
+    "desc": "Costringono chi li porta a camminare in punta di piedi a passi minuscoli.",
+    "slots": 1
+  },
+  {
+    "id": "benda_stoffa",
+    "nome": "Benda di Stoffa Scura",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "base",
+    "prezzo": 35,
+    "buff": {
+      "ep": 2,
+      "lib_gen": 20
+    },
+    "debuff": {
+      "spd": -1,
+      "stress": 6
+    },
+    "buff_txt": "+2 EP, +20% Sensibilità",
+    "debuff_txt": "-1 SPD, +6% Stress",
+    "desc": "Sottrae la vista amplificando ogni tocco e ogni rumore.",
+    "slots": 1
+  },
+  {
+    "id": "maschera_ferro",
+    "nome": "Maschera Gotica in Ferro Battuto",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "bottega",
+    "prezzo": 120,
+    "buff": {
+      "def": 2,
+      "dom": 3
+    },
+    "debuff": {
+      "ep": -1
+    },
+    "buff_txt": "+2 DEF, +3 Dom",
+    "debuff_txt": "-1 EP",
+    "desc": "Copre metà volto con filigrana scura: incute timore nei bassifondi.",
+    "slots": 1
+  },
+  {
+    "id": "cappuccio_latex",
+    "nome": "Cappuccio Integrale a Cerniere",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "clandestino",
+    "prezzo": 180,
+    "buff": {
+      "ctrl": 25,
+      "lib_gen": 30
+    },
+    "debuff": {
+      "stress": 15,
+      "spd": -2
+    },
+    "buff_txt": "+25% Controllo, +30% Sensibilità",
+    "debuff_txt": "+15% Stress, -2 SPD",
+    "desc": "Privazione sensoriale totale con cerniere su occhi e bocca.",
+    "slots": 1
+  },
+  {
+    "id": "bavaglio_sfera",
+    "nome": "Bavaglio a Sfera in Cuoio",
+    "tab": "accessori",
+    "slot": "bocca",
+    "shop": "bottega",
+    "prezzo": 70,
+    "buff": {
+      "ctrl": 18,
+      "silenzio": 1
+    },
+    "debuff": {
+      "stress": 8
+    },
+    "buff_txt": "+18% Controllo, Silenzia grida",
+    "debuff_txt": "+8% Stress, Blocca dialoghi/magie vocali",
+    "desc": "Cinghie nere con sfera morbida: impedisce di parlare o lanciare incantesimi vocali.",
+    "slots": 1
+  },
+  {
+    "id": "bavaglio_oring",
+    "nome": "Bavaglio ad Anello (O-Ring)",
+    "tab": "accessori",
+    "slot": "bocca",
+    "shop": "clandestino",
+    "prezzo": 95,
+    "buff": {
+      "ep": 3,
+      "ctrl": 15,
+      "silenzio": 1
+    },
+    "debuff": {
+      "stress": 9
+    },
+    "buff_txt": "+3 EP, +15% Controllo, Bocca aperta",
+    "debuff_txt": "+9% Stress, Imbavaglia",
+    "desc": "Anello d'acciaio che mantiene la bocca spalancata e pronta.",
+    "slots": 1
+  },
+  {
+    "id": "collare_spezzato",
+    "nome": "Mezzo Collare d'Acciaio Spezzato",
+    "tab": "accessori",
+    "slot": "collo",
+    "shop": "base",
+    "prezzo": 0,
+    "buff": {
+      "mag": 2,
+      "res": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 MAG, +2 RES (Reliquia del Marchio)",
+    "debuff_txt": "Attira sguardi curiosi a Kharven",
+    "desc": "Il ferro spezzato con cui ti sei svegliato: pulsa di un legame antico con Sera e il Trono.",
+    "slots": 1
+  },
+  {
+    "id": "collare_ferro",
+    "nome": "Collare di Ferro con Anello",
+    "tab": "accessori",
+    "slot": "collo",
+    "shop": "bottega",
+    "prezzo": 80,
+    "buff": {
+      "ctrl": 25,
+      "fuga": -20
+    },
+    "debuff": {
+      "stress": 6
+    },
+    "buff_txt": "+25% Controllo, -20% Fuga",
+    "debuff_txt": "+6% Stress",
+    "desc": "Pesante collare ribattuto con anello frontale per guinzaglio corto.",
+    "slots": 1
+  },
+  {
+    "id": "collare_estim",
+    "nome": "Collare E-Stim Runico",
+    "tab": "accessori",
+    "slot": "collo",
+    "shop": "clandestino",
+    "prezzo": 230,
+    "buff": {
+      "ctrl": 35,
+      "fuga": -35,
+      "mag": 2
+    },
+    "debuff": {
+      "stress": 14
+    },
+    "buff_txt": "+35% Controllo, -35% Fuga, +2 MAG",
+    "debuff_txt": "+14% Stress",
+    "desc": "Invia piccole scosse calibrate a distanza se chi lo porta disobbedisce.",
+    "slots": 1
+  },
+  {
+    "id": "polsiere_cuoio",
+    "nome": "Polsiere in Cuoio con Anelli",
+    "tab": "accessori",
+    "slot": "polsi",
+    "shop": "base",
+    "prezzo": 45,
+    "buff": {
+      "ctrl": 12,
+      "fuga": -15
+    },
+    "debuff": {
+      "atk": -1
+    },
+    "buff_txt": "+12% Controllo, -15% Fuga",
+    "debuff_txt": "-1 ATK su chi le porta",
+    "desc": "Foderate di pelle morbida con anelli d'acciaio pronti per corde o catene.",
+    "slots": 1
+  },
+  {
+    "id": "manette_acciaio",
+    "nome": "Manette d'Acciaio a Catena Corta",
+    "tab": "accessori",
+    "slot": "polsi",
+    "shop": "bottega",
+    "prezzo": 95,
+    "buff": {
+      "ctrl": 22,
+      "fuga": -40
+    },
+    "debuff": {
+      "atk": -3,
+      "stress": 8
+    },
+    "buff_txt": "+22% Controllo, -40% Fuga",
+    "debuff_txt": "-3 ATK, +8% Stress",
+    "desc": "Acciaio pesante della Forgia delle Catene: praticamente impossibile liberarsi da soli.",
+    "slots": 1
+  },
+  {
+    "id": "corde_shibari",
+    "nome": "Matassa di Corde Shibari Cremisi",
+    "tab": "accessori",
+    "slot": "polsi",
+    "shop": "bottega",
+    "prezzo": 85,
+    "buff": {
+      "ep": 3,
+      "lib_gen": 15,
+      "fuga": -20
+    },
+    "debuff": {
+      "stress": 4
+    },
+    "buff_txt": "+3 EP, +15% Libido, -20% Fuga",
+    "debuff_txt": "+4% Stress",
+    "desc": "Seta e canapa morbida: meno punitiva del ferro ma molto più sensuale.",
+    "slots": 1
+  },
+  {
+    "id": "cavigliere_catena",
+    "nome": "Cavigliere con Catena a Passo Corto",
+    "tab": "accessori",
+    "slot": "caviglie",
+    "shop": "bottega",
+    "prezzo": 90,
+    "buff": {
+      "ctrl": 15,
+      "fuga": -30
+    },
+    "debuff": {
+      "spd": -3,
+      "stress": 6
+    },
+    "buff_txt": "+15% Controllo, -30% Fuga",
+    "debuff_txt": "-3 SPD, +6% Stress",
+    "desc": "Limita l'ampiezza del passo rendendo impossibile correre o fuggire.",
+    "slots": 1
+  },
+  {
+    "id": "cavigliere_campanelli",
+    "nome": "Cavigliere d'Ottone con Campanelli",
+    "tab": "accessori",
+    "slot": "caviglie",
+    "shop": "bottega",
+    "prezzo": 60,
+    "buff": {
+      "ep": 2,
+      "fuga": -10
+    },
+    "debuff": {
+      "stress": 3
+    },
+    "buff_txt": "+2 EP, -10% Fuga",
+    "debuff_txt": "Rumorose (+3% Stress)",
+    "desc": "Annunciano ogni singolo passo nei corridoi della taverna o del covo.",
+    "slots": 1
+  },
+  {
+    "id": "morsetti_capezzoli",
+    "nome": "Morsetti per Capezzoli con Catena",
+    "tab": "giochi",
+    "slot": "seni",
+    "shop": "bottega",
+    "prezzo": 85,
+    "buff": {
+      "ep": 3,
+      "lib_gen": 25
+    },
+    "debuff": {
+      "stress": 10
+    },
+    "buff_txt": "+3 EP, +25% Libido",
+    "debuff_txt": "+10% Stress/Dolore",
+    "desc": "Pinze calibrate unite da una catenella d'ottone che tira a ogni respiro.",
+    "slots": 1
+  },
+  {
+    "id": "pesi_capezzoli",
+    "nome": "Catene con Pesi da Seno",
+    "tab": "giochi",
+    "slot": "seni",
+    "shop": "clandestino",
+    "prezzo": 145,
+    "buff": {
+      "ep": 4,
+      "ctrl": 18,
+      "lib_gen": 30
+    },
+    "debuff": {
+      "stress": 14
+    },
+    "buff_txt": "+4 EP, +18% Controllo, +30% Libido",
+    "debuff_txt": "+14% Stress",
+    "desc": "Pesi brunito-oro che mantengono una tensione costante e inconfondibile.",
+    "slots": 1
+  },
+  {
+    "id": "gabbia_castita",
+    "nome": "Gabbia di Castità in Acciaio",
+    "tab": "giochi",
+    "slot": "castita",
+    "shop": "clandestino",
+    "prezzo": 175,
+    "buff": {
+      "res": 3,
+      "ctrl": 30,
+      "lib_gen": 25,
+      "castita": 1
+    },
+    "debuff": {
+      "stress": 10
+    },
+    "buff_txt": "+30% Controllo, +3 RES, +25% Libido",
+    "debuff_txt": "Blocca atti genitali diretti, +10% Stress",
+    "desc": "Acciaio lucido chiuso a chiave: accumula frustrazione e devozione nel tempo.",
+    "slots": 2
+  },
+  {
+    "id": "cintura_castita",
+    "nome": "Cintura di Castità Chiusa",
+    "tab": "giochi",
+    "slot": "castita",
+    "shop": "clandestino",
+    "prezzo": 195,
+    "buff": {
+      "def": 2,
+      "res": 3,
+      "ctrl": 30,
+      "castita": 1
+    },
+    "debuff": {
+      "stress": 10
+    },
+    "buff_txt": "+30% Controllo, +2 DEF, +3 RES",
+    "debuff_txt": "Blocca vaginale finché chiusa, +10% Stress",
+    "desc": "Fascia d'acciaio e velluto interno con lucchetto runico: impedisce l'accesso frontale.",
+    "slots": 2
+  },
+  {
+    "id": "sonda_sounding",
+    "nome": "Sonda Uretrale d'Argento (Sounding)",
+    "tab": "giochi",
+    "slot": "giochi",
+    "shop": "clandestino",
+    "prezzo": 210,
+    "buff": {
+      "ep": 5,
+      "ctrl": 25,
+      "lib_gen": 35
+    },
+    "debuff": {
+      "stress": 15,
+      "spd": -1
+    },
+    "buff_txt": "+5 EP, +25% Controllo, +35% Libido",
+    "debuff_txt": "+15% Stress, -1 SPD",
+    "desc": "Asticella liscia d'argento sterile con anello di fermo: controllo profondo ed estremo.",
+    "slots": 1
+  },
+  {
+    "id": "ovetto_vibrante",
+    "nome": "Ovetto Vibrante a Cristallo",
+    "tab": "giochi",
+    "slot": "giochi",
+    "shop": "bottega",
+    "prezzo": 115,
+    "buff": {
+      "ep": 3,
+      "lib_gen": 25
+    },
+    "debuff": {
+      "stress": 7
+    },
+    "buff_txt": "+3 EP, +25% Libido",
+    "debuff_txt": "+7% Stress",
+    "desc": "Discreto sotto gli abiti, si attiva con un battito di dita.",
+    "slots": 1
+  },
+  {
+    "id": "vibratore_farfalla",
+    "nome": "Farfalla Vibrante a Cinghie",
+    "tab": "giochi",
+    "slot": "giochi",
+    "shop": "clandestino",
+    "prezzo": 160,
+    "buff": {
+      "ep": 4,
+      "lib_gen": 30
+    },
+    "debuff": {
+      "spd": -1,
+      "stress": 9
+    },
+    "buff_txt": "+4 EP, +30% Libido",
+    "debuff_txt": "-1 SPD, +9% Stress",
+    "desc": "Si allaccia alle cosce mantenendo una vibrazione continua sul clitoride.",
+    "slots": 1
+  },
+  {
+    "id": "plug_piccolo",
+    "nome": "Plug Anale in Acciaio (Piccolo)",
+    "tab": "giochi",
+    "slot": "posteriore",
+    "shop": "base",
+    "prezzo": 55,
+    "buff": {
+      "ep": 2,
+      "lib_gen": 15,
+      "ctrl": 10
+    },
+    "debuff": {
+      "stress": 5
+    },
+    "buff_txt": "+2 EP, +15% Libido, +10% Controllo",
+    "debuff_txt": "+5% Stress",
+    "desc": "Liscio e con gemma cremisi alla base: discreto ma sempre presente.",
+    "slots": 1
+  },
+  {
+    "id": "plug_xl",
+    "nome": "Plug Anale XL Dilatatore",
+    "tab": "giochi",
+    "slot": "posteriore",
+    "shop": "clandestino",
+    "prezzo": 155,
+    "buff": {
+      "ep": 4,
+      "lib_gen": 30,
+      "ctrl": 20
+    },
+    "debuff": {
+      "spd": -2,
+      "stress": 12
+    },
+    "buff_txt": "+4 EP, +30% Libido, +20% Controllo",
+    "debuff_txt": "-2 SPD, +12% Stress",
+    "desc": "Diametro impegnativo che costringe a camminare con passo cauto.",
+    "slots": 1
+  },
+  {
+    "id": "plug_coda_volpe",
+    "nome": "Plug con Coda di Volpe (Petplay)",
+    "tab": "giochi",
+    "slot": "posteriore",
+    "shop": "bottega",
+    "prezzo": 135,
+    "buff": {
+      "ep": 3,
+      "ctrl": 18,
+      "lib_gen": 20
+    },
+    "debuff": {
+      "stress": 6
+    },
+    "buff_txt": "+3 EP, +18% Controllo, Petplay",
+    "debuff_txt": "+6% Stress",
+    "desc": "Folla coda nera morbida montata su un plug d'acciaio lucido.",
+    "slots": 1
+  },
+  {
+    "id": "tenda_viaggio",
+    "nome": "Tenda da Spedizione",
+    "tab": "consumabili",
+    "slot": "attrezzo",
+    "shop": "bottega",
+    "prezzo": 110,
+    "buff": {},
+    "debuff": {},
+    "buff_txt": "Sblocca l'Accampamento (Riposo + Scene Tenda)",
+    "debuff_txt": "Nessuno",
+    "desc": "Tela cerata scura: permette di accamparti nei quartieri esterni, dormire e fare scene in singolo o gruppo.",
+    "slots": 3
+  },
+  {
+    "id": "pozione_cura",
+    "nome": "Fiala di Sangue Dolce (+60 HP)",
+    "tab": "consumabili",
+    "slot": "consumabile",
+    "shop": "bottega",
+    "prezzo": 25,
+    "buff": {},
+    "debuff": {},
+    "buff_txt": "+60 HP in lotta o esplorazione",
+    "debuff_txt": "Consumabile",
+    "desc": "Tonico alchemico dei bassifondi che chiude tagli e lividi in un respiro.",
+    "slots": 1
+  },
+  {
+    "id": "olio_caldo",
+    "nome": "Olio Afrodisiaco di Kharven",
+    "tab": "consumabili",
+    "slot": "consumabile",
+    "shop": "bottega",
+    "prezzo": 22,
+    "buff": {},
+    "debuff": {},
+    "buff_txt": "+25 Libido nemico & Prepara Corpo",
+    "debuff_txt": "Consumabile",
+    "desc": "Rende la pelle scivolosa e bollente al primo contatto.",
+    "slots": 1
+  },
+  {
+    "id": "razioni_viaggio",
+    "nome": "Razioni da Viaggio",
+    "tab": "consumabili",
+    "slot": "consumabile",
+    "shop": "bottega",
+    "prezzo": 18,
+    "buff": {},
+    "debuff": {},
+    "buff_txt": "+45% Sazietà, +20 HP in Tenda",
+    "debuff_txt": "Consumabile",
+    "desc": "Carne secca speziata e pane nero.",
+    "slots": 1
+  },
+  {
+    "id": "otre_sapone",
+    "nome": "Otre d'Acqua & Sapone",
+    "tab": "consumabili",
+    "slot": "consumabile",
+    "shop": "bottega",
+    "prezzo": 20,
+    "buff": {},
+    "debuff": {},
+    "buff_txt": "+60% Igiene in Tenda",
+    "debuff_txt": "Consumabile",
+    "desc": "Lava via fango, sangue e sudore prima di rientrare in taverna.",
+    "slots": 1
+  },
+  {
+    "id": "speculum_vaginale",
+    "nome": "Speculum Vaginale in Acciaio a Vite",
+    "tab": "giochi",
+    "slot": "giochi",
+    "shop": "ambulatorio",
+    "prezzo": 145,
+    "slots": 2,
+    "buff": {
+      "ep": 4,
+      "ctrl": 22,
+      "lib_gen": 25
+    },
+    "debuff": {
+      "stress": 12,
+      "spd": -2
+    },
+    "buff_txt": "+4 EP, +22% Controllo, +25% Sensibilità (Medical)",
+    "debuff_txt": "+12% Stress, -2 SPD",
+    "desc": "Acciaio brunito con blocco a vite calibrato: mantiene l'apertura fissa per ispezioni, oli o stimolazioni profonde."
+  },
+  {
+    "id": "speculum_anale",
+    "nome": "Speculum Anale Dilatatore a Vite",
+    "tab": "giochi",
+    "slot": "posteriore",
+    "shop": "ambulatorio",
+    "prezzo": 155,
+    "slots": 2,
+    "buff": {
+      "ep": 4,
+      "ctrl": 25,
+      "lib_gen": 30
+    },
+    "debuff": {
+      "stress": 14,
+      "spd": -2
+    },
+    "buff_txt": "+4 EP, +25% Controllo, +30% Sensibilità (Medical)",
+    "debuff_txt": "+14% Stress, -2 SPD",
+    "desc": "Valvole levigate in acciaio chirurgico che spalancano e bloccano l'anello posteriore durante le visite cliniche."
+  },
+  {
+    "id": "kit_enema",
+    "nome": "Kit Enema & Tubo d'Infusione Alchemica",
+    "tab": "consumabili",
+    "slot": "attrezzo",
+    "shop": "ambulatorio",
+    "prezzo": 120,
+    "slots": 2,
+    "buff": {},
+    "debuff": {},
+    "buff_txt": "Sblocca Enema (Acqua / Afrodisiaco / Tonico) nel Covo",
+    "debuff_txt": "2 slot in Borsa",
+    "desc": "Sacca in gomma scura, valvola in ottone e cannula flessibile per clisteri e infusioni alchemiche."
+  },
+  {
+    "id": "apribocca_metallo",
+    "nome": "Apribocca Metallico a Vite (Clinico)",
+    "tab": "accessori",
+    "slot": "bocca",
+    "shop": "ambulatorio",
+    "prezzo": 135,
+    "slots": 1,
+    "buff": {
+      "ctrl": 28,
+      "ep": 3,
+      "silenzio": 1
+    },
+    "debuff": {
+      "stress": 13
+    },
+    "buff_txt": "+28% Controllo, +3 EP, Bocca bloccata aperta",
+    "debuff_txt": "+13% Stress, Imbavaglia",
+    "desc": "Strumento da cerusica che blocca la mascella spalancata impedendo di chiudere i denti o pronunciare incantesimi."
+  },
+  {
+    "id": "guanti_lattice",
+    "nome": "Guanti Chirurgici in Lattice Nero",
+    "tab": "accessori",
+    "slot": "polsi",
+    "shop": "ambulatorio",
+    "prezzo": 75,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "mag": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+3 EP, +1 MAG (Medical)",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lattice sottilissimo e lucido, freddo al primo contatto sulla pelle nuda."
+  },
+  {
+    "id": "camice_aperto",
+    "nome": "Camice da Paziente Aperto sul Retro",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "ambulatorio",
+    "prezzo": 80,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "ctrl": 15
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 5
+    },
+    "buff_txt": "+3 EP, +15% Controllo (Accesso Clinico)",
+    "debuff_txt": "-2 DEF, +5% Stress",
+    "desc": "Lino scuro allacciato solo al collo: lascia schiena e natiche del tutto esposte alle visite."
+  },
+  {
+    "id": "sonda_estim_bipolare",
+    "nome": "Sonda E-Stim Clinica Bipolare",
+    "tab": "giochi",
+    "slot": "giochi",
+    "shop": "ambulatorio",
+    "prezzo": 235,
+    "slots": 2,
+    "buff": {
+      "ep": 5,
+      "mag": 2,
+      "ctrl": 20,
+      "lib_gen": 35
+    },
+    "debuff": {
+      "stress": 14
+    },
+    "buff_txt": "+5 EP, +2 MAG, +35% Sensibilità",
+    "debuff_txt": "+14% Stress",
+    "desc": "Scariche elettriche calibrate direttamente sui nervi pelvici: manda i muscoli in spasmo ritmico."
+  },
+  {
+    "id": "maschera_pet",
+    "nome": "Maschera & Orecchie Petplay in Cuoio",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "bottega",
+    "prezzo": 115,
+    "slots": 1,
+    "set": "pet",
+    "buff": {
+      "ep": 3,
+      "ctrl": 18,
+      "lib_gen": 15
+    },
+    "debuff": {
+      "stress": 5
+    },
+    "buff_txt": "+3 EP, +18% Controllo (Set Petplay)",
+    "debuff_txt": "+5% Stress",
+    "desc": "Maschera sagomata con orecchie morbide: trasforma chi la porta in un pet ubbidiente."
+  },
+  {
+    "id": "guanti_zampa",
+    "nome": "Guanti a Zampa Chiusi (Petplay)",
+    "tab": "accessori",
+    "slot": "polsi",
+    "shop": "bottega",
+    "prezzo": 110,
+    "slots": 1,
+    "set": "pet",
+    "buff": {
+      "ep": 3,
+      "ctrl": 20,
+      "fuga": -35
+    },
+    "debuff": {
+      "atk": -4,
+      "stress": 6
+    },
+    "buff_txt": "+3 EP, +20% Controllo, -35% Fuga (Set Petplay)",
+    "debuff_txt": "-4 ATK (impossibile impugnare armi), +6% Stress",
+    "desc": "Foderati in pelle imbottita: impediscono di usare le dita e costringono a muoversi a quattro zampe."
+  },
+  {
+    "id": "ginocchiere_pet",
+    "nome": "Ginocchiere Imbottite da Petplay",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "prezzo": 85,
+    "slots": 1,
+    "set": "pet",
+    "buff": {
+      "def": 2,
+      "ep": 2,
+      "ctrl": 12
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+2 DEF, +2 EP, +12% Controllo (Set Petplay)",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio morbido rinforzato per restare a lungo in ginocchio sul selciato o in taverna."
+  },
+  {
+    "id": "guinzaglio_corto_pet",
+    "nome": "Collare Petplay con Campanello & Guinzaglio",
+    "tab": "accessori",
+    "slot": "collo",
+    "shop": "bottega",
+    "prezzo": 95,
+    "slots": 1,
+    "set": "pet",
+    "buff": {
+      "ep": 3,
+      "ctrl": 22,
+      "fuga": -25
+    },
+    "debuff": {
+      "stress": 4
+    },
+    "buff_txt": "+3 EP, +22% Controllo, -25% Fuga (Set Petplay)",
+    "debuff_txt": "Tintinna a ogni passo (+4% Stress)",
+    "desc": "Collare largo foderato di velluto con campanello d'ottone e guinzaglio corto da passeggio."
+  },
+  {
+    "id": "finimenti_pony",
+    "nome": "Finimenti Completi da Ponyplay in Cuoio",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "prezzo": 195,
+    "slots": 2,
+    "set": "pony",
+    "buff": {
+      "ep": 4,
+      "def": 2,
+      "ctrl": 22,
+      "fuga": -20
+    },
+    "debuff": {
+      "spd": -2,
+      "stress": 8
+    },
+    "buff_txt": "+4 EP, +22% Controllo · Abilita Soma Ponyplay!",
+    "debuff_txt": "-2 SPD, +8% Stress",
+    "desc": "Imbracatura completa da tiro e parata: permette di caricare Bisacce Doppie e Basti da Soma sulle tue sottomesse."
+  },
+  {
+    "id": "briglia_morso_pony",
+    "nome": "Briglia da Ponyplay con Morso in Gomma",
+    "tab": "accessori",
+    "slot": "bocca",
+    "shop": "bottega",
+    "prezzo": 140,
+    "slots": 1,
+    "set": "pony",
+    "buff": {
+      "ep": 3,
+      "ctrl": 24,
+      "silenzio": 1
+    },
+    "debuff": {
+      "stress": 9
+    },
+    "buff_txt": "+3 EP, +24% Controllo, Silenzia (Set Ponyplay)",
+    "debuff_txt": "+9% Stress, Imbavaglia",
+    "desc": "Redini laterali e morso morbido che permette di guidare il pony umano con un solo strattone."
+  },
+  {
+    "id": "paraocchi_pony",
+    "nome": "Paraocchi in Cuoio da Ponyplay",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "bottega",
+    "prezzo": 95,
+    "slots": 1,
+    "set": "pony",
+    "buff": {
+      "ep": 2,
+      "res": 2,
+      "ctrl": 15
+    },
+    "debuff": {
+      "spd": -1,
+      "stress": 5
+    },
+    "buff_txt": "+2 EP, +2 RES, +15% Controllo (Set Ponyplay)",
+    "debuff_txt": "-1 SPD, +5% Stress",
+    "desc": "Riduce la visuale laterale costringendo a concentrarsi solo sugli ordini davanti a sé."
+  },
+  {
+    "id": "stivali_zoccolo_pony",
+    "nome": "Stivali a Zoccolo da Ponyplay",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "prezzo": 175,
+    "slots": 2,
+    "set": "pony",
+    "buff": {
+      "ep": 4,
+      "ctrl": 20,
+      "fuga": -35
+    },
+    "debuff": {
+      "spd": -3,
+      "stress": 10
+    },
+    "buff_txt": "+4 EP, +20% Controllo, -35% Fuga (Set Ponyplay)",
+    "debuff_txt": "-3 SPD, +10% Stress",
+    "desc": "Zoccoli rigidi senza tacco che impongono l'andatura cadenzata da pony da parata."
+  },
+  {
+    "id": "plug_coda_equina",
+    "nome": "Plug con Coda Equina Lunga (Ponyplay)",
+    "tab": "giochi",
+    "slot": "posteriore",
+    "shop": "bottega",
+    "prezzo": 145,
+    "slots": 1,
+    "set": "pony",
+    "buff": {
+      "ep": 3,
+      "ctrl": 18,
+      "lib_gen": 22
+    },
+    "debuff": {
+      "spd": -1,
+      "stress": 7
+    },
+    "buff_txt": "+3 EP, +18% Controllo, +22% Libido (Set Ponyplay)",
+    "debuff_txt": "-1 SPD, +7% Stress",
+    "desc": "Lunga coda di crine nero lucido montata su un plug pesante che oscilla durante il trotto."
+  },
+  {
+    "id": "zaino_rinforzato",
+    "nome": "Zaino da Spedizione (+8 Slot Borsa)",
+    "tab": "consumabili",
+    "slot": "borsa",
+    "shop": "bottega",
+    "prezzo": 105,
+    "slots": 0,
+    "cap_bonus": 8,
+    "buff": {},
+    "debuff": {},
+    "buff_txt": "+8 Slot Capacità Borsa PG",
+    "debuff_txt": "Nessuno",
+    "desc": "Cuoio spesso con fibbie d'ottone: espande subito il carico che puoi portare con te."
+  },
+  {
+    "id": "bisacce_pony_doppie",
+    "nome": "Bisacce Doppie da Soma Ponyplay (+16 Slot)",
+    "tab": "consumabili",
+    "slot": "borsa_pony",
+    "shop": "bottega",
+    "prezzo": 185,
+    "slots": 0,
+    "cap_bonus": 16,
+    "buff": {},
+    "debuff": {},
+    "buff_txt": "+16 Slot Borsa (se hai 1+ Prigioniera/Sottomessa con Finimenti Ponyplay)",
+    "debuff_txt": "Richiede Finimenti Ponyplay indosso a una compagna",
+    "desc": "Due borse laterali in cuoio rinforzato da agganciare ai finimenti da ponyplay."
+  },
+  {
+    "id": "basto_pony_triplo",
+    "nome": "Basto Triplo da Carico Ponyplay (+30 Slot)",
+    "tab": "consumabili",
+    "slot": "borsa_pony",
+    "shop": "clandestino",
+    "prezzo": 310,
+    "slots": 0,
+    "cap_bonus": 30,
+    "buff": {},
+    "debuff": {},
+    "buff_txt": "+30 Slot Borsa (con Finimenti Ponyplay indosso)",
+    "debuff_txt": "Richiede Finimenti Ponyplay indosso",
+    "desc": "Struttura da carico pesante per trasformare il tuo pony umano in un vero portatore da spedizione."
+  }
+]
