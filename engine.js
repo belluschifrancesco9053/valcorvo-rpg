@@ -181,6 +181,8 @@
   let CAT_MAP = {};
   let STORY = null;
   let SCENES = null;
+  let NODES = {};
+  let ENEMY_MOVES = null;
   let state = null;
   let formGenere = 'uomo';
   let formOrient = 'switch';
@@ -285,6 +287,7 @@
       cronaca: ['Ti sei risvegliato senza memoria nella Stanza 3 sopra la taverna di Ottavia.'],
       storyFeed: [],
       usedScenes: {},
+      activeNode: null,
       combat: null,
       updatedAt: new Date().toISOString()
     };
@@ -378,6 +381,7 @@
     if (state.sera && !state.sera.mood) state.sera.mood = 'Giocosa';
     if (!Array.isArray(state.storyFeed)) state.storyFeed = [];
     if (!state.usedScenes || typeof state.usedScenes !== 'object') state.usedScenes = {};
+    if (typeof state.activeNode === 'undefined') state.activeNode = null;
   }
 
   function formatClock() {
@@ -700,6 +704,144 @@
     return true;
   }
 
+
+  // ---------------- V1.2 BOOK-LENGTH NARRATIVE NODE & MULTI-STEP ROUTE ENGINE ----------------
+  const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+  function pickGenderText(obj, baseKey) {
+    if (!obj) return '';
+    const g = state ? state.genere : 'uomo';
+    const gKey = g === 'donna' ? baseKey + '_donna' : baseKey + '_uomo';
+    const raw = obj[gKey] != null ? obj[gKey] : (obj[baseKey] || '');
+    return resolveGen(raw, g);
+  }
+
+  function checkNodeCond(c) {
+    if (!c) return true;
+    if (c.vieta_flag && hasFlag(c.vieta_flag)) return false;
+    if (c.richiede_flag && !hasFlag(c.richiede_flag)) return false;
+    if (typeof c.richiede_oro === 'number' && state.stats.oro < c.richiede_oro) return false;
+    return true;
+  }
+
+  function enterStoryNode(nodeId) {
+    const nd = NODES[nodeId];
+    if (!nd) {
+      state.activeNode = null;
+      renderHub();
+      return;
+    }
+    state.activeNode = nodeId;
+    advanceMinutes(10);
+    pushFeed({ kind: 'divider', text: (nd.luogo || 'Kharven') + ' · ' + (nd.tratto || 'Scena') });
+    pushFeed({
+      kind: /CATTURAT/i.test(nd.tratto || '') ? 'enemy' : (/TRIONFO|Flashback/i.test(nd.tratto || '') ? 'flashback' : 'story'),
+      title: nd.tratto || nd.luogo,
+      tag: nd.luogo,
+      text: pickGenderText(nd, 'testo')
+    });
+    autoSave();
+    renderHub();
+  }
+
+  function renderActiveNode() {
+    const nd = NODES[state.activeNode];
+    if (!nd) { state.activeNode = null; renderHub(); return; }
+    $('loc-hero').style.backgroundImage = "url('" + (nd.bg || 'assets/intro_bg.jpg') + "')";
+    $('loc-zone').textContent = nd.luogo || 'KHARVEN';
+    $('loc-title').textContent = nd.tratto || nd.luogo;
+    $('loc-sub').textContent = 'Capitolo I · Percorso Narrativo';
+    $('node-choices-lbl').textContent = nd.tratto || 'Scegli come agire';
+    $('node-step-badge').textContent = 'Storia';
+    if ($('mobile-action-lbl')) $('mobile-action-lbl').textContent = 'Scelte · ' + (nd.tratto || 'Storia');
+
+    const grid = $('node-choices-grid');
+    grid.innerHTML = '';
+    const visible = (nd.scelte || []).filter(ch => checkNodeCond(ch.condizioni));
+    visible.forEach((ch, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isSpicy = /domina|cattura|anale|bocca|subisci|perquisizione|catturato|lega/i.test(ch.id + ' ' + ch.titolo);
+      btn.className = 'node-choice-card' + (isSpicy ? ' is-spicy' : '');
+      btn.innerHTML =
+        '<span class="nc-letter">' + (LETTERS[idx] || (idx + 1)) + '</span>' +
+        '<span class="nc-body">' +
+          '<span class="nc-title">' + esc(resolveGen(ch.titolo)) + '</span>' +
+          (ch.sub ? '<span class="nc-sub">' + esc(resolveGen(ch.sub)) + '</span>' : '') +
+        '</span>';
+      btn.onclick = () => { sfx('click'); handleNodeChoice(ch); };
+      grid.appendChild(btn);
+    });
+    renderStoryFeed(true);
+  }
+
+  function handleNodeChoice(ch) {
+    pushFeed({ kind: 'choice', text: resolveGen(ch.titolo) });
+    const eff = ch.effetti || {};
+    const badges = [];
+    if (eff.oro) { state.stats.oro = Math.max(0, state.stats.oro + eff.oro); badges.push((eff.oro > 0 ? '+' : '') + eff.oro + ' Oro'); }
+    if (eff.xp) awardXp(eff.xp, badges);
+    if (eff.hp) { state.stats.hp = clamp(state.stats.hp + eff.hp, 1, state.stats.hp_max); badges.push((eff.hp > 0 ? '+' : '') + eff.hp + ' HP'); }
+    if (eff.hp_pct) { state.stats.hp = Math.max(20, Math.round(state.stats.hp_max * (eff.hp_pct / 100))); badges.push('HP ' + eff.hp_pct + '%'); }
+    if (eff.libido) { state.stats.libido = clamp(state.stats.libido + eff.libido, 0, state.stats.libido_max); badges.push(eff.libido < 0 ? 'Voglia Azzerata' : '+' + eff.libido + ' Voglia'); }
+    if (eff.dom_sub) { state.stats.dom_sub = clamp(state.stats.dom_sub + eff.dom_sub, -50, 50); badges.push((eff.dom_sub > 0 ? '+' : '') + eff.dom_sub + ' Dom/Sub'); }
+    if (eff.ep_perm) { state.stats.ep += eff.ep_perm; badges.push('+' + eff.ep_perm + ' EP Permanente'); }
+    if (eff.item) { addBag(eff.item, 1); badges.push('+1 ' + (CAT_MAP[eff.item] ? CAT_MAP[eff.item].nome : eff.item)); }
+    if (eff.mossa && !state.mosse.includes(eff.mossa)) { state.mosse.push(eff.mossa); badges.push('Mossa: ' + (STORY.mosse_sbloccabili[eff.mossa] ? STORY.mosse_sbloccabili[eff.mossa].nome : eff.mossa)); }
+    if (eff.reliquia) { unlockColl('reliquie', eff.reliquia); badges.push('Reliquia Sbloccata!'); }
+    if (eff.trofeo) { unlockColl('trofei', eff.trofeo); badges.push('Trofeo Sbloccato!'); }
+    if (eff.galleria) { unlockColl('galleria', eff.galleria); badges.push('Galleria Sbloccata!'); }
+    if (eff.flag) {
+      if (Array.isArray(eff.flag)) eff.flag.forEach(addFlag);
+      else addFlag(eff.flag);
+    }
+    if (eff.cattura && !state.prigioniere.some(p => p.id === eff.cattura.id)) {
+      const p = clone(eff.cattura);
+      p.equip = emptyEquip();
+      p.mansione = 'covo';
+      state.prigioniere.push(p);
+      badges.push('Catturat' + (p.genere === 'uomo' ? 'o' : 'a') + ': ' + p.nome.split(',')[0]);
+      addLog('Catturat' + (p.genere === 'uomo' ? 'o' : 'a') + ': ' + p.nome + '!');
+    }
+    if (eff.force_equip && CAT_MAP[eff.force_equip]) {
+      const it = CAT_MAP[eff.force_equip];
+      if (state.equip[it.slot]) addBag(state.equip[it.slot], 1);
+      state.equip[it.slot] = it.id;
+      badges.push('Chiuso addosso: ' + it.nome);
+    }
+    if (eff.force_castita_enemy) {
+      const cid = state.genere === 'donna' ? 'cintura_castita' : 'gabbia_castita';
+      if (state.equip.castita) addBag(state.equip.castita, 1);
+      state.equip.castita = cid;
+      state.chastityKeyHolder = 'enemy:' + eff.force_castita_enemy;
+      badges.push('Chiuso in ' + CAT_MAP[cid].nome + ' (Chiave al Nemico!)');
+    }
+
+    const esitoTxt = pickGenderText(ch, 'esito');
+    if (esitoTxt) {
+      pushFeed({ kind: 'player', title: 'Esito', text: esitoTxt, badges });
+      addLog(resolveGen(ch.titolo));
+    }
+
+    if (eff.avvia_scontro) {
+      state.activeNode = null;
+      startCombat(eff.avvia_scontro, eff.bonus_scontro || null);
+      return;
+    }
+    if (ch.next_node && NODES[ch.next_node]) {
+      enterStoryNode(ch.next_node);
+      return;
+    }
+    if (ch.return_hub) {
+      state.activeNode = null;
+      travelTo(ch.return_hub);
+      return;
+    }
+    state.activeNode = null;
+    autoSave();
+    renderHub();
+  }
+
   function renderHub() {
     renderHud();
     const h = STORY.hubs[state.hub];
@@ -720,12 +862,23 @@
 
     if (state.combat) {
       $('panel-hub').classList.add('hidden');
+      $('panel-node').classList.add('hidden');
       $('panel-combat').classList.remove('hidden');
+      if ($('mobile-action-lbl')) $('mobile-action-lbl').textContent = 'Combattimento · Turno ' + state.combat.turn;
       renderCombat();
       return;
     }
+    if (state.activeNode && NODES[state.activeNode]) {
+      $('panel-hub').classList.add('hidden');
+      $('panel-combat').classList.add('hidden');
+      $('panel-node').classList.remove('hidden');
+      renderActiveNode();
+      return;
+    }
     $('panel-combat').classList.add('hidden');
+    $('panel-node').classList.add('hidden');
     $('panel-hub').classList.remove('hidden');
+    if ($('mobile-action-lbl')) $('mobile-action-lbl').textContent = 'Hub · ' + (h ? h.nome : 'Azioni');
 
     if (!h) return;
     const visiblePts = (h.punti || []).filter(p => checkCond(p.condizioni) && !(p.una_volta && state.donePoints.includes(p.id)));
@@ -875,32 +1028,8 @@
   }
 
   function openSeraSubTeaseEvent() {
-    const bagToys = state.bag.filter(b => b.qty > 0 && CAT_MAP[b.id] && (CAT_MAP[b.id].tab === 'giochi' || CAT_MAP[b.id].tab === 'accessori')).slice(0, 4);
-    openModal('✦ Uscita Random — Sera ti Provoca (Forma Umana)',
-      '<div class="fairy-card">Sera scende in **forma umana** proprio davanti a te, le ali traslucide che vibrano piano e le mani già dietro la schiena: «Mi sto annoiando a svolazzare, mio ' + (state.genere === 'donna' ? 'Signora' : 'Signore') + '. Fammi vedere cosa sai fare: usami come vuoi… o tira fuori qualcosa dalla tua Borsa.»</div>' +
-      '<div class="chip-row">' +
-        '<button type="button" class="btn-crimson" id="ss-dom">Dominala subito a mani nude (+6 Dom, Libido 0)</button>' +
-        bagToys.map(b => '<button type="button" class="btn-sm pink" data-ss-toy="' + b.id + '">Usa: ' + esc(CAT_MAP[b.id].nome) + '</button>').join('') +
-        '<button type="button" class="btn-sm" id="ss-skip">«Non ora, torna a fare da vedetta.»</button>' +
-      '</div>');
-    $('ss-dom').onclick = () => {
-      closeModal();
-      state.stats.libido = 0;
-      state.stats.dom_sub = clamp(state.stats.dom_sub + 6, -50, 50);
-      state.sera.fiducia = clamp(state.sera.fiducia + 4, 0, 100);
-      setEvent('Sera ai Tuoi Piedi', 'Afferri Sera per le ali scure e la pieghi sotto il tuo ritmo: la Fata Oscura geme sfrontata finché non crollate entrambi senza fiato, poi torna piccola sulla tua spalla con un sorriso sazio.', ['+6 Dom', '+4 Fiducia Sera', 'Libido Azzerata']);
-      autoSave();
-    };
-    $('modal-body').querySelectorAll('[data-ss-toy]').forEach(b => b.onclick = () => {
-      const it = CAT_MAP[b.dataset.ssToy];
-      closeModal();
-      state.stats.libido = 0;
-      state.stats.dom_sub = clamp(state.stats.dom_sub + 7, -50, 50);
-      state.sera.fiducia = clamp(state.sera.fiducia + 5, 0, 100);
-      setEvent('Gioco Privato con Sera', 'Tiri fuori **' + it.nome + '** dalla Borsa e lo usi su Sera in forma umana senza darle tregua: le sue ali tremano di scintille cremisi finché non esplode in un orgasmo lungo tra le tue mani.', ['+7 Dom', '+5 Fiducia Sera', 'Oggetto usato: ' + it.nome]);
-      autoSave();
-    });
-    $('ss-skip').onclick = () => { closeModal(); state.sera.forma = 'fata'; renderHud(); };
+    // No more 2-line single-shot! Opens the full 3-phase progressive interactive Sera story directly!
+    startSeraMinigame();
   }
 
   function openSeraPublicMischiefEvent() {
@@ -1032,18 +1161,32 @@
     }
 
     if (pt.azione === 'dialogo_ottavia') {
+      // Living Ottavia memory: trigger dedicated reward/celebration story nodes for every completed milestone!
+      if (hasFlag('rissa_taverna_vinta') && !hasFlag('ottavia_ricompensa_rissa')) {
+        enterStoryNode('ottavia_dopo_rissa');
+        return;
+      }
+      if (hasFlag('magazzino_ripulito') && !hasFlag('ottavia_ricompensa_mag')) {
+        enterStoryNode('ottavia_dopo_magazzino');
+        return;
+      }
+      if (hasFlag('ponte_liberato') && !hasFlag('ottavia_ricompensa_ponte')) {
+        enterStoryNode('ottavia_dopo_ponte');
+        return;
+      }
       const magOk = hasFlag('magazzino_ripulito');
       const bossOk = hasFlag('capitolo_1_completato');
-      let msg = 'Ottavia ti versa un dito di birra scura: «Se ripulisci il **Magazzino del Sale** dai banditi di Rossa, il tuo debito è chiuso e ti lascio le chiavi del **Sotterraneo** qui sotto come tuo Covo privato. I Mastini del Canale credono di possedere i Bassifondi: fagli cambiare idea.»';
-      const badges = [];
+      const rissaOk = hasFlag('rissa_taverna_vinta');
+      let msg = 'Ottavia asciuga un boccale tenendoti d\'occhio da dietro il bancone: «Comincia a darmi una mano qui in sala o caccia quei due strozzini al tavolo in fondo — poi parliamo del vero problema al **Magazzino del Sale**.»';
       if (bossOk) {
-        msg = 'Ottavia ti fissa con rispetto autentico vedendo il **Sigillo dei Bassifondi**: «Hai buttato giù Marrok davvero. Tutto il quartiere parla solo di te. Quando vorrai salire verso la Corte di Velluto, la Lanterna Spenta resterà casa tua.»';
+        msg = 'Ottavia ti versa gratis la sua riserva migliore con un sorriso fiero: «Hai strappato il **Sigillo dei Bassifondi** a Marrok. Qui alla Lanterna Spenta sei ormai di casa, mio {Signore/Signora}. Quando vuoi salire verso la Corte di Velluto, il quartiere è con te.»';
       } else if (magOk) {
-        addFlag('covo_sbloccato');
-        msg = 'Ottavia sorride gettandoti un mazzo di chiavi pesanti: «I miei carri sono tornati grazie a te! Il tuo debito è saldato e il **Sotterraneo (Covo)** qui sotto è ufficialmente tuo. Ora puoi dare la caccia a **Marrok** sulla Darsena dei Mastini per prendergli il Sigillo!»';
-        badges.push('Covo Sbloccato!');
+        msg = 'Ottavia ti indica la botola del tuo Covo strizzando l\'occhio: «Grazie a te i miei carri girano di nuovo! Il Sotterraneo qui sotto è tuo. Adesso rompi le ossa ai Mastini ai **Bagni di Cenere** e sul **Ponte delle Chiuse**, poi vai a prenderti la testa di **Marrok** sulla Darsena!»';
+      } else if (rissaOk) {
+        msg = 'Ottavia ti porge una birra scura gratis (la casa offre!): «Dopo come hai sistemato Bram e Nira nessuno osa più alzare la voce qui dentro. Quando ti senti pront{o/a}, vai in Piazza dei Canali e prendi i **Vicoli del Sale** verso il Magazzino di Rossa: riportami il Registro e il Sotterraneo è tuo!»';
       }
-      setEvent('Ottavia — La Locandiera', msg, badges);
+      setEvent('Ottavia — La Locandiera', msg, rissaOk ? ['Birra Gratis (+10 HP)'] : []);
+      if (rissaOk) state.stats.hp = clamp(state.stats.hp + 10, 1, state.stats.hp_max);
       autoSave();
       return;
     }
@@ -1112,6 +1255,16 @@
     if (pt.azione === 'mondo_vivo_piazza') { openMondoVivoPiazza(); return; }
     if (pt.azione === 'apri_bacheca') { openBachecaModal(); return; }
     if (pt.azione === 'apri_mercato_schiavi') { openSlaveMarketModal(); return; }
+    if (pt.azione === 'avvia_rotta_magazzino') {
+      if (!hasFlag('magazzino_ripulito')) enterStoryNode('mag_tratto1');
+      else travelTo('magazzino_sale');
+      return;
+    }
+    if (pt.azione === 'avvia_rotta_ponte') {
+      if (!hasFlag('ponte_liberato')) enterStoryNode('ponte_tratto1');
+      else travelTo('ponte_chiuse');
+      return;
+    }
 
     // Default point handling
     const badges = applyPointEffects(pt.effetti);
@@ -1198,21 +1351,32 @@
     }
   }
 
-  function startCombat(id) {
+  function startCombat(id, bonus) {
     const def = STORY.scontri[id];
     if (!def) return;
-    const enemies = def.nemici.map(e => ({
-      nome: e.nome, livello: e.livello, genere: e.genere || 'donna',
-      ruolo: e.ruolo || 'Combattente',
-      abiti: e.abiti || 'Coperto',
-      postura: 'In piedi',
-      oggetti_nemico: e.oggetti_nemico || [],
-      hp: e.hp_max, hp_max: e.hp_max, libido: 0, libido_max: e.libido_max,
-      atk: e.atk, def: e.def, ep: e.erotic_pwr,
-      debolezze: e.debolezze || [], resistenze: e.resistenze || [],
-      attacchi: e.attacchi || [], mosse_erotiche: e.mosse_erotiche || [],
-      statuses: [], prepared: false, culmine: false, defDown: 0, ko: false
-    }));
+    const enemies = def.nemici.map((e, idx) => {
+      let startHp = e.hp_max;
+      let startLib = 0;
+      const startSt = [];
+      if (bonus) {
+        if (typeof bonus.hp_delta === 'number') startHp = clamp(startHp + bonus.hp_delta, 10, e.hp_max);
+        if (typeof bonus.lib_delta === 'number') startLib = clamp(startLib + bonus.lib_delta, 0, e.libido_max - 5);
+        if (bonus.legato && idx === 0) startSt.push({ nome: fixGender('Legata', e.genere || 'donna'), turni: bonus.legato });
+      }
+      return {
+        nome: e.nome, livello: e.livello, genere: e.genere || 'donna',
+        ruolo: e.ruolo || 'Combattente',
+        abiti: e.abiti || 'Coperto',
+        postura: bonus ? 'Sbilanciato' : 'In piedi',
+        oggetti_nemico: e.oggetti_nemico || [],
+        hp: startHp, hp_max: e.hp_max, libido: startLib, libido_max: e.libido_max,
+        atk: e.atk, def: e.def, ep: e.erotic_pwr,
+        debolezze: e.debolezze || [], resistenze: e.resistenze || [],
+        attacchi: e.attacchi || [], mosse_erotiche: e.mosse_erotiche || [],
+        usedMoves: [],
+        statuses: startSt, prepared: false, culmine: false, defDown: 0, ko: false
+      };
+    });
     state.combat = {
       id: def.id,
       turn: 1,
@@ -1224,6 +1388,7 @@
       seraCharge: state.sera.sveglia ? 2 : 0, // pronta ogni 2 turni
       seraBuffNext: false,
       sottomessaUsed: false,
+      activeContact: null,
       lentItems: [],
       log: [],
       ended: null
@@ -1235,6 +1400,102 @@
     sfx('hit');
     autoSave();
     renderHub();
+  }
+
+
+  function pickEnemyMoveFromLibrary(en, isBoss) {
+    const pools = (ENEMY_MOVES && ENEMY_MOVES.pools) ? ENEMY_MOVES.pools : null;
+    if (!pools) {
+      const fallback = (en.attacchi || []).concat(en.mosse_erotiche || []);
+      return fallback[Math.floor(Math.random() * fallback.length)];
+    }
+    const isMan = en.genere === 'uomo';
+    let list = [].concat(en.attacchi || [], en.mosse_erotiche || []);
+    if (isBoss || en.ruolo === 'Boss') list = list.concat(pools.boss_moves || []);
+    if (en.ruolo === 'Arcanista') list = list.concat(pools.arcanista_magic || []);
+    list = list.concat(isMan ? (pools.uomo_erotic || []) : (pools.donna_erotic || []));
+    list = list.concat(isMan ? (pools.uomo_bdsm || []) : (pools.donna_bdsm || []));
+    list = list.concat(isMan ? (pools.uomo_phys || []) : (pools.donna_phys || []));
+
+    // Filter out recently used moves on this enemy so combat stays super fresh!
+    en.usedMoves = en.usedMoves || [];
+    let fresh = list.filter(m => !en.usedMoves.includes(m.nome));
+    if (!fresh.length) { en.usedMoves = []; fresh = list; }
+
+    // Weight towards erotic/bdsm if player is at high Voglia or enemy is Provocatore
+    if (state.stats.libido >= 70 || en.ruolo === 'Provocatore') {
+      const spicy = fresh.filter(m => m.tipo === 'Piacere' || m.tipo === 'Vincolo');
+      if (spicy.length && Math.random() < 0.72) fresh = spicy;
+    }
+    const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+    en.usedMoves.push(chosen.nome);
+    if (en.usedMoves.length > 12) en.usedMoves.shift();
+    return chosen;
+  }
+
+  function renderContextualCombatBar() {
+    const bar = $('arena-context-bar');
+    if (!bar) return;
+    const c = state.combat;
+    if (!c || c.ended || !c.activeContact || !ENEMY_MOVES || !ENEMY_MOVES.contextual_player_moves) {
+      bar.classList.add('hidden');
+      bar.innerHTML = '';
+      return;
+    }
+    const en = c.enemies[c.activeContact.enemyIdx];
+    if (!en || en.ko) {
+      c.activeContact = null;
+      bar.classList.add('hidden');
+      return;
+    }
+    const moves = ENEMY_MOVES.contextual_player_moves[c.activeContact.type];
+    if (!moves || !moves.length) {
+      bar.classList.add('hidden');
+      return;
+    }
+    const N = en.nome.split(',')[0];
+    bar.classList.remove('hidden');
+    bar.innerHTML =
+      '<div class="ctx-head">🔥 Contatto Attivo con ' + esc(N) + ' — Reazioni Contestuali:</div>' +
+      '<div class="ctx-grid">' + moves.map(cm =>
+        '<button type="button" class="ctx-btn" data-ctx-id="' + cm.id + '"><b>' + esc(cm.nome) + '</b><small>' + esc(cm.sub) + '</small></button>'
+      ).join('') + '</div>';
+
+    bar.querySelectorAll('[data-ctx-id]').forEach(b => {
+      b.onclick = () => {
+        const cm = moves.find(x => x.id === b.dataset.ctxId);
+        if (!cm) return;
+        execContextualMove(cm, en);
+      };
+    });
+  }
+
+  function execContextualMove(cm, en) {
+    const c = state.combat;
+    if (!c || !en) return;
+    const N = en.nome.split(',')[0];
+    pushFeed({ kind: 'choice', text: cm.nome + ' (' + N + ')' });
+    const badges = [];
+    if (cm.pLib) { state.stats.libido = clamp(state.stats.libido + cm.pLib, 0, state.stats.libido_max); badges.push('+' + cm.pLib + ' Voglia'); }
+    if (cm.ds) { state.stats.dom_sub = clamp(state.stats.dom_sub + cm.ds, -50, 50); badges.push((cm.ds > 0 ? '+' : '') + cm.ds + ' Dom/Sub'); }
+    if (cm.eHp) { en.hp = Math.max(0, en.hp - cm.eHp); badges.push('-' + cm.eHp + ' HP ' + N); }
+    if (cm.eLib) { en.libido = Math.min(en.libido_max, en.libido + cm.eLib); badges.push('+' + cm.eLib + ' Libido ' + N); }
+    if (cm.sbilancia) { en.postura = 'Sbilanciato'; badges.push(N + ' Sbilanciato'); }
+    if (cm.clear) { c.activeContact = null; if (c.playerPosture !== 'In piedi') c.playerPosture = 'In piedi'; badges.push('Contatto Spezzato!'); }
+
+    const prose = resolveGen(cm.prose.replace(/\{N\}/g, N), en.genere);
+    if (en.hp <= 0) { en.ko = true; badges.push(N + ' KO!'); }
+    else if (en.libido >= en.libido_max && !en.culmine) { en.culmine = true; badges.push('AL CULMINE!'); }
+    addCombatLog('player', prose, 'Reazione Contestuale → ' + N, badges, en.genere);
+
+    if (c.enemies.every(x => x.ko)) {
+      c.ended = 'vittoria';
+      c.activeContact = null;
+      addCombatLog('sera', '**Vittoria!** Hai piegato tutti gli avversari in campo. Prosegui dal pannello a destra per la scena post-scontro.', 'Scontro Vinto');
+      renderHud(); renderCombat(); autoSave(); return;
+    }
+    // Trigger enemy turn smoothly via a lightweight pass
+    runEnemyTurnPhase();
   }
 
   function allPlayerMoves() {
@@ -1325,6 +1586,7 @@
       supBar.classList.add('hidden');
     }
 
+    renderContextualCombatBar();
     // 3. Enemy Cards (Role, Clothes, Posture, HP, Libido)
     const eWrap = $('arena-enemies');
     eWrap.innerHTML = '';
@@ -1361,23 +1623,9 @@
         ctrl.appendChild(fBtn);
         return;
       }
-      if (c.ended === 'vittoria' && def.cattura && !state.prigioniere.some(p => p.id === def.cattura.id)) {
-        const capBtn = document.createElement('button');
-        capBtn.type = 'button'; capBtn.className = 'btn-crimson';
-        capBtn.textContent = 'Metti al Guinzaglio: ' + def.cattura.nome + ' & Chiudi Scontro';
-        capBtn.onclick = () => {
-          const p = clone(def.cattura);
-          p.equip = emptyEquip();
-          p.mansione = 'covo';
-          state.prigioniere.push(p);
-          addLog('Hai catturato ' + p.nome + '!');
-          finishCombat(true);
-        };
-        ctrl.appendChild(capBtn);
-      }
       const endBtn = document.createElement('button');
-      endBtn.type = 'button'; endBtn.className = 'btn-gold-outline w-full';
-      endBtn.textContent = c.ended === 'vittoria' ? 'Raccogli il Bottino e Torna all\'Hub →' : 'Riprendi Fiato e Torna all\'Hub →';
+      endBtn.type = 'button'; endBtn.className = 'btn-crimson w-full';
+      endBtn.textContent = c.ended === 'vittoria' ? 'Prosegui alla Scena di Vittoria →' : 'Subisci le Conseguenze (Scena di Sconfitta) →';
       endBtn.onclick = () => finishCombat(c.ended === 'vittoria');
       ctrl.appendChild(endBtn);
       return;
@@ -1626,14 +1874,23 @@
         }
         if (c.enemies.every(x => x.ko)) {
           c.ended = 'vittoria';
-          addCombatLog('sera', '**Vittoria!** Hai piegato tutti gli avversari in campo. Raccogli il bottino (o metti al guinzaglio chi hai sconfitto) dal pannello a destra.', 'Scontro Vinto');
+          addCombatLog('sera', '**Vittoria!** Hai piegato tutti gli avversari in campo. Clicca a destra per aprire la scena post-scontro!', 'Scontro Vinto');
           renderHud(); renderCombat(); autoSave(); return;
         }
       }
     }
 
-    // ---------------- ENEMY ALTERNATING TURN (ROLES, COMBOS & ENEMY-APPLIED ITEMS) ----------------
+    runEnemyTurnPhase();
+  }
+
+  function runEnemyTurnPhase() {
+    const c = state.combat;
+    if (!c) return;
+    const def = STORY.scontri[c.id];
+    const isBossFight = c.id === 'boss_marrok';
     const living = c.enemies.filter(x => !x.ko);
+    c.activeContact = null;
+
     for (const en of living) {
       const bound = en.statuses.find(s => /Legat|Shock/i.test(s.nome));
       if (bound) {
@@ -1641,49 +1898,47 @@
       } else {
         const isPinned = c.playerPosture === 'Bloccato' || c.playerPosture === 'In ginocchio';
         const isCombo = isPinned && (en.ruolo === 'Provocatore' || en.ruolo === 'Arcanista' || en.ruolo === 'Boss') && en.postura !== 'Sbilanciato';
-        const pool = en.attacchi.concat(en.mosse_erotiche);
-        let em = pool[(c.turn + living.indexOf(en)) % pool.length];
-        if (state.stats.libido >= state.stats.libido_max && en.mosse_erotiche.length) em = en.mosse_erotiche[0];
+        const em = pickEnemyMoveFromLibrary(en, isBossFight);
+        const N = en.nome.split(',')[0];
+        const moveDesc = resolveGen((em.desc || '').replace(/\{N\}/g, N), state.genere);
 
-        // Check Climax Defeat if player is at 100% Voglia and not defending
-        if (state.stats.libido >= state.stats.libido_max && !c.defending && (em.tipo === 'Piacere' || en.mosse_erotiche.includes(em))) {
+        if (state.stats.libido >= state.stats.libido_max && !c.defending && em.tipo === 'Piacere') {
           c.ended = 'sconfitta';
-          addCombatLog('enemy', em.desc + '\n**' + en.nome + '** approfitta del tuo stato **AL CULMINE**: il piacere esplode violento togliendoti il respiro e facendoti crollare in ginocchio senza più forze!', 'Turno di ' + en.nome.split(',')[0], ['Sconfitta per Piacere']);
+          addCombatLog('enemy', moveDesc + '\n**' + N + '** approfitta del tuo stato **AL CULMINE**: il piacere esplode violento togliendoti il respiro e facendoti crollare in ginocchio senza più forze!', 'Turno di ' + N, ['Sconfitta per Piacere']);
           break;
         }
 
-        const defMult = (c.defending ? 0.5 : 1.0) * (isCombo ? 1.45 : 1.0);
+        const defMult = (c.defending ? 0.5 : 1.0) * (isCombo ? 1.4 : 1.0);
         const effDef = Math.round(effStat('def') * vogliaTier(state.stats.libido, state.stats.libido_max).defMult);
-        const pHp = em.hp ? Math.max(3, Math.round((em.hp - effDef * 0.28) * defMult)) : 0;
+        const pHp = em.hp ? Math.max(2, Math.round((em.hp - effDef * 0.28) * defMult)) : 0;
         const pLib = em.lib ? Math.max(4, Math.round(em.lib * defMult * clothesLibMult(c.playerClothes))) : 0;
 
         state.stats.hp = Math.max(0, state.stats.hp - pHp);
         state.stats.libido = clamp(state.stats.libido + pLib, 0, state.stats.libido_max);
 
         let extraEnemy = '';
-        // Bloccante / Boss can pin player
-        if (!c.defending && (en.ruolo === 'Bloccante' || en.ruolo === 'Boss') && c.playerPosture === 'In piedi' && Math.random() < 0.45) {
+        if (em.contatto) {
+          c.activeContact = { type: em.contatto, enemyIdx: c.enemies.indexOf(en) };
+        }
+        if (!c.defending && (en.ruolo === 'Bloccante' || en.ruolo === 'Boss') && c.playerPosture === 'In piedi' && Math.random() < 0.38) {
           c.playerPosture = Math.random() < 0.5 ? 'Bloccato' : 'In ginocchio';
-          extraEnemy += ' → Ti mette **' + c.playerPosture + '**!';
+          extraEnemy += ' Ti mette **' + c.playerPosture + '**!';
         }
-        // Strip player clothes
-        if (!c.defending && c.playerClothes !== 'Esposto' && Math.random() < 0.35) {
+        if (!c.defending && c.playerClothes !== 'Esposto' && Math.random() < 0.32) {
           c.playerClothes = downgradeClothes(c.playerClothes);
-          extraEnemy += ' → Ti strappa gli abiti (**' + c.playerClothes + '**)!';
+          extraEnemy += ' Ti strappa gli abiti (**' + c.playerClothes + '**)!';
         }
-        // Enemy forces an item onto player during Combo / Pin!
-        if (isCombo && Math.random() < 0.5) {
+        if (isCombo && Math.random() < 0.45) {
           const applied = forceEnemyItemOnPlayer(en);
-          if (applied) {
-            extraEnemy += ' → **COMBO! Ti mette addosso: ' + applied.nome + '** (equipaggiato nel tuo slot)!';
-          }
+          if (applied) extraEnemy += ' **COMBO! Ti chiude addosso: ' + applied.nome + '**!';
         }
 
         const enBadges = [];
         if (isCombo) enBadges.push('🔥 COMBO!');
         if (pHp) enBadges.push('-' + pHp + ' HP');
         if (pLib) enBadges.push('+' + pLib + ' Voglia');
-        addCombatLog('enemy', em.desc + (extraEnemy ? '\n' + extraEnemy.replace(/^ → /, '') : ''), (isCombo ? '🔥 COMBO · ' : '') + en.nome.split(',')[0] + ' — ' + em.nome, enBadges);
+        if (em.contatto) enBadges.push('⚡ Reazione Disponibile!');
+        addCombatLog('enemy', moveDesc + (extraEnemy ? '\n' + extraEnemy.trim() : ''), (isCombo ? '🔥 COMBO · ' : '') + N + ' — ' + em.nome, enBadges);
         if (en.postura === 'Sbilanciato') en.postura = 'In piedi';
       }
       en.statuses.forEach(s => { s.turni -= 1; });
@@ -1707,47 +1962,29 @@
   function finishCombat(won) {
     const c = state.combat;
     const def = STORY.scontri[c.id];
-    const living = (c.enemies || []).filter(x => !x.ko);
+    const lent = (c && c.lentItems) ? c.lentItems.slice() : [];
     state.combat = null;
     advanceMinutes(30);
+    setMusic('hub');
+
     if (won) {
+      sfx('win');
       unlockColl('bestiario', def.id);
       if (state.chastityKeyHolder === 'enemy:' + def.id) { state.chastityKeyHolder = null; toast('Hai recuperato la Chiave della tua Castità!'); }
-      (c.lentItems || []).forEach(id => addBag(id, 1));
-      if (def.flag_vittoria) addFlag(def.flag_vittoria);
-      if (def.trofeo) unlockColl('trofei', def.trofeo);
-      if (def.galleria) unlockColl('galleria', def.galleria);
-      const rec = def.ricompense || {};
-      const badges = [];
-      if (rec.oro) { state.stats.oro += rec.oro; badges.push('+' + rec.oro + ' Oro'); }
-      if (rec.xp) awardXp(rec.xp, badges);
-      if (rec.mossa && !state.mosse.includes(rec.mossa)) {
-        state.mosse.push(rec.mossa);
-        badges.push('Mossa: ' + STORY.mosse_sbloccabili[rec.mossa].nome);
-      }
-      if (rec.reliquia) { unlockColl('reliquie', rec.reliquia); badges.push('Reliquia Sbloccata!'); }
+      lent.forEach(id => addBag(id, 1));
       addLog('Vittoria contro ' + def.nome + '.');
-
-      if (def.flashback && !hasFlag('fb_' + def.id)) {
-        addFlag('fb_' + def.id);
-        state.stats.ep += (def.id === 'boss_marrok' ? 2 : 1);
-        badges.push('Flashback Sbloccato!');
-        setEvent(def.flashback.titolo, def.esito_vittoria + '\n\n' + def.flashback.testo, badges, true);
-      } else {
-        sfx('win');
-        setMusic('hub');
-        setEvent('Vittoria — ' + def.nome, def.esito_vittoria, badges, false);
+      if (def.nodo_vittoria && NODES[def.nodo_vittoria]) {
+        enterStoryNode(def.nodo_vittoria);
+        return;
       }
     } else {
-      // On defeat, surviving enemy may leave a restraint/toy equipped on the player!
-      const applied = living.length ? forceEnemyItemOnPlayer(living[0]) : null;
+      addLog('Sconfitta contro ' + def.nome + '.');
+      if (def.nodo_sconfitta && NODES[def.nodo_sconfitta]) {
+        enterStoryNode(def.nodo_sconfitta);
+        return;
+      }
       state.stats.hp = Math.max(25, Math.round(state.stats.hp_max * 0.45));
       state.stats.libido = 0;
-      state.stats.oro = Math.max(0, state.stats.oro - 15);
-      addLog('Sconfitta contro ' + def.nome + (applied ? ' (ti hanno lasciato addosso: ' + applied.nome + ').' : '.'));
-      const extraMsg = applied ? '\n\nPrima di lasciarti andare, ti hanno chiuso addosso **' + applied.nome + '** (puoi rimuoverlo da **Modifica PG**).' : '';
-      setMusic('hub');
-      setEvent('Sconfitta', def.esito_sconfitta + extraMsg, ['-15 Oro', 'Voglia azzerata'].concat(applied ? ['Applicato: ' + applied.nome] : []), false);
     }
     autoSave();
     renderHub();
@@ -2806,48 +3043,141 @@
     });
   }
 
-  // ---------------- ASK HELP TO REMOVE HAND RESTRAINTS / CHASTITY ----------------
+  // ---------------- 4-STEP INTERACTIVE STORY TO REMOVE RESTRAINTS / CHASTITY ----------------
+  let rmStory = null;
+
   function openAskHelpModal(slotKey) {
     const isCast = slotKey === 'castita';
+    const item = CAT_MAP[state.equip[slotKey]];
+    const itemName = item ? item.nome : 'il vincolo';
     const hasSott = state.prigioniere.some(p => p.rango === 'sottomessa');
-    const html = '<div class="m-card"><strong>' + (isCast ? '🔒 Castità Bloccata!' : '⛓ Mani Bloccate (' + esc(CAT_MAP[state.equip.polsi].nome) + ')') + '</strong>' +
-      '<div class="muted" style="font-size:12px">' + (isCast ? 'Non hai la chiave: detentore attuale → <b>' + esc(state.chastityKeyHolder) + '</b>.' : 'Con le mani legate non puoi toglierti da solo i vincoli o gli oggetti. Chiedi a qualcuno di liberarti — ma spera che sia in vena!') + '</div></div>' +
+    const html = '<div class="m-card"><strong>' + (isCast ? '🔒 Castità Chiusa (' + esc(itemName) + ')' : '⛓ Mani Bloccate (' + esc(itemName) + ')') + '</strong>' +
+      '<div class="muted" style="font-size:12px">' + (isCast ? 'Non puoi aprirti da solo (chiave in mano a: <b>' + esc(state.chastityKeyHolder) + '</b>).' : 'Con le mani bloccate non puoi slacciarti da solo. Chi chiami? Attento: potrebbero farti pagare cara la libertà — o decidere di lasciartelo addosso!') + '</div></div>' +
       '<div class="chip-row">' +
-        (hasSott && !isCast ? '<button type="button" class="btn-sm ok" id="ah-sott">Chiedi a una tua Sottomessa (100% Obbediente)</button>' : '') +
-        (!isCast ? '<button type="button" class="btn-sm" id="ah-ott">Chiedi a Ottavia in Taverna (10 Oro)</button>' : '') +
-        (state.sera.sveglia ? '<button type="button" class="btn-crimson" id="ah-sera">Chiedi a Sera (Dipende dal suo Mood: ' + esc(state.sera.mood || 'Giocosa') + '!)</button>' : '') +
+        (state.sera.sveglia ? '<button type="button" class="btn-crimson" id="ah-sera">Chiama Sera (Fata Oscura · Mood: ' + esc(state.sera.mood || 'Giocosa') + ')</button>' : '') +
+        (!isCast ? '<button type="button" class="btn-sm" id="ah-ott">Chiedi aiuto a Ottavia in Taverna</button>' : '') +
+        (hasSott && !isCast ? '<button type="button" class="btn-sm ok" id="ah-sott">Ordina a una tua Sottomessa di scioglierti</button>' : '') +
       '</div>';
-    openModal('Chiedi Aiuto per Liberarti', html);
+    openModal('🔒 Richiesta di Liberazione', html);
 
-    if ($('ah-sott')) $('ah-sott').onclick = () => {
-      const id = state.equip[slotKey];
-      if (id) { addBag(id, 1); state.equip[slotKey] = null; }
-      toast('La tua Sottomessa ti libera subito in ginocchio.');
-      autoSave(); renderHud(); openEquipModal('pg', null);
-    };
-    if ($('ah-ott')) $('ah-ott').onclick = () => {
-      if (state.stats.oro < 10) { toast('Ottavia ride: «Servono 10 Oro per farmi perdere tempo con i tuoi giochini!»'); return; }
-      state.stats.oro -= 10;
-      const id = state.equip[slotKey];
-      if (id) { addBag(id, 1); state.equip[slotKey] = null; }
-      toast('Ottavia scuote la testa ridendo e ti libera (-10 Oro).');
-      autoSave(); renderHud(); openEquipModal('pg', null);
-    };
     if ($('ah-sera')) $('ah-sera').onclick = () => {
       if (isCast && state.chastityKeyHolder !== 'sera') {
         toast('Sera non ha questa chiave! Devi battere il nemico che te l\'ha chiusa.');
         return;
       }
-      if (state.sera.mood === 'Sadica' && Math.random() < 0.65) {
-        closeModal();
-        openSeraRebellionEvent();
+      startRemovalStory('sera', slotKey, itemName);
+    };
+    if ($('ah-ott')) $('ah-ott').onclick = () => startRemovalStory('ottavia', slotKey, itemName);
+    if ($('ah-sott')) $('ah-sott').onclick = () => startRemovalStory('sottomessa', slotKey, itemName);
+  }
+
+  function startRemovalStory(helper, slotKey, itemName) {
+    setMusic('intimate');
+    const mood = state.sera.mood || 'Giocosa';
+    let intro = '';
+    if (helper === 'sera') {
+      intro = 'Richiami **Sera** mostrando impotente **' + itemName + '** chiuso addosso. La Fata Oscura scende in **forma umana**, ali scure spalancate e un sorriso pericoloso anche se è in mood **' + mood + '**: «Guarda un po\' chi viene a pregarmi tutto legato… pensi davvero che te lo tolga gratis senza prima giocare un po\' con te?»';
+    } else if (helper === 'ottavia') {
+      intro = 'Ti avvicini al bancone con **' + itemName + '** ben visibile. **Ottavia** posa il panno, ti squadria da capo a piedi e scoppia a ridere trascinandoti nel retrobottega: «Ah! Il grande guerriero incastrato nei suoi stessi giochini! Prima che metta mano alle fibbie, vediamo cosa sei disposto a fare.»';
+    } else {
+      intro = 'Chiami la tua **Sottomessa**, che si inginocchia subito davanti a te fissando **' + itemName + '** con occhi accesi: «Mio {Signore/Signora}… posso liberarti subito, oppure vuoi approfittare di questo momento mentre sei indifeso nelle mie mani?»';
+    }
+    rmStory = { helper, slotKey, itemName, step: 1, favor: helper === 'sottomessa' ? 60 : (mood === 'Complice' ? 40 : 15), log: [resolveGen(intro)] };
+    renderRemovalStory();
+  }
+
+  function renderRemovalStory() {
+    const rs = rmStory;
+    const who = rs.helper === 'sera' ? 'Sera' : rs.helper === 'ottavia' ? 'Ottavia' : 'la tua Sottomessa';
+    const logHtml = '<div class="fairy-card" id="rm-log" style="max-height:42dvh;overflow-y:auto">' + rs.log.map(p => '<p style="margin:0 0 9px">' + fmtProse(p) + '</p>').join('') + '</div>';
+    let ctrl = '';
+
+    if (rs.step === 1) {
+      ctrl = '<div class="m-card"><strong>Fase 1/3 — Come rispondi a ' + who + '?</strong><div class="chip-row">' +
+        '<button type="button" class="btn-crimson" data-rm1="kneel">Inginocchiati davanti a ' + who + ' e chiedi per favore (+35 Favore, -4 Dom)</button>' +
+        '<button type="button" class="btn-sm pink" data-rm1="tease">«Gioca pure con me, ma poi scioglimi.» (+25 Favore, +20 Voglia)</button>' +
+        '<button type="button" class="btn-sm" data-rm1="order">«Toglilo subito, è un ordine!» (Test Dom — rischioso con Sera!)</button>' +
+      '</div></div>';
+    } else if (rs.step === 2) {
+      ctrl = '<div class="m-card"><strong>Fase 2/3 — ' + who + ' approfitta delle tue mani legate!</strong><div class="chip-row">' +
+        '<button type="button" class="btn-crimson" data-rm2="oral">Usa la bocca per soddisfarla mentre ti tiene legato (+40 Favore, +25 Voglia)</button>' +
+        '<button type="button" class="btn-sm pink" data-rm2="endure">Lascia che ti palpi, ti stuzzichi e ti faccia edging (+25 Favore, +35 Voglia)</button>' +
+        (rs.helper === 'ottavia' ? '<button type="button" class="btn-sm ok" data-rm2="pay">Offri 15 Oro sul tavolo (+50 Favore)</button>' : '<button type="button" class="btn-sm danger" data-rm2="struggle">Strattona le catene provando a resisterle (-15 Favore, +3 Dom)</button>') +
+      '</div></div>';
+    } else if (rs.step === 3) {
+      ctrl = '<div class="m-card"><strong>Fase 3/3 — Il Verdetto di ' + who + '</strong><button type="button" class="btn-crimson w-full" id="rm-verdict">Scopri se ' + who + ' ti libera o decide di lasciartelo addosso! →</button></div>';
+    } else {
+      ctrl = '<button type="button" class="btn-gold-outline w-full" id="rm-close">Chiudi e Torna all\'Hub →</button>';
+    }
+
+    openModal('🔒 Storia di Liberazione · ' + who, logHtml + ctrl);
+    const rml = $('rm-log'); if (rml) rml.scrollTop = rml.scrollHeight;
+
+    $('modal-body').querySelectorAll('[data-rm1]').forEach(b => b.onclick = () => {
+      const a = b.dataset.rm1;
+      if (a === 'kneel') {
+        rs.favor += 35; state.stats.dom_sub = clamp(state.stats.dom_sub - 4, -50, 50);
+        rs.log.push('Scendi lentamente in ginocchio davanti a **' + who + '**, alzando gli occhi dal basso mentre le mani bloccate ti impediscono di difenderti. ' + who + ' ti afferra il mento con un sorriso compiaciuto: «Così mi piaci… ma visto che sei già giù, guadagnati la chiave.»');
+      } else if (a === 'tease') {
+        rs.favor += 25; state.stats.libido = clamp(state.stats.libido + 20, 0, state.stats.libido_max);
+        rs.log.push(who + ' si avvicina slacciandoti gli abiti con calma crudele mentre non puoi fermare le sue mani: ti accarezza il petto e l\'inguine ridendo del tuo respiro che si fa subito pesante.');
       } else {
-        const id = state.equip[slotKey];
-        if (id) { addBag(id, 1); state.equip[slotKey] = null; }
-        if (isCast) state.chastityKeyHolder = null;
-        toast('Sera sorride maliziosa e ti scioglie il vincolo!');
-        autoSave(); renderHud(); openEquipModal('pg', null);
+        if (state.stats.dom_sub >= 15 && rs.helper !== 'sera') {
+          rs.favor += 45;
+          rs.log.push('Il tuo tono glaciale da vecchio sovrano fa sussultare **' + who + '**, che abbassa lo sguardo senza osare replicare.');
+        } else {
+          rs.favor -= 20; state.stats.dom_sub = clamp(state.stats.dom_sub + 2, -50, 50);
+          rs.log.push(who + ' scoppia a ridere schiaffeggiandoti piano la guancia: «Ordini? Con quelle mani bloccate? Adesso ti faccio penare il doppio!»');
+        }
       }
+      rs.step = 2; renderRemovalStory();
+    });
+
+    $('modal-body').querySelectorAll('[data-rm2]').forEach(b => b.onclick = () => {
+      const a = b.dataset.rm2;
+      if (a === 'oral') {
+        rs.favor += 40; state.stats.libido = clamp(state.stats.libido + 25, 0, state.stats.libido_max);
+        rs.log.push(who + ' ti guida la testa tra le cosce calde tenendoti stretto per i capelli: senza poter usare le mani ti affidi solo a bocca e lingua, leccando a fondo finché i suoi gemiti non riempiono la stanza e le sue ginocchia non tremano di piacere.');
+      } else if (a === 'endure') {
+        rs.favor += 25; state.stats.libido = clamp(state.stats.libido + 35, 0, state.stats.libido_max);
+        rs.log.push('Stringi i denti mentre **' + who + '** ti spoglia mezzo corpo e ti tormenta il sesso portandoti sul bordo del culmine due volte di fila senza lasciarti venire, godendosi ogni tuo gemito strozzato.');
+      } else if (a === 'pay') {
+        if (state.stats.oro < 15) { toast('Servono 15 Oro!'); return; }
+        state.stats.oro -= 15; rs.favor += 55;
+        rs.log.push('Indichi col mento la borsa: Ottavia sfila 15 monete ridendo soddisfatta e afferra il mazzo di chiavi.');
+      } else {
+        rs.favor -= 15; state.stats.dom_sub = clamp(state.stats.dom_sub + 3, -50, 50);
+        rs.log.push('Strattoni le mani bloccate fulminando **' + who + '** con lo sguardo: lei sorride ancora più divertita stringendoti i fianchi.');
+      }
+      rs.step = 3; renderRemovalStory();
+    });
+
+    if ($('rm-verdict')) $('rm-verdict').onclick = () => {
+      const moodPenalty = (rs.helper === 'sera' && state.sera.mood === 'Sadica') ? 25 : 0;
+      const freed = (rs.favor - moodPenalty) >= 50 || (rs.helper === 'sottomessa');
+      if (freed) {
+        const id = state.equip[rs.slotKey];
+        if (id) { addBag(id, 1); state.equip[rs.slotKey] = null; }
+        if (rs.slotKey === 'castita') state.chastityKeyHolder = null;
+        sfx('win');
+        rs.log.push('**Liberato!** Soddisfatta del gioco, **' + who + '** fa scattare la chiusura con un clic metallico: **' + rs.itemName + '** scivola via tornando nella tua Borsa. «Per stavolta sei libero… ma non dimenticare quanto stavi bene legato.»');
+        addLog(who + ' ti ha liberato da ' + rs.itemName + ' dopo una sessione privata.');
+      } else {
+        state.stats.libido = clamp(state.stats.libido + 20, 0, state.stats.libido_max);
+        rs.log.push('**Te lo lascia addosso!** Proprio quando credi che stia per aprire la chiusura, **' + who + '** ritira la chiave ridendo cattiva: «Nah… stai troppo bene così. Tienilo ancora un po\' e riprova quando sarai più convincente!»');
+        addLog(who + ' ha deciso di lasciarti addosso ' + rs.itemName + '!');
+      }
+      advanceMinutes(25);
+      rs.step = 4; renderRemovalStory();
+    };
+
+    if ($('rm-close')) $('rm-close').onclick = () => {
+      const last = rs.log[rs.log.length - 1];
+      rmStory = null;
+      setMusic('hub');
+      closeModal();
+      pushFeed({ kind: 'sera', title: 'Esito Liberazione · ' + who, text: last });
+      autoSave(); renderHub();
     };
   }
 
@@ -3045,11 +3375,19 @@
     document.addEventListener('keydown', unlockOnce);
 
     try {
-      const [catR, stR, scR] = await Promise.all([fetch('data/catalog.json?v=1.1'), fetch('data/story_ch1.json?v=1.1'), fetch('data/scenes.json?v=1.1')]);
+      const [catR, stR, scR, ndR, emR] = await Promise.all([
+        fetch('data/catalog.json?v=1.2'),
+        fetch('data/story_ch1.json?v=1.2'),
+        fetch('data/scenes.json?v=1.2'),
+        fetch('data/story_nodes.json?v=1.2'),
+        fetch('data/enemy_moves.json?v=1.2')
+      ]);
       CATALOG = await catR.json();
       CATALOG.forEach(it => { CAT_MAP[it.id] = it; });
       STORY = await stR.json();
       SCENES = await scR.json();
+      NODES = await ndR.json();
+      ENEMY_MOVES = await emR.json();
     } catch (err) {
       document.body.innerHTML = '<div style="padding:24px;color:#fecdd3;font-family:sans-serif"><h3>Errore di caricamento</h3><p>Avvia il gioco tramite server locale (GitHub Pages, Vercel o Live Server), non da file://. Dettaglio: ' + esc(err.message) + '</p></div>';
       return;
@@ -3098,6 +3436,18 @@
     });
     if ($('btn-guide-hint')) $('btn-guide-hint').onclick = () => { if (state) { sfx('click'); openGuideModal(); } };
     if ($('sera-bar')) $('sera-bar').onclick = () => { if (state) { sfx('click'); openSeraProfileModal(); } };
+    if ($('btn-toggle-stats')) $('btn-toggle-stats').onclick = () => {
+      const hc = $('hud-collapsible');
+      if (!hc) return;
+      const f = hc.classList.toggle('is-folded');
+      $('btn-toggle-stats').textContent = f ? 'Stats ▸' : 'Stats ▾';
+    };
+    if ($('btn-toggle-actions')) $('btn-toggle-actions').onclick = () => {
+      const ac = $('action-col');
+      if (!ac) return;
+      const f = ac.classList.toggle('is-folded');
+      $('btn-toggle-actions').textContent = f ? 'Apri ▴' : 'Riduci ▾';
+    };
 
     $('form-new-game').onsubmit = (e) => {
       e.preventDefault();

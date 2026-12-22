@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#06060b" />
-  <title>KHARVEN v1.1 · Il Trono d'Ossidiana</title>
-  <link rel="stylesheet" href="style.css?v=1.1" />
+  <title>KHARVEN v1.2 · Il Trono d'Ossidiana</title>
+  <link rel="stylesheet" href="style.css?v=1.2" />
 </head>
 <body class="res-full">
   <div class="bg-atmosphere" aria-hidden="true"></div>
@@ -17,7 +17,7 @@
     <div class="title-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <header class="title-hero">
-      <div class="title-badge">DARK GOTHIC RPG · VERSIONE 1.1 · NARRATIVE EDITION</div>
+      <div class="title-badge">DARK GOTHIC RPG · VERSIONE 1.2 · BOOK & TACTICAL EDITION</div>
       <h1 class="title-logo">KHARVEN</h1>
       <p class="title-tagline">Il Trono d'Ossidiana</p>
     </header>
@@ -57,7 +57,7 @@
   <section id="screen-start" class="screen-start hidden">
     <div class="start-card">
       <div class="start-crest">⚔</div>
-      <div class="start-eyebrow">CREAZIONE PROTAGONISTA · KHARVEN v1.1</div>
+      <div class="start-eyebrow">CREAZIONE PROTAGONISTA · KHARVEN v1.2</div>
       <h1 class="start-title">KHARVEN</h1>
       <p class="start-sub">Il Trono d'Ossidiana — La Camera di Ottavia</p>
 
@@ -123,10 +123,12 @@
         <div class="top-loc">
           <span id="hud-time" class="pill-gold">22:30 · Notte</span>
           <span id="hud-place">Stanza 3</span>
+          <button type="button" id="btn-toggle-stats" class="btn-mobile-fold" title="Mostra/Nascondi Barre">Stats ▾</button>
           <button type="button" id="btn-guide-hint" class="btn-hint-q" title="Indizi e Guida: cosa fare adesso">?</button>
         </div>
       </div>
 
+      <div id="hud-collapsible" class="hud-collapsible">
       <div class="top-stats-grid">
         <div class="s-box clickable" data-stat="hp" title="Tocca per dettagli HP"><span>HP</span><b id="st-hp">100/100</b><div class="s-bar"><i id="bar-hp" class="b-hp"></i></div></div>
         <div class="s-box clickable" data-stat="mp" title="Tocca per dettagli MP"><span>MP</span><b id="st-mp">40/40</b><div class="s-bar"><i id="bar-mp" class="b-mp"></i></div></div>
@@ -141,6 +143,7 @@
       <div id="sera-bar" class="sera-bar clickable" title="Clicca per aprire la scheda di Sera e richiamarla">
         <span><b>Sera (Fata Oscura)</b> · <span id="sera-state">Dormiente nel Marchio</span></span>
         <span id="sera-buff" class="muted">Tocca qui per dettagli ▸</span>
+      </div>
       </div>
     </header>
 
@@ -158,13 +161,26 @@
       </section>
 
       <!-- RIGHT COLUMN: INTERACTIVE HUB POINTS OR MULTI-ENEMY COMBAT PANEL -->
-      <aside class="action-col">
+      <aside id="action-col" class="action-col">
+        <div class="mobile-action-bar">
+          <span id="mobile-action-lbl">Azioni &amp; Scelte</span>
+          <button type="button" id="btn-toggle-actions" class="btn-mobile-fold">Riduci ▾</button>
+        </div>
+
         <div id="panel-hub" class="panel-hub">
           <div class="points-head">
             <span>Azioni &amp; Punti Interattivi</span>
             <span id="points-count" class="muted"></span>
           </div>
           <div id="points-grid" class="points-grid"></div>
+        </div>
+
+        <div id="panel-node" class="panel-node hidden">
+          <div class="points-head">
+            <span id="node-choices-lbl">Scelte della Scena</span>
+            <span id="node-step-badge" class="pill-gold">Storia</span>
+          </div>
+          <div id="node-choices-grid" class="points-grid"></div>
         </div>
 
         <div id="panel-combat" class="panel-combat hidden">
@@ -174,6 +190,7 @@
           </div>
           <div id="arena-player-state" class="arena-player-state"></div>
           <div id="arena-support-bar" class="arena-support-bar hidden"></div>
+          <div id="arena-context-bar" class="arena-context-bar hidden"></div>
           <div class="arena-hint">Tocca un nemico per selezionare il bersaglio:</div>
           <div id="arena-enemies" class="arena-enemies"></div>
           <div id="arena-controls" class="arena-controls"></div>
@@ -205,7 +222,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="audio.js?v=1.1"></script>
-  <script src="engine.js?v=1.1"></script>
+  <script src="audio.js?v=1.2"></script>
+  <script src="engine.js?v=1.2"></script>
 </body>
 </html>
