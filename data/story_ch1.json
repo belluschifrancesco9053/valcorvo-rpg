@@ -1,8 +1,8 @@
 {
   "meta": {
-    "titolo": "KHARVEN v1.4 — Il Trono d'Ossidiana",
+    "titolo": "KHARVEN v1.5 — Il Trono d'Ossidiana",
     "capitolo": 1,
-    "sottotitolo": "Capitolo I — Android Native UI & Addestramento BDSM 10 Livelli",
+    "sottotitolo": "Capitolo I — Party in Lotta, Training 12 Step & Sera 3–10 Step",
     "hub_iniziale": "stanza_ottavia"
   },
   "mosse_base": [
@@ -421,6 +421,22 @@
         "prob": 85
       },
       "desc": "[Mira Lv.10] Elettrostimolazione interna che manda in spasmo i nervi!"
+    },
+    "sub_double_anal": {
+      "id": "sub_double_anal",
+      "cat": "bdsm",
+      "nome": "Doppio Anale Estremo (Master)",
+      "mp": 15,
+      "tipo": "Piacere",
+      "hp": 26,
+      "lib": 60,
+      "defDown": 6,
+      "stato": {
+        "nome": "Shock",
+        "turni": 2,
+        "prob": 90
+      },
+      "desc": "[Master 12 Step] Tecnica estrema appresa col Doppio Anale: manda quasi istantaneamente Al Culmine (-6 DEF, Shock 2t)!"
     }
   },
   "collezionabili": {
@@ -1529,15 +1545,19 @@
         {
           "id": "tav_lavoro",
           "titolo": "Turno in Sala & Cantina",
-          "sottotitolo": "Lavora per Ottavia (+20 Oro, +15 XP, avanza il tempo)",
+          "sottotitolo": "Lavora per Ottavia (+20 Oro, +15 XP · Se sei nudo: scene & mance extra!)",
           "tipo": "missione",
-          "esito": "Spacchi legna, porti botti pesanti dalla cantina e servi birra scura ai tavoli. Un vecchio fabbro fissa il tuo collare spezzato e bisbiglia: *«Quell'acciaio non è da schiavo… è roba della Guglia.»* Ottavia ti versa 20 monete sul bancone.",
-          "effetti": {
-            "oro": 20,
-            "xp": 15,
-            "avanza_tempo": 1,
-            "flag": "lavoro_taverna_fatto"
-          }
+          "azione": "lavoro_taverna"
+        },
+        {
+          "id": "tav_ottavia_privato",
+          "titolo": "Retrobottega Privato con Ottavia (Relazione Dom/Sub)",
+          "sottotitolo": "Avvicinati alla locandiera dopo averle dimostrato quanto vali",
+          "tipo": "png",
+          "condizioni": {
+            "richiede_flag": "rissa_taverna_vinta"
+          },
+          "azione": "ottavia_privato"
         },
         {
           "id": "tav_rissa",
@@ -1552,18 +1572,21 @@
         {
           "id": "tav_torna_stanza",
           "titolo": "Sali nella Stanza 3 (Riposo Gratis)",
-          "sottotitolo": "Torna in camera per riposare o controllare lo specchio",
+          "sottotitolo": "Torna in camera per riposare (sparisce appena sblocchi il tuo Covo!)",
           "tipo": "uscita",
           "esito": "Risali le scale di legno verso la tua camera sopra la taverna, riprendendo fiato.",
           "effetti": {
             "riposo": true
           },
-          "vai_a": "stanza_ottavia"
+          "vai_a": "stanza_ottavia",
+          "condizioni": {
+            "vieta_flag": "covo_sbloccato"
+          }
         },
         {
           "id": "tav_sotterraneo",
-          "titolo": "Scendi nel Sotterraneo (Il Tuo Covo)",
-          "sottotitolo": "Sbloccato dopo aver ripulito il Magazzino o i Bagni",
+          "titolo": "Vai al tuo Covo Attivo",
+          "sottotitolo": "Base unica, Sala Addestramento BDSM, Forniture, Baule & Riposo Gratis",
           "tipo": "uscita",
           "condizioni": {
             "richiede_flag_any": [
@@ -2100,6 +2123,72 @@
         "torace": "camice_aperto",
         "collo": "collare_ferro"
       }
+    }
+  ],
+  "forniture_bdsm": [
+    {
+      "id": "croce_andrea",
+      "nome": "Croce di Sant'Andrea",
+      "costo": 120,
+      "tier": "sotterraneo",
+      "holds": [
+        "bondage",
+        "impatto"
+      ],
+      "desc": "Blocca polsi e caviglie a X: tiene ferma automaticamente la Sub in Bondage e Impatto (-20% Dolore, nessun aiutante necessario)."
+    },
+    {
+      "id": "panca_ceppi",
+      "nome": "Panca BDSM con Ceppi & Anelli",
+      "costo": 160,
+      "tier": "sotterraneo",
+      "holds": [
+        "gola",
+        "anale"
+      ],
+      "desc": "Blocca busto e bacino esposti: tiene ferma la Sub in Gola, Dilatazione Anale e Fisting Anale (-22% Dolore)."
+    },
+    {
+      "id": "stanghe_pony",
+      "nome": "Stanghe da Stalla Ponyplay",
+      "costo": 150,
+      "tier": "casa_pietra",
+      "holds": [
+        "pet"
+      ],
+      "desc": "Richiede Casa di Pietra+: fissa redini e finimenti tenendo in posizione la Sub durante Petplay & Ponyplay."
+    },
+    {
+      "id": "lettino_staffe",
+      "nome": "Lettino Clinico con Staffe",
+      "costo": 190,
+      "tier": "sotterraneo",
+      "holds": [
+        "medical"
+      ],
+      "desc": "Staffe in acciaio e cinghie: blocca completamente la Sub per Speculum, Enema e Sounding (-25% Dolore)."
+    },
+    {
+      "id": "carrucola_sosp",
+      "nome": "Carrucola da Sospensione",
+      "costo": 220,
+      "tier": "casa_pietra",
+      "holds": [
+        "bondage",
+        "edging"
+      ],
+      "desc": "Richiede Casa di Pietra+: sospensione controllata per Edging Estremo e Bondage (-25% Dolore)."
+    },
+    {
+      "id": "cavalletto_mecc",
+      "nome": "Cavalletto da Doppio Riempimento",
+      "costo": 290,
+      "tier": "palazzetto_velluto",
+      "holds": [
+        "anale",
+        "edging"
+      ],
+      "desc": "Richiede Palazzetto di Velluto: immobilizza la Sub ad angolo perfetto per DP e Doppio Anale 12 Step (-30% Dolore!)."
     }
   ]
 }

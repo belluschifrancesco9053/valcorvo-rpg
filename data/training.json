@@ -1,168 +1,434 @@
 {
-  "max_level": 10,
-  "per_level_ob": 10,
-  "sub_unlocks": {
+  "areas": {
+    "gola": "Gola & Orale",
+    "anale": "Anale & Dilatazione",
+    "bondage": "Bondage & Privazione",
+    "impatto": "Impatto & Dolore",
+    "edging": "Edging & Orgasmo",
+    "pet": "Petplay & Ponyplay",
+    "medical": "Clinico & Medical"
+  },
+  "sub_profiles": {
     "prig_nira": {
+      "aff": [
+        "gola",
+        "edging",
+        "impatto"
+      ],
+      "lim": [
+        "anale",
+        "medical",
+        "pet"
+      ],
       "lv5": "sub_facefuck",
-      "lv10": "sub_facesit_suffocate"
+      "lv10": "sub_facesit_suffocate",
+      "area5": "gola",
+      "area10": "edging"
     },
     "prig_vex": {
+      "aff": [
+        "edging",
+        "impatto",
+        "bondage"
+      ],
+      "lim": [
+        "medical",
+        "pet",
+        "anale"
+      ],
       "lv5": "sub_mano_lesta",
-      "lv10": "sub_spanking_raffica"
+      "lv10": "sub_spanking_raffica",
+      "area5": "edging",
+      "area10": "impatto"
     },
     "prig_rossa": {
+      "aff": [
+        "impatto",
+        "anale",
+        "bondage"
+      ],
+      "lim": [
+        "pet",
+        "medical",
+        "gola"
+      ],
       "lv5": "sub_doggy_brutal",
-      "lv10": "sub_fisting_anale"
+      "lv10": "sub_fisting_anale",
+      "area5": "anale",
+      "area10": "anale"
     },
     "prig_kora": {
+      "aff": [
+        "impatto",
+        "bondage",
+        "anale"
+      ],
+      "lim": [
+        "pet",
+        "gola",
+        "medical"
+      ],
       "lv5": "sub_fruste_umide",
-      "lv10": "sub_doppia_pen"
+      "lv10": "sub_doppia_pen",
+      "area5": "impatto",
+      "area10": "anale"
     },
     "prig_leda": {
+      "aff": [
+        "bondage",
+        "impatto",
+        "edging"
+      ],
+      "lim": [
+        "pet",
+        "gola",
+        "anale"
+      ],
       "lv5": "sub_perq_invasiva",
-      "lv10": "sub_inquisizione_lock"
+      "lv10": "sub_inquisizione_lock",
+      "area5": "bondage",
+      "area10": "bondage"
     },
     "prig_vael": {
+      "aff": [
+        "anale",
+        "edging",
+        "gola"
+      ],
+      "lim": [
+        "impatto",
+        "pet",
+        "bondage"
+      ],
       "lv5": "sub_mungitura_pro",
-      "lv10": "sub_edging_implacabile"
+      "lv10": "sub_edging_implacabile",
+      "area5": "anale",
+      "area10": "edging"
     },
     "sch_loren": {
+      "aff": [
+        "gola",
+        "anale",
+        "edging"
+      ],
+      "lim": [
+        "impatto",
+        "medical",
+        "pet"
+      ],
       "lv5": "sub_ginocchio_sub",
-      "lv10": "sub_gola_profonda_max"
+      "lv10": "sub_gola_profonda_max",
+      "area5": "gola",
+      "area10": "gola"
     },
     "sch_kuro": {
+      "aff": [
+        "pet",
+        "bondage",
+        "gola"
+      ],
+      "lim": [
+        "medical",
+        "impatto",
+        "anale"
+      ],
       "lv5": "sub_guinzaglio_t",
-      "lv10": "sub_pet_quattro_zampe"
+      "lv10": "sub_pet_quattro_zampe",
+      "area5": "pet",
+      "area10": "pet"
     },
     "sch_elena": {
+      "aff": [
+        "pet",
+        "impatto",
+        "bondage"
+      ],
+      "lim": [
+        "medical",
+        "gola",
+        "edging"
+      ],
       "lv5": "sub_morso_redini",
-      "lv10": "sub_cavalcata_soma"
+      "lv10": "sub_cavalcata_soma",
+      "area5": "pet",
+      "area10": "pet"
     },
     "sch_mira": {
+      "aff": [
+        "medical",
+        "edging",
+        "anale"
+      ],
+      "lim": [
+        "pet",
+        "impatto",
+        "gola"
+      ],
       "lv5": "sub_speculum_open",
-      "lv10": "sub_estim_scarica"
+      "lv10": "sub_estim_scarica",
+      "area5": "medical",
+      "area10": "medical"
     }
   },
   "disciplines": [
     {
       "id": "deepthroat",
-      "nome": "Addestramento Gola & Facefuck (Deep Throat)",
-      "min_lv": 0,
-      "tag": "Orale / Gola",
-      "desc": "Blocca la testa e scopa la gola a ritmo crescente fino a spezzare il riflesso del vomito, controllando saliva e respiro.",
-      "p1_reb": "Tiri **{P}** in ginocchio sul pavimento freddo di pietra tirandol{o/a} per i capelli alla radice. {P} ti fulmina dal basso stringendo i denti: «Mettiti l'anima in pace, non apro bocca per te!» Con due dita le/gli serri le guance forzando la mascella ad aprirsi finché non resta espost{o/a} davanti al tuo bacino scoperto.",
-      "p1_mid": "**{P}** scende sulle ginocchia davanti a te col fiato già caldo e le mani bloccate dietro la schiena. Alza gli occhi lucidi verso il tuo inguine, schiudendo le labbra umide prima ancora che le tue dita affondino tra i suoi capelli per guidare la testa.",
-      "p1_sub": "Appena fai un cenno, **{P}** si inginocchia tra i tuoi stivali spalancando subito la bocca con la lingua tesa fuori, completamente devot{o/a} e pronta a farsi usare la gola come un giocattolo.",
-      "p2_hard_uomo": "Afferri saldamente la nuca di **{P}** con entrambe le mani e spingi il cazzo duro oltre le labbra, poi oltre il palato finché il glande non sfonda la strettoia calda della gola. Non le lasci arretrare di un millimetro: le scopi la gola con colpi secchi e profondi ascoltando i conati umidi e vedendo la saliva densa colarle sul mento e sul petto nudo, finché il riflesso del vomito non cede del tutto al tuo ritmo implacabile.",
-      "p2_hard_donna": "Fissi il grosso strap-on in cuoio nero sui fianchi (o le blocchi il viso sotto la tua figa bollente), afferri la testa di **{P}** a due mani e le/gli sfondi la gola con ritmo spietato e costante. Ogni protesta muore in un gorgoglio umido mentre la saliva lucida il cuoio e gli occhi di {P} si riempiono di lacrime e sottomissione.",
-      "p2_slow": "Tieni la presa ferma sui capelli di **{P}** ma lavori con lentezza calcolata: spingi fino al limite della gola, mantieni la pressione per cinque secondi lunghissimi costringendol{o/a} a respirare dal naso attorno a te, poi ritiri quel tanto che basta per un respiro spezzato prima di riaffondare più in profondità.",
-      "p3_cum": "Senza allentare la presa sulla nuca spingi fino alla radice tenendo la bocca di **{P}** schiacciata contro il tuo bacino mentre ti svuoti caldo direttamente in gola: le/gli ordini di inghiottire tutto fino all'ultima goccia e mostrarti la lingua pulita prima di lasciarla crollare ansimante a terra.",
-      "p3_edge": "Proprio quando **{P}** è ormai persa nel ritmo umido della tua gola e trema tra le cosce, ti ritiri di colpo lasciandole la bocca spalancata e colante di saliva, negandole qualsiasi sollievo: la frustrazione scolpisce la tua autorità ancora più a fondo nella sua mente."
-    },
-    {
-      "id": "anale_fisting",
-      "nome": "Dilatazione Anale & Fisting Anale",
-      "min_lv": 0,
-      "tag": "Anale / Estremo",
-      "desc": "Progressione da dita e olio caldo fino alla dilatazione estrema e al Fisting Anale completo nei livelli alti (Lv.5+).",
-      "p1_reb": "Pieghi **{P}** a novanta sopra la panca di cuoio serrando polsi e caviglie agli anelli di ferro. {P} strattona le cinghie imprecando quando sente il primo getto freddo di olio denso scivolare lungo il solco delle natiche nude.",
-      "p1_mid": "**{P}** si piega sulla panca lasciandosi allacciare i polsi con un brivido lungo la schiena: inarca già il bacino quando versi l'olio caldo tra le sue chiappe arrossate, respirando profondo per prepararsi.",
-      "p1_sub": "Con docilità assoluta **{P}** si mette a novanta sulla panca e si allarga le natiche con le proprie mani prima che tu le leghi i polsi, offrendoti il suo anello caldo già rilassato e pronto a essere aperto.",
-      "p2_hard_uomo": "Dopo aver allargato bene il muscolo con tre e poi quattro dita lucide d'olio caldo, unisci le nocche a cuneo e inizi il **Fisting Anale** vero e proprio: spingi lento e inesorabile finché le dita e poi tutta la mano non superano lo sfintere teso con uno scatto caldo! {P} lancia un urlo strozzato tremando nelle cinghie mentre il tuo pugno scivola in profondità aprendol{o/a} completamente e massaggiando i nervi interni finché non implode di piacere.",
-      "p2_hard_donna": "Con la mano interamente lucida d'olio caldo passi da tre a quattro dita fino a riunire le nocche e affondare nel **Fisting Anale** completo: il muscolo cede centimetro dopo centimetro con un respiro lungo e spezzato di {P}, che si inarca furiosamente sulle cinghie mentre apri e muovi il pugno in profondità fino a farle tremare le cosce.",
-      "p2_slow": "Lavori con metodo chirurgico: inserisci due, poi tre dita unte d'olio caldo ruotando lento per dilatare l'anello senza strappi, inserendo un grosso plug dilatatore e sfilandolo a ritmo lento finché **{P}** non smette di opporsi e inizia a spingere indietro da sol{o/a} cercando ancora più pressione.",
-      "p3_cum": "Con l'anello ormai completamente dilatato e pulsante, porti **{P}** a un orgasmo devastante stimolando contemporaneamente l'interno profondo e il sesso davanti: il corpo si tende nelle cinghie tra spasmi violenti finché non crolla svuotat{o/a} e docile.",
-      "p3_edge": "Lasci un plug freddo a sigillare la dilatazione appena ottenuta e ti allontani mentre **{P}** trema sul bordo del culmine: ogni passo che farà per le prossime ore le ricorderà quanto profondamente le appartieni."
-    },
-    {
-      "id": "doppia_pen",
-      "nome": "Doppia Penetrazione & Riempimento Totale (DP)",
-      "min_lv": 2,
-      "tag": "DP / Intenso",
-      "desc": "Riempimento simultaneo (figa + culo oppure bocca + culo) usando dildo/attrezzi o chiamando Sera in forma umana!",
-      "p1_reb": "Richiami **Sera** in forma umana (o fissi un grosso fallo alchemico sul cavalletto) mentre blocchi **{P}** a gambe spalancate. Gli occhi di {P} si sbarrano appena capisce che non avrà un solo accesso impegnato: «N-no, insieme no, siete pazzi!»",
-      "p1_mid": "**{P}** deglutisce a vuoto mentre sistemi i cuscini e l'olio caldo per il riempimento doppio, respirando forte tra paura e una voglia che ormai le/gli bagna le cosce.",
-      "p1_sub": "Con gli occhi lucidi di fame **{P}** si stende pronta/o tra te e gli strumenti (o **Sera** in forma umana), mormorando a mezza voce: «Riempimi del tutto, mio {Signore/Signora}… non lasciare niente vuoto.»",
-      "p2_hard_uomo": "Mentre **{P}** è già pien{o/a} dietro col tuo cazzo (o col grosso dildo unto d'olio), occupi simultaneamente anche l'altro accesso in una **Doppia Penetrazione** implacabile: i due ritmi si incrociano dentro il corpo di {P} togliendole il fiato e ogni residuo di resistenza. Senti i muscoli interni contrarsi furiosi mentre i suoi gemiti diventano un unico grido rotto.",
-      "p2_hard_donna": "Con l'aiuto di **Sera** in forma umana (o un doppio attrezzo lubrificato d'olio bollente) porti avanti una **Doppia Penetrazione** simultanea e spietata: entrambi gli accessi di **{P}** vengono aperti e lavorati all'unisono finché le gambe non tremano incontrollabili e ogni pensiero evapora nel puro sovraccarico sensoriale.",
-      "p2_slow": "Inizi sincronizzando un ingresso lento e profondo da entrambi i lati, fermandoti finché il corpo di **{P}** non si abitua alla pienezza estrema, poi aumenti la cadenza con spinte alternate che fanno inarcare tutta la schiena tra brividi continui.",
-      "p3_cum": "L'assalto combinato spezza l'ultima difesa: **{P}** esplode in uno degli orgasmi più violenti che abbia mai provato, schizzando e contraendosi spasmodicamente attorno a entrambi gli ingressi finché non crolla priva di forze.",
-      "p3_edge": "Proprio un secondo prima dello scoppio simultaneo estrai tutto di colpo lasciando **{P}** vuota, tremante e in lacrime di frustrazione: implora il tuo nome pur di ricominciare."
+      "nome": "Gola Profonda & Facefuck",
+      "area": "gola",
+      "steps": 5,
+      "energyCost": 22,
+      "minAreaLv": 0,
+      "minAsserv": 0,
+      "needsLube": false,
+      "reqTools": [],
+      "reqStraponIfFemale": true,
+      "furnitureId": "panca_ceppi",
+      "basePain": 12,
+      "elasticZone": "gola",
+      "unlockMove": null,
+      "desc": "5 step progressivi: forzi il ritmo della gola fino a domare il riflesso del vomito, tra saliva e controllo del respiro."
     },
     {
       "id": "bondage_sosp",
-      "nome": "Bondage Shibari, Sospensione & Privazione",
-      "min_lv": 0,
-      "tag": "Bondage / Controllo",
-      "desc": "Legatura stretta con corde o catene, barra divaricatrice, benda sugli occhi e bavaglio: impotenza fisica totale.",
-      "p1_reb": "Fai passare le corde ruvide attorno al torso, ai gomiti e alle cosce di **{P}** tirando ogni nodo con precisione spietata finché non riesce più a muovere un dito. {P} impreca furiosa tirando inutilmente contro gli anelli murati.",
-      "p1_mid": "**{P}** resta immobile mentre le/gli stringi le corde sul petto e sui polsi, lasciando uscire un sospiro caldo quando la tensione del nodo le/gli solleva appena le braccia.",
-      "p1_sub": "Appena tiri fuori le corde cremisi, **{P}** porge da sola i polsi e spalanca le caviglie per la barra divaricatrice, abbandonandosi del tutto nelle tue mani.",
-      "p2_hard_uomo": "Applichi benda scura e bavaglio teso, poi sollevi appena i polsi di **{P}** alla carrucola lasciandol{o/a} in punta di piedi, completamente nuda ed esposta. La esplori lentamente con mani, ghiaccio e olio caldo mentre non può vedere né parlare: ogni tocco inatteso le/gli strappa scosse elettriche lungo tutta la schiena.",
-      "p2_hard_donna": "Chiudi benda e bavaglio stringendo i nodi sulle cosce divaricate di **{P}**, sospendendol{o/a} sulle punte: privata della vista e della voce, {P} sussulta violentemente ogni volta che le tue mani o il metallo freddo sfiorano capezzoli e inguine.",
-      "p2_slow": "Lasci **{P}** legata e bendata per lunghi minuti nel silenzio della stanza, girandole attorno lentamente e sfiorandola solo col respiro e con le unghie per far salire la tensione mentale fino alle stelle.",
-      "p3_cum": "Senza sciogliere un solo nodo porti **{P}** al culmine con dita e vibrazione diretta sul punto più sensibile, godendoti ogni spasmo impotente dentro le corde.",
-      "p3_edge": "La lasci legata e accesa per altri dieci minuti di attesa silenziosa prima di sciogliere i nodi: quando tocca terra ha le ginocchia molli e gli occhi completamente sottomessi."
+      "nome": "Bondage Shibari & Sospensione",
+      "area": "bondage",
+      "steps": 5,
+      "energyCost": 20,
+      "minAreaLv": 0,
+      "minAsserv": 0,
+      "needsLube": false,
+      "reqTools": [
+        "corde_addestramento",
+        "corde_shibari"
+      ],
+      "reqStraponIfFemale": false,
+      "furnitureId": "croce_andrea",
+      "basePain": 11,
+      "elasticZone": null,
+      "unlockMove": null,
+      "desc": "5 step: legatura stretta con corde, privazione sensoriale e sospensione parziale. Richiede Corde in Borsa o Baule."
     },
     {
       "id": "impatto_frusta",
-      "nome": "Impatto, Spanking, Paddle & Frusta",
-      "min_lv": 0,
-      "tag": "Dolore & Piacere",
-      "desc": "Colpi calibrati su natiche, cosce e seno con conteggio ad alta voce: trasforma il bruciore in eccitazione e disciplina.",
-      "p1_reb": "Pieghi **{P}** sul cavalletto di legno e fai schioccare il paddle di cuoio nell'aria: «A ogni colpo dici il numero e ringrazi. Se sbagli o salti un numero si ricomincia da capo!»",
-      "p1_mid": "**{P}** appoggia le mani sul cavalletto stringendo i denti: sa già che il bruciore sulle chiappe si trasformerà presto in una vampa bollente tra le gambe.",
-      "p1_sub": "Senza esitare **{P}** si piega sul cavalletto inarcando le natiche verso di te: «Sono pronta per la mia lezione, mio {Signore/Signora}.»",
-      "p2_hard_uomo": "Fai cadere una serie ritmica e spietata di colpi di paddle e frusta morbida sulle natiche, sull'interno coscia e sul petto di **{P}**. La pelle diventa rosso vivo e calda sotto il tuo palmo; al decimo colpo la voce di {P} si incrina in un gemito umido mentre tra le cosce cola già eccitazione pura.",
-      "p2_hard_donna": "Alterni schiocchi secchi di frustino sulle cosce a colpi pieni di paddle sulle natiche di **{P}**, costringendol{o/a} a contare ogni colpo ad alta voce mentre le lacrime di bruciore si mescolano a un'eccitazione impossibile da nascondere.",
-      "p2_slow": "Dai colpi lenti e pesanti intervallati da carezze lunghe sulla pelle che brucia, facendo oscillare il corpo di **{P}** tra punizione e premio finché non implora il colpo successivo.",
-      "p3_cum": "Sulla pelle rovente e sensibilissima premi la mano dritta sull'inguine di **{P}**, scaricando tutta l'adrenalina in un orgasmo secco e bruciante.",
-      "p3_edge": "Fermi la mano proprio quando le cosce di **{P}** tremano al massimo, lasciandole solo il calore pulsante sulla pelle rossa come lezione di obbedienza."
-    },
-    {
-      "id": "edging_orgasmo",
-      "nome": "Edging, Negazione & Orgasmo Forzato",
-      "min_lv": 1,
-      "tag": "Controllo Orgasmo",
-      "desc": "Porta la preda sul filo del culmine ripetutamente per poi negarle sollievo o forzare orgasmi multipli incontrollabili.",
-      "p1_reb": "Stendi **{P}** legata a croce sul giaciglio di cuoio: «Da oggi non decidi più tu quando vieni. Il tuo piacere appartiene solo a me.»",
-      "p1_mid": "**{P}** fissa il vibratore alchemico e le tue mani già lucide d'olio con un brivido lungo il ventre, sapendo quanto sa essere crudele il tuo controllo.",
-      "p1_sub": "**{P}** spalanca subito le gambe sui lacci sussurrando: «Fai del mio piacere quello che vuoi, mio {Signore/Signora}…»",
-      "p2_hard_uomo": "Porti **{P}** fino al bordo esatto dell'orgasmo tre volte consecutive con mani, bocca e vibrazione sul punto più sensibile, fermandoti ogni volta a mezzo secondo dallo scoppio mentre {P} urla e si contorce nei lacci pregandoti di non smettere.",
-      "p2_hard_donna": "Mantieni una stimolazione spietata e continua sul sesso di **{P}** portandol{o/a} tre volte sull'orlo del precipizio per poi fermarti di colpo, godendoti le suppliche roche e il respiro spezzato.",
-      "p2_slow": "Lavori con lentezza esasperante mantenendo **{P}** per venti minuti in uno stato costante di eccitazione al 95%, finché non giura qualunque cosa pur di avere il tuo permesso.",
-      "p3_cum": "Alla fine premi al massimo senza fermarti nemmeno dopo il primo scoppio: forzi **due orgasmi consecutivi** da sovrastimolazione finché **{P}** non piange di piacere estremo crollando senza forze!",
-      "p3_edge": "Concedi l'ordine finale: **negazione totale**. Ritiri tutto di colpo lasciando **{P}** fradicia, pulsante e disperatamente dipendente dal tuo prossimo comando."
+      "nome": "Impatto, Spanking & Frusta",
+      "area": "impatto",
+      "steps": 5,
+      "energyCost": 24,
+      "minAreaLv": 0,
+      "minAsserv": 0,
+      "needsLube": false,
+      "reqTools": [
+        "frusta_addestramento",
+        "frustino_parata"
+      ],
+      "reqStraponIfFemale": false,
+      "furnitureId": "croce_andrea",
+      "basePain": 14,
+      "elasticZone": null,
+      "unlockMove": null,
+      "desc": "5 step: paddle e frustino con conteggio ad alta voce. Richiede Frusta/Paddle in Borsa o Baule."
     },
     {
       "id": "pet_pony",
       "nome": "Condizionamento Petplay & Ponyplay",
-      "min_lv": 1,
-      "tag": "Pet & Pony",
-      "desc": "Disciplina a quattro zampe al guinzaglio, obbedienza a comandi fischiati, morso, ritenzione del plug a coda e andatura da pony.",
-      "p1_reb": "Agganci il guinzaglio corto al collo di **{P}** costringendol{o/a} a scendere a quattro zampe sul pavimento: «Da adesso per un'ora non hai voce umana — solo obbedienza, fischi e redini!»",
-      "p1_mid": "**{P}** scende sulle ginocchia porgendo il collo al guinzaglio con le guance rosse: ormai il tintinnio del campanello e il peso della coda la/lo accendono subito.",
-      "p1_sub": "**{P}** si mette subito in postura perfetta a quattro zampe, lo sguardo devoto rivolto verso i tuoi stivali aspettando il primo comando.",
-      "p2_hard_uomo": "Inserisci il plug a coda ben lubrificato, serri redini o guinzaglio corto e guidi **{P}** in un percorso serrato di trotto, posture imposte e servizio a terra — costringendol{o/a} a pulirti gli stivali con la lingua e a restare in posa esposta a ogni schiocco di frustino.",
-      "p2_hard_donna": "Con il plug a coda fisso dietro e il guinzaglio corto in mano imponi a **{P}** passi cadenzati, pause in ginocchio con le mani dietro la schiena e sottomissione completa a ogni strattone di redini.",
-      "p2_slow": "Alterni ordini secchi a carezze dietro le orecchie e piccoli premi fisici ogni volta che **{P}** esegue senza esitare, consolidando il riflesso di obbedienza totale.",
-      "p3_cum": "Premi il tuo pet/pony fedele piegandol{o/a} a quattro zampe proprio sul tappeto e prendendol{o/a} con forza animale finché non viene gemendo nel morso.",
-      "p3_edge": "Chiudi l'addestramento con una carezza al collare lasciando **{P}** accesa e ansiosa di guadagnarsi il prossimo premio."
+      "area": "pet",
+      "steps": 5,
+      "energyCost": 22,
+      "minAreaLv": 0,
+      "minAsserv": 15,
+      "needsLube": false,
+      "reqTools": [
+        "corda_guinzaglio",
+        "guinzaglio_corto_pet",
+        "finimenti_pony",
+        "plug_coda_volpe",
+        "plug_coda_equina"
+      ],
+      "reqStraponIfFemale": false,
+      "furnitureId": "stanghe_pony",
+      "basePain": 10,
+      "elasticZone": null,
+      "unlockMove": null,
+      "desc": "5 step: andatura a quattro zampe, guinzaglio corto, morso e postura da pet/pony. Richiede Guinzaglio o attrezzo Pet/Pony."
+    },
+    {
+      "id": "edging_orgasmo",
+      "nome": "Edging Estremo & Orgasmo Forzato",
+      "area": "edging",
+      "steps": 7,
+      "energyCost": 28,
+      "minAreaLv": 1,
+      "minAsserv": 25,
+      "needsLube": false,
+      "reqTools": [],
+      "reqStraponIfFemale": false,
+      "furnitureId": "carrucola_sosp",
+      "basePain": 12,
+      "elasticZone": null,
+      "unlockMove": null,
+      "desc": "7 step intensi: porti la Sub ripetutamente al 99% del culmine per poi negare o forzare orgasmi multipli."
+    },
+    {
+      "id": "anale_base",
+      "nome": "Dilatazione Anale Progressiva",
+      "area": "anale",
+      "steps": 6,
+      "energyCost": 26,
+      "minAreaLv": 0,
+      "minAsserv": 15,
+      "needsLube": true,
+      "reqTools": [
+        "dildo_base",
+        "plug_piccolo",
+        "plug_coda_volpe",
+        "plug_coda_equina"
+      ],
+      "reqStraponIfFemale": false,
+      "furnitureId": "panca_ceppi",
+      "basePain": 14,
+      "elasticZone": "anale",
+      "unlockMove": null,
+      "desc": "6 step preparatori: apre e abitua l'anello anale (alza Livello Anale ed Elasticità). Richiede Plug o Fallo Alchemico + Lubrificante!"
     },
     {
       "id": "medical_train",
-      "nome": "Addestramento Clinico (Speculum, Enema & Sounding)",
-      "min_lv": 2,
-      "tag": "Medical Play",
-      "desc": "Staffe aperte, apertura a vite con speculum, clistere/enema forzato con ritenzione e sonde uretrali d'argento.",
-      "p1_reb": "Fai sdraiare **{P}** sul lettino d'acciaio della Sala Clinica serrando caviglie alle staffe e polsi alle cinghie: il tintinnio freddo dello speculum e delle sonde d'argento le/gli fa accelerare subito il polso.",
-      "p1_mid": "**{P}** sale sul lettino clinico aprendo le gambe sulle staffe con un brivido lungo le cosce mentre ti infili i guanti neri in lattice lucido.",
-      "p1_sub": "Completamente abituata alle tue visite, **{P}** si posiziona sulle staffe porgendo i polsi alle cinghie con lo sguardo caldo e docile.",
-      "p2_hard_uomo": "Spalanchi l'accesso con lo **speculum a vite** fino al blocco metallico, poi inserisci la cannula dell'**enema caldo** riempiendo il ventre finché non sussulta; infine guidi con precisione chirurgica una **sonda uretrale d'argento** in profondità trasformando la vulnerabilità clinica in una resa totale.",
-      "p2_hard_donna": "Blocchi lo **speculum a vite** aperto sotto la lampada bianca, applichi olio caldo e stimoli a fondo mentre inserisci la sonda d'argento e gestisci l'infusione clinica fino a far tremare il lettino sotto gli spasmi di **{P}**.",
-      "p2_slow": "Esegui un'ispezione lenta e spietata con guanti in lattice, speculum calibrato e temperatura alternata tra ghiaccio e calore, tenendo **{P}** immobile e ipersensibile.",
-      "p3_cum": "Senza slacciare le staffe porti **{P}** al culmine clinico con stimolazione interna profonda (prostata o punto G + clitoride) fino allo svuotamento completo.",
-      "p3_edge": "Rimuovi gli strumenti lasciando solo un plug di ritenzione freddo mentre **{P}** resta tremante e ipersensibile sul lettino."
+      "nome": "Clinico: Speculum, Enema & Sounding",
+      "area": "medical",
+      "steps": 8,
+      "energyCost": 32,
+      "minAreaLv": 1,
+      "minAsserv": 35,
+      "needsLube": true,
+      "reqTools": [
+        "speculum_acciaio",
+        "kit_enema",
+        "sonda_sounding"
+      ],
+      "reqStraponIfFemale": false,
+      "furnitureId": "lettino_staffe",
+      "basePain": 15,
+      "elasticZone": "anale",
+      "unlockMove": null,
+      "desc": "8 step clinici: apertura a vite, clistere con ritenzione e sonde d'argento. Richiede Speculum/Enema/Sonda + Lubrificante."
+    },
+    {
+      "id": "doppia_pen",
+      "nome": "Doppia Penetrazione (Due Accessi)",
+      "area": "anale",
+      "steps": 8,
+      "energyCost": 38,
+      "minAreaLv": 3,
+      "minAsserv": 45,
+      "needsLube": true,
+      "reqTools": [
+        "dildo_base",
+        "dildo_xl"
+      ],
+      "reqStraponIfFemale": true,
+      "furnitureId": "cavalletto_mecc",
+      "basePain": 16,
+      "elasticZone": "anale",
+      "unlockMove": "sub_doppia_pen",
+      "desc": "8 step: riempimento simultaneo di due accessi. Richiede Anale Lv.3+, Asservimento 45%+, Fallo Alchemico (+ Strap-on se PG Donna) & Lubrificante!"
+    },
+    {
+      "id": "fisting_anale",
+      "nome": "FISTING ANALE (Estremo · 10 Step)",
+      "area": "anale",
+      "steps": 10,
+      "energyCost": 46,
+      "minAreaLv": 5,
+      "minAsserv": 60,
+      "needsLube": true,
+      "reqTools": [],
+      "reqStraponIfFemale": false,
+      "furnitureId": "panca_ceppi",
+      "basePain": 18,
+      "elasticZone": "anale",
+      "unlockMove": "sub_fisting_anale",
+      "desc": "10 STEP ESTREMI: da tre dita fino all'intera mano oltre lo sfintere! Richiede Anale Lv.5+, Asservimento 60%+, alta Voglia, Elasticità e Lubrificante (6 turni/boccetta)!"
+    },
+    {
+      "id": "doppio_anale",
+      "nome": "DOPPIO ANALE NELLO STESSO BUCO (12 Step!)",
+      "area": "anale",
+      "steps": 12,
+      "energyCost": 56,
+      "minAreaLv": 7,
+      "minAsserv": 75,
+      "needsLube": true,
+      "reqTools": [
+        "dildo_xl"
+      ],
+      "reqDoubleToolsIfFemale": true,
+      "furnitureId": "cavalletto_mecc",
+      "basePain": 20,
+      "elasticZone": "anale",
+      "unlockMove": "sub_double_anal",
+      "desc": "12 STEP AL LIMITE ASSOLUTO: due calibri insieme nello stesso anello anale! Richiede Anale Lv.7+, Asservimento 75%+, Fallo Alchemico XL (+ secondo Fallo o Strap-on Doppio se PG Donna), alta Elasticità e almeno 2 boccette di Lubrificante!"
     }
-  ]
+  ],
+  "step_prose": {
+    "gola": [
+      "Tiri **{P}** in ginocchio tra le tue gambe tenendol{o/a} per la nuca: le labbra si schiudono umide mentre imponi i primi affondi calibrati per prendere misura della gola.",
+      "Spingi più a fondo superando il palato: **{P}** trattiene un conato strozzato con gli occhi lucidi mentre le/gli ordini di respirare dal naso senza ritrarsi.",
+      "La saliva densa inizia a colare dal mento di **{P}** sul petto nudo: il ritmo si fa regolare e padrone mentre la strettoia della gola cede centimetro dopo centimetro.",
+      "Tieni la testa di **{P}** premuta contro il bacino per lunghi secondi, costringendol{o/a} a subire la pienezza totale fino alla radice mentre le sue mani tremano lungo le cosce.",
+      "Ultimo passaggio di maestria: **{P}** accoglie ormai ogni spinta profonda senza più opporsi, la gola completamente sottomessa al tuo ritmo feroce!"
+    ],
+    "anale": [
+      "Pieghi **{P}** in avanti con i fianchi esposti e versi un filo tiepido di olio lubrificante tra le natiche arrossate, iniziando a massaggiare lentamente l'anello stretto.",
+      "Inserisci le prime dita unte d'olio caldo ruotando con fermezza: il muscolo di **{P}** oppone la prima resistenza tesa prima di iniziare a cedere sotto il tuo calore.",
+      "Aumenti il calibro e la profondità: **{P}** stringe i denti con un gemito profondo mentre l'anello si allarga visibilmente attorno alla pressione costante.",
+      "L'olio scivola lucido tra le chiappe mentre alterni movimenti circolari e affondi decisi: il bruciore iniziale lascia spazio a un senso di riempimento intenso e ipnotico.",
+      "Spingi oltre la soglia di conforto: le gambe di **{P}** tremano visibilmente mentre le pareti interne si adattano alla nuova dilatazione senza più chiudersi.",
+      "A metà percorso **{P}** respira profondo con la schiena inarcata, il corpo ormai caldo e aperto mentre gestisci con cura tensione e ritmo.",
+      "Riunendo le dita (o affiancando il secondo calibro ben lubrificato), premi deciso contro l'apertura ormai lucida e dilatata: **{P}** caccia un urlo strozzato di meraviglia e resa!",
+      "Il punto più duro cede con uno scatto caldo e profondo: l'anello di **{P}** avvolge stretto l'intera massa in profondità mentre ogni muscolo pelvico pulsa furioso!",
+      "Mantieni la pienezza estrema con movimenti corti e controllati: **{P}** piange di eccitazione mista a fatica, ormai oltre ogni suo vecchio limite mentale.",
+      "Spinta decisiva in profondità: **{P}** trema in uno spasmo lungo e incontrollabile attorno al riempimento estremo, completamente spezzat{o/a} e docile.",
+      "Gli ultimi due passaggi del Doppio Anale sono puri: entrambi i calibri scorrono paralleli e unti d'olio dentro l'unico anello aperto di **{P}** tra gemiti rotti!",
+      "TRAGUARDO ESTREMO RAGGIUNTO: **{P}** regge l'intero ciclo di 12 step di Doppio Anale tremando sul bordo dell'estasi totale — il suo corpo ora risponde ciecamente al tuo dominio!"
+    ],
+    "bondage": [
+      "Passi le corde oliate attorno ai polsi e al petto di **{P}** serrando i primi nodi simmetrici che le bloccano le spalle indietro.",
+      "Stringi l'imbracatura lungo il torso e le cosce: ogni respiro di **{P}** tende la canapa contro la pelle calda e i capezzoli scoperti.",
+      "Applichi benda scura e bavaglio teso: privata della vista e della voce, **{P}** sussulta a ogni tuo passo silenzioso attorno a lei.",
+      "Alzi la tensione della corda fino a lasciarl{o/a} in punta di piedi, del tutto impotente e dipendente dal tuo equilibrio.",
+      "Esplori la carne tesa e sensibilissima di **{P}** finché l'impotenza fisica non si trasforma in abbandono mentale totale!"
+    ],
+    "impatto": [
+      "Pieghi **{P}** sul supporto esponendo le natiche nude e fai cadere i primi colpi di riscaldamento col palmo e col paddle piatto.",
+      "Alzi l'intensità con una serie ritmica sulle chiappe e sull'interno coscia: **{P}** deve contare ogni schiocco ad alta voce senza sbagliare.",
+      "La pelle è ormai rosso vivo e bollente sotto le tue dita: alterni frustino veloce a carezze lente per fondere dolore ed eccitazione.",
+      "Colpisci preciso sui bordi sensibili mentre la voce di **{P}** si incrina in gemiti umidi tra una cifra e l'altra.",
+      "Ultimo ciclo di colpi secchi seguiti da una presa decisa tra le gambe: **{P}** trema arresa e accesa come brace viva!"
+    ],
+    "edging": [
+      "Stendi **{P}** bloccata a croce iniziando una stimolazione leggera e mirata sul punto più sensibile finché il respiro non accelera.",
+      "Porti la sua eccitazione rapidamente verso il picco… e ritiri le mani di colpo a mezzo secondo dallo scoppio!",
+      "Mentre **{P}** implora ansimando riprendi subito il ritmo ancora più sporco, spingendol{o/a} una seconda volta sul filo del precipizio.",
+      "Secondo stop improvviso: le cosce di **{P}** tremano convulse mentre il suo corpo brucia di frustrazione dolce.",
+      "Mantieni una vibrazione costante al 95% della soglia per lunghi minuti di tortura lenta, giocando col suo autocontrollo.",
+      "Terzo picco sfiorato: **{P}** giura qualsiasi cosa con la voce spezzata pur di avere il tuo permesso.",
+      "Chiusura magistrale: decidi tu il destino del suo orgasmo, sigillando il controllo assoluto sul suo piacere!"
+    ],
+    "pet": [
+      "Agganci il guinzaglio corto e fai scendere **{P}** a quattro zampe sul pavimento: nessuna parola umana permessa.",
+      "Inserisci il plug a coda lubrificato e imponi la postura perfetta con schiena inarcata e testa bassa al tuo stivale.",
+      "Guidi **{P}** in giri cadenzati al passo del frustino e del fischio, correggendo ogni esitazione con uno strattone secco.",
+      "Comandi la posa di sottomissione completa: **{P}** ti pulisce gli stivali e aspetta immobile il segnale per muoversi.",
+      "Condizionamento inciso a fondo: **{P}** risponde ormai d'istinto a ogni fischio e trazione di redini come un pet perfetto!"
+    ],
+    "medical": [
+      "Blocchi caviglie alle staffe e polsi alle cinghie del lettino d'acciaio, indossando i guanti neri in lattice lucido.",
+      "Esegui l'ispezione tattile fredda sotto la lampada bianca, misurando la risposta nervosa di **{P}**.",
+      "Inserisci lo speculum d'acciaio lubrificato girando la vite finché il clic metallico non lascia l'apertura esposta alla luce.",
+      "Prepari l'infusione tiepida con la cannula dell'enema: il liquido riempie lentamente il ventre di **{P}** sotto il tuo controllo.",
+      "Gestisci la fase di ritenzione tappando subito con il plug freddo mentre **{P}** trema contro le staffe.",
+      "Sfili la pressione clinica e lubrifichi la sottile sonda uretrale d'argento facendola scivolare piano in profondità.",
+      "Alterni metallo freddo e stimolazione interna profonda (prostata / punto G) portando la sensibilità al massimo.",
+      "Procedura clinica conclusa: il corpo di **{P}** è completamente aperto, obbediente e condizionato al lettino!"
+    ]
+  }
 }

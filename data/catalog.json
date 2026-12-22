@@ -5980,5 +5980,127 @@
     "buff_txt": "+5 EP, +2 MAG, +1 Dom",
     "debuff_txt": "Nessuno",
     "desc": "Ricamate in oro scuro, raffinate e leggere."
+  },
+  {
+    "id": "lubrificante_alchemico",
+    "nome": "Olio Lubrificante Alchemico (6 Turni)",
+    "tab": "consumabili",
+    "slot": "consumabile",
+    "shop": "bottega",
+    "shop_cat": "Borse & Cons.",
+    "prezzo": 18,
+    "slots": 1,
+    "buff": {},
+    "debuff": {},
+    "buff_txt": "6 turni di lubrificazione in Addestramento (-Dolore, +Voglia Sub)",
+    "debuff_txt": "Consumabile",
+    "desc": "Olio denso e tiepido essenziale per Dilatazione Anale, Fisting (10 step), DP e Doppio Anale (12 step): senza lubrificazione il dolore esplode e la sessione fallisce quasi sempre."
+  },
+  {
+    "id": "dildo_base",
+    "nome": "Fallo Alchemico in Vetro Nero",
+    "tab": "giochi",
+    "slot": "attrezzo",
+    "shop": "bottega",
+    "shop_cat": "Giochi & Castità",
+    "prezzo": 45,
+    "slots": 1,
+    "buff": {
+      "ep": 2
+    },
+    "debuff": {},
+    "buff_txt": "Attrezzo per Addestramento DP & Anale (+2 EP)",
+    "debuff_txt": "Nessuno",
+    "desc": "Liscio, pesante e riscaldato al tatto: indispensabile per Doppia Penetrazione e preparazione anale."
+  },
+  {
+    "id": "dildo_xl",
+    "nome": "Fallo Alchemico XL (Doppio Anale)",
+    "tab": "giochi",
+    "slot": "attrezzo",
+    "shop": "clandestino",
+    "shop_cat": "Giochi & Castità",
+    "prezzo": 95,
+    "slots": 2,
+    "buff": {
+      "ep": 4
+    },
+    "debuff": {},
+    "buff_txt": "Attrezzo Estremo per Doppio Anale (12 step) & Dilatazione XL",
+    "debuff_txt": "2 slot Borsa",
+    "desc": "Calibro maggiorato in ossidiana elastica: abbinato al tuo corpo o a un secondo attrezzo permette l'addestramento al Doppio Anale nello stesso buco."
+  },
+  {
+    "id": "strapon_singolo",
+    "nome": "Cintura Strap-on in Cuoio Nero",
+    "tab": "giochi",
+    "slot": "strapon",
+    "shop": "bottega",
+    "shop_cat": "Giochi & Castità",
+    "prezzo": 85,
+    "slots": 2,
+    "buff": {
+      "ep": 4,
+      "dom": 3
+    },
+    "debuff": {},
+    "buff_txt": "Slot dedicato Strap-on · Abilita mosse di penetrazione per PG Donna (+4 EP, +3 Dom)",
+    "debuff_txt": "Nessuno",
+    "desc": "Imbracatura in cuoio nero saldo con fallo realistico: va indossata nello slot dedicato Strap-on per eseguire Facefuck, Doggy, DP e addestramenti penetrativi con PG Donna."
+  },
+  {
+    "id": "strapon_doppio_xl",
+    "nome": "Strap-on Doppio XL d'Ossidiana",
+    "tab": "giochi",
+    "slot": "strapon",
+    "shop": "clandestino",
+    "shop_cat": "Giochi & Castità",
+    "prezzo": 185,
+    "slots": 2,
+    "buff": {
+      "ep": 7,
+      "dom": 5
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "Slot Strap-on · Abilita DP e Doppio Anale per PG Donna (+7 EP, +5 Dom)",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cintura doppia rinforzata della Corte di Velluto: consente penetrazione simultanea e Doppio Anale estremo anche senza partner."
+  },
+  {
+    "id": "frusta_addestramento",
+    "nome": "Set Frusta & Paddle di Cuoio",
+    "tab": "accessori",
+    "slot": "attrezzo",
+    "shop": "bottega",
+    "shop_cat": "Vincoli",
+    "prezzo": 55,
+    "slots": 1,
+    "buff": {
+      "dom": 3,
+      "atk": 1
+    },
+    "debuff": {},
+    "buff_txt": "Attrezzo per Addestramento Impatto & Spanking (+3 Dom)",
+    "debuff_txt": "Nessuno",
+    "desc": "Paddle pesante a doppia faccia e frustino flessibile: richiesti per addestrare le Sub alla disciplina dell'Impatto."
+  },
+  {
+    "id": "corde_addestramento",
+    "nome": "Set Corde Shibari da Covo",
+    "tab": "accessori",
+    "slot": "attrezzo",
+    "shop": "bottega",
+    "shop_cat": "Vincoli",
+    "prezzo": 40,
+    "slots": 1,
+    "buff": {
+      "ctrl": 15
+    },
+    "debuff": {},
+    "buff_txt": "Attrezzo per Addestramento Bondage & Sospensione (+15% Controllo)",
+    "debuff_txt": "Nessuno",
+    "desc": "Matasse di canapa morbida oliata per legature strette, sospensioni e privazione sensoriale nel Covo."
   }
 ]
