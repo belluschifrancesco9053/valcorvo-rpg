@@ -1,0 +1,202 @@
+{
+  "combat_moves": {
+    "colpo_lama": [
+      "Scatti di lato sul selciato umido e sferri un affondo secco al costato di {N}: il colpo passa sotto la sua guardia strappando un fiato spezzato e facendol{o/a} barcollare di un passo.",
+      "Fingi un arretramento, poi entri corto nella sua guardia e colpisci duro sulla spalla di {N}: la forza dell'impatto l{o/a} sbilancia contro la parete più vicina.",
+      "Un colpo asciutto, senza fronzoli, guidato dal vecchio istinto che ti brucia nei muscoli: centri {N} al fianco e l{o/a} senti imprecare a denti stretti."
+    ],
+    "strappa_abiti": {
+      "Coperto": [
+        "Ti getti addosso a {N}, afferri lo scollo degli abiti con entrambe le mani e tiri di netto: le cuciture cedono con uno strappo secco, lasciandole il petto scoperto all'aria fredda e i lacci penzolanti.",
+        "Sfrutti l'apertura della sua guardia per tagliare di netto i legacci principali di {N}: gli abiti le scivolano scomposti dalle spalle, esponendo la pelle sudata e accesa."
+      ],
+      "Scomposto": [
+        "Non le lasci il tempo di ricomporsi: afferri ciò che resta dei vestiti di {N} e glieli strappi via fino a metà coscia, lasciando seni, ventre e sesso completamente nudi ed esposti davanti a te.",
+        "Con uno strattone brutale strappi l'ultimo strato che copriva {N}: ora resta completamente espost{o/a}, la pelle arrossata dal calore della lotta e ogni punto sensibile alla tua mercé."
+      ],
+      "Esposto": [
+        "{N} non ha più nulla addosso da strappare: le passi comunque le mani ruvide sulla pelle nuda afferrandole i fianchi scoperti e stringendo fino a lasciarle il segno delle dita.",
+        "Sfrutti la sua nudità totale per strattonarl{o/a} per i fianchi scoperti, esponendol{o/a} ancora di più sotto la luce delle lanterne mentre le strappi un gemito di rabbia."
+      ]
+    },
+    "spazzata_tattica": [
+      "Ti abbassi di scatto e fai partire una spazzata secca dietro le caviglie di {N}: perde l'appoggio con un tonfo pesante, spezzando sul nascere qualsiasi attacco coordinato.",
+      "Blocchi il suo slancio con una spallata bassa e le tagli le gambe da sotto: {N} crolla su un ginocchio, sbilanciat{o/a} e fuori ritmo."
+    ],
+    "carezza_calda": {
+      "Coperto": [
+        "Le scivoli addosso a un respiro dal collo e fai correre la mano sotto il bordo degli abiti di {N}, pizzicando la pelle calda finché non sussulta contro di te.",
+        "Sfrutti il corpo a corpo per premere il palmo tra le cosce di {N} sopra la stoffa, strusciando con calma insolente mentre le soffi sull'orecchio."
+      ],
+      "Scomposto": [
+        "Infili subito la mano attraverso gli abiti strappati di {N}: le tue dita trovano la carne nuda e già calda, stuzzicando capezzoli e inguine con una sicurezza sporca che le fa perdere il fiato.",
+        "Le afferri la nuca costringendol{o/a} a guardarti negli occhi mentre l'altra mano scivola dritta sotto i panni slacciati, accendendo brividi immediati lungo tutta la schiena di {N}."
+      ],
+      "Esposto": [
+        "Con {N} ormai completamente nud{o/a} davanti a te, non hai più ostacoli: le affondi le dita tra le cosce bollenti e le strizzi il seno nudo senza pietà, strappandole un gemito roco che le fa tremare le ginocchia.",
+        "Le chiudi la strada premendoti contro il suo corpo esposto: la tua mano scivola decisa dritto sul sesso scoperto di {N}, lavorandol{o/a} con ritmo sporco finché le gambe non iniziano a cederle."
+      ]
+    },
+    "presa_polsi": [
+      "Afferri entrambi i polsi di {N} al volo e glieli torci dietro la schiena in un nodo rapido: l'acciaio e la corda le mordono la pelle, togliendole spazio per colpire.",
+      "Con una torsione secca intrappoli le braccia di {N} contro il busto e serri il vincolo finché non resta bloccat{o/a} e ansimante davanti a te."
+    ],
+    "catene_ombra": [
+      "Il Marchio Spezzato sul tuo collo brucia di luce cremisi: anelli d'ombra solida sbocciano dal nulla attorno a {N}, avvolgendole polsi, vita e cosce con uno schianto metallico.",
+      "Tracci un segno nell'aria e catene nere d'ossidiana scattano dal pavimento stringendosi sulla carne di {N}, piegandole le ginocchia sotto il peso del tuo comando."
+    ],
+    "sguardo_trono": [
+      "Per un istante nei tuoi occhi torna lo sguardo freddo del vecchio Signore di Kharven: pronunci un ordine secco che pesa sulle spalle di {N} come piombo, aprendole di colpo la guardia.",
+      "Un'eco del Trono d'Ossidiana vibra nella tua voce: {N} indietreggia istintivamente abbassando la difesa, scoss{o/a} da un'autorità che non riesce a spiegarsi."
+    ],
+    "schiaffo_dominio": [
+      "Il tuo palmo aperto schiocca secco sulla guancia di {N}, voltandole la testa di lato: il rumore rimbomba nella stanza, lasciandole la pelle rossa fuoco e gli occhi subito lucidi di rabbia e calore.",
+      "Le afferri il mento e le molli due schiaffi asciutti, uno sulla guancia e uno sul petto scoperto: «Tieni bassa quella cresta e impara il tuo posto.» {N} trema senza riuscire a rispondere."
+    ],
+    "bavaglio_silenzio": [
+      "Le blocchi la mascella con due dita, le forzi il bavaglio tra i denti e tiri stretta la fibbia dietro la nuca: da {N} esce solo un mugolio strozzato e umido di saliva.",
+      "In un gesto fulmineo tappi la bocca arrogante di {N}: le sue imprecazioni e ogni comando vocale muoiono dietro il cuoio teso."
+    ],
+    "frustata_canale": [
+      "Due colpi incrociati a X fendono l'aria e mordono i fianchi di {N} con una precisione brutale: la pelle si segna di rosso vivo mentre l'avversario si piega in avanti urlando.",
+      "Fai sibilare la frustata bassa sulle cosce e poi alta sul petto di {N}, spezzandole il fiato e il ritmo in una sola raffica."
+    ],
+    "morso_collo": [
+      "Ti chiudi addosso a {N}, le afferri i capelli alla radice e affondi i denti sul lato caldo del collo, poi lecchi lento il segno rosso mentre le tieni il bacino premuto contro il tuo.",
+      "Un morso secco sotto l'orecchio seguito dal tuo fiato bollente sulla pelle sudata: {N} inarca la schiena con un gemito incontrollabile che le taglia le gambe."
+    ],
+    "onda_eclissi": [
+      "Spalanchi la mano lasciando esplodere tutta l'energia nera del Marchio: un'onda viola e rovente investe l'intera stanza, travolgendo ogni nemico ancora in piedi con un calore che brucia sotto i vestiti!",
+      "L'aria si fa densa di profumo d'ambra e zolfo: l'Onda dell'Eclissi si abbatte su tutto il campo, piegando le ginocchia a chiunque osi ancora sfidarti."
+    ],
+    "spinta_sottomissione": [
+      "Sfrutti la sua guardia rotta per afferrare {N} per la gola e sbatterl{o/a} giù in ginocchio davanti a te: ogni resistenza si incrina sotto il peso feroce della tua presa.",
+      "Le blocchi le spalle con tutto il tuo peso, forzandol{o/a} a inarcarsi sotto le tue mani mentre le imponi un dominio crudo che le manda il sangue alla testa."
+    ],
+    "guard": [
+      "Arretri di mezzo passo piantando bene gli stivali, chiudi la guardia e inspiri a fondo: il calore disordinato della Voglia si placa mentre il Marchio ti ricarica le vene.",
+      "Alzi le braccia a difesa e lasci scorrere il respiro lungo la schiena: osservi freddamente ogni movimento dei nemici pronto ad assorbire l'urto."
+    ],
+    "break_free_ok": [
+      "Pianti i piedi a terra, tendi ogni muscolo delle spalle e dai uno strattone violento che spezza la presa: ti liberi d'un colpo e torni in piedi pronto a contrattaccare!",
+      "Con una torsione secca del bacino fai saltare il blocco nemico e ti rimetti in guardia col fiato caldo e lo sguardo feroce."
+    ],
+    "break_free_fail": [
+      "Tiri con tutte le forze contro la presa, ma il blocco regge ancora e i muscoli ti bruciano: devi riprovare o chiamare **Sera** per spezzare i vincoli!",
+      "Provi a divincolarti, ma l'avversario ti schiaccia di nuovo giù ridendo sporco: sei ancora immobilizzato!"
+    ],
+    "flee_ok": [
+      "Cogli un attimo di confusione tra gli avversari, rovesci ciò che hai davanti e scatti via nell'ombra prima che possano chiuderti la strada!",
+      "Sfrutti il momento esatto in cui si scoprono per sgusciare oltre la loro guardia e sparire nel vicolo, portando a casa la pelle."
+    ],
+    "flee_fail": [
+      "Scatti verso l'uscita, ma un avversario ti taglia la strada con una spallata violenta che ti manda a inciampare all'indietro: via di fuga chiusa!",
+      "Provi a sganciarti dallo scontro, ma ti afferrano per il bavero strattonandoti di nuovo al centro della sala, sbilanciato!"
+    ]
+  },
+  "combat_reactions": {
+    "normal": [
+      "«Tutto qui?» ringhia {N}, ma si asciuga il sudore dal mento con la mano che trema appena.",
+      "{N} si rimette in guardia sputando di lato: «Non male… vediamo quanto reggi il prossimo giro!»",
+      "«Me la paghi cara, bastardo,» sibila {N}, gli occhi accesi di rabbia."
+    ],
+    "exposed": [
+      "Completamente nud{o/a} davanti a te, {N} ha il petto in fiamme e i capezzoli tesi: «Smettila di guardarmi così o ti cavo gli occhi!»",
+      "Senza più abiti a proteggerl{o/a}, {N} sussulta a ogni soffio d'aria sulla pelle calda e stringe le cosce d'istinto."
+    ],
+    "bound": [
+      "{N} strattona inutilmente i vincoli finché i polsi non diventano rossi: «Scioglimi subito, vigliacco!»",
+      "Immobilizzat{o/a} nelle tue corde, {N} può solo ansimare forte e fulminarti con lo sguardo."
+    ],
+    "gagged": [
+      "«Mmmph! Nghh—!» mugola {N} dietro il bavaglio teso, gli occhi furiosi e la saliva che le bagna il mento.",
+      "Con la bocca tappata, {N} prova a imprecare ma dalla gola esce solo un lamento soffocato."
+    ],
+    "culmine": [
+      "{N} si ferma di colpo con le ginocchia che cedono, il respiro spezzato e la pelle fradicia di sudore: **è Al Culmine**, sul bordo esatto del crollo. Un'altra mossa erotica e verrà davanti a te!",
+      "Un gemito lungo sfugge a {N}, che si regge in piedi solo per puro orgoglio: basta una sola spinta erotica per farl{o/a} esplodere!"
+    ],
+    "ko": [
+      "L'ultimo colpo spezza le ultime forze di {N}, che crolla pesantemente a terra lasciando cadere l'arma: «Basta… hai vinto…»",
+      "{N} scivola sulle ginocchia col fiato a pezzi e resta a terra senza più riuscire a rialzarsi."
+    ],
+    "climax_win": [
+      "È la spinta decisiva: {N} si inarca di colpo con un grido roco e viene con uno spasmo violento che le svuota le gambe, crollando tremante e arres{o/a} ai tuoi piedi!",
+      "{N} non regge più: un orgasmo travolgente l{o/a} spezza davanti a te, lasciandol{o/a} a terra ansimante e completamente alla tua mercé!"
+    ]
+  },
+  "combat_worn_prose": {
+    "plug": "Ogni passo rapido in combattimento spinge il **plug** più a fondo contro i tuoi nervi interni, strappandoti un brivido caldo che ti accende la Voglia.",
+    "castita": "Il metallo freddo della **castità** ti stringe implacabile mentre il sangue ti pulsa tra le gambe, rendendo ogni respiro più carico di frustrazione.",
+    "sounding": "La **sonda uretrale d'argento** vibra a ogni scatto del bacino, mandandoti una scarica elettrica dritta alla base della schiena.",
+    "morsetti": "Le catene dei **morsetti** oscillano e tirano forte sui tuoi capezzoli a ogni movimento, tenendoti la pelle costantemente accesa.",
+    "benda": "Sotto la **benda scura** combatti affidandoti solo a suoni e contatti: ogni sfioramento sulla tua pelle sembra il doppio più intenso."
+  },
+  "sera_minigame": {
+    "intro": {
+      "Complice": "Richiami **Sera** dal Marchio Spezzato. Un velo di scintille scure scivola lungo il tuo braccio e la Fata Oscura prende piena **forma umana** accanto a te, appoggiandoti le mani calde sul petto con un sorriso complice: «Eccomi, mio {Signore/Signora}. Dimmi come vuoi passare questi minuti… sono tutta tua.»",
+      "Giocosa": "Appena sfiori il ferro al collo, **Sera** esplode fuori dal Marchio in una pioggia di braci rosa e atterra in **forma umana** proprio a cavalcioni del bordo del tavolo, dondolando i piedi nudi: «Oh, finalmente hai smesso di fare il serio! Vediamo se stasera riesci a starmi dietro senza perdere il controllo.»",
+      "Affamata": "Non fai nemmeno in tempo a chiamarla che **Sera** è già addosso a te in **forma umana**, le ali traslucide frementi e gli occhi d'ambra dilatati dalla fame: «Ci hai messo troppo. Ho la pelle che brucia da un'ora… mettimi subito le mani addosso o ti strappo i vestiti io.»",
+      "Sadica": "Una risata bassa vibra nella stanza prima che **Sera** si materializzi in **forma umana** dietro le tue spalle, stringendoti le dita fredde attorno al collo: «Mi chiami quando sono di questo umore? Che coraggio… oppure hai proprio voglia di finire in ginocchio sotto le mie ali.»"
+    },
+    "dom": [
+      "Afferri **Sera** per la base sensibilissima delle ali scure tirandola contro il tuo petto: lei lancia un gemito acuto che non riesce a nascondere mentre le strappi via i nastri di pizzo lasciandola completamente nuda tra le tue mani.",
+      "La pieghi in avanti contro la pietra fredda tenendole entrambi i polsi dietro la schiena con una sola mano: senti la sua figa bollente già zuppa contro di te mentre affondi con spinte profonde che fanno tremare le sue ali a ogni colpo.",
+      "Accelera il ritmo senza lasciarle tregua, alternando schiaffi secchi sulle natiche sode a colpi fino in fondo: **Sera** morde il proprio labbro urlando il tuo nome mentre un orgasmo feroce le fa esplodere le ali di scintille cremisi."
+    ],
+    "oral": [
+      "Fai scivolare **Sera** in ginocchio davanti a te con una pressione decisa sulla spalla. Lei sorride sfrontata dal basso, ti libera dagli abiti con dita agili e fa scorrere la punta della lingua bollente con lentezza studiata, guardandoti dritto negli occhi.",
+      "La Fata Oscura prende ritmo con una fame spudorata: le sue labbra calde e la saliva abbondante ti avvolgono senza lasciarti un secondo di respiro mentre le sue mani salgono a stringerti i fianchi nudi, guidando ogni tuo sussulto.",
+      "Le afferri i capelli scuri dettando gli ultimi movimenti profondi mentre **Sera** geme contro la tua pelle, spingendoti sul bordo del culmine tra risucchi umidi e vibrazioni magiche che ti fanno tremare le gambe."
+    ],
+    "sub": [
+      "Abbassi la guardia lasciando che sia **Sera** a prendersi tutto lo spazio: la Fata Oscura ti spinge di schiena sul giaciglio con forza sorprendente, ti sfila gli abiti ridendo bassa e ti inchioda i polsi sopra la testa con fili d'ombra gelidi.",
+      "Sera ti sale a cavalcioni, sfiorandoti il petto e il collo con le unghie mentre fa scorrere il proprio sesso bollente contro il tuo senza ancora concederti sollievo: «Stai fermo e guarda chi comanda quando le luci si abbassano.»",
+      "Con un sorriso crudele e affamato, **Sera** prende il controllo totale del tuo corpo, cavalcandoti e tormentandoti finché non ti strappa gemiti rotti e un orgasmo travolgente che ti lascia completamente svuotato sotto le sue ali."
+    ],
+    "toys": {
+      "plug": "Tiri fuori il **plug** dalla Borsa, lo scaldi un secondo con l'olio tra le dita e lo appoggi all'anello stretto di **Sera** piegata davanti a te. Lei sussulta con un fischio a denti stretti mentre il metallo scivola dentro fino alla base: «C-cazzo, è freddo… e adesso lo sento a ogni respiro!» Le sue ali tremano furiose mentre la spingi ancora più a fondo.",
+      "benda": "Fai scivolare la **benda scura** sugli occhi d'ambra di **Sera**, annodandola stretta dietro la testa. Privata della vista, la Fata Oscura si irrigidisce di colpo, le ali che fremono nervose a ogni tuo respiro vicino al collo: quando le sfiori i capezzoli e l'inguine senza preavviso, caccia un gemito alto che tradisce quanto le piaccia non sapere cosa arriverà dopo.",
+      "polsiere": "Serri le **polsiere di cuoio** attorno ai polsi sottili di **Sera** e le agganci gli anelli dietro la schiena. Lei tira una volta sola per sentire la tenuta del cuoio, poi alza il mento con gli occhi lucidi: «Legata con la mia stessa magia non valeva… ma questo cuoio sa di padrone vero. Fammelo sentire.»",
+      "bavaglio": "Apri le cinghie del **bavaglio** e lo spingi tra le labbra sfacciate di **Sera**, zittendo finalmente le sue battute taglienti. Dietro il cuoio teso esce solo un mugolio caldo e carico di desiderio mentre la tiri a te per il collo, godendoti la sua resa silenziosa.",
+      "morsetti": "Stringi i **morsetti** uno dopo l'altro sui capezzoli già duri di **Sera**, lasciando pendere la catenella tra i seni nudi. A ogni respiro e a ogni leggero strattone della catena, la Fata Oscura inarca la schiena gemendo sporca, la pelle che brucia sotto le tue dita.",
+      "sounding": "Fai brillare la **sonda d'argento** davanti agli occhi spalancati di **Sera**, poi la guidi con lentezza chirurgica tra le sue gambe aperte. La Fata Oscura trattiene il fiato aggrappandosi alle tue spalle mentre il metallo scivola in profondità, trasformando il suo sorriso spavaldo in spasmi incontrollabili.",
+      "speculum": "Spalanchi le cosce di **Sera** e inserisci le valvole lucide dello **speculum**, girando la vite con calma assoluta finché il clic metallico non la lascia completamente aperta davanti al tuo sguardo: «Maledizione… mi tieni spalancata come un esperimento… non smettere!»",
+      "default": "Estrai **{TOY}** dalla Borsa e lo premi lento sulla pelle nuda di **Sera**: la Fata Oscura rabbrividisce con un sorriso sporco mentre lo usi su di lei senza darle tregua, facendola contorcere tra scintille cremisi e gemiti senza fiato."
+    }
+  },
+  "masturbation_story": {
+    "uomo": {
+      "fast": [
+        "Stringi bene il cazzo duro alla base e inizi a muovere la mano con colpi rapidi e decisi, sentendo il sangue pulsare forte lungo tutta l'asta mentre il silenzio della stanza amplifica ogni respiro.",
+        "Acceleri il ritmo su e giù, il palmo ormai umido di pre-sborra che scivola veloce sul glande gonfio: le cosce si tendono e un gemito basso ti sfugge tra i denti stretti.",
+        "Non ti trattieni più: pompi veloce e sporco con lo sguardo fisso nel vuoto, rincorrendo le immagini delle lotte e dei corpi piegati a Kharven mentre l'orgasmo sale inarrestabile."
+      ],
+      "deep": [
+        "Con l'altra mano scendi a stringere e massaggiare le palle tese mentre il pollice disegna cerchi lenti e umidi sulla corona sensibile del glande, costruendo un calore profondo.",
+        "Spingi due dita dietro le palle premendo sul perineo mentre accarezzi l'asta a ritmo costante: ogni battito ti manda una scarica calda dritto nel basso ventre.",
+        "Unendo pressione profonda e colpi pieni lungo tutto il membro, ti porti esattamente sul bordo del piacere mantenendo la testa lucida e il corpo in fiamme."
+      ],
+      "slow": [
+        "Allenti la presa per un momento, inspirando profondamente per riprendere il controllo del battito mentre le dita sfiorano appena la pelle bollente.",
+        "Rallenti fino a carezze lunghe e misurate, dominando l'impulso di venire subito per far crescere la carica ancora di più."
+      ]
+    },
+    "donna": {
+      "fast": [
+        "Allarghi le cosce sul bordo del letto e premi due dita sul clitoride già gonfio, disegnando cerchi rapidi e decisi finché i tuoi stessi umori non rendono ogni movimento scivoloso e bruciante.",
+        "Acceleri il tocco con foga, stringendo il seno con l'altra mano mentre il bacino inizia a muoversi da solo incontro alle tue dita tra respiri sempre più corti.",
+        "Spingi il ritmo al limite senza più frenarti: i muscoli delle cosce tremano e il calore esplode dal basso ventre pronto a travolgerti."
+      ],
+      "deep": [
+        "Fai scivolare due dita calde dentro la figa già bagnata, curvandole in profondità contro il punto più sensibile mentre il pollice tiene una pressione costante sul clitoride.",
+        "Affondi a ritmo pieno e regolare, ascoltando il suono umido delle tue dita mentre l'eccitazione ti scalda il collo e il petto fino a farti inarcare la schiena.",
+        "Combini affondi profondi e pressione precisa finché le pareti interne non iniziano a pulsare strette attorno alle tue dita, a un passo dal culmine."
+      ],
+      "slow": [
+        "Fermi le dita per un battito lungo e controlli il respiro, assaporando il calore che pulsa tra le gambe senza cedere subito.",
+        "Rallenti in carezze leggere lungo le labbra intime, riprendendo il pieno controllo prima della prossima ondata di piacere."
+      ]
+    }
+  }
+}
