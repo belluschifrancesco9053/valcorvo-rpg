@@ -145,8 +145,8 @@
   "stato_iniziale": {
     "nome_default": "Viandante",
     "genere": "uomo",
-    "luogo_corrente": "Colline di Valcorvo",
-    "tratto_corrente": "Prologo",
+    "luogo_corrente": "Locanda di Ottavia",
+    "tratto_corrente": "Prologo — Stanza 3",
     "ora": "notte",
     "stats": {
       "lv": 1,
@@ -895,18 +895,18 @@
     {
       "id": "ch1_prologo_01",
       "capitolo": "Prologo",
-      "luogo": "Colline di Valcorvo",
-      "tratto": "Prologo — Il Collare Spezzato",
+      "luogo": "Locanda della Catena d'Oro — Stanza 3",
+      "tratto": "Prologo — Risveglio senza Memoria",
       "ora": "notte",
       "blocca_navigazione": true,
-      "cronaca_voce": "Risveglio sulle Colline di Valcorvo con il collare spezzato e il Grimorio.",
-      "testo": "L'umidità dell'erba ti penetra nella schiena prima ancora che i polmoni riescano a tirare dentro un respiro pieno. Hai la bocca impastata di terra e rame, la testa che pulsa sorda sotto una luna bianca e fredda. La prima cosa che fai è portare una mano alla gola.\n\nLe dita incontrano metallo liscio, ancora tiepido della tua stessa pelle. È mezzo collare d'acciaio brunito, spaccato di netto proprio davanti alla trachea — i bordi contorti verso l'esterno, come se qualcuno lo avesse strappato via a forza bruta, o come se tu avessi spezzato una catena che non riusciva più a tenerti al guinzaglio. Non ricordi chi te lo abbia chiuso addosso, ma il peso attorno al collo ti lascia addosso una strana scossa: metà rabbia, metà fame.\n\nA un palmo dal tuo ginocchio, affondato nel muschio bagnato, giace un volume grosso rilegato in pelle nera unta d'olio. Due fibbie d'ottone lo tengono socchiuso, e tra le pagine filtra un calore vivo, regolare come un battito cardiaco. Più in basso, oltre un mare scuro di rovi e creste spaccate, bruciano le lanterne rosse del **Borgo di Valcorvo**.",
+      "cronaca_voce": "Risveglio senza memoria in una delle camere di Ottavia, con il collare spezzato e il Grimorio.",
+      "testo": "Ti svegli di colpo su un materasso di lana ruvida, il respiro corto e la testa vuota come una stanza saccheggiata. Fuori dalla finestra stretta piove piano sui tetti scuri di **Valcorvo**; da sotto il pavimento di legno salgono risate basse, tintinnio di boccali e odore di carne arrostita.\n\nNon ricordi il tuo passato, né come sei finito qui. Quando porti una mano alla gola, le dita incontrano mezzo **collare d'acciaio brunito**, spaccato di netto davanti alla trachea — come se qualcuno ti avesse strappato una catena di dosso, o come se l'avessi spezzata tu prima di crollare. Un lampo confuso ti attraversa la mente: *un trono d'ombra, catene d'oro, una voce che ti giura obbedienza*… poi di nuovo il buio.\n\nSul comodino, accanto a una brocca d'acqua e a un biglietto firmato *«Ottavia»*, giace un volume rilegato in pelle nera unta d'olio. Due fibbie d'ottone trattengono un calore vivo, regolare come un battito cardiaco.",
       "scelte": [
         {
           "id": "p1_apri_grimorio",
-          "etichetta": "Fai saltare le fibbie d'ottone e spalanca il volume nero",
-          "sottotitolo": "Quel battito tra le pagine ti chiama direttamente",
-          "esito": "Appoggi il pollice sull'ottone caldo e fai scattare la fibbia con un colpo secco. La copertina si spalanca da sola sulle tue ginocchia: una vampata di polvere ambrata ti schizza dritta in faccia, profumata di ambra bruciata e pelle calda, accompagnata da una risata acuta e sfrontata che ti vibra fin dentro le orecchie.",
+          "etichetta": "Fai saltare le fibbie d'ottone e apri il Grimorio nero",
+          "sottotitolo": "Quel battito tra le pagine sembra conoscerti meglio di te",
+          "esito": "Appoggi il pollice sull'ottone caldo e la fibbia scatta con un colpo secco. La copertina si spalanca da sola sulle lenzuola: una vampata di polvere ambrata riempie la stanza, accompagnata da una risata acuta e sfrontata che ti vibra fin dentro le orecchie.",
           "effetti": {
             "flag_add": "aperto_grimorio"
           },
@@ -914,9 +914,9 @@
         },
         {
           "id": "p1_tocca_collare",
-          "etichetta": "Studia prima il collare spezzato, poi scuoti il libro con cautela",
-          "sottotitolo": "Capisci cosa porti al collo prima di fidarti della magia",
-          "esito": "Fai scorrere il polpastrello lungo l'interno dell'acciaio: incisa a bulino c'è una piccola bilancia con un piatto più pesante dell'altro. Non è un ferro da prigioniero comune — è un marchio di rito. Appena afferri il volume nero per pesarne la consistenza, le fibbie saltano da sole con uno schiocco metallico e una nuvola di scintille ambrate ti esplode davanti al naso.",
+          "etichetta": "Leggi il biglietto di Ottavia, esamina il collare e poi tocca il libro",
+          "sottotitolo": "Capisci dove ti trovi prima di fidarti della magia (+2 Fiducia Lyra)",
+          "esito": "Il biglietto recita: *«Ti ho raccolto mezzo morto fuori dalle mura. Quando ti reggi in piedi scendi al bancone: il letto non è gratis. — Ottavia.»* Dentro il collare spezzato è incisa una bilancia sbilanciata: un marchio di potere, non da semplice schiavo. Appena sfiori il volume nero, le fibbie saltano da sole in una pioggia di scintille ambrate.",
           "effetti": {
             "flag_add": "esaminato_collare",
             "lyra_fiducia": 2
@@ -928,18 +928,18 @@
     {
       "id": "ch1_prologo_02",
       "capitolo": "Prologo",
-      "luogo": "Colline di Valcorvo",
+      "luogo": "Locanda della Catena d'Oro — Stanza 3",
       "tratto": "Prologo — Il Risveglio di Lyra",
       "ora": "notte",
       "blocca_navigazione": true,
-      "cronaca_voce": "Incontro con Lyra, la fata del Grimorio.",
-      "testo": "Le scintille ambrate si raccolgono in un vortice stretto a due spanne dal tuo naso finché non prendono forma solida. Davanti a te fluttua una fata adulta grande quanto un avambraccio: corpo sinuoso avvolto solo da strisce di pizzo scuro che non coprono quasi niente, ali traslucide che ronzano nervose e due occhi rubino che ti spogliano da capo a piedi in mezzo secondo.\n\n«Era ora che aprissi gli occhi, cazzo,» sbotta piombandoti vicino alla fronte e picchiettandoti il naso con un dito tiepido. «Cominciavo a pensare che quel pezzo di ferro al collo ti avesse fritto anche l'ultimo neurone.» Scende a sedersi a mezz'aria sopra la copertina del Grimorio, accavallando le cosce nude con aria da padrona. «Io sono **Lyra**. Sono inchiodata dentro queste pagine da abbastanza tempo da odiare tutti, e visto che ci hai messo sopra le manacce, da stanotte sei il mio nuovo problema — e io sono la tua unica guida viva fino a Valcorvo.»\n\nTi gira intorno alla spalla fiutandoti il collo dove l'acciaio spezzato ha lasciato un segno rosso: «Prima che scendiamo in quel bordello di valle laggiù, però, mettiamo subito le carte sul tavolo. Non sopporto gli ipocriti. Dimmi cosa ti fa bollire il sangue: ti piace mettere la gente in ginocchio e farla strisciare sotto le tue mani, preferisci farti legare e usare finché non perdi il fiato, oppure giochi sporco su entrambi i lati del letto?»",
+      "cronaca_voce": "Incontro con Lyra nella camera di Ottavia.",
+      "testo": "Le scintille ambrate si raccolgono in un vortice stretto davanti al tuo viso finché non prendono forma. Davanti a te fluttua una fata adulta grande quanto un avambraccio: corpo sinuoso avvolto solo da strisce di pizzo scuro, ali traslucide e due occhi rubino che ti squadrano da capo a piedi.\n\n«Era ora che ti svegliassi, cazzo,» sbotta posandosi sulla sponda del letto e accavallando le cosce nude. «Quella locandiera ti ha trascinato fin quassù tre notti fa mentre sanguinavi come un maiale. Io sono **Lyra**, legata a questo Grimorio… e se la tua memoria è andata in fumo, peggio per te: dovremo rimetterla insieme un pezzo alla volta, strappando i Sigilli a chi oggi comanda la valle.»\n\nSi avvicina fino a sfiorarti il bordo del collare spezzato: «In questa valle non sopravvive chi chiede il permesso: o sali fino al Trono di Valcorvo schiacciando le tre Signorie, o finisci al guinzaglio di qualcun altro. Prima che scendiamo da Ottavia, però, dimmi che pasta hai davvero: ti piace comandare, cedere il controllo, o giocare su entrambi i lati?»",
       "scelte": [
         {
           "id": "p2_dom",
-          "etichetta": "«Qui comando io. E se mi tocchi ancora la faccia ti lego le ali dietro la schiena.»",
-          "sottotitolo": "Risposta secca, dominante e senza sconti (+Dom)",
-          "esito": "La luce delle ali di Lyra vira di colpo in un rosa elettrico che illumina l'erba attorno a voi. Non arretra di un millimetro; anzi, si sporge ancora più vicina finché quasi ti sfiora le labbra con un ghigno feroce: «Uuh, che caratterino di merda. Mi piace. Vediamo se sei altrettanto duro quando smetti di abbaiare e inizi a usare le mani su chi non ci sta, mio {Signore/Signora}.»",
+          "etichetta": "«Non so chi ero, ma riprenderò tutto. Qui comando io.»",
+          "sottotitolo": "Risposta dominante (+Dom, +3 Fiducia Lyra)",
+          "esito": "Le ali di Lyra brillano di rosa elettrico. Ti sorride feroce: «Questo è lo sguardo giusto per prendersi Valcorvo, mio {Signore/Signora}. Vediamo se reggi i fatti oltre alle parole.»",
           "effetti": {
             "dom_sub": 12,
             "lyra_fiducia": 3,
@@ -949,9 +949,9 @@
         },
         {
           "id": "p2_switch",
-          "etichetta": "«Dipende da chi ho davanti. So stringere un guinzaglio e so anche portarlo, se ne vale la pena.»",
-          "sottotitolo": "Risposta lucida e sfrontata (Switch)",
-          "esito": "Lyra lascia scappare un fischio basso e si posa sulla tua spalla, il petto caldo contro la tua guancia e il fiato tiepido sull'orecchio: «Risposta intelligente. A Valcorvo chi resta rigido da una parte sola finisce fregato prima dell'alba. Con te almeno non mi annoierò.»",
+          "etichetta": "«So stringere un guinzaglio e so anche portarlo, se serve ad arrivare in cima.»",
+          "sottotitolo": "Risposta lucida e versatile (Switch, +5 Fiducia Lyra)",
+          "esito": "Lyra lascia scappare un fischio basso e si posa sulla tua spalla: «Intelligente. Chi resta rigido in questa valle si spezza prima dell'alba. Con te ci divertiremo.»",
           "effetti": {
             "dom_sub": 0,
             "lyra_fiducia": 5,
@@ -961,9 +961,9 @@
         },
         {
           "id": "p2_sub",
-          "etichetta": "«Non mi dispiace cedere il controllo, se chi lo prende sa davvero farmi perdere la testa.»",
-          "sottotitolo": "Risposta provocante e arrendevole (+Sub)",
-          "esito": "Gli occhi rubino di Lyra si accendono di una malizia pura, quasi affamata. Ti sfiora il bordo del collare spezzato con l'unghia: «Dillo un'altra volta guardandomi così e la prossima corda te la stringo io fino a farti piangere di piacere. Ma adesso alza il culo da terra: giù sul sentiero c'è gente che non chiede nemmeno il permesso.»",
+          "etichetta": "«Se chi ho davanti sa meritarselo, non mi dispiace cedere il controllo.»",
+          "sottotitolo": "Risposta provocante (+Sub, +4 Fiducia Lyra)",
+          "esito": "Gli occhi rubino di Lyra si accendono di malizia: «Dillo un'altra volta guardandomi così e ti lego io al letto. Ma prima scendiamo da Ottavia: hai un debito da pagare.»",
           "effetti": {
             "dom_sub": -12,
             "lyra_fiducia": 4,
@@ -976,18 +976,49 @@
     {
       "id": "ch1_prologo_03",
       "capitolo": "Capitolo 1",
-      "luogo": "Sentiero delle Colline",
-      "tratto": "Partenza — Cresta sopra Valcorvo",
+      "luogo": "Locanda della Catena d'Oro",
+      "tratto": "Capitolo 1 — Il Debito con Ottavia",
       "ora": "notte",
       "blocca_navigazione": false,
-      "cronaca_voce": "Controllo dell'equipaggiamento e partenza verso il Borgo di Valcorvo.",
-      "testo": "Ti tiri in piedi scrollandoti l'erba umida dalle cosce e fai l'inventario della bisaccia di cuoio che avevi al fianco. Dentro tintinnano trentacinque monete d'oro, una fiala di Pozione di Cura Minore, e una matassa ruvida di Corda di Canapa (più avanti, a Valcorvo, potrai procurarti anche i **Sigilli di Richiamo** per tornare in Piazza al volo). Appena ti muovi, il Grimorio scatta chiuso da solo con un tonfo sordo e si aggancia alla tua cintura come se ci fosse nato.\n\nSotto la cresta la pista sterrata si tuffa in un corridoio nero di rovi alti e pietre sconnesse. Il vento sale dalla valle portando un odore strano: legna umida, ferro caldo e un sottofondo dolciastro che ti fa pizzicare la gola.\n\nLyra svolazza avanti di due passi, girandosi a mezz'aria verso di te: «Sei tratti lunghi e sporchi fino alle Porte di Valcorvo. Di notte questi sentieri sono terreno di caccia: brigantesse annoiate, succubi scappate dal bosco e trappole fatte apposta per appendere i viandanti a testa in giù. Laggiù dietro la prima curva sento già odore di cuoio sudato e brace accesa. Come scendiamo?»",
+      "cronaca_voce": "Primo incontro con Ottavia al bancone: lavori alla taverna e prima missione fuori dalle mura.",
+      "testo": "Scendi le scale di legno scricchiolanti con la bisaccia al fianco (35 monete, una Pozione di Cura Minore e una Corda di Canapa) e il Grimorio agganciato alla cintura. La sala della **Locanda della Catena d'Oro** è calda di camino, birra scura e sguardi ruvidi.\n\nDietro il bancone **Ottavia** alza gli occhi e ti squadra con le mani sui fianchi: «Finalmente in piedi. Ti ho tenuto al caldo per tre giorni e ho cucito quel taglio sul fianco, ma qui nessuno dorme gratis. Vuoi sdebitarti subito? In sala c'è lavoro da fare, due tagliagole ubriachi stanno infastidendo le mie ragazze in fondo al tavolo, e soprattutto **Vexa** — una bandita bastarda appostata sul **Sentiero dei Rovi** fuori dalle mura — mi sta bloccando i carri di rifornimenti da una settimana.»\n\nOttavia batte il palmo sul legno: «Comincia a darmi una mano qui dentro se ti serve qualche moneta, oppure esci subito sul Sentiero dei Rovi e toglimi di mezzo quella banda. Se torni con la strada pulita, ti apro io le porte giuste di Valcorvo.»",
       "scelte": [
         {
+          "id": "p3_lavoro_taverna",
+          "etichetta": "Dai una mano a Ottavia dietro il bancone e tra i tavoli",
+          "sottotitolo": "Lavoro iniziale alla taverna: +15 Oro, +10 XP e ascolti le voci sul tuo passato",
+          "condizioni": {
+            "vieta_flag": "lavoro_taverna_inizio"
+          },
+          "esito": "Spacchi legna per il camino, porti botti dalla cantina e servi birra scura tra mercenari e cortigiane. Un vecchio fabbro mezzo ubriaco fissa il tuo collare spezzato e mormora: «Quell'acciaio viene dalla Cittadella Scarlatta… chi lo spezza non è un viandante qualsiasi.» Ottavia ti allunga 15 monete con un mezzo sorriso: «Braccia buone. Ora vedi cosa fare con i guai veri.»",
+          "effetti": {
+            "oro": 15,
+            "xp": 10,
+            "flag_add": "lavoro_taverna_inizio"
+          },
+          "next_node": "ch1_prologo_03"
+        },
+        {
+          "id": "p3_caccia_molesti",
+          "etichetta": "Sistema i due tagliagole che stanno dando fastidio alle ragazze di Ottavia",
+          "sottotitolo": "Rissa rapida in taverna: +20 Oro, +15 XP, +4 Dom e rispetto di Ottavia",
+          "condizioni": {
+            "vieta_flag": "molesti_taverna_inizio"
+          },
+          "esito": "Ti piazzi dietro i due ubriachi che stanno strattonando una cameriera per il collare. Bastano una presa secca al polso e una spinta contro la porta per farli volare fuori nel fango senza nemmeno estrarre la lama. Per un istante i tuoi muscoli si sono mossi da soli, come se avessi combattuto centinaia di volte. Ottavia fischia ammirata e ti lancia 20 monete: «Bene! Allora sei pront{o/a} anche per Vexa fuori dalle mura.»",
+          "effetti": {
+            "oro": 20,
+            "xp": 15,
+            "dom_sub": 4,
+            "flag_add": "molesti_taverna_inizio"
+          },
+          "next_node": "ch1_prologo_03"
+        },
+        {
           "id": "p3_scendi_deciso",
-          "etichetta": "Scendi a passo fermo lungo il Sentiero dei Rovi, senza nasconderti",
-          "sottotitolo": "Vai dritto a vedere chi c'è dietro la curva",
-          "esito": "Sistemi la presa sulla cintura e imbocchi la discesa a testa alta, gli stivali che mordono la ghiaia nel silenzio della notte. Se qualcuno vuole bloccarti il passo, tanto vale guardarlo subito negli occhi.",
+          "etichetta": "Accetta la missione di Ottavia: esci verso il Sentiero dei Rovi a testa alta",
+          "sottotitolo": "Prima missione — affronta i banditi che bloccano i carri di Ottavia",
+          "esito": "Esci dalla porta laterale di Valcorvo risalendo verso il Sentiero dei Rovi sotto la luna fredda. Se Vexa blocca i rifornimenti di Ottavia, stanotte impara con chi ha a che fare.",
           "effetti": {
             "flag_add": "discesa_iniziata"
           },
@@ -995,9 +1026,9 @@
         },
         {
           "id": "p3_scendi_cauto",
-          "etichetta": "Scivola rasente ai muretti a secco studiando le ombre tra i cespugli",
-          "sottotitolo": "Cerca di cogliere chi ti aspetta prima che veda te",
-          "esito": "Abbassi le spalle lungo le pietre umide mentre Lyra spegne quasi del tutto il bagliore delle ali. Dopo trenta passi senti chiaramente il crepitio di un braciere basso, il tintinnio di una fibbia di cuoio e una risata bassa dietro un grosso masso: qualcuno è appostato proprio lì sopra.",
+          "etichetta": "Esci di soppiatto verso il Sentiero dei Rovi studiando le ombre dei banditi",
+          "sottotitolo": "Approccio cauto — cogli Vexa di sorpresa (+2 Fiducia Lyra)",
+          "esito": "Lasci le mura di Valcorvo rasentando i muretti a secco mentre Lyra abbassa la luce delle ali. Dopo pochi minuti senti il crepitio di un braciere e una risata bassa dietro un grosso masso: hai individuato il bivacco di Vexa prima che lei veda te.",
           "effetti": {
             "flag_add": "discesa_cauta",
             "lyra_fiducia": 2
