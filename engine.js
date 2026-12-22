@@ -8,6 +8,145 @@
   const SAVE_AUTO = 'kharven_v9_auto';
   const SAVE_SLOTS = 'kharven_v9_slots';
   const SAVE_COLL = 'kharven_v9_coll';
+  const SAVE_SETTINGS = 'kharven_v9_settings';
+  const DEFAULT_SETTINGS = {
+    master: 75,
+    bgm: 55,
+    sfx: 70,
+    muted: false,
+    res: '1120',   // 'full' | '960' | '1120' | '1440'
+    scale: 100,    // 90 | 100 | 110 | 120
+    font: 'norm',  // 'norm' | 'lg' | 'xl'
+    fx: true
+  };
+  let settings = Object.assign({}, DEFAULT_SETTINGS);
+
+  function loadSettings() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(SAVE_SETTINGS) || '{}');
+      settings = Object.assign({}, DEFAULT_SETTINGS, raw || {});
+    } catch (_) { settings = Object.assign({}, DEFAULT_SETTINGS); }
+    applySettings();
+  }
+
+  function saveSettings() {
+    try { localStorage.setItem(SAVE_SETTINGS, JSON.stringify(settings)); } catch (_) {}
+    applySettings();
+  }
+
+  function applySettings() {
+    document.body.classList.remove('res-full', 'res-960', 'res-1120', 'res-1440', 'font-lg', 'font-xl', 'fx-off');
+    document.body.classList.add('res-' + (settings.res || '1120'));
+    if (settings.font === 'lg') document.body.classList.add('font-lg');
+    if (settings.font === 'xl') document.body.classList.add('font-xl');
+    if (!settings.fx) document.body.classList.add('fx-off');
+    document.documentElement.style.fontSize = Math.round(14.5 * ((settings.scale || 100) / 100) * 10) / 10 + 'px';
+
+    if (window.KharvenAudio) {
+      window.KharvenAudio.setConfig({
+        master: (settings.master || 0) / 100,
+        bgm: (settings.bgm || 0) / 100,
+        sfx: (settings.sfx || 0) / 100,
+        muted: !!settings.muted
+      });
+    }
+    const ico = $('title-audio-ico');
+    const lbl = $('title-audio-lbl');
+    if (ico) ico.textContent = settings.muted ? '🔇' : '🔊';
+    if (lbl) lbl.textContent = settings.muted ? 'Audio: Muto' : 'Audio: ' + (window.KharvenAudio ? window.KharvenAudio.getTrackName() : 'Attivo');
+  }
+
+  function setMusic(trackId) {
+    if (window.KharvenAudio) {
+      window.KharvenAudio.setTrack(trackId);
+      const lbl = $('title-audio-lbl');
+      if (lbl && !settings.muted) lbl.textContent = 'Audio: ' + window.KharvenAudio.getTrackName();
+    }
+  }
+  function sfx(kind) { if (window.KharvenAudio) window.KharvenAudio.playSfx(kind); }
+
+  function openSettingsModal() {
+    const isFs = !!document.fullscreenElement;
+    const html =
+      '<div class="m-card">' +
+        '<strong>Audio &amp; Colonna Sonora Gotica</strong>' +
+        '<div class="set-row"><span>Volume Generale (Master)</span><div class="set-slider-wrap"><input type="range" class="set-slider" id="set-master" min="0" max="100" value="' + settings.master + '"><span class="set-val" id="val-master">' + settings.master + '%</span></div></div>' +
+        '<div class="set-row"><span>Volume Musica (BGM)</span><div class="set-slider-wrap"><input type="range" class="set-slider" id="set-bgm" min="0" max="100" value="' + settings.bgm + '"><span class="set-val" id="val-bgm">' + settings.bgm + '%</span></div></div>' +
+        '<div class="set-row"><span>Volume Effetti (SFX)</span><div class="set-slider-wrap"><input type="range" class="set-slider" id="set-sfx" min="0" max="100" value="' + settings.sfx + '"><span class="set-val" id="val-sfx">' + settings.sfx + '%</span></div></div>' +
+        '<div class="set-row"><span>Tema Musicale Attivo</span><div class="chip-row">' +
+          [['title', 'Cattedrale'], ['hub', 'Bassifondi'], ['combat', 'Scontro'], ['intimate', 'Velluto']].map(([tk, tl]) =>
+            '<button type="button" class="chip' + (window.KharvenAudio && window.KharvenAudio.getTrackId() === tk ? ' active' : '') + '" data-trk="' + tk + '">' + tl + '</button>'
+          ).join('') +
+          '<button type="button" class="btn-sm' + (settings.muted ? ' danger' : ' ok') + '" id="set-mute">' + (settings.muted ? '🔇 Muto (Attiva)' : '🔊 Attivo (Silenzia)') + '</button>' +
+        '</div></div>' +
+      '</div>' +
+      '<div class="m-card">' +
+        '<strong>Risoluzione, Scala &amp; Grafica</strong>' +
+        '<div class="set-row"><span>Schermo Intero</span><button type="button" class="btn-sm" id="set-fs">' + (isFs ? 'Esci da Schermo Intero' : 'Attiva Schermo Intero ⛶') + '</button></div>' +
+        '<div class="set-row"><span>Risoluzione / Larghezza Hub</span><div class="chip-row">' +
+          [['960', 'Compatta (960px)'], ['1120', 'Standard (1120px)'], ['1440', 'Ampia (1440px)'], ['full', 'Pieno Schermo (100%)']].map(([rk, rl]) =>
+            '<button type="button" class="chip' + (settings.res === rk ? ' active' : '') + '" data-res="' + rk + '">' + rl + '</button>'
+          ).join('') +
+        '</div></div>' +
+        '<div class="set-row"><span>Scala Interfaccia</span><div class="chip-row">' +
+          [90, 100, 110, 120].map(sc =>
+            '<button type="button" class="chip' + (settings.scale === sc ? ' active' : '') + '" data-scale="' + sc + '">' + sc + '%</button>'
+          ).join('') +
+        '</div></div>' +
+        '<div class="set-row"><span>Dimensione Testo Narrativo</span><div class="chip-row">' +
+          [['norm', 'Normale'], ['lg', 'Grande'], ['xl', 'Molto Grande']].map(([fk, fl]) =>
+            '<button type="button" class="chip' + (settings.font === fk ? ' active' : '') + '" data-font="' + fk + '">' + fl + '</button>'
+          ).join('') +
+        '</div></div>' +
+        '<div class="set-row"><span>Animazioni &amp; Braci Gotiche</span><button type="button" class="btn-sm" id="set-fx">' + (settings.fx ? 'Attive (ON)' : 'Disattivate (OFF)') + '</button></div>' +
+      '</div>';
+
+    openModal('⚙ Impostazioni — Video, Risoluzione & Audio', html);
+
+    const bindSlider = (id, key, valId) => {
+      $(id).oninput = (e) => {
+        settings[key] = Number(e.target.value);
+        $(valId).textContent = settings[key] + '%';
+        saveSettings();
+      };
+    };
+    bindSlider('set-master', 'master', 'val-master');
+    bindSlider('set-bgm', 'bgm', 'val-bgm');
+    bindSlider('set-sfx', 'sfx', 'val-sfx');
+
+    $('set-mute').onclick = () => {
+      settings.muted = !settings.muted;
+      saveSettings();
+      openSettingsModal();
+    };
+    $('modal-body').querySelectorAll('[data-trk]').forEach(b => b.onclick = () => {
+      if (window.KharvenAudio) window.KharvenAudio.unlock();
+      setMusic(b.dataset.trk);
+      sfx('click');
+      openSettingsModal();
+    });
+    $('set-fs').onclick = () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => toast('Schermo intero non supportato da questo browser'));
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+      setTimeout(() => openSettingsModal(), 200);
+    };
+    $('modal-body').querySelectorAll('[data-res]').forEach(b => b.onclick = () => {
+      settings.res = b.dataset.res; saveSettings(); sfx('click'); openSettingsModal();
+    });
+    $('modal-body').querySelectorAll('[data-scale]').forEach(b => b.onclick = () => {
+      settings.scale = Number(b.dataset.scale); saveSettings(); sfx('click'); openSettingsModal();
+    });
+    $('modal-body').querySelectorAll('[data-font]').forEach(b => b.onclick = () => {
+      settings.font = b.dataset.font; saveSettings(); sfx('click'); openSettingsModal();
+    });
+    $('set-fx').onclick = () => {
+      settings.fx = !settings.fx; saveSettings(); sfx('click'); openSettingsModal();
+    };
+  }
+
 
   const CLASSES = {
     ombra:     { nome: 'Ombra dei Canali',      hp: 95,  mp: 35, atk: 10, def: 7,  mag: 7,  res: 8,  spd: 13, ep: 12 },
@@ -448,6 +587,7 @@
   }
 
   function openSeraRebellionEvent() {
+    setMusic('intimate'); sfx('magic');
     const toy = pickRandomConjuredItem();
     const isMed = toy.shop === 'ambulatorio' || toy.id === 'sonda_sounding';
     const isDom = state.stats.dom_sub >= 15;
@@ -832,6 +972,8 @@
       ended: null
     };
     combatTab = 'fisico';
+    setMusic('combat');
+    sfx('hit');
     autoSave();
     renderHub();
   }
@@ -957,7 +1099,7 @@
         const fBtn = document.createElement('button');
         fBtn.type = 'button'; fBtn.className = 'btn-gold-outline w-full';
         fBtn.textContent = 'Sei fuggito dallo scontro — Torna all\'Hub →';
-        fBtn.onclick = () => { state.combat = null; autoSave(); renderHub(); };
+        fBtn.onclick = () => { state.combat = null; setMusic('hub'); autoSave(); renderHub(); };
         ctrl.appendChild(fBtn);
         return;
       }
@@ -1258,6 +1400,8 @@
         badges.push('Flashback Sbloccato!');
         setEvent(def.flashback.titolo, def.esito_vittoria + '\n\n' + def.flashback.testo, badges, true);
       } else {
+        sfx('win');
+        setMusic('hub');
         setEvent('Vittoria — ' + def.nome, def.esito_vittoria, badges, false);
       }
     } else {
@@ -1268,6 +1412,7 @@
       state.stats.oro = Math.max(0, state.stats.oro - 15);
       addLog('Sconfitta contro ' + def.nome + (applied ? ' (ti hanno lasciato addosso: ' + applied.nome + ').' : '.'));
       const extraMsg = applied ? '\n\nPrima di lasciarti andare, ti hanno chiuso addosso **' + applied.nome + '** (puoi rimuoverlo da **Modifica PG**).' : '';
+      setMusic('hub');
       setEvent('Sconfitta', def.esito_sconfitta + extraMsg, ['-15 Oro', 'Voglia azzerata'].concat(applied ? ['Applicato: ' + applied.nome] : []), false);
     }
     autoSave();
@@ -1345,7 +1490,7 @@
         if (!removeBag(id, 1)) return;
         if (target.equip[sl]) addBag(target.equip[sl], 1);
         target.equip[sl] = id;
-        toast('Equipaggiato: ' + CAT_MAP[id].nome);
+        sfx('equip'); toast('Equipaggiato: ' + CAT_MAP[id].nome);
         autoSave(); renderHud(); openEquipModal(targetType, targetId);
       };
     });
@@ -1632,6 +1777,7 @@
   }
 
   function startMedicalSession(cfg) {
+    setMusic('intimate');
     medSession = {
       location: cfg.location,
       mode: cfg.mode,
@@ -1798,6 +1944,7 @@
       if (e.oro) badges.push('+' + e.oro + ' Oro (Compenso Paziente)');
       setEvent('Referto Clinico Completato', 'La sessione clinica si è conclusa. Tutti gli effetti sono stati registrati su scheda ed equipaggiamento.', badges);
       medSession = null;
+      setMusic('hub');
       autoSave(); renderHub();
     };
   }
@@ -1961,7 +2108,7 @@
       '<button type="button" class="btn-sm" data-mod="hp">Full HP/MP</button>' +
       '<button type="button" class="btn-sm" data-mod="lv">+1 Livello</button>' +
       '<button type="button" class="btn-sm" data-mod="kit">Kit Tenda + Oggetti</button>' +
-      '<button type="button" class="btn-sm danger" id="btn-back-title">Torna al Menu Iniziale</button>' +
+      '<button type="button" class="btn-sm ok" id="btn-ingame-settings">⚙ Impostazioni (Video/Audio)</button><button type="button" class="btn-sm danger" id="btn-back-title">Schermata Principale</button>' +
     '</div></div>' : '';
 
     const logHtml = state ? '<div class="m-card"><strong>Cronaca Recente</strong><div class="muted" style="font-size:12px;line-height:1.5">' +
@@ -1987,13 +2134,31 @@
       if (m === 'kit') { ['zaino_rinforzato', 'tenda_viaggio', 'busto_rigido', 'finimenti_pony', 'bisacce_pony_doppie', 'maschera_pet', 'guanti_zampa', 'speculum_vaginale', 'speculum_anale', 'kit_enema', 'sonda_sounding', 'apribocca_metallo'].forEach(id => addBag(id, 1)); }
       autoSave(); renderHud(); toast('Mod applicata!');
     });
-    if ($('btn-back-title')) $('btn-back-title').onclick = () => { closeModal(); $('screen-game').classList.add('hidden'); $('screen-start').classList.remove('hidden'); refreshContinue(); };
+    if ($('btn-ingame-settings')) $('btn-ingame-settings').onclick = () => { openSettingsModal(); };
+    if ($('btn-back-title')) $('btn-back-title').onclick = () => { closeModal(); showTitleScreen(); };
+  }
+
+  function showTitleScreen() {
+    $('screen-game').classList.add('hidden');
+    $('screen-start').classList.add('hidden');
+    $('screen-title').classList.remove('hidden');
+    setMusic('title');
+    refreshContinue();
+  }
+
+  function showCreateScreen() {
+    $('screen-title').classList.add('hidden');
+    $('screen-game').classList.add('hidden');
+    $('screen-start').classList.remove('hidden');
+    sfx('click');
   }
 
   function enterGame() {
+    $('screen-title').classList.add('hidden');
     $('screen-start').classList.add('hidden');
     $('screen-game').classList.remove('hidden');
     activeEvent = null;
+    setMusic(state && state.combat ? 'combat' : 'hub');
     renderHub();
   }
 
@@ -2003,27 +2168,65 @@
       if (raw) {
         const s = JSON.parse(raw);
         if (s && s.v === 9 && s.hub) {
-          $('continue-wrap').classList.remove('hidden');
-          $('continue-meta').textContent = s.nome + ' · Lv.' + s.stats.lv + ' · ' + (STORY.hubs[s.hub] ? STORY.hubs[s.hub].nome : '');
+          const meta = s.nome + ' · Lv.' + s.stats.lv + ' · ' + (STORY.hubs[s.hub] ? STORY.hubs[s.hub].nome : '');
+          if ($('continue-wrap')) $('continue-wrap').classList.remove('hidden');
+          if ($('continue-meta')) $('continue-meta').textContent = meta;
+          if ($('btn-title-continue')) $('btn-title-continue').classList.remove('hidden');
+          if ($('title-continue-meta')) $('title-continue-meta').textContent = meta;
           return;
         }
       }
     } catch (_) {}
-    $('continue-wrap').classList.add('hidden');
+    if ($('continue-wrap')) $('continue-wrap').classList.add('hidden');
+    if ($('btn-title-continue')) $('btn-title-continue').classList.add('hidden');
   }
 
   async function init() {
+    loadSettings();
+    // Unlock Web Audio smoothly on very first user gesture anywhere
+    const unlockOnce = () => {
+      if (window.KharvenAudio) {
+        window.KharvenAudio.unlock();
+        applySettings();
+      }
+      document.removeEventListener('pointerdown', unlockOnce);
+      document.removeEventListener('keydown', unlockOnce);
+    };
+    document.addEventListener('pointerdown', unlockOnce);
+    document.addEventListener('keydown', unlockOnce);
+
     try {
       const [catR, stR] = await Promise.all([fetch('data/catalog.json'), fetch('data/story_ch1.json')]);
       CATALOG = await catR.json();
       CATALOG.forEach(it => { CAT_MAP[it.id] = it; });
       STORY = await stR.json();
     } catch (err) {
-      document.body.innerHTML = '<div style="padding:24px;color:#fecdd3;font-family:sans-serif"><h3>Errore di caricamento</h3><p>Avvia il gioco tramite server locale (es. GitHub Pages, Vercel o Live Server), non da file://. Dettaglio: ' + esc(err.message) + '</p></div>';
+      document.body.innerHTML = '<div style="padding:24px;color:#fecdd3;font-family:sans-serif"><h3>Errore di caricamento</h3><p>Avvia il gioco tramite server locale (GitHub Pages, Vercel o Live Server), non da file://. Dettaglio: ' + esc(err.message) + '</p></div>';
       return;
     }
 
+    // Title Screen buttons
+    $('btn-title-new').onclick = () => showCreateScreen();
+    $('btn-title-continue').onclick = () => {
+      sfx('click');
+      try { state = JSON.parse(localStorage.getItem(SAVE_AUTO)); enterGame(); } catch (_) {}
+    };
+    $('btn-title-load').onclick = () => { sfx('click'); openMenuModal(); };
+    $('btn-title-coll').onclick = () => { sfx('click'); openCollectiblesModal('galleria'); };
+    $('btn-title-settings').onclick = () => { sfx('click'); openSettingsModal(); };
+    $('btn-title-audio').onclick = () => {
+      if (window.KharvenAudio) window.KharvenAudio.unlock();
+      settings.muted = !settings.muted;
+      saveSettings();
+      if (!settings.muted) sfx('click');
+    };
+
+    // Character Creation buttons
+    $('btn-back-to-title').onclick = () => { sfx('click'); showTitleScreen(); };
+    $('btn-start-settings').onclick = () => { sfx('click'); openSettingsModal(); };
+
     document.querySelectorAll('.seg-opt').forEach(b => b.onclick = () => {
+      sfx('click');
       const grp = b.parentNode.dataset.seg;
       b.parentNode.querySelectorAll('.seg-opt').forEach(x => x.classList.remove('active'));
       b.classList.add('active');
@@ -2031,6 +2234,7 @@
       if (grp === 'orientamento') formOrient = b.dataset.val;
     });
     document.querySelectorAll('.cls-card').forEach(b => b.onclick = () => {
+      sfx('click');
       document.querySelectorAll('.cls-card').forEach(x => x.classList.remove('active'));
       b.classList.add('active');
       formCls = b.dataset.cls;
@@ -2038,19 +2242,20 @@
 
     $('form-new-game').onsubmit = (e) => {
       e.preventDefault();
+      sfx('win');
       state = freshState({ nome: $('in-name').value, genere: formGenere, orient: formOrient, classe: formCls });
       autoSave();
       enterGame();
     };
     $('btn-continue').onclick = () => {
+      sfx('click');
       try { state = JSON.parse(localStorage.getItem(SAVE_AUTO)); enterGame(); } catch (_) {}
     };
-    $('btn-start-coll').onclick = () => openCollectiblesModal('galleria');
-    $('btn-start-load').onclick = () => openMenuModal();
-    $('btn-modal-close').onclick = closeModal;
+    $('btn-modal-close').onclick = () => { sfx('click'); closeModal(); };
     $('modal-backdrop').onclick = (e) => { if (e.target === $('modal-backdrop')) closeModal(); };
 
     document.querySelectorAll('[data-modal]').forEach(b => b.onclick = () => {
+      sfx('click');
       const m = b.dataset.modal;
       if (m === 'equip_pg') openEquipModal('pg', null);
       else if (m === 'prigioniere') openPrisonersModal();
@@ -2061,7 +2266,7 @@
       else if (m === 'menu') openMenuModal();
     });
 
-    refreshContinue();
+    showTitleScreen();
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 

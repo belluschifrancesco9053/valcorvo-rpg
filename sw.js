@@ -1,8 +1,9 @@
-const CACHE_NAME = 'kharven-obsidian-v9-2';
+const CACHE_NAME = 'kharven-obsidian-v9-3';
 const CORE = [
   './',
   './index.html',
   './style.css',
+  './audio.js',
   './engine.js',
   './data/catalog.json',
   './data/story_ch1.json',

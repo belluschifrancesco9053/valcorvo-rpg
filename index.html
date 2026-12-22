@@ -4,14 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#06060b" />
-  <title>KHARVEN · Il Trono d'Ossidiana (v9.2 Medical, Pet/Pony & Fata Oscura)</title>
+  <title>KHARVEN · Il Trono d'Ossidiana (v9.3 — Il Trono d'Ossidiana)</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="bg-atmosphere" aria-hidden="true"></div>
 
-  <!-- ================= START SCREEN ================= -->
-  <section id="screen-start" class="screen-start">
+  <!-- ================= MAIN TITLE SCREEN (SCHERMATA PRINCIPALE) ================= -->
+  <section id="screen-title" class="screen-title">
+    <div class="title-bg" aria-hidden="true"></div>
+    <div class="title-vignette" aria-hidden="true"></div>
+    <div class="title-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <header class="title-hero">
+      <div class="title-badge">DARK GOTHIC RPG · CAPITOLO I</div>
+      <h1 class="title-logo">KHARVEN</h1>
+      <p class="title-tagline">Il Trono d'Ossidiana</p>
+    </header>
+
+    <div class="title-bottom-bar">
+      <!-- SOTTO A SINISTRA: IMPOSTAZIONI & AUDIO -->
+      <div class="title-bottom-left">
+        <button type="button" id="btn-title-settings" class="title-btn-side">
+          <span class="tb-ico">⚙</span>
+          <span>Impostazioni</span>
+        </button>
+        <button type="button" id="btn-title-audio" class="title-btn-side title-btn-audio" title="Attiva/Disattiva Musica">
+          <span class="tb-ico" id="title-audio-ico">🔊</span>
+          <span id="title-audio-lbl">Audio: Attivo</span>
+        </button>
+      </div>
+
+      <!-- SOTTO A DESTRA: CONTINUA, NUOVA PARTITA, CARICA, GALLERIA -->
+      <div class="title-bottom-right">
+        <button type="button" id="btn-title-continue" class="title-menu-btn is-primary hidden">
+          <span class="tmb-main">Continua Partita</span>
+          <small id="title-continue-meta" class="tmb-sub"></small>
+        </button>
+        <button type="button" id="btn-title-new" class="title-menu-btn is-crimson">
+          <span class="tmb-main">Nuova Partita</span>
+          <small class="tmb-sub">Inizia nella Stanza 3 di Ottavia</small>
+        </button>
+        <button type="button" id="btn-title-load" class="title-menu-btn">
+          <span class="tmb-main">Carica Partita</span>
+        </button>
+        <button type="button" id="btn-title-coll" class="title-menu-btn">
+          <span class="tmb-main">Galleria &amp; Collezionabili</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHARACTER CREATION SCREEN ================= -->
+  <section id="screen-start" class="screen-start hidden">
     <div class="start-card">
       <div class="start-crest">⚔</div>
       <div class="start-eyebrow">DARK GOTHIC RPG HUB · CAPITOLO I</div>
@@ -61,8 +106,8 @@
 
         <button type="submit" class="btn-crimson w-full">Svegliati nella Stanza 3 →</button>
         <div class="start-footer-btns">
-          <button type="button" id="btn-start-coll" class="btn-ghost">Collezionabili</button>
-          <button type="button" id="btn-start-load" class="btn-ghost">Carica / Importa</button>
+          <button type="button" id="btn-back-to-title" class="btn-ghost">← Schermata Principale</button>
+          <button type="button" id="btn-start-settings" class="btn-ghost">⚙ Impostazioni</button>
         </div>
       </form>
     </div>
@@ -163,6 +208,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
+  <script src="audio.js"></script>
   <script src="engine.js"></script>
 </body>
 </html>
