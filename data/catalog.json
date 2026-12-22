@@ -13,7 +13,8 @@
     "buff_txt": "+1 DEF",
     "debuff_txt": "Nessuno",
     "desc": "Stoffa scura rammendata alla meglio. Copre le ferite e ti rende presentabile in taverna.",
-    "slots": 2
+    "slots": 2,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "corsetto_cuoio",
@@ -33,7 +34,8 @@
     "buff_txt": "+2 DEF, +2 EP, +10% Controllo",
     "debuff_txt": "-1 SPD",
     "desc": "Cuoio nero oliato con fibbie d'ottone: slancia la figura e protegge il busto.",
-    "slots": 2
+    "slots": 2,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "busto_rigido",
@@ -54,7 +56,8 @@
     "buff_txt": "+20% Controllo, +3 EP, +2 DEF",
     "debuff_txt": "+10% Stress, -1 SPD",
     "desc": "Stecche d'acciaio e cuoio stretto: impone postura rigida. Se liberi chi lo indossa, torna in Borsa.",
-    "slots": 2
+    "slots": 2,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "imbracatura_cuoio",
@@ -75,7 +78,8 @@
     "buff_txt": "+4 EP, +1 ATK, -15% Fuga",
     "debuff_txt": "-1 DEF, +5% Stress",
     "desc": "Cinghie incrociate sulla pelle nuda con anelli d'acciaio sul petto e sulla schiena.",
-    "slots": 2
+    "slots": 2,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "catsuit_latex",
@@ -95,7 +99,8 @@
     "buff_txt": "+6 EP, +2 SPD",
     "debuff_txt": "-2 DEF, +8% Stress",
     "desc": "Latex alchemico nero aderente come una seconda pelle, con cerniere strategiche.",
-    "slots": 3
+    "slots": 3,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "corazza_canale",
@@ -115,7 +120,8 @@
     "buff_txt": "+5 DEF, +2 ATK",
     "debuff_txt": "-1 EP, -1 SPD",
     "desc": "Piastre brunite su cuoio spesso: ottima per sopravvivere agli scontri multipli.",
-    "slots": 3
+    "slots": 3,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "intimo_lino",
@@ -131,7 +137,8 @@
     "buff_txt": "+1 RES",
     "debuff_txt": "Nessuno",
     "desc": "Semplice e comoda sotto gli abiti da viaggio.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "perizoma_pizzo",
@@ -149,7 +156,8 @@
     "buff_txt": "+3 EP",
     "debuff_txt": "-1 DEF",
     "desc": "Pizzo nero lavorato con apertura centrale per accesso immediato.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "perizoma_catene",
@@ -169,7 +177,8 @@
     "buff_txt": "+4 EP, +10% Controllo",
     "debuff_txt": "-1 DEF, +6% Stress",
     "desc": "Maglie fredde e tintinnanti che scivolano sulla carne a ogni passo.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "pantaloni_viaggio",
@@ -186,7 +195,8 @@
     "buff_txt": "+1 DEF, +1 SPD",
     "debuff_txt": "Nessuno",
     "desc": "Pantaloni scuri consumati ma resistenti, adatti ai vicoli fangosi.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "chaps_aperti",
@@ -205,7 +215,8 @@
     "buff_txt": "+4 EP, +10% Controllo",
     "debuff_txt": "-2 DEF",
     "desc": "Fasciano le gambe lasciando completamente scoperte le natiche e l'inguine.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "calze_rete",
@@ -221,7 +232,8 @@
     "buff_txt": "+3 EP",
     "debuff_txt": "Nessuno",
     "desc": "Rete fitta fino a metà coscia: un classico della Corte di Velluto.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "stivali_consumati",
@@ -237,7 +249,8 @@
     "buff_txt": "+1 SPD",
     "debuff_txt": "Nessuno",
     "desc": "Suola spessa contro il fango dei canali di Kharven.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "stivali_tacco_alto",
@@ -256,7 +269,8 @@
     "buff_txt": "+3 EP, +2 Dom",
     "debuff_txt": "-1 SPD",
     "desc": "Cuoio lucido fino alla coscia: impongono presenza ma rallentano la corsa.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "stivali_ballet",
@@ -277,7 +291,8 @@
     "buff_txt": "+5 EP, -25% Fuga, +15% Controllo",
     "debuff_txt": "-3 SPD, +12% Stress",
     "desc": "Costringono chi li porta a camminare in punta di piedi a passi minuscoli.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vestiario"
   },
   {
     "id": "benda_stoffa",
@@ -297,7 +312,8 @@
     "buff_txt": "+2 EP, +20% Sensibilità",
     "debuff_txt": "-1 SPD, +6% Stress",
     "desc": "Sottrae la vista amplificando ogni tocco e ogni rumore.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vincoli"
   },
   {
     "id": "maschera_ferro",
@@ -316,7 +332,8 @@
     "buff_txt": "+2 DEF, +3 Dom",
     "debuff_txt": "-1 EP",
     "desc": "Copre metà volto con filigrana scura: incute timore nei bassifondi.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vincoli"
   },
   {
     "id": "cappuccio_latex",
@@ -336,7 +353,8 @@
     "buff_txt": "+25% Controllo, +30% Sensibilità",
     "debuff_txt": "+15% Stress, -2 SPD",
     "desc": "Privazione sensoriale totale con cerniere su occhi e bocca.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vincoli"
   },
   {
     "id": "bavaglio_sfera",
@@ -355,7 +373,8 @@
     "buff_txt": "+18% Controllo, Silenzia grida",
     "debuff_txt": "+8% Stress, Blocca dialoghi/magie vocali",
     "desc": "Cinghie nere con sfera morbida: impedisce di parlare o lanciare incantesimi vocali.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vincoli"
   },
   {
     "id": "bavaglio_oring",
@@ -375,7 +394,8 @@
     "buff_txt": "+3 EP, +15% Controllo, Bocca aperta",
     "debuff_txt": "+9% Stress, Imbavaglia",
     "desc": "Anello d'acciaio che mantiene la bocca spalancata e pronta.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vincoli"
   },
   {
     "id": "collare_spezzato",
@@ -392,7 +412,8 @@
     "buff_txt": "+2 MAG, +2 RES (Reliquia del Marchio)",
     "debuff_txt": "Attira sguardi curiosi a Kharven",
     "desc": "Il ferro spezzato con cui ti sei svegliato: pulsa di un legame antico con Sera e il Trono.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vincoli"
   },
   {
     "id": "collare_ferro",
@@ -411,7 +432,8 @@
     "buff_txt": "+25% Controllo, -20% Fuga",
     "debuff_txt": "+6% Stress",
     "desc": "Pesante collare ribattuto con anello frontale per guinzaglio corto.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vincoli"
   },
   {
     "id": "collare_estim",
@@ -431,7 +453,8 @@
     "buff_txt": "+35% Controllo, -35% Fuga, +2 MAG",
     "debuff_txt": "+14% Stress",
     "desc": "Invia piccole scosse calibrate a distanza se chi lo porta disobbedisce.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vincoli"
   },
   {
     "id": "polsiere_cuoio",
@@ -450,7 +473,8 @@
     "buff_txt": "+12% Controllo, -15% Fuga",
     "debuff_txt": "-1 ATK su chi le porta",
     "desc": "Foderate di pelle morbida con anelli d'acciaio pronti per corde o catene.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vincoli"
   },
   {
     "id": "manette_acciaio",
@@ -470,7 +494,8 @@
     "buff_txt": "+22% Controllo, -40% Fuga",
     "debuff_txt": "-3 ATK, +8% Stress",
     "desc": "Acciaio pesante della Forgia delle Catene: praticamente impossibile liberarsi da soli.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vincoli"
   },
   {
     "id": "corde_shibari",
@@ -490,7 +515,8 @@
     "buff_txt": "+3 EP, +15% Libido, -20% Fuga",
     "debuff_txt": "+4% Stress",
     "desc": "Seta e canapa morbida: meno punitiva del ferro ma molto più sensuale.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vincoli"
   },
   {
     "id": "cavigliere_catena",
@@ -510,7 +536,8 @@
     "buff_txt": "+15% Controllo, -30% Fuga",
     "debuff_txt": "-3 SPD, +6% Stress",
     "desc": "Limita l'ampiezza del passo rendendo impossibile correre o fuggire.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vincoli"
   },
   {
     "id": "cavigliere_campanelli",
@@ -529,7 +556,8 @@
     "buff_txt": "+2 EP, -10% Fuga",
     "debuff_txt": "Rumorose (+3% Stress)",
     "desc": "Annunciano ogni singolo passo nei corridoi della taverna o del covo.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Vincoli"
   },
   {
     "id": "morsetti_capezzoli",
@@ -548,7 +576,8 @@
     "buff_txt": "+3 EP, +25% Libido",
     "debuff_txt": "+10% Stress/Dolore",
     "desc": "Pinze calibrate unite da una catenella d'ottone che tira a ogni respiro.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Giochi & Castità"
   },
   {
     "id": "pesi_capezzoli",
@@ -568,7 +597,8 @@
     "buff_txt": "+4 EP, +18% Controllo, +30% Libido",
     "debuff_txt": "+14% Stress",
     "desc": "Pesi brunito-oro che mantengono una tensione costante e inconfondibile.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Giochi & Castità"
   },
   {
     "id": "gabbia_castita",
@@ -589,7 +619,8 @@
     "buff_txt": "+30% Controllo, +3 RES, +25% Libido",
     "debuff_txt": "Blocca atti genitali diretti, +10% Stress",
     "desc": "Acciaio lucido chiuso a chiave: accumula frustrazione e devozione nel tempo.",
-    "slots": 2
+    "slots": 2,
+    "shop_cat": "Giochi & Castità"
   },
   {
     "id": "cintura_castita",
@@ -610,7 +641,8 @@
     "buff_txt": "+30% Controllo, +2 DEF, +3 RES",
     "debuff_txt": "Blocca vaginale finché chiusa, +10% Stress",
     "desc": "Fascia d'acciaio e velluto interno con lucchetto runico: impedisce l'accesso frontale.",
-    "slots": 2
+    "slots": 2,
+    "shop_cat": "Giochi & Castità"
   },
   {
     "id": "sonda_sounding",
@@ -631,7 +663,8 @@
     "buff_txt": "+5 EP, +25% Controllo, +35% Libido",
     "debuff_txt": "+15% Stress, -1 SPD",
     "desc": "Asticella liscia d'argento sterile con anello di fermo: controllo profondo ed estremo.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Giochi & Castità"
   },
   {
     "id": "ovetto_vibrante",
@@ -650,7 +683,8 @@
     "buff_txt": "+3 EP, +25% Libido",
     "debuff_txt": "+7% Stress",
     "desc": "Discreto sotto gli abiti, si attiva con un battito di dita.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Giochi & Castità"
   },
   {
     "id": "vibratore_farfalla",
@@ -670,7 +704,8 @@
     "buff_txt": "+4 EP, +30% Libido",
     "debuff_txt": "-1 SPD, +9% Stress",
     "desc": "Si allaccia alle cosce mantenendo una vibrazione continua sul clitoride.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Giochi & Castità"
   },
   {
     "id": "plug_piccolo",
@@ -690,7 +725,8 @@
     "buff_txt": "+2 EP, +15% Libido, +10% Controllo",
     "debuff_txt": "+5% Stress",
     "desc": "Liscio e con gemma cremisi alla base: discreto ma sempre presente.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Giochi & Castità"
   },
   {
     "id": "plug_xl",
@@ -711,7 +747,8 @@
     "buff_txt": "+4 EP, +30% Libido, +20% Controllo",
     "debuff_txt": "-2 SPD, +12% Stress",
     "desc": "Diametro impegnativo che costringe a camminare con passo cauto.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Giochi & Castità"
   },
   {
     "id": "plug_coda_volpe",
@@ -731,7 +768,8 @@
     "buff_txt": "+3 EP, +18% Controllo, Petplay",
     "debuff_txt": "+6% Stress",
     "desc": "Folla coda nera morbida montata su un plug d'acciaio lucido.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Pet & Pony"
   },
   {
     "id": "tenda_viaggio",
@@ -745,7 +783,8 @@
     "buff_txt": "Sblocca l'Accampamento (Riposo + Scene Tenda)",
     "debuff_txt": "Nessuno",
     "desc": "Tela cerata scura: permette di accamparti nei quartieri esterni, dormire e fare scene in singolo o gruppo.",
-    "slots": 3
+    "slots": 3,
+    "shop_cat": "Borse & Cons."
   },
   {
     "id": "pozione_cura",
@@ -759,7 +798,8 @@
     "buff_txt": "+60 HP in lotta o esplorazione",
     "debuff_txt": "Consumabile",
     "desc": "Tonico alchemico dei bassifondi che chiude tagli e lividi in un respiro.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Borse & Cons."
   },
   {
     "id": "olio_caldo",
@@ -773,7 +813,8 @@
     "buff_txt": "+25 Libido nemico & Prepara Corpo",
     "debuff_txt": "Consumabile",
     "desc": "Rende la pelle scivolosa e bollente al primo contatto.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Borse & Cons."
   },
   {
     "id": "razioni_viaggio",
@@ -787,7 +828,8 @@
     "buff_txt": "+45% Sazietà, +20 HP in Tenda",
     "debuff_txt": "Consumabile",
     "desc": "Carne secca speziata e pane nero.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Borse & Cons."
   },
   {
     "id": "otre_sapone",
@@ -801,7 +843,8 @@
     "buff_txt": "+60% Igiene in Tenda",
     "debuff_txt": "Consumabile",
     "desc": "Lava via fango, sangue e sudore prima di rientrare in taverna.",
-    "slots": 1
+    "slots": 1,
+    "shop_cat": "Borse & Cons."
   },
   {
     "id": "speculum_vaginale",
@@ -822,7 +865,8 @@
     },
     "buff_txt": "+4 EP, +22% Controllo, +25% Sensibilità (Medical)",
     "debuff_txt": "+12% Stress, -2 SPD",
-    "desc": "Acciaio brunito con blocco a vite calibrato: mantiene l'apertura fissa per ispezioni, oli o stimolazioni profonde."
+    "desc": "Acciaio brunito con blocco a vite calibrato: mantiene l'apertura fissa per ispezioni, oli o stimolazioni profonde.",
+    "shop_cat": "Medical"
   },
   {
     "id": "speculum_anale",
@@ -843,7 +887,8 @@
     },
     "buff_txt": "+4 EP, +25% Controllo, +30% Sensibilità (Medical)",
     "debuff_txt": "+14% Stress, -2 SPD",
-    "desc": "Valvole levigate in acciaio chirurgico che spalancano e bloccano l'anello posteriore durante le visite cliniche."
+    "desc": "Valvole levigate in acciaio chirurgico che spalancano e bloccano l'anello posteriore durante le visite cliniche.",
+    "shop_cat": "Medical"
   },
   {
     "id": "kit_enema",
@@ -857,7 +902,8 @@
     "debuff": {},
     "buff_txt": "Sblocca Enema (Acqua / Afrodisiaco / Tonico) nel Covo",
     "debuff_txt": "2 slot in Borsa",
-    "desc": "Sacca in gomma scura, valvola in ottone e cannula flessibile per clisteri e infusioni alchemiche."
+    "desc": "Sacca in gomma scura, valvola in ottone e cannula flessibile per clisteri e infusioni alchemiche.",
+    "shop_cat": "Medical"
   },
   {
     "id": "apribocca_metallo",
@@ -877,7 +923,8 @@
     },
     "buff_txt": "+28% Controllo, +3 EP, Bocca bloccata aperta",
     "debuff_txt": "+13% Stress, Imbavaglia",
-    "desc": "Strumento da cerusica che blocca la mascella spalancata impedendo di chiudere i denti o pronunciare incantesimi."
+    "desc": "Strumento da cerusica che blocca la mascella spalancata impedendo di chiudere i denti o pronunciare incantesimi.",
+    "shop_cat": "Medical"
   },
   {
     "id": "guanti_lattice",
@@ -896,7 +943,8 @@
     },
     "buff_txt": "+3 EP, +1 MAG (Medical)",
     "debuff_txt": "-1 DEF",
-    "desc": "Lattice sottilissimo e lucido, freddo al primo contatto sulla pelle nuda."
+    "desc": "Lattice sottilissimo e lucido, freddo al primo contatto sulla pelle nuda.",
+    "shop_cat": "Medical"
   },
   {
     "id": "camice_aperto",
@@ -916,7 +964,8 @@
     },
     "buff_txt": "+3 EP, +15% Controllo (Accesso Clinico)",
     "debuff_txt": "-2 DEF, +5% Stress",
-    "desc": "Lino scuro allacciato solo al collo: lascia schiena e natiche del tutto esposte alle visite."
+    "desc": "Lino scuro allacciato solo al collo: lascia schiena e natiche del tutto esposte alle visite.",
+    "shop_cat": "Medical"
   },
   {
     "id": "sonda_estim_bipolare",
@@ -937,7 +986,8 @@
     },
     "buff_txt": "+5 EP, +2 MAG, +35% Sensibilità",
     "debuff_txt": "+14% Stress",
-    "desc": "Scariche elettriche calibrate direttamente sui nervi pelvici: manda i muscoli in spasmo ritmico."
+    "desc": "Scariche elettriche calibrate direttamente sui nervi pelvici: manda i muscoli in spasmo ritmico.",
+    "shop_cat": "Medical"
   },
   {
     "id": "maschera_pet",
@@ -958,7 +1008,8 @@
     },
     "buff_txt": "+3 EP, +18% Controllo (Set Petplay)",
     "debuff_txt": "+5% Stress",
-    "desc": "Maschera sagomata con orecchie morbide: trasforma chi la porta in un pet ubbidiente."
+    "desc": "Maschera sagomata con orecchie morbide: trasforma chi la porta in un pet ubbidiente.",
+    "shop_cat": "Pet & Pony"
   },
   {
     "id": "guanti_zampa",
@@ -980,7 +1031,8 @@
     },
     "buff_txt": "+3 EP, +20% Controllo, -35% Fuga (Set Petplay)",
     "debuff_txt": "-4 ATK (impossibile impugnare armi), +6% Stress",
-    "desc": "Foderati in pelle imbottita: impediscono di usare le dita e costringono a muoversi a quattro zampe."
+    "desc": "Foderati in pelle imbottita: impediscono di usare le dita e costringono a muoversi a quattro zampe.",
+    "shop_cat": "Pet & Pony"
   },
   {
     "id": "ginocchiere_pet",
@@ -1001,7 +1053,8 @@
     },
     "buff_txt": "+2 DEF, +2 EP, +12% Controllo (Set Petplay)",
     "debuff_txt": "-1 SPD",
-    "desc": "Cuoio morbido rinforzato per restare a lungo in ginocchio sul selciato o in taverna."
+    "desc": "Cuoio morbido rinforzato per restare a lungo in ginocchio sul selciato o in taverna.",
+    "shop_cat": "Pet & Pony"
   },
   {
     "id": "guinzaglio_corto_pet",
@@ -1022,7 +1075,8 @@
     },
     "buff_txt": "+3 EP, +22% Controllo, -25% Fuga (Set Petplay)",
     "debuff_txt": "Tintinna a ogni passo (+4% Stress)",
-    "desc": "Collare largo foderato di velluto con campanello d'ottone e guinzaglio corto da passeggio."
+    "desc": "Collare largo foderato di velluto con campanello d'ottone e guinzaglio corto da passeggio.",
+    "shop_cat": "Pet & Pony"
   },
   {
     "id": "finimenti_pony",
@@ -1045,7 +1099,8 @@
     },
     "buff_txt": "+4 EP, +22% Controllo · Abilita Soma Ponyplay!",
     "debuff_txt": "-2 SPD, +8% Stress",
-    "desc": "Imbracatura completa da tiro e parata: permette di caricare Bisacce Doppie e Basti da Soma sulle tue sottomesse."
+    "desc": "Imbracatura completa da tiro e parata: permette di caricare Bisacce Doppie e Basti da Soma sulle tue sottomesse.",
+    "shop_cat": "Pet & Pony"
   },
   {
     "id": "briglia_morso_pony",
@@ -1066,7 +1121,8 @@
     },
     "buff_txt": "+3 EP, +24% Controllo, Silenzia (Set Ponyplay)",
     "debuff_txt": "+9% Stress, Imbavaglia",
-    "desc": "Redini laterali e morso morbido che permette di guidare il pony umano con un solo strattone."
+    "desc": "Redini laterali e morso morbido che permette di guidare il pony umano con un solo strattone.",
+    "shop_cat": "Pet & Pony"
   },
   {
     "id": "paraocchi_pony",
@@ -1088,7 +1144,8 @@
     },
     "buff_txt": "+2 EP, +2 RES, +15% Controllo (Set Ponyplay)",
     "debuff_txt": "-1 SPD, +5% Stress",
-    "desc": "Riduce la visuale laterale costringendo a concentrarsi solo sugli ordini davanti a sé."
+    "desc": "Riduce la visuale laterale costringendo a concentrarsi solo sugli ordini davanti a sé.",
+    "shop_cat": "Pet & Pony"
   },
   {
     "id": "stivali_zoccolo_pony",
@@ -1110,7 +1167,8 @@
     },
     "buff_txt": "+4 EP, +20% Controllo, -35% Fuga (Set Ponyplay)",
     "debuff_txt": "-3 SPD, +10% Stress",
-    "desc": "Zoccoli rigidi senza tacco che impongono l'andatura cadenzata da pony da parata."
+    "desc": "Zoccoli rigidi senza tacco che impongono l'andatura cadenzata da pony da parata.",
+    "shop_cat": "Pet & Pony"
   },
   {
     "id": "plug_coda_equina",
@@ -1132,7 +1190,8 @@
     },
     "buff_txt": "+3 EP, +18% Controllo, +22% Libido (Set Ponyplay)",
     "debuff_txt": "-1 SPD, +7% Stress",
-    "desc": "Lunga coda di crine nero lucido montata su un plug pesante che oscilla durante il trotto."
+    "desc": "Lunga coda di crine nero lucido montata su un plug pesante che oscilla durante il trotto.",
+    "shop_cat": "Pet & Pony"
   },
   {
     "id": "zaino_rinforzato",
@@ -1147,7 +1206,8 @@
     "debuff": {},
     "buff_txt": "+8 Slot Capacità Borsa PG",
     "debuff_txt": "Nessuno",
-    "desc": "Cuoio spesso con fibbie d'ottone: espande subito il carico che puoi portare con te."
+    "desc": "Cuoio spesso con fibbie d'ottone: espande subito il carico che puoi portare con te.",
+    "shop_cat": "Borse & Cons."
   },
   {
     "id": "bisacce_pony_doppie",
@@ -1162,7 +1222,8 @@
     "debuff": {},
     "buff_txt": "+16 Slot Borsa (se hai 1+ Prigioniera/Sottomessa con Finimenti Ponyplay)",
     "debuff_txt": "Richiede Finimenti Ponyplay indosso a una compagna",
-    "desc": "Due borse laterali in cuoio rinforzato da agganciare ai finimenti da ponyplay."
+    "desc": "Due borse laterali in cuoio rinforzato da agganciare ai finimenti da ponyplay.",
+    "shop_cat": "Borse & Cons."
   },
   {
     "id": "basto_pony_triplo",
@@ -1177,6 +1238,7 @@
     "debuff": {},
     "buff_txt": "+30 Slot Borsa (con Finimenti Ponyplay indosso)",
     "debuff_txt": "Richiede Finimenti Ponyplay indosso",
-    "desc": "Struttura da carico pesante per trasformare il tuo pony umano in un vero portatore da spedizione."
+    "desc": "Struttura da carico pesante per trasformare il tuo pony umano in un vero portatore da spedizione.",
+    "shop_cat": "Borse & Cons."
   }
 ]

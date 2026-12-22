@@ -1,8 +1,8 @@
 {
   "meta": {
-    "titolo": "KHARVEN — Il Trono d'Ossidiana",
+    "titolo": "KHARVEN v1.0 — Il Trono d'Ossidiana",
     "capitolo": 1,
-    "sottotitolo": "Capitolo I (v9.2 Medical, Pet/Pony & Fata Oscura) — Kharven",
+    "sottotitolo": "Capitolo I — La Camera di Ottavia e i Bassifondi",
     "hub_iniziale": "stanza_ottavia"
   },
   "mosse_base": [
@@ -299,8 +299,8 @@
       "nome": "Due Strozzini dei Mastini",
       "descrizione": "Due sgherri dei Mastini del Canale rovesciano un tavolo della taverna e si avventano su di te ridendo: uno impugna una mazza ferrata, l'altro un frustino corto da recupero crediti.",
       "ricompense": {
-        "xp": 45,
-        "oro": 30
+        "xp": 55,
+        "oro": 35
       },
       "flag_vittoria": "rissa_taverna_vinta",
       "trofeo": "tr_taverna",
@@ -311,10 +311,12 @@
           "nome": "Bram, Strozzino Grosso",
           "livello": 1,
           "genere": "uomo",
-          "hp_max": 58,
-          "libido_max": 68,
-          "atk": 13,
-          "def": 9,
+          "ruolo": "Bloccante",
+          "abiti": "Coperto",
+          "hp_max": 38,
+          "libido_max": 48,
+          "atk": 9,
+          "def": 6,
           "erotic_pwr": 10,
           "debolezze": [
             "Vincolo",
@@ -323,39 +325,39 @@
           "resistenze": [
             "Fisico"
           ],
+          "oggetti_nemico": [
+            "polsiere_cuoio"
+          ],
           "attacchi": [
             {
-              "nome": "Colpo di Mazza",
+              "nome": "Gancio Sporco al Costato",
               "tipo": "Fisico",
-              "hp": 11,
+              "hp": 9,
               "lib": 4,
-              "desc": "Bram carica un colpo pesante al fianco."
+              "desc": "Bram ti molla una ginocchiata secca allo stomaco per piegarti sul tavolo della taverna."
             }
           ],
           "mosse_erotiche": [
             {
-              "nome": "Presa Umiliante",
+              "nome": "Pacco in Faccia",
               "tipo": "Piacere",
-              "hp": 4,
-              "lib": 14,
-              "desc": "Ti schiaccia contro il bancone ridendo sporco."
+              "hp": 3,
+              "lib": 15,
+              "desc": "Ti afferra per i capelli e ti spinge il viso dritto contro il suo cavallo duro ridendo sporco davanti ai clienti."
             }
-          ],
-          "ruolo": "Bloccante",
-          "abiti": "Coperto",
-          "oggetti_nemico": [
-            "polsiere_cuoio"
           ]
         },
         {
           "nome": "Nira, Recupero Crediti",
           "livello": 1,
           "genere": "donna",
-          "hp_max": 48,
-          "libido_max": 62,
-          "atk": 11,
-          "def": 7,
-          "erotic_pwr": 14,
+          "ruolo": "Provocatore",
+          "abiti": "Scomposto",
+          "hp_max": 32,
+          "libido_max": 44,
+          "atk": 8,
+          "def": 5,
+          "erotic_pwr": 13,
           "debolezze": [
             "Fisico",
             "Vincolo"
@@ -363,32 +365,31 @@
           "resistenze": [
             "Ombra"
           ],
+          "oggetti_nemico": [
+            "bavaglio_sfera",
+            "benda_stoffa"
+          ],
           "attacchi": [
             {
-              "nome": "Schiocco di Frustino",
+              "nome": "Frustata sul Petto",
               "tipo": "Fisico",
-              "hp": 9,
-              "lib": 8,
-              "desc": "Nira fa sibilare il frustino corto sulle tue gambe."
+              "hp": 8,
+              "lib": 7,
+              "desc": "Nira fa fischiare il cuoio corto aprendoti una striscia rovente sulla pelle scoperta."
             }
           ],
           "mosse_erotiche": [
             {
-              "nome": "Ginocchiata Maliziosa",
+              "nome": "Figa Bollente sulla Faccia",
               "tipo": "Piacere",
-              "hp": 3,
+              "hp": 2,
               "lib": 18,
-              "desc": "Ti preme la coscia calda tra le gambe ghignando."
+              "desc": "Ti salta addosso bloccandoti la testa tra le cosce e ti schiaccia la sua figa umida e bollente dritta sulla bocca: «Lecca, stronzo!»"
             }
-          ],
-          "ruolo": "Provocatore",
-          "abiti": "Scomposto",
-          "oggetti_nemico": [
-            "bavaglio_sfera",
-            "benda_stoffa"
           ]
         }
-      ]
+      ],
+      "intro_lotta": "Ti alzi dal bancone facendo scricchiolare il legno sotto gli stivali e avanzi dritto verso il tavolo in fondo alla Lanterna Spenta. Uno degli strozzini tiene una cameriera piegata sul legno per i capelli mentre l'altra le strappa il corsetto ridendo. Appena gli pianti una mano pesante sulla spalla, **Bram** si volta ringhiando e **Nira** fa schioccare il frustino corto contro il tuo fianco: «Guarda chi fa l'eroe… adesso ti spogliamo davanti a tutta la sala e ti facciamo strisciare tra i tavoli!»"
     },
     "magazzino_rossa": {
       "id": "magazzino_rossa",
@@ -427,10 +428,12 @@
           "nome": "Rossa la Tagliagole",
           "livello": 2,
           "genere": "donna",
-          "hp_max": 76,
-          "libido_max": 85,
-          "atk": 15,
-          "def": 10,
+          "ruolo": "Provocatore",
+          "abiti": "Coperto",
+          "hp_max": 60,
+          "libido_max": 68,
+          "atk": 12,
+          "def": 8,
           "erotic_pwr": 15,
           "debolezze": [
             "Vincolo",
@@ -439,39 +442,39 @@
           "resistenze": [
             "Fisico"
           ],
+          "oggetti_nemico": [
+            "bavaglio_sfera",
+            "plug_piccolo"
+          ],
           "attacchi": [
             {
-              "nome": "Taglio Sporco",
+              "nome": "Lama sui Lacci",
               "tipo": "Fisico",
-              "hp": 13,
-              "lib": 7,
-              "desc": "Rossa scatta di lato mirando ai lacci dei tuoi abiti."
+              "hp": 12,
+              "lib": 8,
+              "desc": "Rossa ti taglia di netto i lacci degli abiti graffiandoti la pelle nuda con un riso cattivo."
             }
           ],
           "mosse_erotiche": [
             {
-              "nome": "Sputo e Carezza",
+              "nome": "Cavalcata Forzata sul Sale",
               "tipo": "Piacere",
               "hp": 4,
-              "lib": 20,
-              "desc": "Ti blocca contro una cassa strusciandoti addosso con rabbia eccitata."
+              "lib": 22,
+              "desc": "Ti butta sui sacchi, ti afferra l'inguine con mano ruvida e ti schiaccia le sue tette sudate e la figa bollente addosso senza lasciarti respirare."
             }
-          ],
-          "ruolo": "Provocatore",
-          "abiti": "Coperto",
-          "oggetti_nemico": [
-            "bavaglio_sfera",
-            "plug_piccolo"
           ]
         },
         {
           "nome": "Sgherro del Sale",
           "livello": 2,
           "genere": "uomo",
-          "hp_max": 62,
-          "libido_max": 70,
-          "atk": 13,
-          "def": 10,
+          "ruolo": "Bloccante",
+          "abiti": "Coperto",
+          "hp_max": 48,
+          "libido_max": 56,
+          "atk": 11,
+          "def": 8,
           "erotic_pwr": 10,
           "debolezze": [
             "Sacro",
@@ -480,37 +483,36 @@
           "resistenze": [
             "Fisico"
           ],
+          "oggetti_nemico": [
+            "manette_acciaio",
+            "polsiere_cuoio"
+          ],
           "attacchi": [
             {
-              "nome": "Catena Corta",
+              "nome": "Serrata di Catena",
               "tipo": "Vincolo",
               "hp": 10,
-              "lib": 8,
+              "lib": 7,
               "stato": {
                 "nome": "Legato",
                 "turni": 1,
-                "prob": 55
+                "prob": 50
               },
-              "desc": "Fa roteare una catena corta per agganciarti i polsi."
+              "desc": "Ti avvolge le braccia con la catena corta strattonandoti contro il suo petto sudato."
             }
           ],
           "mosse_erotiche": [
             {
-              "nome": "Spinta Brutale",
+              "nome": "Palpata Brutale al Culo",
               "tipo": "Piacere",
-              "hp": 5,
-              "lib": 14,
-              "desc": "Ti serra le spalle contro il legno ridendo."
+              "hp": 4,
+              "lib": 16,
+              "desc": "Ti piega contro una cassa strusciandoti il cazzo duro contro le natiche mentre ti tiene per il collo."
             }
-          ],
-          "ruolo": "Bloccante",
-          "abiti": "Coperto",
-          "oggetti_nemico": [
-            "manette_acciaio",
-            "polsiere_cuoio"
           ]
         }
-      ]
+      ],
+      "intro_lotta": "Spalanchi il portone cigolante del **Magazzino del Sale**. Tra le casse marchiate con il simbolo di Ottavia, **Rossa la Tagliagole** sta seduta a gambe larghe su un sacco squarciato, leccando la lama corta con un ghigno feroce mentre il suo sgherro ti chiude la porta alle spalle facendo tintinnare una catena corta: «Ottavia manda un cagnolino senza memoria a riprendersi la roba? Bene… ti sbatto sui sacchi di sale e ti tengo al guinzaglio fino a domani.»"
     },
     "bagni_coppia": {
       "id": "bagni_coppia",
@@ -548,10 +550,12 @@
           "nome": "Kora la Frustatrice",
           "livello": 3,
           "genere": "donna",
-          "hp_max": 84,
-          "libido_max": 92,
-          "atk": 16,
-          "def": 11,
+          "ruolo": "Provocatore",
+          "abiti": "Scomposto",
+          "hp_max": 72,
+          "libido_max": 78,
+          "atk": 14,
+          "def": 9,
           "erotic_pwr": 18,
           "debolezze": [
             "Vincolo",
@@ -560,40 +564,40 @@
           "resistenze": [
             "Piacere"
           ],
-          "attacchi": [
-            {
-              "nome": "Doppia Frustata",
-              "tipo": "Fisico",
-              "hp": 14,
-              "lib": 10,
-              "desc": "Due schiocchi secchi sul petto e sui fianchi nel vapore caldo."
-            }
-          ],
-          "mosse_erotiche": [
-            {
-              "nome": "Ordine Bollente",
-              "tipo": "Piacere",
-              "hp": 4,
-              "lib": 24,
-              "desc": "Ti afferra il mento soffiandoti vapore profumato sulle labbra."
-            }
-          ],
-          "ruolo": "Provocatore",
-          "abiti": "Scomposto",
           "oggetti_nemico": [
             "collare_ferro",
             "plug_piccolo",
             "morsetti_capezzoli"
+          ],
+          "attacchi": [
+            {
+              "nome": "Doppia Frustata Umida",
+              "tipo": "Fisico",
+              "hp": 13,
+              "lib": 10,
+              "desc": "Due schiocchi secchi sul petto e sull'interno coscia che ti fanno bruciare la pelle nel vapore."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Soffocamento tra le Cosce",
+              "tipo": "Piacere",
+              "hp": 4,
+              "lib": 24,
+              "desc": "Ti inchioda la nuca contro il marmo e ti spinge la figa fradicia di vapore sulla bocca, ordinandoti di leccare mentre ti schiaffeggia le guance."
+            }
           ]
         },
         {
           "nome": "Dren il Bruto",
           "livello": 3,
           "genere": "uomo",
-          "hp_max": 82,
-          "libido_max": 82,
-          "atk": 17,
-          "def": 12,
+          "ruolo": "Bloccante",
+          "abiti": "Scomposto",
+          "hp_max": 68,
+          "libido_max": 70,
+          "atk": 15,
+          "def": 10,
           "erotic_pwr": 13,
           "debolezze": [
             "Piacere",
@@ -602,37 +606,36 @@
           "resistenze": [
             "Fisico"
           ],
+          "oggetti_nemico": [
+            "manette_acciaio",
+            "cavigliere_catena"
+          ],
           "attacchi": [
             {
-              "nome": "Presa d'Orso",
+              "nome": "Presa Schiacciante",
               "tipo": "Vincolo",
               "hp": 13,
               "lib": 8,
               "stato": {
                 "nome": "Legato",
                 "turni": 1,
-                "prob": 60
+                "prob": 55
               },
-              "desc": "Ti blocca le braccia al petto con una presa schiacciante."
+              "desc": "Ti stringe le braccia dietro la schiena bloccandoti completamente contro il suo torso nudo."
             }
           ],
           "mosse_erotiche": [
             {
-              "nome": "Spinta Termale",
+              "nome": "Spinta sul Bordo della Vasca",
               "tipo": "Piacere",
-              "hp": 6,
+              "hp": 5,
               "lib": 18,
-              "desc": "Ti preme contro il bordo di pietra bollente."
+              "desc": "Ti schiaccia prono sul bordo di pietra bollente, allargandoti le natiche con mani pesanti e strusciandoti addosso."
             }
-          ],
-          "ruolo": "Bloccante",
-          "abiti": "Scomposto",
-          "oggetti_nemico": [
-            "manette_acciaio",
-            "cavigliere_catena"
           ]
         }
-      ]
+      ],
+      "intro_lotta": "Attraversi la cortina di vapore bollente dei **Bagni di Cenere**. Sul bordo della vasca principale, **Kora la Frustatrice** — pelle lucida d'acqua, corsetto slacciato e frusta a doppia coda in mano — incrocia il tuo sguardo e fischia al suo gigante a torso nudo **Dren**: «Carne fresca in cerca di guai! Dren, bloccalo sul marmo caldo che gli faccio vedere come si tratta chi ficca il naso qui dentro.»"
     },
     "bagni_pattuglia_3": {
       "id": "bagni_pattuglia_3",
@@ -774,7 +777,8 @@
             "ovetto_vibrante"
           ]
         }
-      ]
+      ],
+      "intro_lotta": "Nel corridoio stretto dietro le vasche sbucano **tre mercenari di cenere** armati fino ai denti: Galt il picchiatore, Syla con le corde da caccia e una Novizia d'Ombra dagli occhi accesi. Ti chiudono ogni via d'uscita ridendo: «Tre contro uno… vediamo quanto reggi prima di finire al nostro guinzaglio!»"
     },
     "ponte_chiuse": {
       "id": "ponte_chiuse",
@@ -892,7 +896,8 @@
             "plug_piccolo"
           ]
         }
-      ]
+      ],
+      "intro_lotta": "Avanzi a passo fermo fino alla sbarra ferrata del **Ponte delle Chiuse**. **Caporale Vance** sputa nel canale impugnando il manganello, mentre **Leda l'Inquisitrice** fa scattare due manette d'acciaio con un sorriso gelido: «Non vuoi pagare il dazio? Perfetto: ti spogliamo sul ponte davanti ai mercanti e vediamo se ti piace la nostra perquisizione.»"
     },
     "boss_marrok": {
       "id": "boss_marrok",
@@ -1001,6 +1006,156 @@
             "bavaglio_sfera",
             "plug_xl",
             "benda_stoffa"
+          ]
+        }
+      ],
+      "intro_lotta": "Le torce della **Darsena dei Mastini** tingono di rosso sangue l'acqua nera. In fondo al molo **Marrok, Capo dei Mastini**, poggia l'ancora a catena sulle assi facendole tremare; sul suo petto brilla il **Primo Sigillo d'Ossidiana**. Al suo fianco la sua **Guardia Scelta** fa tintinnare manette e bavaglio: «Così sei tu il fantasma tornato dall'oblio? Stanotte ti spezzo di nuovo e ti butto nel canale!»"
+    },
+    "taglia_vicoli_lv1": {
+      "id": "taglia_vicoli_lv1",
+      "nome": "Taglia Lv.1 — Tagliagole dei Vicoli",
+      "intro_lotta": "Segui le indicazioni della Bacheca fino a un vicolo cieco dietro i canali. Una tagliagole in corpetto aperto sta rovistando nel sacco di un mercante steso a terra: appena sente il tuo passo si gira ghignando con il pugnale basso: «Un volontario per farmi passare la noia? Vieni qui!»",
+      "descrizione": "Una predona agile dei Bassifondi, perfetta per allenarti, salire di livello e accumulare oro.",
+      "ricompense": {
+        "xp": 45,
+        "oro": 38
+      },
+      "esito_vittoria": "La tagliagole crolla nel fango lasciando cadere la borsa rubata. Incassi subito la taglia (+38 Oro, +45 XP)!",
+      "esito_sconfitta": "La tagliagole ti stende con un colpo sporco e ti fruga le tasche prima di sparire nei vicoli.",
+      "nemici": [
+        {
+          "nome": "Vex, Tagliagole dei Vicoli",
+          "livello": 1,
+          "genere": "donna",
+          "ruolo": "Provocatore",
+          "abiti": "Scomposto",
+          "hp_max": 42,
+          "libido_max": 48,
+          "atk": 9,
+          "def": 6,
+          "erotic_pwr": 12,
+          "debolezze": [
+            "Vincolo",
+            "Piacere"
+          ],
+          "resistenze": [
+            "Ombra"
+          ],
+          "oggetti_nemico": [
+            "benda_stoffa"
+          ],
+          "attacchi": [
+            {
+              "nome": "Graffio sui Fianchi",
+              "tipo": "Fisico",
+              "hp": 8,
+              "lib": 6,
+              "desc": "Ti apre uno strappo negli abiti ridendo sfrontata."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Mano nei Pantaloni",
+              "tipo": "Piacere",
+              "hp": 2,
+              "lib": 16,
+              "desc": "Ti chiude contro il muro afferrandoti l'inguine con presa bollente e sfacciata."
+            }
+          ]
+        }
+      ]
+    },
+    "taglia_pattuglia_lv2": {
+      "id": "taglia_pattuglia_lv2",
+      "nome": "Taglia Lv.2 — Pattuglia Estorsori (1 vs 2)",
+      "intro_lotta": "Intercetti due esattori dei Mastini sotto l'arco di pietra mentre riscuotono il pizzo da una bottega. Si voltano subito srotolando frusta e catene: «Altro lavoro extra per stanotte!»",
+      "descrizione": "Coppia di esattori dei Bassifondi: buona resa in Oro e XP per prepararti ai Bagni e al Boss.",
+      "ricompense": {
+        "xp": 75,
+        "oro": 65
+      },
+      "esito_vittoria": "Abbatti entrambi gli esattori e incassi il premio della Bacheca (+65 Oro, +75 XP)!",
+      "esito_sconfitta": "I due esattori ti mettono sotto nel vicolo e ti alleggeriscono di qualche moneta.",
+      "nemici": [
+        {
+          "nome": "Tark, Esattore",
+          "livello": 2,
+          "genere": "uomo",
+          "ruolo": "Bloccante",
+          "abiti": "Coperto",
+          "hp_max": 52,
+          "libido_max": 58,
+          "atk": 12,
+          "def": 8,
+          "erotic_pwr": 11,
+          "debolezze": [
+            "Piacere",
+            "Vincolo"
+          ],
+          "resistenze": [
+            "Fisico"
+          ],
+          "oggetti_nemico": [
+            "polsiere_cuoio"
+          ],
+          "attacchi": [
+            {
+              "nome": "Colpo di Catena",
+              "tipo": "Fisico",
+              "hp": 11,
+              "lib": 5,
+              "desc": "Tark mena una frustata di catena pesante alle gambe."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Stretta al Muro",
+              "tipo": "Piacere",
+              "hp": 4,
+              "lib": 16,
+              "desc": "Ti inchioda al muro premendoti il pacco duro contro il culo."
+            }
+          ]
+        },
+        {
+          "nome": "Lyssa, Frustatrice",
+          "livello": 2,
+          "genere": "donna",
+          "ruolo": "Provocatore",
+          "abiti": "Scomposto",
+          "hp_max": 44,
+          "libido_max": 54,
+          "atk": 10,
+          "def": 7,
+          "erotic_pwr": 15,
+          "debolezze": [
+            "Fisico",
+            "Vincolo"
+          ],
+          "resistenze": [
+            "Ombra"
+          ],
+          "oggetti_nemico": [
+            "bavaglio_sfera",
+            "plug_piccolo"
+          ],
+          "attacchi": [
+            {
+              "nome": "Schiocco sulle Cosce",
+              "tipo": "Fisico",
+              "hp": 10,
+              "lib": 8,
+              "desc": "Lyssa fa schioccare il cuoio sull'interno coscia."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Sputo e Bocca Sporca",
+              "tipo": "Piacere",
+              "hp": 3,
+              "lib": 20,
+              "desc": "Ti afferra la nuca spingendoti la faccia tra le sue tette sudate e ridendo mentre ti strofina la figa sulla coscia."
+            }
           ]
         }
       ]
@@ -1182,6 +1337,20 @@
           "sottotitolo": "Visite cliniche lunghe (Dom o Sub), Speculum, Enema, Sounding & Negozio Clinico",
           "tipo": "negozio",
           "vai_a": "ambulatorio_cerusica"
+        },
+        {
+          "id": "pz_bacheca",
+          "titolo": "Bacheca delle Taglie (Contratti Oro & XP)",
+          "sottotitolo": "Contratti ripetibili Lv.1 e Lv.2 per salire di livello e fare Oro",
+          "tipo": "missione",
+          "azione": "apri_bacheca"
+        },
+        {
+          "id": "pz_mercato_schiavi",
+          "titolo": "Mercato Notturno degli Schiavi (18:00–05:59)",
+          "sottotitolo": "Compra Femboy, Pet e Ponygirl già pronti o vendi i tuoi Prigionieri",
+          "tipo": "negozio",
+          "azione": "apri_mercato_schiavi"
         },
         {
           "id": "pz_mondo_vivo",
@@ -1544,5 +1713,113 @@
         }
       ]
     }
-  }
+  },
+  "covi_tiers": [
+    {
+      "id": "sotterraneo",
+      "nome": "Il Sotterraneo di Ottavia",
+      "costo": 0,
+      "cap": 3,
+      "bonus_oro": 1.0,
+      "stress_red": 10,
+      "ep_bonus": 0,
+      "desc": "Cantina blindata sotto la Lanterna Spenta. Gratuita dopo aver saldato il debito con Ottavia. Capienza: 3 prigioniere/sottomesse."
+    },
+    {
+      "id": "casa_pietra",
+      "nome": "Casa di Pietra sui Canali",
+      "costo": 280,
+      "cap": 6,
+      "bonus_oro": 1.25,
+      "stress_red": 15,
+      "ep_bonus": 1,
+      "desc": "Dimora fortificata con molo privato sui Bassifondi: fino a 6 prigioniere/sottomesse, +25% rendita passiva e +1 EP permanente."
+    },
+    {
+      "id": "palazzetto_velluto",
+      "nome": "Palazzetto di Velluto",
+      "costo": 650,
+      "cap": 12,
+      "bonus_oro": 1.6,
+      "stress_red": 25,
+      "ep_bonus": 3,
+      "desc": "Residenza nobiliare al confine con la Corte di Velluto: fino a 12 prigioniere/sottomesse, +60% rendita, -25% Stress/ciclo e +3 EP permanenti."
+    }
+  ],
+  "mercato_schiavi": [
+    {
+      "id": "sch_loren",
+      "nome": "Loren, Femboy in Gabbia",
+      "archetipo": "Femboy",
+      "genere": "uomo",
+      "prezzo": 190,
+      "forza": 9,
+      "magia": 14,
+      "obbedienza": 72,
+      "stress": 8,
+      "rango": "prigioniera",
+      "ruolo": "Taverna / Club / Piacere",
+      "note": "Snello, parigine a rete e gabbia di castità in acciaio chiusa a chiave: pronto a servire in ginocchio.",
+      "equip_init": {
+        "gambe": "calze_rete",
+        "castita": "gabbia_castita"
+      }
+    },
+    {
+      "id": "sch_kuro",
+      "nome": "Kuro, Pet Umano Addestrato",
+      "archetipo": "Pet Umano",
+      "genere": "uomo",
+      "prezzo": 230,
+      "forza": 13,
+      "magia": 7,
+      "obbedienza": 78,
+      "stress": 10,
+      "rango": "prigioniera",
+      "ruolo": "Servitù Taverna (+Bonus Petplay) / Covo",
+      "note": "Addestrato a quattro zampe con maschera, guanti a zampa e plug con coda di volpe.",
+      "equip_init": {
+        "viso": "maschera_pet",
+        "polsi": "guanti_zampa",
+        "posteriore": "plug_coda_volpe"
+      }
+    },
+    {
+      "id": "sch_elena",
+      "nome": "Elena, Ponygirl da Soma",
+      "archetipo": "Ponygirl",
+      "genere": "donna",
+      "prezzo": 280,
+      "forza": 17,
+      "magia": 6,
+      "obbedienza": 75,
+      "stress": 12,
+      "rango": "prigioniera",
+      "ruolo": "Trasporto Ponyplay (+Storage) / Bottega",
+      "note": "Gambe scolpite, finimenti completi da ponyplay, morso e coda equina: abilita subito le Bisacce da Soma!",
+      "equip_init": {
+        "torace": "finimenti_pony",
+        "bocca": "briglia_morso_pony",
+        "posteriore": "plug_coda_equina"
+      }
+    },
+    {
+      "id": "sch_mira",
+      "nome": "Mira, Paziente Ribelle",
+      "archetipo": "Cortigiana",
+      "genere": "donna",
+      "prezzo": 210,
+      "forza": 11,
+      "magia": 12,
+      "obbedienza": 55,
+      "stress": 14,
+      "rango": "prigioniera",
+      "ruolo": "Ambulatorio / Club / Sottomissione",
+      "note": "Orgogliosa e provocante: cede in fretta sul lettino della Sala Clinica.",
+      "equip_init": {
+        "torace": "camice_aperto",
+        "collo": "collare_ferro"
+      }
+    }
+  ]
 }
