@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#06060b" />
-  <title>KHARVEN v1.3 · Il Trono d'Ossidiana</title>
-  <link rel="stylesheet" href="style.css?v=1.3" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>KHARVEN v1.4 · Il Trono d'Ossidiana</title>
+  <link rel="stylesheet" href="style.css?v=1.4" />
 </head>
 <body class="res-full">
   <div class="bg-atmosphere" aria-hidden="true"></div>
@@ -17,7 +18,7 @@
     <div class="title-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <header class="title-hero">
-      <div class="title-badge">DARK GOTHIC RPG · VERSIONE 1.3 · LIVING EXPEDITIONS</div>
+      <div class="title-badge">DARK GOTHIC RPG · VERSIONE 1.4</div>
       <h1 class="title-logo">KHARVEN</h1>
       <p class="title-tagline">Il Trono d'Ossidiana</p>
     </header>
@@ -57,7 +58,7 @@
   <section id="screen-start" class="screen-start hidden">
     <div class="start-card">
       <div class="start-crest">⚔</div>
-      <div class="start-eyebrow">CREAZIONE PROTAGONISTA · KHARVEN v1.3</div>
+      <div class="start-eyebrow">CREAZIONE PROTAGONISTA · KHARVEN v1.4</div>
       <h1 class="start-title">KHARVEN</h1>
       <p class="start-sub">Il Trono d'Ossidiana — La Camera di Ottavia</p>
 
@@ -119,38 +120,45 @@
         <div class="top-pg">
           <strong id="hud-name">Vesper</strong>
           <span id="hud-cls" class="pill-muted">Ombra · Lv.1</span>
+          <span id="hud-lv-mob" class="pill-lv-mob">Lv.1</span>
         </div>
         <div class="top-loc">
           <span id="hud-time" class="pill-gold">22:30 · Notte</span>
-          <span id="hud-place">Stanza 3</span>
+          <span id="hud-place" class="hud-place-txt">Stanza 3</span>
           <button type="button" id="btn-rep-pill" class="pill-rep" title="Reputazione Bassifondi: Timore vs Fama da Preda">⚔ 0 · 🔥 0</button>
-          <button type="button" id="btn-toggle-stats" class="btn-mobile-fold" title="Mostra/Nascondi Barre">Stats ▾</button>
+          <button type="button" id="btn-toggle-stats" class="btn-mobile-fold" title="Mostra/Nascondi Barre">▾</button>
           <button type="button" id="btn-guide-hint" class="btn-hint-q" title="Indizi e Guida: cosa fare adesso">?</button>
         </div>
       </div>
 
       <div id="hud-collapsible" class="hud-collapsible">
-      <div class="top-stats-grid">
-        <div class="s-box clickable" data-stat="hp" title="Tocca per dettagli HP"><span>HP</span><b id="st-hp">100/100</b><div class="s-bar"><i id="bar-hp" class="b-hp"></i></div></div>
-        <div class="s-box clickable" data-stat="mp" title="Tocca per dettagli MP"><span>MP</span><b id="st-mp">40/40</b><div class="s-bar"><i id="bar-mp" class="b-mp"></i></div></div>
-        <div class="s-box clickable" data-stat="lib" title="Tocca per Voglia &amp; Masturbazione"><span>LIB</span><b id="st-lib">0/100</b><div class="s-bar"><i id="bar-lib" class="b-lib"></i></div></div>
-        <div class="s-box clickable" data-stat="ep" title="Tocca per dettagli EP"><span>EP</span><b id="st-ep">12</b><div class="s-bar"><i id="bar-ep" class="b-ep"></i></div></div>
-        <div class="s-box clickable" data-stat="ds" title="Tocca per dettagli Dom/Sub"><span>D/S</span><b id="st-ds">0</b><div class="s-bar"><i id="bar-ds" class="b-ds"></i></div></div>
-        <div class="s-box clickable" data-stat="oro" title="Tocca per dettagli Oro"><span>ORO</span><b id="st-oro" class="gold-txt">35</b><div class="s-bar"><i class="b-oro" style="width:100%"></i></div></div>
-      </div>
+        <div class="top-stats-grid">
+          <div class="s-box clickable" data-stat="hp" title="Tocca per dettagli HP"><div class="s-line"><span>HP</span><b id="st-hp">100/100</b></div><div class="s-bar"><i id="bar-hp" class="b-hp"></i></div></div>
+          <div class="s-box clickable" data-stat="mp" title="Tocca per dettagli MP"><div class="s-line"><span>MP</span><b id="st-mp">40/40</b></div><div class="s-bar"><i id="bar-mp" class="b-mp"></i></div></div>
+          <div class="s-box clickable" data-stat="lib" title="Tocca per Voglia &amp; Masturbazione"><div class="s-line"><span>LIB</span><b id="st-lib">0/100</b></div><div class="s-bar"><i id="bar-lib" class="b-lib"></i></div></div>
+          <div class="s-box clickable" data-stat="ep" title="Tocca per dettagli EP"><div class="s-line"><span>EP</span><b id="st-ep">12</b></div><div class="s-bar"><i id="bar-ep" class="b-ep"></i></div></div>
+          <div class="s-box clickable" data-stat="ds" title="Tocca per dettagli Dom/Sub"><div class="s-line"><span>D/S</span><b id="st-ds">0</b></div><div class="s-bar"><i id="bar-ds" class="b-ds"></i></div></div>
+          <div class="s-box clickable" data-stat="oro" title="Tocca per dettagli Oro"><div class="s-line"><span>ORO</span><b id="st-oro" class="gold-txt">35</b></div><div class="s-bar"><i class="b-oro" style="width:100%"></i></div></div>
+        </div>
 
-      <div id="worn-strip" class="worn-strip hidden" aria-label="Oggetti indossati"></div>
+        <div id="worn-strip" class="worn-strip hidden" aria-label="Oggetti indossati"></div>
 
-      <div id="sera-bar" class="sera-bar clickable" title="Clicca per aprire la scheda di Sera e richiamarla">
-        <span><b>Sera (Fata Oscura)</b> · <span id="sera-state">Dormiente nel Marchio</span></span>
-        <span id="sera-buff" class="muted">Tocca qui per dettagli ▸</span>
-      </div>
+        <div id="sera-bar" class="sera-bar clickable" title="Clicca per aprire la scheda di Sera e richiamarla">
+          <span class="sera-bar-main"><b>✦ Sera</b> · <span id="sera-state">Dormiente nel Marchio</span></span>
+          <span id="sera-buff" class="sera-bar-sub muted">Scheda ▸</span>
+        </div>
       </div>
     </header>
 
+    <!-- MOBILE-ONLY COMBAT TAB SWITCHER -->
+    <div id="mob-combat-tabs" class="mob-combat-tabs hidden">
+      <button type="button" class="mct-btn active" data-mct="arena">⚔ Arena &amp; Mosse</button>
+      <button type="button" class="mct-btn" data-mct="log">📜 Cronaca Lotta</button>
+    </div>
+
     <main id="hub-stage" class="hub-stage narrative-layout">
-      <!-- LEFT COLUMN: ATMOSPHERIC BANNER + CONTINUOUS STORY CHRONICLE -->
-      <section class="story-col">
+      <!-- LEFT COLUMN (DESKTOP) / TOP FLOW (MOBILE): BANNER + STORY CHRONICLE -->
+      <section id="story-col" class="story-col">
         <div id="loc-hero" class="loc-hero">
           <div class="loc-hero-overlay">
             <div id="loc-zone" class="loc-zone">LA LANTERNA SPENTA</div>
@@ -161,13 +169,8 @@
         <div id="story-feed" class="story-feed" role="log" aria-live="polite"></div>
       </section>
 
-      <!-- RIGHT COLUMN: INTERACTIVE HUB POINTS OR MULTI-ENEMY COMBAT PANEL -->
+      <!-- RIGHT COLUMN (DESKTOP) / INLINE BOTTOM FLOW OR ARENA TAB (MOBILE) -->
       <aside id="action-col" class="action-col">
-        <div class="mobile-action-bar">
-          <span id="mobile-action-lbl">Azioni &amp; Scelte</span>
-          <button type="button" id="btn-toggle-actions" class="btn-mobile-fold">Riduci ▾</button>
-        </div>
-
         <div id="panel-hub" class="panel-hub">
           <div class="points-head">
             <span>Azioni &amp; Punti Interattivi</span>
@@ -189,6 +192,7 @@
             <strong id="arena-title">Scontro</strong>
             <span id="arena-turn" class="pill-gold">Turno 1</span>
           </div>
+          <div id="mob-last-turn" class="mob-last-turn hidden" title="Tocca per leggere tutta la cronaca"></div>
           <div id="arena-player-state" class="arena-player-state"></div>
           <div id="arena-support-bar" class="arena-support-bar hidden"></div>
           <div id="arena-context-bar" class="arena-context-bar hidden"></div>
@@ -199,23 +203,28 @@
       </aside>
     </main>
 
+    <!-- FLOATING JUMP TO CHOICES BUTTON (MOBILE) -->
+    <button type="button" id="btn-mob-jump" class="btn-mob-jump hidden">↓ Scelte</button>
+
+    <!-- BOTTOM DOCK (7 ON DESKTOP · 5 CLEAN NATIVE TABS ON ANDROID) -->
     <nav class="hub-dock" aria-label="Azioni Rapide">
-      <button type="button" class="dock-btn" data-modal="equip_pg"><b>✦</b><span>Modifica PG</span></button>
-      <button type="button" class="dock-btn" data-modal="prigioniere"><b>⛓</b><span>Prigioniere <em id="dock-prig-n">0</em></span></button>
-      <button type="button" class="dock-btn" data-modal="tenda"><b>⛺</b><span>Tenda</span></button>
+      <button type="button" class="dock-btn" data-modal="equip_pg"><b>✦</b><span>PG</span></button>
+      <button type="button" class="dock-btn" data-modal="prigioniere"><b>⛓</b><span>Sub <em id="dock-prig-n">0</em></span></button>
+      <button type="button" class="dock-btn hide-mobile" data-modal="tenda"><b>⛺</b><span>Tenda</span></button>
       <button type="button" class="dock-btn" data-modal="borsa"><b>🎒</b><span>Borsa</span></button>
       <button type="button" class="dock-btn" data-modal="mappa"><b>🗺</b><span>Mappa</span></button>
-      <button type="button" class="dock-btn" data-modal="collezionabili"><b>🏆</b><span>Galleria</span></button>
-      <button type="button" class="dock-btn" data-modal="menu"><b>☰</b><span>Cronaca/Salva</span></button>
+      <button type="button" class="dock-btn hide-mobile" data-modal="collezionabili"><b>🏆</b><span>Galleria</span></button>
+      <button type="button" class="dock-btn" data-modal="menu"><b>☰</b><span class="lbl-desk">Cronaca/Salva</span><span class="lbl-mob">Altro</span></button>
     </nav>
   </div>
 
-  <!-- ================= MODAL OVERLAY ================= -->
+  <!-- ================= MODAL OVERLAY (NATIVE BOTTOM SHEET ON ANDROID) ================= -->
   <div id="modal-backdrop" class="modal-backdrop hidden">
     <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-handle" aria-hidden="true"></div>
       <div class="modal-head">
         <h3 id="modal-title">Dettagli</h3>
-        <button type="button" id="btn-modal-close" class="modal-close">✕</button>
+        <button type="button" id="btn-modal-close" class="modal-close" aria-label="Chiudi">✕</button>
       </div>
       <div id="modal-body" class="modal-body"></div>
     </div>
@@ -223,7 +232,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="audio.js?v=1.3"></script>
-  <script src="engine.js?v=1.3"></script>
+  <script src="audio.js?v=1.4"></script>
+  <script src="engine.js?v=1.4"></script>
 </body>
 </html>

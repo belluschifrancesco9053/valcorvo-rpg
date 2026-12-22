@@ -184,6 +184,8 @@
   let NODES = {};
   let ENEMY_MOVES = null;
   let ENCOUNTERS = null;
+  let TRAINING = null;
+  let mobCombatTab = 'arena';
   let state = null;
   let formGenere = 'uomo';
   let formOrient = 'switch';
@@ -980,7 +982,23 @@
       return '<article class="chron-card ' + kCls + '">' + headHtml + '<div class="chron-prose">' + fmtProse(e.text, e.genere) + '</div>' + badgesHtml + '</article>';
     }).join('');
     if (scrollBottom !== false) {
-      requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; });
+      requestAnimationFrame(() => {
+        if (window.innerWidth <= 860) {
+          const stg = $('hub-stage');
+          if (stg && !(state.combat && mobCombatTab === 'arena')) {
+            const ac = $('action-col');
+            if (ac && !state.combat) {
+              // Scroll so the latest story card + top of actions are cleanly visible!
+              const targetY = Math.max(0, ac.offsetTop - Math.round(stg.clientHeight * 0.48));
+              stg.scrollTop = targetY;
+            } else {
+              stg.scrollTop = stg.scrollHeight;
+            }
+          }
+        } else {
+          el.scrollTop = el.scrollHeight;
+        }
+      });
     }
   }
 
@@ -1062,6 +1080,7 @@
     const s = state.stats;
     $('hud-name').textContent = state.nome;
     $('hud-cls').textContent = state.classe_nome + ' · Lv.' + s.lv;
+    if ($('hud-lv-mob')) $('hud-lv-mob').textContent = 'Lv.' + s.lv;
     $('hud-time').textContent = formatClock() + ' · ' + currentPhaseName();
     const h = STORY.hubs[state.hub];
     $('hud-place').textContent = h ? h.nome : state.hub;
@@ -1083,7 +1102,7 @@
 
     if (state.sera.sveglia) {
       $('sera-state').textContent = (state.sera.forma === 'umana' ? 'Forma Umana' : 'Fata Oscura') + ' · Mood: ' + (state.sera.mood || 'Giocosa') + ' · Fiducia ' + state.sera.fiducia;
-      $('sera-buff').textContent = 'Tocca per Scheda & Richiama ▸';
+      $('sera-buff').textContent = (window.innerWidth <= 860 ? 'Scheda ▸' : 'Tocca per Scheda & Richiama ▸');
     } else {
       $('sera-state').textContent = 'Dormiente nel Marchio';
       $('sera-buff').textContent = 'Tocca il Marchio nella Stanza 3 per risvegliarla';
@@ -1280,14 +1299,19 @@
       renderStoryFeed(false);
     }
 
+    const shell = $('screen-game');
+    const ctabs = $('mob-combat-tabs');
     if (state.combat) {
+      if (shell) { shell.classList.add('in-combat'); shell.setAttribute('data-mob-ctab', mobCombatTab); }
+      if (ctabs) ctabs.classList.remove('hidden');
       $('panel-hub').classList.add('hidden');
       $('panel-node').classList.add('hidden');
       $('panel-combat').classList.remove('hidden');
-      if ($('mobile-action-lbl')) $('mobile-action-lbl').textContent = 'Combattimento · Turno ' + state.combat.turn;
       renderCombat();
       return;
     }
+    if (shell) shell.classList.remove('in-combat');
+    if (ctabs) ctabs.classList.add('hidden');
     if (state.activeEncounter) {
       $('panel-hub').classList.add('hidden');
       $('panel-combat').classList.add('hidden');
@@ -1911,6 +1935,8 @@
       ended: null
     };
     combatTab = 'fisico';
+    mobCombatTab = 'arena';
+    setMobCombatTab('arena');
     pushFeed({ kind: 'divider', text: '⚔ SCONTRO · ' + def.nome + ' · TURNO 1 ⚔' });
     pushFeed({ kind: 'story', title: def.nome, tag: 'Inizio Scontro', text: def.descrizione + (state.sera.sveglia ? '\nSera sfreccia accanto al tuo orecchio: «Scegli il bersaglio, strappa gli abiti e usa anche gli oggetti dalla Borsa se serve!»' : '') });
     setMusic('combat');
@@ -2113,6 +2139,19 @@
       supBar.classList.add('hidden');
     }
 
+    // Mobile last-turn recap right inside Arena tab
+    const mlt = $('mob-last-turn');
+    if (mlt) {
+      const lastCard = (state.storyFeed || []).slice().reverse().find(x => x.kind === 'enemy' || x.kind === 'player' || x.kind === 'sera' || x.kind === 'story');
+      if (lastCard && lastCard.text) {
+        mlt.classList.remove('hidden');
+        const snippet = resolveGen(lastCard.text).replace(/\*\*/g, '').replace(/\*/g, '').replace(/\n+/g, ' ');
+        mlt.innerHTML = '<strong>' + esc(lastCard.title || 'Ultimo Turno') + ':</strong> ' + esc(snippet.slice(0, 175)) + (snippet.length > 175 ? '…' : '') + '<small>Tocca per leggere tutta la Cronaca Lotta ▸</small>';
+        mlt.onclick = () => setMobCombatTab('log');
+      } else {
+        mlt.classList.add('hidden');
+      }
+    }
     renderContextualCombatBar();
     // 3. Enemy Cards (Role, Clothes, Posture, HP, Libido)
     const eWrap = $('arena-enemies');
@@ -2649,53 +2688,91 @@
     return count;
   }
 
-  // PRIGIONIERE & SOTTOMESSE MODAL
+  // ---------------- 10-LEVEL BDSM PRISONER TRAINING & 20 SUB-UNLOCKED MOVES ----------------
+  function subTrainLevel(p) {
+    return clamp(Math.floor((p.obbedienza || 0) / 10), 0, 10);
+  }
+
+  function subUnlockInfo(p) {
+    if (!TRAINING || !TRAINING.sub_unlocks) return null;
+    const u = TRAINING.sub_unlocks[p.id];
+    if (!u) return null;
+    const m5 = STORY.mosse_sbloccabili[u.lv5];
+    const m10 = STORY.mosse_sbloccabili[u.lv10];
+    return { lv5Id: u.lv5, lv5Move: m5, lv10Id: u.lv10, lv10Move: m10 };
+  }
+
+  function checkSubMoveUnlocks(p, badges) {
+    const info = subUnlockInfo(p);
+    if (!info) return [];
+    const lv = subTrainLevel(p);
+    const unlockedNow = [];
+    if (lv >= 5 && info.lv5Id && !state.mosse.includes(info.lv5Id)) {
+      state.mosse.push(info.lv5Id);
+      unlockedNow.push(info.lv5Move ? info.lv5Move.nome : info.lv5Id);
+      if (badges) badges.push('★ NUOVA MOSSA: ' + (info.lv5Move ? info.lv5Move.nome : info.lv5Id));
+    }
+    if (lv >= 10 && info.lv10Id && !state.mosse.includes(info.lv10Id)) {
+      state.mosse.push(info.lv10Id);
+      unlockedNow.push(info.lv10Move ? info.lv10Move.nome : info.lv10Id);
+      if (badges) badges.push('★★ MOSSA MASTER: ' + (info.lv10Move ? info.lv10Move.nome : info.lv10Id));
+    }
+    return unlockedNow;
+  }
+
+  // PRIGIONIERE & SOTTOMESSE MODAL (WITH 10-LEVEL TRAINING & MOVE UNLOCK PREVIEW)
   function openPrisonersModal() {
     if (!state.prigioniere.length) {
-      openModal('Prigioniere & Sottomesse', '<div class="m-card">Non hai ancora catturato nessuno. Esplora il **Magazzino del Sale** (Rossa), i **Bagni di Cenere** (Kora &amp; Vael) o il **Ponte delle Chiuse** (Leda)!</div>');
+      openModal('Prigioniere & Sottomesse', '<div class="m-card">Non hai ancora catturato nessuno. Porta almeno una **Corda da Cattura** in Borsa e sconfiggi **Nira** in Taverna, **Vex** nella Bacheca, **Rossa** al Magazzino del Sale, **Kora/Vael** ai Bagni o **Leda** al Ponte!</div>');
       return;
     }
     const html = state.prigioniere.map(p => {
       const m = calcEquipMods(p.equip);
+      const lv = subTrainLevel(p);
+      const uInfo = subUnlockInfo(p);
       const eqCount = Object.values(p.equip || {}).filter(Boolean).length;
       const isSott = p.rango === 'sottomessa';
       const canPromote = !isSott && p.obbedienza >= 80;
+      const m5Done = uInfo && state.mosse.includes(uInfo.lv5Id);
+      const m10Done = uInfo && state.mosse.includes(uInfo.lv10Id);
+      const unlockHtml = uInfo ? '<div class="train-milestones">' +
+        '<span class="tm-pill ' + (m5Done ? 'done' : 'next') + '">' + (m5Done ? '✓ ' : '🔒 Lv.5: ') + esc(uInfo.lv5Move ? uInfo.lv5Move.nome : 'Mossa 1') + '</span>' +
+        '<span class="tm-pill ' + (isSott ? 'done' : '') + '">' + (isSott ? '✓ Sottomessa' : '🔒 Lv.8: Consacrazione') + '</span>' +
+        '<span class="tm-pill ' + (m10Done ? 'done' : (m5Done ? 'next' : '')) + '">' + (m10Done ? '✓ ' : '🔒 Lv.10: ') + esc(uInfo.lv10Move ? uInfo.lv10Move.nome : 'Mossa 2') + '</span>' +
+      '</div>' : '';
+
       return '<div class="m-card">' +
-        '<div class="m-row"><strong>' + esc(p.nome) + '</strong><span class="pill-gold">' + (isSott ? '★ SOTTOMESSA' : 'PRIGIONIERA') + ' · Obb. ' + p.obbedienza + '%</span></div>' +
-        '<div class="muted" style="font-size:12px">' + esc(p.ruolo) + ' · Stress: ' + (p.stress || 0) + '% · Oggetti indosso: ' + eqCount + '</div>' +
-        '<div class="buff-txt">Bonus Oggetti: +' + m.ctrl + '% Controllo · ' + m.fuga + '% Fuga · +' + m.lib_gen + '% Libido' + (prisonerSetInfo(p).pet >= 2 ? ' · 🐾 SET PETPLAY' : '') + (prisonerSetInfo(p).pony >= 2 ? ' · 🐎 SET PONYPLAY (Soma Attiva)' : '') + '</div>' +
+        '<div class="m-row"><strong>' + esc(p.nome) + '</strong><span class="pill-gold">' + (isSott ? '★ SOTTOMESSA' : 'PRIGIONIERA') + ' · Lv.' + lv + '/10 (' + p.obbedienza + '%)</span></div>' +
+        '<div class="s-bar"><i class="b-lib" style="width:' + p.obbedienza + '%"></i></div>' +
+        '<div class="muted" style="font-size:12px">' + esc(p.ruolo) + ' · Stress: ' + (p.stress || 0) + '% · Oggetti: ' + eqCount + '</div>' +
+        '<div class="buff-txt">Bonus: +' + m.ctrl + '% Controllo · ' + m.fuga + '% Fuga · +' + m.lib_gen + '% Libido' + (prisonerSetInfo(p).pet >= 2 ? ' · 🐾 PETPLAY' : '') + (prisonerSetInfo(p).pony >= 2 ? ' · 🐎 PONYPLAY' : '') + '</div>' +
+        unlockHtml +
         (isSott ? '<div class="chip-row">' +
-          [['covo', 'Riposo Covo'], ['taverna', 'Lavora Taverna (+22 Oro/ciclo)'], ['bottega', 'Lavora Bottega (+28 Oro/ciclo)']].map(([mk, ml]) =>
+          [['covo', 'Riposo Covo'], ['taverna', 'Lavora Taverna (+22+ Oro)'], ['bottega', 'Lavora Bottega (+28+ Oro)']].map(([mk, ml]) =>
             '<button type="button" class="chip' + (p.mansione === mk ? ' active' : '') + '" data-job-p="' + p.id + '" data-job="' + mk + '">' + ml + '</button>'
           ).join('') + '</div>' : '') +
         '<div class="chip-row">' +
+          '<button type="button" class="btn-crimson" data-train-hub="' + p.id + '">🔥 Addestra (Lv.' + lv + '/10 · Usala &amp; Sblocca Mosse)</button>' +
           '<button type="button" class="btn-sm" data-mod-p="' + p.id + '">✦ Modifica (13 Slot)</button>' +
-          '<button type="button" class="btn-sm pink" data-train-p="' + p.id + '">Addestra (+15% Obb.)</button>' +
-          (canPromote ? '<button type="button" class="btn-crimson" data-promote-p="' + p.id + '">★ Consacra a Sottomessa!</button>' : '') +
-          '<button type="button" class="btn-sm danger" data-free-p="' + p.id + '">Libera (Oggetti → Borsa)</button>' +
+          (canPromote ? '<button type="button" class="btn-sm ok" data-promote-p="' + p.id + '">★ Consacra a Sottomessa!</button>' : '') +
+          '<button type="button" class="btn-sm danger" data-free-p="' + p.id + '">Libera (→ Borsa)</button>' +
         '</div>' +
       '</div>';
     }).join('');
     openModal('Prigioniere & Sottomesse (' + state.prigioniere.length + ')', html);
 
+    $('modal-body').querySelectorAll('[data-train-hub]').forEach(b => b.onclick = () => openTrainingHub(b.dataset.trainHub));
     $('modal-body').querySelectorAll('[data-mod-p]').forEach(b => b.onclick = () => openEquipModal('prig', b.dataset.modP));
-    $('modal-body').querySelectorAll('[data-train-p]').forEach(b => b.onclick = () => {
-      const p = state.prigioniere.find(x => x.id === b.dataset.trainP);
-      if (!p) return;
-      p.obbedienza = clamp(p.obbedienza + 15, 0, 100);
-      p.stress = clamp((p.stress || 0) + 6, 0, 100);
-      state.stats.dom_sub = clamp(state.stats.dom_sub + 3, -50, 50);
-      toast(p.nome.split(',')[0] + ': +15% Obbedienza!');
-      autoSave(); renderHud(); openPrisonersModal();
-    });
     $('modal-body').querySelectorAll('[data-promote-p]').forEach(b => b.onclick = () => {
       const p = state.prigioniere.find(x => x.id === b.dataset.promoteP);
       if (!p) return;
       p.rango = 'sottomessa';
       p.mansione = 'taverna';
+      addRep(6, 0);
+      sfx('win');
       addLog(p.nome + ' è stata consacrata a Sottomessa!');
       closeModal();
-      setEvent('Consacrazione — ' + p.nome, p.nome + ' si inginocchia davanti a te giurando fedeltà assoluta: da oggi è una **Sottomessa**. Non tenterà mai più la fuga e può lavorare per te nei Bassifondi di Kharven!', ['Nuovo Rango: Sottomessa', 'Mansioni Sbloccate']);
+      setEvent('★ Consacrazione — ' + p.nome, p.nome + ' si inginocchia nuda davanti a te baciandoti gli stivali e giurando devozione assoluta: da oggi è una **Sottomessa**. Non tenterà mai più la fuga, può lavorare nei Bassifondi per te e ti assiste in combattimento! Continua ad addestrarla fino al **Lv.10 (100%)** per sbloccare la sua seconda mossa estrema!', ['Nuovo Rango: Sottomessa', '+6 Timore', 'Supporto Lotta Attivo']);
       autoSave();
     });
     $('modal-body').querySelectorAll('[data-job-p]').forEach(b => b.onclick = () => {
@@ -2711,6 +2788,141 @@
       addLog('Hai liberato ' + p.nome + (ret ? ' recuperando ' + ret + ' oggetti.' : '.'));
       autoSave(); renderHud(); openPrisonersModal();
     });
+  }
+
+  function openTrainingHub(prigId) {
+    const p = state.prigioniere.find(x => x.id === prigId);
+    if (!p || !TRAINING) return;
+    const lv = subTrainLevel(p);
+    const uInfo = subUnlockInfo(p);
+    const m5Done = uInfo && state.mosse.includes(uInfo.lv5Id);
+    const m10Done = uInfo && state.mosse.includes(uInfo.lv10Id);
+
+    const headHtml =
+      '<div class="train-progress">' +
+        '<div class="m-row"><strong>' + esc(p.nome) + ' — Addestramento Lv.' + lv + ' / 10</strong><button type="button" class="btn-sm" id="th-back">← Lista</button></div>' +
+        '<div class="s-bar"><i class="b-lib" style="width:' + p.obbedienza + '%"></i></div>' +
+        '<div class="muted" style="font-size:11.5px">Obbedienza: <b>' + p.obbedienza + '%</b> (ogni sessione = +10% / +1 Livello; usare un attrezzo dalla Borsa dà +15%!). Stress: ' + (p.stress || 0) + '%.</div>' +
+        (uInfo ? '<div class="train-milestones">' +
+          '<span class="tm-pill ' + (m5Done ? 'done' : 'next') + '">' + (m5Done ? '✓ ' : '🔒 Lv.5 (50%): ') + esc(uInfo.lv5Move ? uInfo.lv5Move.nome : 'Mossa 1') + '</span>' +
+          '<span class="tm-pill ' + (m10Done ? 'done' : 'next') + '">' + (m10Done ? '✓ ' : '🔒 Lv.10 (100%): ') + esc(uInfo.lv10Move ? uInfo.lv10Move.nome : 'Mossa 2') + '</span>' +
+        '</div>' : '') +
+      '</div>';
+
+    const discHtml = '<div class="train-grid">' + TRAINING.disciplines.map(d => {
+      const locked = lv < (d.min_lv || 0);
+      return '<button type="button" class="train-card" data-disc="' + d.id + '"' + (locked ? ' disabled' : '') + '>' +
+        '<div class="m-row"><strong>' + esc(d.nome) + '</strong><span class="pill-gold">' + (locked ? '🔒 Lv.' + d.min_lv : esc(d.tag)) + '</span></div>' +
+        '<div class="muted" style="font-size:11.5px;line-height:1.35">' + esc(d.desc) + '</div>' +
+      '</button>';
+    }).join('') + '</div>';
+
+    openModal('🔥 Sala Addestramento BDSM · ' + p.nome.split(',')[0], headHtml + discHtml);
+    $('th-back').onclick = () => openPrisonersModal();
+    $('modal-body').querySelectorAll('[data-disc]').forEach(b => b.onclick = () => {
+      const d = TRAINING.disciplines.find(x => x.id === b.dataset.disc);
+      if (d) startTrainingSession(p, d);
+    });
+  }
+
+  let trSession = null;
+  function startTrainingSession(p, disc) {
+    if (areHandsBound()) { toast('Hai le mani legate! Fatti liberare prima di addestrare.'); return; }
+    setMusic('intimate');
+    const lv = subTrainLevel(p);
+    const P = p.nome.split(',')[0];
+    const p1Raw = lv >= 8 ? disc.p1_sub : (lv >= 4 ? disc.p1_mid : disc.p1_reb);
+    trSession = {
+      p, disc, step: 1, obGain: 10, stressGain: 8, usedToy: null,
+      log: [resolveGen(p1Raw.replace(/\{P\}/g, P), p.genere)]
+    };
+    renderTrainingStep();
+  }
+
+  function renderTrainingStep() {
+    const ts = trSession;
+    if (!ts) return;
+    const p = ts.p, d = ts.disc, P = p.nome.split(',')[0];
+    const bagTools = state.bag.filter(b => b.qty > 0 && CAT_MAP[b.id] && (CAT_MAP[b.id].tab === 'giochi' || CAT_MAP[b.id].tab === 'accessori')).slice(0, 3);
+    const logHtml = '<div class="med-dossier" id="tr-log">' + ts.log.map(x => '<p>' + fmtProse(x, p.genere) + '</p>').join('') + '</div>';
+
+    let ctrl = '';
+    if (ts.step === 1) {
+      ctrl = '<div class="m-card"><strong>Fase 1/2 — Usa ' + esc(P) + ' (' + esc(d.tag) + ')</strong><div class="chip-row">' +
+        '<button type="button" class="btn-crimson" data-tr1="hard">Ritmo Brutale &amp; Forzato (+10% Obb., +4 Dom)</button>' +
+        '<button type="button" class="btn-sm pink" data-tr1="slow">Controllo Lento &amp; Calibrato (+10% Obb., -Stress)</button>' +
+        bagTools.map(b => '<button type="button" class="btn-sm ok" data-tr-toy="' + b.id + '">Usa ' + esc(CAT_MAP[b.id].nome) + ' (+15% Obb.!)</button>').join('') +
+      '</div></div>';
+    } else if (ts.step === 2) {
+      ctrl = '<div class="m-card"><strong>Fase 2/2 — Come chiudi l\'addestramento?</strong><div class="chip-row">' +
+        '<button type="button" class="btn-crimson" data-tr2="cum">Portala al Culmine / Orgasmo Forzato (Libido PG 0, -Stress)</button>' +
+        '<button type="button" class="btn-sm pink" data-tr2="edge">Nega l\'Orgasmo &amp; Lasciala sul Filo (+3% Obb. extra, +5 Dom)</button>' +
+      '</div></div>';
+    } else {
+      ctrl = '<button type="button" class="btn-gold-outline w-full" id="tr-done">Concludi Sessione &amp; Registra Progressi →</button>';
+    }
+
+    openModal('🔥 Addestramento: ' + d.nome + ' · ' + P, logHtml + ctrl);
+    const tl = $('tr-log'); if (tl) tl.scrollTop = tl.scrollHeight;
+
+    $('modal-body').querySelectorAll('[data-tr1]').forEach(b => b.onclick = () => {
+      const k = b.dataset.tr1;
+      sfx('click');
+      if (k === 'hard') {
+        const raw = state.genere === 'donna' ? d.p2_hard_donna : d.p2_hard_uomo;
+        ts.log.push(resolveGen(raw.replace(/\{P\}/g, P), p.genere));
+        state.stats.dom_sub = clamp(state.stats.dom_sub + 4, -50, 50);
+      } else {
+        ts.stressGain = 3;
+        ts.log.push(resolveGen(d.p2_slow.replace(/\{P\}/g, P), p.genere));
+        state.stats.dom_sub = clamp(state.stats.dom_sub + 2, -50, 50);
+      }
+      ts.step = 2; renderTrainingStep();
+    });
+    $('modal-body').querySelectorAll('[data-tr-toy]').forEach(b => b.onclick = () => {
+      const it = CAT_MAP[b.dataset.trToy];
+      sfx('equip');
+      ts.obGain = 15; ts.usedToy = it.nome;
+      const raw = state.genere === 'donna' ? d.p2_hard_donna : d.p2_hard_uomo;
+      ts.log.push('Tiri fuori **' + it.nome + '** dalla Borsa usandolo spietatamente durante la sessione!\n\n' + resolveGen(raw.replace(/\{P\}/g, P), p.genere));
+      state.stats.dom_sub = clamp(state.stats.dom_sub + 5, -50, 50);
+      ts.step = 2; renderTrainingStep();
+    });
+    $('modal-body').querySelectorAll('[data-tr2]').forEach(b => b.onclick = () => {
+      const k = b.dataset.tr2;
+      sfx('click');
+      if (k === 'cum') {
+        state.stats.libido = 0;
+        ts.stressGain = Math.max(0, ts.stressGain - 4);
+        ts.log.push(resolveGen(d.p3_cum.replace(/\{P\}/g, P), p.genere));
+      } else {
+        ts.obGain += 3;
+        state.stats.dom_sub = clamp(state.stats.dom_sub + 5, -50, 50);
+        ts.log.push(resolveGen(d.p3_edge.replace(/\{P\}/g, P), p.genere));
+      }
+      ts.step = 3; renderTrainingStep();
+    });
+    if ($('tr-done')) $('tr-done').onclick = () => {
+      const prevLv = subTrainLevel(p);
+      p.obbedienza = clamp((p.obbedienza || 0) + ts.obGain, 0, 100);
+      p.stress = clamp((p.stress || 0) + ts.stressGain, 0, 100);
+      const newLv = subTrainLevel(p);
+      const badges = [P + ' Lv.' + newLv + '/10 (' + p.obbedienza + '%)', '+' + ts.obGain + '% Obbedienza'];
+      if (ts.usedToy) badges.push('Attrezzo: ' + ts.usedToy);
+      const unlocked = checkSubMoveUnlocks(p, badges);
+      addRep(3, 0); badges.push('+3 Timore');
+      advanceMinutes(40);
+      if (unlocked.length) {
+        sfx('win');
+        toast('★ NUOVA MOSSA IMPARATA: ' + unlocked.join(', ') + '!');
+      }
+      const summaryProse = ts.log[ts.log.length - 1] + (unlocked.length ? '\n\n**★ MAESTRIA RAGGIUNTA!** Grazie all\'addestramento di **' + P + '** hai sbloccato permanentemente in combattimento: **' + unlocked.join(' & ') + '**!' : '');
+      trSession = null;
+      setMusic('hub');
+      closeModal();
+      pushFeed({ kind: unlocked.length ? 'flashback' : 'player', title: 'Addestramento · ' + P + ' (' + d.tag + ')', text: summaryProse, badges });
+      autoSave(); renderHub();
+    };
   }
 
   // TENDA MODAL (SOLO / GRUPPO / SERA / SOTTOMISSIONE)
@@ -3878,7 +4090,17 @@
     const logHtml = state ? '<div class="m-card"><strong>Cronaca Recente</strong><div class="muted" style="font-size:12px;line-height:1.5">' +
       state.cronaca.slice(0, 15).map(l => '• ' + esc(l)).join('<br>') + '</div></div>' : '';
 
-    openModal('Cronaca, Salvataggi & Mod', '<div class="m-card"><strong>Slot Manuali</strong>' + slotHtml + '</div>' + modHtml + logHtml);
+    const quickGrid = state ? '<div class="quick-menu-grid">' +
+      '<button type="button" class="qm-btn" id="qm-tenda"><b>⛺</b><span>Tenda &amp; Riposo</span></button>' +
+      '<button type="button" class="qm-btn" id="qm-coll"><b>🏆</b><span>Galleria &amp; Trofei</span></button>' +
+      '<button type="button" class="qm-btn" id="qm-rep"><b>⚖</b><span>Reputazione</span></button>' +
+      '<button type="button" class="qm-btn" id="qm-set"><b>⚙</b><span>Impostazioni</span></button>' +
+    '</div>' : '';
+    openModal('Menu, Tenda, Galleria & Salva', quickGrid + '<div class="m-card"><strong>Slot Manuali</strong>' + slotHtml + '</div>' + modHtml + logHtml);
+    if ($('qm-tenda')) $('qm-tenda').onclick = () => openTendaModal();
+    if ($('qm-coll')) $('qm-coll').onclick = () => openCollectiblesModal('galleria');
+    if ($('qm-rep')) $('qm-rep').onclick = () => openRepModal();
+    if ($('qm-set')) $('qm-set').onclick = () => openSettingsModal();
 
     $('modal-body').querySelectorAll('[data-sv]').forEach(b => b.onclick = () => {
       slots[b.dataset.sv] = clone(state);
@@ -3924,6 +4146,20 @@
       r.readAsText(f);
     };
     if ($('btn-back-title')) $('btn-back-title').onclick = () => { closeModal(); showTitleScreen(); };
+  }
+
+  function setMobCombatTab(tab) {
+    mobCombatTab = tab === 'log' ? 'log' : 'arena';
+    const shell = $('screen-game');
+    if (shell) shell.setAttribute('data-mob-ctab', mobCombatTab);
+    document.querySelectorAll('[data-mct]').forEach(b => b.classList.toggle('active', b.dataset.mct === mobCombatTab));
+    if (mobCombatTab === 'log') {
+      const stg = $('hub-stage');
+      if (stg) requestAnimationFrame(() => { stg.scrollTop = stg.scrollHeight; });
+    } else {
+      const stg = $('hub-stage');
+      if (stg) stg.scrollTop = 0;
+    }
   }
 
   function showTitleScreen() {
@@ -3984,13 +4220,14 @@
     document.addEventListener('keydown', unlockOnce);
 
     try {
-      const [catR, stR, scR, ndR, emR, encR] = await Promise.all([
-        fetch('data/catalog.json?v=1.3'),
-        fetch('data/story_ch1.json?v=1.3'),
-        fetch('data/scenes.json?v=1.3'),
-        fetch('data/story_nodes.json?v=1.3'),
-        fetch('data/enemy_moves.json?v=1.3'),
-        fetch('data/encounters.json?v=1.3')
+      const [catR, stR, scR, ndR, emR, encR, trR] = await Promise.all([
+        fetch('data/catalog.json?v=1.4'),
+        fetch('data/story_ch1.json?v=1.4'),
+        fetch('data/scenes.json?v=1.4'),
+        fetch('data/story_nodes.json?v=1.4'),
+        fetch('data/enemy_moves.json?v=1.4'),
+        fetch('data/encounters.json?v=1.4'),
+        fetch('data/training.json?v=1.4')
       ]);
       CATALOG = await catR.json();
       CATALOG.forEach(it => { CAT_MAP[it.id] = it; });
@@ -3999,6 +4236,7 @@
       NODES = await ndR.json();
       ENEMY_MOVES = await emR.json();
       ENCOUNTERS = await encR.json();
+      TRAINING = await trR.json();
     } catch (err) {
       document.body.innerHTML = '<div style="padding:24px;color:#fecdd3;font-family:sans-serif"><h3>Errore di caricamento</h3><p>Avvia il gioco tramite server locale (GitHub Pages, Vercel o Live Server), non da file://. Dettaglio: ' + esc(err.message) + '</p></div>';
       return;
@@ -4052,14 +4290,24 @@
       const hc = $('hud-collapsible');
       if (!hc) return;
       const f = hc.classList.toggle('is-folded');
-      $('btn-toggle-stats').textContent = f ? 'Stats ▸' : 'Stats ▾';
+      $('btn-toggle-stats').textContent = f ? '▸' : '▾';
     };
-    if ($('btn-toggle-actions')) $('btn-toggle-actions').onclick = () => {
-      const ac = $('action-col');
-      if (!ac) return;
-      const f = ac.classList.toggle('is-folded');
-      $('btn-toggle-actions').textContent = f ? 'Apri ▴' : 'Riduci ▾';
-    };
+    document.querySelectorAll('[data-mct]').forEach(b => {
+      b.onclick = () => { sfx('click'); setMobCombatTab(b.dataset.mct); };
+    });
+    const stgEl = $('hub-stage');
+    const jmpBtn = $('btn-mob-jump');
+    if (stgEl && jmpBtn) {
+      stgEl.addEventListener('scroll', () => {
+        if (window.innerWidth > 860 || (state && state.combat)) { jmpBtn.classList.add('hidden'); return; }
+        const distBottom = stgEl.scrollHeight - stgEl.scrollTop - stgEl.clientHeight;
+        jmpBtn.classList.toggle('hidden', distBottom < 220);
+      }, { passive: true });
+      jmpBtn.onclick = () => {
+        const ac = $('action-col');
+        if (ac) stgEl.scrollTo({ top: ac.offsetTop - 10, behavior: 'smooth' });
+      };
+    }
 
     $('form-new-game').onsubmit = (e) => {
       e.preventDefault();
