@@ -123,7 +123,130 @@
         ]
       },
       "nodo_vittoria": "ch2_pattuglia_vittoria",
-      "nodo_sconfitta": "ch2_pattuglia_sconfitta"
+      "nodo_sconfitta": "ch2_pattuglia_sconfitta",
+      "nemici": [
+        {
+          "nome": "Maelis, Succube Frustatrice",
+          "livello": 2,
+          "genere": "donna",
+          "hp_max": 46,
+          "libido_max": 60,
+          "atk": 12,
+          "def": 8,
+          "erotic_pwr": 17,
+          "debolezze": [
+            "Sacro",
+            "Vincolo"
+          ],
+          "resistenze": [
+            "Piacere"
+          ],
+          "attacchi": [
+            {
+              "nome": "Frustata di Seta Cremisi",
+              "tipo": "Fisico",
+              "danni_hp": 12,
+              "danni_libido": 10,
+              "precisione": 86,
+              "descrizione": "Maelis fa schioccare la frusta di seta lungo i tuoi fianchi."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Carezza della Succube",
+              "tipo": "Piacere",
+              "danni_hp": 4,
+              "danni_libido": 20,
+              "precisione": 88,
+              "stato": {
+                "nome": "Calore",
+                "turni": 2,
+                "probabilita": 65
+              },
+              "descrizione": "Maelis ti sfiora il collo col fiato caldo e dolce."
+            }
+          ]
+        },
+        {
+          "nome": "Varro, Cultista del Rovo",
+          "livello": 2,
+          "genere": "uomo",
+          "hp_max": 48,
+          "libido_max": 58,
+          "atk": 13,
+          "def": 10,
+          "erotic_pwr": 12,
+          "debolezze": [
+            "Piacere",
+            "Sacro"
+          ],
+          "resistenze": [
+            "Fisico"
+          ],
+          "attacchi": [
+            {
+              "nome": "Cappio di Liana",
+              "tipo": "Vincolo",
+              "danni_hp": 10,
+              "danni_libido": 8,
+              "precisione": 80,
+              "stato": {
+                "nome": "Legato",
+                "turni": 1,
+                "probabilita": 60
+              },
+              "descrizione": "Varro lancia una matassa di liane elastiche per bloccarti polsi e spalle."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Stretta del Cultista",
+              "tipo": "Piacere",
+              "danni_hp": 5,
+              "danni_libido": 16,
+              "precisione": 84,
+              "descrizione": "Varro ti preme il petto nudo contro la schiena bloccandoti i fianchi."
+            }
+          ]
+        },
+        {
+          "nome": "Sentinella dei Rovi",
+          "livello": 2,
+          "genere": "donna",
+          "hp_max": 36,
+          "libido_max": 50,
+          "atk": 10,
+          "def": 7,
+          "erotic_pwr": 14,
+          "debolezze": [
+            "Fisico",
+            "Vincolo"
+          ],
+          "resistenze": [
+            "Ombra"
+          ],
+          "attacchi": [
+            {
+              "nome": "Sferzata di Rovo",
+              "tipo": "Fisico",
+              "danni_hp": 10,
+              "danni_libido": 7,
+              "precisione": 85,
+              "descrizione": "La Sentinella scatta dal fianco colpendoti con un ramo spinoso flessibile."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Polline di Distrazione",
+              "tipo": "Piacere",
+              "danni_hp": 3,
+              "danni_libido": 17,
+              "precisione": 86,
+              "descrizione": "Ti soffia addosso una nuvola di petali rossi per farti perdere la guardia."
+            }
+          ]
+        }
+      ]
     },
     "scontro_cacciatrice_rovi": {
       "id": "scontro_cacciatrice_rovi",
@@ -2046,6 +2169,13 @@
             "flag_add": "pronto_capitolo_3"
           },
           "next_node": "ch3_ritorno_borgo"
+        },
+        {
+          "id": "ch2_fine_vai_piazza",
+          "etichetta": "Resta a divertirti a Valcorvo (Piazza, Negozi, Club, Asta & Covo)",
+          "sottotitolo": "Torna liberamente nel Borgo prima di partire per il Capitolo 3",
+          "esito": "Decidi di goderti ancora il Borgo di Valcorvo tra botteghe, Club e il tuo Covo: il Passo delle Catene ti aspetterà quando sarai pront{o/a}.",
+          "next_node": "ch1_valcorvo_piazza"
         },
         {
           "id": "ch2_fine_riposa_rifugio",

@@ -188,13 +188,6 @@
         "quantita": 1,
         "tipo": "attrezzo",
         "descrizione": "Robusta corda intrecciata: utile per legare prigioniere, ancorare perni di trappole o calarsi."
-      },
-      {
-        "id": "sigillo_ritorno",
-        "nome": "Sigillo di Richiamo",
-        "quantita": 2,
-        "tipo": "teletrasporto",
-        "descrizione": "Pietra incisa con le rune della Piazza: ti teletrasporta istantaneamente alla Piazza di Valcorvo da qualsiasi sentiero."
       }
     ],
     "mosse_base": [
@@ -586,7 +579,93 @@
         ]
       },
       "nodo_vittoria": "ch1_gogna_vittoria",
-      "nodo_sconfitta": "ch1_gogna_sconfitta"
+      "nodo_sconfitta": "ch1_gogna_sconfitta",
+      "nemici": [
+        {
+          "nome": "Garrick lo Scorticatore",
+          "livello": 2,
+          "genere": "uomo",
+          "hp_max": 52,
+          "libido_max": 60,
+          "atk": 13,
+          "def": 9,
+          "erotic_pwr": 12,
+          "debolezze": [
+            "Vincolo",
+            "Sacro"
+          ],
+          "resistenze": [
+            "Fisico"
+          ],
+          "attacchi": [
+            {
+              "nome": "Frusta a Nodi",
+              "tipo": "Fisico",
+              "danni_hp": 14,
+              "danni_libido": 6,
+              "precisione": 82,
+              "descrizione": "Garrick fa schioccare la frusta pesante rasoterra, mordendoti le cosce con un colpo secco e brutale."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Presa del Bruto",
+              "tipo": "Piacere",
+              "danni_hp": 5,
+              "danni_libido": 18,
+              "precisione": 84,
+              "descrizione": "Garrick ti schiaccia contro il palo della gogna palpandoti senza vergogna con mani ruvide."
+            }
+          ]
+        },
+        {
+          "nome": "Imp Dispettosa",
+          "livello": 2,
+          "genere": "donna",
+          "hp_max": 34,
+          "libido_max": 55,
+          "atk": 9,
+          "def": 6,
+          "erotic_pwr": 16,
+          "debolezze": [
+            "Sacro",
+            "Fisico"
+          ],
+          "resistenze": [
+            "Ombra"
+          ],
+          "attacchi": [
+            {
+              "nome": "Laccio dell'Imp",
+              "tipo": "Vincolo",
+              "danni_hp": 7,
+              "danni_libido": 10,
+              "precisione": 80,
+              "stato": {
+                "nome": "Legato",
+                "turni": 1,
+                "probabilita": 60
+              },
+              "descrizione": "L'Imp ti cala addosso dalle spalle avvolgendoti i polsi con un nastro bollente mentre ti ride nell'orecchio."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Polvere di Zolfo Dolce",
+              "tipo": "Piacere",
+              "danni_hp": 3,
+              "danni_libido": 22,
+              "precisione": 86,
+              "stato": {
+                "nome": "Calore",
+                "turni": 2,
+                "probabilita": 70
+              },
+              "descrizione": "L'Imp ti soffia in faccia una manciata di polvere rosata che ti infiamma subito il respiro."
+            }
+          ]
+        }
+      ]
     },
     "scontro_incubo_grotta": {
       "id": "scontro_incubo_grotta",
@@ -728,7 +807,88 @@
         ]
       },
       "nodo_vittoria": "ch1_ponte_vittoria",
-      "nodo_sconfitta": "ch1_ponte_sconfitta"
+      "nodo_sconfitta": "ch1_ponte_sconfitta",
+      "nemici": [
+        {
+          "nome": "Sergente Brando",
+          "livello": 3,
+          "genere": "uomo",
+          "hp_max": 58,
+          "libido_max": 65,
+          "atk": 14,
+          "def": 11,
+          "erotic_pwr": 12,
+          "debolezze": [
+            "Piacere",
+            "Vincolo"
+          ],
+          "resistenze": [
+            "Fisico"
+          ],
+          "attacchi": [
+            {
+              "nome": "Colpo di Manganello",
+              "tipo": "Fisico",
+              "danni_hp": 15,
+              "danni_libido": 5,
+              "precisione": 84,
+              "descrizione": "Brando affonda il manganello pesante sulle tue coste per farti piegare le ginocchia sulla pietra del ponte."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Manette da Ronda",
+              "tipo": "Vincolo",
+              "danni_hp": 7,
+              "danni_libido": 14,
+              "precisione": 80,
+              "stato": {
+                "nome": "Legato",
+                "turni": 1,
+                "probabilita": 60
+              },
+              "descrizione": "Brando ti blocca le spalle contro il parapetto provando a chiuderti i ferri ai polsi."
+            }
+          ]
+        },
+        {
+          "nome": "Frustatrice del Ponte",
+          "livello": 3,
+          "genere": "donna",
+          "hp_max": 44,
+          "libido_max": 60,
+          "atk": 12,
+          "def": 8,
+          "erotic_pwr": 17,
+          "debolezze": [
+            "Vincolo",
+            "Piacere"
+          ],
+          "resistenze": [
+            "Ombra"
+          ],
+          "attacchi": [
+            {
+              "nome": "Schiocco di Ronda",
+              "tipo": "Fisico",
+              "danni_hp": 11,
+              "danni_libido": 9,
+              "precisione": 86,
+              "descrizione": "La Frustatrice fa sibilare il cuoio corto sulle tue gambe ridendo sfacciata."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Perquisizione Sporca",
+              "tipo": "Piacere",
+              "danni_hp": 4,
+              "danni_libido": 22,
+              "precisione": 88,
+              "descrizione": "Le mani della Frustatrice ti scivolano sotto i vestiti lungo l'inguine e il petto: «Vediamo cosa nascondi qui sotto!»"
+            }
+          ]
+        }
+      ]
     }
   },
   "nodi": [
@@ -821,7 +981,7 @@
       "ora": "notte",
       "blocca_navigazione": false,
       "cronaca_voce": "Controllo dell'equipaggiamento e partenza verso il Borgo di Valcorvo.",
-      "testo": "Ti tiri in piedi scrollandoti l'erba umida dalle cosce e fai l'inventario della bisaccia di cuoio che avevi al fianco. Dentro tintinnano trentacinque monete d'oro, una fiala di Pozione di Cura Minore, una matassa ruvida di Corda di Canapa e due pietre incise di rosso — **Sigilli di Richiamo**, utili per sparire dai guai e tornare di colpo alla Piazza di Valcorvo quando la pelle scotta troppo. Appena ti muovi, il Grimorio scatta chiuso da solo con un tonfo sordo e si aggancia alla tua cintura come se ci fosse nato.\n\nSotto la cresta la pista sterrata si tuffa in un corridoio nero di rovi alti e pietre sconnesse. Il vento sale dalla valle portando un odore strano: legna umida, ferro caldo e un sottofondo dolciastro che ti fa pizzicare la gola.\n\nLyra svolazza avanti di due passi, girandosi a mezz'aria verso di te: «Sei tratti lunghi e sporchi fino alle Porte di Valcorvo. Di notte questi sentieri sono terreno di caccia: brigantesse annoiate, succubi scappate dal bosco e trappole fatte apposta per appendere i viandanti a testa in giù. Laggiù dietro la prima curva sento già odore di cuoio sudato e brace accesa. Come scendiamo?»",
+      "testo": "Ti tiri in piedi scrollandoti l'erba umida dalle cosce e fai l'inventario della bisaccia di cuoio che avevi al fianco. Dentro tintinnano trentacinque monete d'oro, una fiala di Pozione di Cura Minore, e una matassa ruvida di Corda di Canapa (più avanti, a Valcorvo, potrai procurarti anche i **Sigilli di Richiamo** per tornare in Piazza al volo). Appena ti muovi, il Grimorio scatta chiuso da solo con un tonfo sordo e si aggancia alla tua cintura come se ci fosse nato.\n\nSotto la cresta la pista sterrata si tuffa in un corridoio nero di rovi alti e pietre sconnesse. Il vento sale dalla valle portando un odore strano: legna umida, ferro caldo e un sottofondo dolciastro che ti fa pizzicare la gola.\n\nLyra svolazza avanti di due passi, girandosi a mezz'aria verso di te: «Sei tratti lunghi e sporchi fino alle Porte di Valcorvo. Di notte questi sentieri sono terreno di caccia: brigantesse annoiate, succubi scappate dal bosco e trappole fatte apposta per appendere i viandanti a testa in giù. Laggiù dietro la prima curva sento già odore di cuoio sudato e brace accesa. Come scendiamo?»",
       "scelte": [
         {
           "id": "p3_scendi_deciso",
@@ -2254,6 +2414,16 @@
       "cronaca_voce": "Arrivo nella Piazza centrale del Borgo di Valcorvo.",
       "testo": "La **Piazza di Valcorvo** è un borgo vivo dove il cuoio, le catene e il desiderio fanno parte dell'aria che si respira. Di **Giorno** vedi mercanti che guidano sottomessi in finimenti da *ponyplay* lungo il selciato, *femboy* in calze a rete e gabbie di castità che servono fuori dai banchi, e la **Fucina del Cuoio** che martella a pieno ritmo. Di **Notte** le botteghe diurne chiudono e si accendono le lanterne cremisi: aprono il **Mercato Nero**, il **Club BDSM «La Cera Rossa»**, l'**Asta Notturna dei Prigionieri** e i **Vicoli Malfamati**.\n\nAl centro della piazza si erge il **Pilastro della Bilancia**, mentre attorno a te hai tutti i quartieri del Borgo a portata di passo.",
       "scelte": [
+        {
+          "id": "piazza_vai_ch3",
+          "etichetta": "Parti per il Passo delle Catene (Capitolo 3 — Ordine del Ferro)",
+          "sottotitolo": "Disponibile dopo aver completato il Bosco di Rovi",
+          "condizioni": {
+            "richiede_flag": "capitolo_2_completato"
+          },
+          "esito": "Quando ti senti pront{o/a}, lasci la Piazza di Valcorvo verso la Porta Nord e il Passo delle Catene.",
+          "next_node": "ch3_ritorno_borgo"
+        },
         {
           "id": "piazza_locanda",
           "etichetta": "Locanda della Catena d'Oro (Ottavia — Giorno & Notte)",
