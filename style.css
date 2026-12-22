@@ -109,7 +109,7 @@ html, body {
 
 /* MAIN RPG HUB SHELL */
 .hub-shell {
-  position: relative; z-index: 2; max-width: 1120px; width: 100%; height: 100dvh;
+  position: relative; z-index: 2; max-width: 100vw; width: 100%; height: 100dvh;
   margin: 0 auto; display: flex; flex-direction: column;
   background: rgba(8, 8, 15, 0.9); border-left: 1px solid var(--gold-line); border-right: 1px solid var(--gold-line);
 }
@@ -472,7 +472,7 @@ html, body {
 /* Resolution & Font Classes */
 body.res-full .hub-shell { max-width: 100vw; border-left: none; border-right: none; }
 body.res-960 .hub-shell { max-width: 960px; }
-body.res-1120 .hub-shell { max-width: 1120px; }
+body.res-1120 .hub-shell { max-width: 100vw; }
 body.res-1440 .hub-shell { max-width: 1440px; }
 body.font-lg .scene-desc, body.font-lg .event-banner, body.font-lg .med-dossier { font-size: 18.5px; }
 body.font-xl .scene-desc, body.font-xl .event-banner, body.font-xl .med-dossier { font-size: 21px; }
@@ -485,3 +485,72 @@ body.fx-off .title-embers { display: none !important; }
   .title-bottom-left { justify-content: flex-start; }
   .title-menu-btn { align-items: flex-end; padding: 11px 15px; }
 }
+
+
+/* ==========================================================================
+   KHARVEN V1.0 — FULLSCREEN HORIZONTAL, CLICKABLE STATS, TURN SEPARATORS & MINIGAMES
+   ========================================================================== */
+.cls-detail-box {
+  padding: 11px 13px; border-radius: 9px;
+  background: rgba(10, 10, 18, 0.92); border: 1px solid var(--gold-line); border-left: 3px solid var(--gold);
+  display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--soft);
+}
+.cls-detail-box strong { color: var(--gold-hi); font-size: 13px; }
+.cls-stat-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.cls-stat-pills span {
+  font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff;
+}
+
+.btn-hint-q {
+  width: 26px; height: 26px; border-radius: 99px; border: 1px solid var(--gold);
+  background: linear-gradient(135deg, rgba(212,175,106,0.22), rgba(40,20,30,0.9));
+  color: var(--gold-hi); font-weight: 800; font-size: 13px; cursor: pointer;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.btn-hint-q:hover { background: var(--gold); color: #09090f; }
+
+.s-box.clickable { cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease; }
+.s-box.clickable:hover { border-color: var(--gold); background: rgba(44, 16, 30, 0.72); }
+.sera-bar.clickable { cursor: pointer; transition: border-color 0.15s ease, filter 0.15s ease; }
+.sera-bar.clickable:hover { border-color: var(--gold); filter: brightness(1.12); }
+
+/* Combat Turn Separators */
+.turn-sep {
+  display: flex; align-items: center; gap: 10px; margin: 10px 0 8px;
+  font-family: var(--sans); font-size: 10px; font-weight: 800; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold);
+}
+.turn-sep::before, .turn-sep::after {
+  content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+}
+.log-player {
+  padding: 6px 10px; margin: 0 0 6px; border-radius: 7px;
+  background: rgba(24, 24, 40, 0.85); border-left: 3px solid var(--gold);
+}
+.log-enemy {
+  padding: 6px 10px; margin: 0 0 6px; border-radius: 7px;
+  background: rgba(54, 12, 24, 0.82); border-left: 3px solid var(--crimson-hi);
+}
+.log-sys {
+  padding: 5px 10px; margin: 0 0 6px; border-radius: 7px;
+  background: rgba(52, 16, 48, 0.72); border-left: 3px solid var(--rose);
+}
+
+/* Shop owned & comparison badges */
+.owned-pill {
+  font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+  background: rgba(52, 211, 153, 0.16); border: 1px solid var(--emerald); color: #a7f3d0;
+}
+.cmp-line {
+  font-size: 11px; color: var(--gold-hi); background: rgba(212, 175, 106, 0.08);
+  padding: 3px 7px; border-radius: 5px; border-left: 2px solid var(--gold-line);
+}
+
+/* Minigame Bars (Masturbation & Sera) */
+.mg-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0; }
+.mg-bar-box {
+  background: rgba(9, 9, 16, 0.92); border: 1px solid var(--gold-line); border-radius: 8px;
+  padding: 7px 9px; display: flex; flex-direction: column; gap: 4px; font-size: 11px;
+}
+.mg-bar-box b { color: var(--gold-hi); }

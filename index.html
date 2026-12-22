@@ -4,38 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#06060b" />
-  <title>KHARVEN · Il Trono d'Ossidiana (v9.3 — Il Trono d'Ossidiana)</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>KHARVEN v1.0 · Il Trono d'Ossidiana</title>
+  <link rel="stylesheet" href="style.css?v=1.0" />
 </head>
-<body>
+<body class="res-full">
   <div class="bg-atmosphere" aria-hidden="true"></div>
 
-  <!-- ================= MAIN TITLE SCREEN (SCHERMATA PRINCIPALE) ================= -->
+  <!-- ================= MAIN TITLE SCREEN ================= -->
   <section id="screen-title" class="screen-title">
     <div class="title-bg" aria-hidden="true"></div>
     <div class="title-vignette" aria-hidden="true"></div>
     <div class="title-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <header class="title-hero">
-      <div class="title-badge">DARK GOTHIC RPG · CAPITOLO I</div>
+      <div class="title-badge">DARK GOTHIC RPG · VERSIONE 1.0</div>
       <h1 class="title-logo">KHARVEN</h1>
       <p class="title-tagline">Il Trono d'Ossidiana</p>
     </header>
 
     <div class="title-bottom-bar">
-      <!-- SOTTO A SINISTRA: IMPOSTAZIONI & AUDIO -->
       <div class="title-bottom-left">
         <button type="button" id="btn-title-settings" class="title-btn-side">
           <span class="tb-ico">⚙</span>
           <span>Impostazioni</span>
         </button>
-        <button type="button" id="btn-title-audio" class="title-btn-side title-btn-audio" title="Attiva/Disattiva Musica">
+        <button type="button" id="btn-title-audio" class="title-btn-side" title="Attiva/Disattiva Musica">
           <span class="tb-ico" id="title-audio-ico">🔊</span>
           <span id="title-audio-lbl">Audio: Attivo</span>
         </button>
       </div>
 
-      <!-- SOTTO A DESTRA: CONTINUA, NUOVA PARTITA, CARICA, GALLERIA -->
       <div class="title-bottom-right">
         <button type="button" id="btn-title-continue" class="title-menu-btn is-primary hidden">
           <span class="tmb-main">Continua Partita</span>
@@ -43,10 +41,10 @@
         </button>
         <button type="button" id="btn-title-new" class="title-menu-btn is-crimson">
           <span class="tmb-main">Nuova Partita</span>
-          <small class="tmb-sub">Inizia nella Stanza 3 di Ottavia</small>
+          <small class="tmb-sub">Risvegliati nella Stanza 3 di Ottavia</small>
         </button>
         <button type="button" id="btn-title-load" class="title-menu-btn">
-          <span class="tmb-main">Carica Partita</span>
+          <span class="tmb-main">Carica / Importa</span>
         </button>
         <button type="button" id="btn-title-coll" class="title-menu-btn">
           <span class="tmb-main">Galleria &amp; Collezionabili</span>
@@ -59,7 +57,7 @@
   <section id="screen-start" class="screen-start hidden">
     <div class="start-card">
       <div class="start-crest">⚔</div>
-      <div class="start-eyebrow">DARK GOTHIC RPG HUB · CAPITOLO I</div>
+      <div class="start-eyebrow">CREAZIONE PROTAGONISTA · KHARVEN v1.0</div>
       <h1 class="start-title">KHARVEN</h1>
       <p class="start-sub">Il Trono d'Ossidiana — La Camera di Ottavia</p>
 
@@ -95,13 +93,14 @@
         </div>
 
         <div class="form-row">
-          <label>Classe Iniziale</label>
+          <label>Classe / Volontà Iniziale</label>
           <div class="class-grid" id="class-grid">
             <button type="button" class="cls-card active" data-cls="ombra"><b>Ombra dei Canali</b><span>Agilità &amp; Seduzione</span></button>
-            <button type="button" class="cls-card" data-cls="cavaliere"><b>Cavaliere d'Ossidiana</b><span>Forza &amp; Resistenza</span></button>
+            <button type="button" class="cls-card" data-cls="cavaliere"><b>Cavaliere d'Ossidiana</b><span>Forza &amp; Armatura</span></button>
             <button type="button" class="cls-card" data-cls="arcanista"><b>Arcanista del Marchio</b><span>Magia &amp; Vincoli</span></button>
             <button type="button" class="cls-card" data-cls="devoto"><b>Devoto delle Catene</b><span>Alto EP &amp; BDSM</span></button>
           </div>
+          <div id="cls-detail-box" class="cls-detail-box"></div>
         </div>
 
         <button type="submit" class="btn-crimson w-full">Svegliati nella Stanza 3 →</button>
@@ -115,7 +114,6 @@
 
   <!-- ================= MAIN RPG HUB SHELL ================= -->
   <div id="screen-game" class="hub-shell hidden">
-    <!-- TOP COMPACT HUD -->
     <header class="hub-topbar">
       <div class="top-id-row">
         <div class="top-pg">
@@ -123,27 +121,27 @@
           <span id="hud-cls" class="pill-muted">Ombra · Lv.1</span>
         </div>
         <div class="top-loc">
-          <span id="hud-time" class="pill-gold">Notte</span>
+          <span id="hud-time" class="pill-gold">22:30 · Notte</span>
           <span id="hud-place">Stanza 3</span>
+          <button type="button" id="btn-guide-hint" class="btn-hint-q" title="Indizi e Guida: cosa fare adesso">?</button>
         </div>
       </div>
 
       <div class="top-stats-grid">
-        <div class="s-box"><span>HP</span><b id="st-hp">100/100</b><div class="s-bar"><i id="bar-hp" class="b-hp"></i></div></div>
-        <div class="s-box"><span>MP</span><b id="st-mp">40/40</b><div class="s-bar"><i id="bar-mp" class="b-mp"></i></div></div>
-        <div class="s-box"><span>LIB</span><b id="st-lib">0/100</b><div class="s-bar"><i id="bar-lib" class="b-lib"></i></div></div>
-        <div class="s-box"><span>EP</span><b id="st-ep">12</b><div class="s-bar"><i id="bar-ep" class="b-ep"></i></div></div>
-        <div class="s-box"><span>D/S</span><b id="st-ds">0</b><div class="s-bar"><i id="bar-ds" class="b-ds"></i></div></div>
-        <div class="s-box"><span>ORO</span><b id="st-oro" class="gold-txt">35</b><div class="s-bar"><i class="b-oro" style="width:100%"></i></div></div>
+        <div class="s-box clickable" data-stat="hp" title="Tocca per dettagli HP"><span>HP</span><b id="st-hp">100/100</b><div class="s-bar"><i id="bar-hp" class="b-hp"></i></div></div>
+        <div class="s-box clickable" data-stat="mp" title="Tocca per dettagli MP"><span>MP</span><b id="st-mp">40/40</b><div class="s-bar"><i id="bar-mp" class="b-mp"></i></div></div>
+        <div class="s-box clickable" data-stat="lib" title="Tocca per Voglia &amp; Masturbazione"><span>LIB</span><b id="st-lib">0/100</b><div class="s-bar"><i id="bar-lib" class="b-lib"></i></div></div>
+        <div class="s-box clickable" data-stat="ep" title="Tocca per dettagli EP"><span>EP</span><b id="st-ep">12</b><div class="s-bar"><i id="bar-ep" class="b-ep"></i></div></div>
+        <div class="s-box clickable" data-stat="ds" title="Tocca per dettagli Dom/Sub"><span>D/S</span><b id="st-ds">0</b><div class="s-bar"><i id="bar-ds" class="b-ds"></i></div></div>
+        <div class="s-box clickable" data-stat="oro" title="Tocca per dettagli Oro"><span>ORO</span><b id="st-oro" class="gold-txt">35</b><div class="s-bar"><i class="b-oro" style="width:100%"></i></div></div>
       </div>
 
-      <div id="sera-bar" class="sera-bar">
+      <div id="sera-bar" class="sera-bar clickable" title="Clicca per aprire la scheda di Sera e richiamarla">
         <span><b>Sera (Fata Oscura)</b> · <span id="sera-state">Dormiente nel Marchio</span></span>
-        <span id="sera-buff" class="muted">Esplora la stanza per risvegliarla</span>
+        <span id="sera-buff" class="muted">Tocca qui per dettagli ▸</span>
       </div>
     </header>
 
-    <!-- CENTRAL INTERACTIVE STAGE (HUB BOARD OR MULTI-ENEMY ARENA) -->
     <main id="hub-stage" class="hub-stage">
       <!-- HUB MODE -->
       <div id="view-hub" class="view-hub">
@@ -168,7 +166,7 @@
         <div id="points-grid" class="points-grid"></div>
       </div>
 
-      <!-- COMBAT ARENA MODE (V9.1 TACTICAL) -->
+      <!-- COMBAT ARENA MODE -->
       <div id="view-combat" class="view-combat hidden">
         <div class="arena-head">
           <strong id="arena-title">Scontro</strong>
@@ -176,14 +174,13 @@
         </div>
         <div id="arena-player-state" class="arena-player-state"></div>
         <div id="arena-support-bar" class="arena-support-bar hidden"></div>
-        <div class="arena-hint">Tocca un nemico per selezionare il bersaglio (tieni d'occhio Ruoli, Abiti e Combo):</div>
+        <div class="arena-hint">Tocca un nemico per selezionare il bersaglio (Ruoli, Abiti &amp; Combo attivi):</div>
         <div id="arena-enemies" class="arena-enemies"></div>
         <div id="arena-log" class="arena-log"></div>
         <div id="arena-controls" class="arena-controls"></div>
       </div>
     </main>
 
-    <!-- BOTTOM CONTEXT DOCK -->
     <nav class="hub-dock" aria-label="Azioni Rapide">
       <button type="button" class="dock-btn" data-modal="equip_pg"><b>✦</b><span>Modifica PG</span></button>
       <button type="button" class="dock-btn" data-modal="prigioniere"><b>⛓</b><span>Prigioniere <em id="dock-prig-n">0</em></span></button>
@@ -208,7 +205,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="audio.js"></script>
-  <script src="engine.js"></script>
+  <script src="audio.js?v=1.0"></script>
+  <script src="engine.js?v=1.0"></script>
 </body>
 </html>
