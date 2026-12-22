@@ -1,8 +1,8 @@
 {
   "meta": {
-    "titolo": "KHARVEN v1.3 — Il Trono d'Ossidiana",
+    "titolo": "KHARVEN v1.4 — Il Trono d'Ossidiana",
     "capitolo": 1,
-    "sottotitolo": "Capitolo I — Spedizioni Reali, Reputazione & 200+ Abiti",
+    "sottotitolo": "Capitolo I — Android Native UI & Addestramento BDSM 10 Livelli",
     "hub_iniziale": "stanza_ottavia"
   },
   "mosse_base": [
@@ -163,6 +163,264 @@
       "hp": 24,
       "lib": 32,
       "desc": "Devastante su bersagli già Preparati o Legati."
+    },
+    "sub_facefuck": {
+      "id": "sub_facefuck",
+      "cat": "erotico",
+      "nome": "Facefuck Brutale (Deep Throat)",
+      "mp": 7,
+      "tipo": "Piacere",
+      "hp": 8,
+      "lib": 30,
+      "stato": {
+        "nome": "Imbavagliato",
+        "turni": 2,
+        "prob": 80
+      },
+      "desc": "[Nira Lv.5] Blocca la testa del bersaglio e gli/le sfonda la gola (Imbavagliato 2t + alta Libido)."
+    },
+    "sub_facesit_suffocate": {
+      "id": "sub_facesit_suffocate",
+      "cat": "erotico",
+      "nome": "Soffocamento tra le Cosce",
+      "mp": 10,
+      "tipo": "Piacere",
+      "hp": 14,
+      "lib": 38,
+      "sbilancia": true,
+      "desc": "[Nira Lv.10] Inchioda il bersaglio sotto il tuo sesso togliendogli aria e difese."
+    },
+    "sub_mano_lesta": {
+      "id": "sub_mano_lesta",
+      "cat": "erotico",
+      "nome": "Mano Lesta nell'Inguine",
+      "mp": 5,
+      "tipo": "Piacere",
+      "hp": 5,
+      "lib": 26,
+      "strip": true,
+      "desc": "[Vex Lv.5] Infila la mano sotto gli abiti slacciandoli e accendendo subito la Libido."
+    },
+    "sub_spanking_raffica": {
+      "id": "sub_spanking_raffica",
+      "cat": "bdsm",
+      "nome": "Spanking a Raffica",
+      "mp": 8,
+      "tipo": "Vincolo",
+      "hp": 14,
+      "lib": 32,
+      "stato": {
+        "nome": "Shock",
+        "turni": 1,
+        "prob": 75
+      },
+      "desc": "[Vex Lv.10] Raffica fulminea sulle natiche scoperte: Shock + alta Libido."
+    },
+    "sub_doggy_brutal": {
+      "id": "sub_doggy_brutal",
+      "cat": "erotico",
+      "nome": "Sfondamento da Dietro (Doggy)",
+      "mp": 8,
+      "tipo": "Piacere",
+      "hp": 16,
+      "lib": 34,
+      "desc": "[Rossa Lv.5] Piega il bersaglio in avanti travolgendolo con spinte brutali."
+    },
+    "sub_fisting_anale": {
+      "id": "sub_fisting_anale",
+      "cat": "bdsm",
+      "nome": "Fisting Anale Forzato",
+      "mp": 12,
+      "tipo": "Piacere",
+      "hp": 18,
+      "lib": 46,
+      "defDown": 5,
+      "stato": {
+        "nome": "Shock",
+        "turni": 1,
+        "prob": 85
+      },
+      "desc": "[Rossa Lv.10] Dilatazione estrema: enorme Libido, -5 DEF e Shock!"
+    },
+    "sub_fruste_umide": {
+      "id": "sub_fruste_umide",
+      "cat": "bdsm",
+      "nome": "Pioggia di Frustate Umide",
+      "mp": 7,
+      "tipo": "Vincolo",
+      "hp": 18,
+      "lib": 24,
+      "strip": true,
+      "desc": "[Kora Lv.5] Tre schiocchi calibrati che strappano gli abiti e bruciano la pelle."
+    },
+    "sub_doppia_pen": {
+      "id": "sub_doppia_pen",
+      "cat": "erotico",
+      "nome": "Doppia Penetrazione (con Sera)",
+      "mp": 14,
+      "tipo": "Piacere",
+      "hp": 22,
+      "lib": 52,
+      "desc": "[Kora Lv.10] Assalto combinato su entrambi gli accessi: manda quasi subito Al Culmine!"
+    },
+    "sub_perq_invasiva": {
+      "id": "sub_perq_invasiva",
+      "cat": "bdsm",
+      "nome": "Perquisizione Invasiva",
+      "mp": 7,
+      "tipo": "Vincolo",
+      "hp": 9,
+      "lib": 28,
+      "strip": true,
+      "stato": {
+        "nome": "Legato",
+        "turni": 1,
+        "prob": 75
+      },
+      "desc": "[Leda Lv.5] Blocca, sveste e fruga a fondo il bersaglio (Legato 1t)."
+    },
+    "sub_inquisizione_lock": {
+      "id": "sub_inquisizione_lock",
+      "cat": "bdsm",
+      "nome": "Sigillo d'Inquisizione",
+      "mp": 11,
+      "tipo": "Vincolo",
+      "hp": 16,
+      "lib": 36,
+      "stato": {
+        "nome": "Legato",
+        "turni": 2,
+        "prob": 90
+      },
+      "desc": "[Leda Lv.10] Blocca completamente il nemico per 2 turni con enorme pressione."
+    },
+    "sub_mungitura_pro": {
+      "id": "sub_mungitura_pro",
+      "cat": "erotico",
+      "nome": "Mungitura Prostatica / Punto G",
+      "mp": 7,
+      "tipo": "Piacere",
+      "hp": 6,
+      "lib": 36,
+      "prepara": true,
+      "desc": "[Vael Lv.5] Tocco interno chirurgico che fa esplodere la Libido."
+    },
+    "sub_edging_implacabile": {
+      "id": "sub_edging_implacabile",
+      "cat": "erotico",
+      "nome": "Edging Implacabile",
+      "mp": 9,
+      "tipo": "Piacere",
+      "hp": 8,
+      "lib": 42,
+      "defDown": 4,
+      "desc": "[Vael Lv.10] Porta il nemico sul filo distruggendone la difesa (-4 DEF)."
+    },
+    "sub_ginocchio_sub": {
+      "id": "sub_ginocchio_sub",
+      "cat": "bdsm",
+      "nome": "Sottomissione in Ginocchio",
+      "mp": 6,
+      "tipo": "Vincolo",
+      "hp": 10,
+      "lib": 28,
+      "sbilancia": true,
+      "desc": "[Loren Lv.5] Piega il nemico sulle ginocchia spezzandone la guardia."
+    },
+    "sub_gola_profonda_max": {
+      "id": "sub_gola_profonda_max",
+      "cat": "erotico",
+      "nome": "Gola Profonda Estrema",
+      "mp": 11,
+      "tipo": "Piacere",
+      "hp": 12,
+      "lib": 44,
+      "stato": {
+        "nome": "Imbavagliato",
+        "turni": 2,
+        "prob": 90
+      },
+      "desc": "[Loren Lv.10] Sfondamento orale spietato: Imbavagliato 2t e Libido massima."
+    },
+    "sub_guinzaglio_t": {
+      "id": "sub_guinzaglio_t",
+      "cat": "bdsm",
+      "nome": "Guinzaglio Corto & Strattone",
+      "mp": 6,
+      "tipo": "Vincolo",
+      "hp": 12,
+      "lib": 22,
+      "sbilancia": true,
+      "stato": {
+        "nome": "Legato",
+        "turni": 1,
+        "prob": 80
+      },
+      "desc": "[Kuro Lv.5] Trascina il bersaglio per il collo togliendogli l'equilibrio."
+    },
+    "sub_pet_quattro_zampe": {
+      "id": "sub_pet_quattro_zampe",
+      "cat": "bdsm",
+      "nome": "Umiliazione da Pet",
+      "mp": 10,
+      "tipo": "Piacere",
+      "hp": 14,
+      "lib": 40,
+      "defDown": 4,
+      "desc": "[Kuro Lv.10] Piega il nemico a quattro zampe distruggendone l'orgoglio (-4 DEF)."
+    },
+    "sub_morso_redini": {
+      "id": "sub_morso_redini",
+      "cat": "bdsm",
+      "nome": "Morso & Redini Strette",
+      "mp": 7,
+      "tipo": "Vincolo",
+      "hp": 14,
+      "lib": 24,
+      "stato": {
+        "nome": "Imbavagliato",
+        "turni": 2,
+        "prob": 85
+      },
+      "desc": "[Elena Lv.5] Silenzia il bersaglio controllandone la testa con le redini."
+    },
+    "sub_cavalcata_soma": {
+      "id": "sub_cavalcata_soma",
+      "cat": "fisico",
+      "nome": "Cavalcata da Soma (Sfinimento)",
+      "mp": 10,
+      "tipo": "Fisico",
+      "hp": 26,
+      "lib": 30,
+      "sbilancia": true,
+      "desc": "[Elena Lv.10] Sottomette e monta il bersaglio fino a svuotarlo di forze."
+    },
+    "sub_speculum_open": {
+      "id": "sub_speculum_open",
+      "cat": "bdsm",
+      "nome": "Dilatazione da Speculum",
+      "mp": 8,
+      "tipo": "Vincolo",
+      "hp": 10,
+      "lib": 32,
+      "strip": true,
+      "defDown": 4,
+      "desc": "[Mira Lv.5] Espone e apre il bersaglio togliendogli ogni protezione."
+    },
+    "sub_estim_scarica": {
+      "id": "sub_estim_scarica",
+      "cat": "magia",
+      "nome": "Scarica Clinica E-Stim",
+      "mp": 11,
+      "tipo": "Piacere",
+      "hp": 18,
+      "lib": 42,
+      "stato": {
+        "nome": "Shock",
+        "turni": 1,
+        "prob": 85
+      },
+      "desc": "[Mira Lv.10] Elettrostimolazione interna che manda in spasmo i nervi!"
     }
   },
   "collezionabili": {
