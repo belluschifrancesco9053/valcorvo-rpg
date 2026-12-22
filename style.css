@@ -961,3 +961,64 @@ body.fx-off .title-embers { display: none !important; }
   .start-card { padding: 18px 14px; }
   .form-grid-2 { grid-template-columns: 1fr; gap: 10px; }
 }
+
+
+/* ==========================================================================
+   KHARVEN V1.5 — 4-BUTTON DOCK, FULL PARTY COMBAT, TRAINING DASHBOARD & SERA STRUGGLE
+   ========================================================================== */
+.hub-dock.dock-4 {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px;
+}
+.hub-dock.dock-4 .dock-btn { min-height: 46px; font-size: 11.5px; }
+@media (max-width: 860px) {
+  .hub-dock.dock-4 { gap: 5px; padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); }
+  .hub-dock.dock-4 .dock-btn { min-height: 48px; font-size: 11.5px; }
+  .hub-dock.dock-4 .dock-btn b { font-size: 18px; }
+}
+
+.arena-party-bar {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 7px;
+}
+.party-card {
+  padding: 8px 10px; border-radius: 9px;
+  background: linear-gradient(135deg, rgba(16, 34, 32, 0.92), rgba(14, 14, 26, 0.96));
+  border: 1px solid rgba(52, 211, 153, 0.42); display: flex; flex-direction: column; gap: 5px;
+}
+.party-card.is-ko { opacity: 0.55; border-color: var(--crimson-hi); background: rgba(42, 10, 18, 0.85); }
+.party-card.is-pinned { border-color: var(--rose); box-shadow: 0 0 10px rgba(236, 72, 153, 0.25); }
+.party-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 10.5px; }
+.party-acts { display: flex; flex-wrap: wrap; gap: 4px; }
+.party-acts .btn-sm { padding: 4px 8px; font-size: 11px; min-height: 30px; }
+
+.tug-box {
+  padding: 10px 12px; border-radius: 10px;
+  background: rgba(14, 10, 24, 0.95); border: 1px solid var(--rose);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.tug-labels { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; }
+.tug-track {
+  position: relative; height: 12px; border-radius: 99px; overflow: hidden;
+  background: linear-gradient(90deg, rgba(244,63,94,0.65) 0%, rgba(40,20,40,0.9) 50%, rgba(52,211,153,0.65) 100%);
+  border: 1px solid var(--gold-line);
+}
+.tug-marker {
+  position: absolute; top: -2px; bottom: -2px; width: 6px; border-radius: 99px;
+  background: #fff; box-shadow: 0 0 10px #fff, 0 0 16px var(--gold-hi);
+  transform: translateX(-50%); transition: left 0.25s ease;
+}
+
+.tr-dash { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.tr-meter {
+  padding: 7px 9px; border-radius: 8px; background: rgba(12, 12, 22, 0.95);
+  border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 3px; font-size: 11px;
+}
+.tr-meter .b-pain { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+.tr-meter .b-ene  { background: linear-gradient(90deg, #10b981, #34d399); }
+.tr-meter .b-lube { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+.aff-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.aff-pill { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: rgba(52,211,153,0.14); border: 1px solid var(--emerald); color: #a7f3d0; }
+.lim-pill { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: rgba(244,63,94,0.14); border: 1px solid var(--crimson-hi); color: #fecdd3; }
+.state-pill { font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: rgba(245,158,11,0.2); border: 1px solid #f59e0b; color: #fef3c7; }
+.move-btn.is-locked-move { opacity: 0.45; cursor: not-allowed; border-color: rgba(244,63,94,0.35); }

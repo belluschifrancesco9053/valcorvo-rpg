@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#06060b" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>KHARVEN v1.4 · Il Trono d'Ossidiana</title>
-  <link rel="stylesheet" href="style.css?v=1.4" />
+  <title>KHARVEN v1.5 · Il Trono d'Ossidiana</title>
+  <link rel="stylesheet" href="style.css?v=1.5" />
 </head>
 <body class="res-full">
   <div class="bg-atmosphere" aria-hidden="true"></div>
@@ -18,7 +18,7 @@
     <div class="title-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <header class="title-hero">
-      <div class="title-badge">DARK GOTHIC RPG · VERSIONE 1.4</div>
+      <div class="title-badge">DARK GOTHIC RPG · VERSIONE 1.5 · PARTY & MASTERY</div>
       <h1 class="title-logo">KHARVEN</h1>
       <p class="title-tagline">Il Trono d'Ossidiana</p>
     </header>
@@ -58,7 +58,7 @@
   <section id="screen-start" class="screen-start hidden">
     <div class="start-card">
       <div class="start-crest">⚔</div>
-      <div class="start-eyebrow">CREAZIONE PROTAGONISTA · KHARVEN v1.4</div>
+      <div class="start-eyebrow">CREAZIONE PROTAGONISTA · KHARVEN v1.5</div>
       <h1 class="start-title">KHARVEN</h1>
       <p class="start-sub">Il Trono d'Ossidiana — La Camera di Ottavia</p>
 
@@ -195,6 +195,7 @@
           <div id="mob-last-turn" class="mob-last-turn hidden" title="Tocca per leggere tutta la cronaca"></div>
           <div id="arena-player-state" class="arena-player-state"></div>
           <div id="arena-support-bar" class="arena-support-bar hidden"></div>
+          <div id="arena-party-bar" class="arena-party-bar hidden"></div>
           <div id="arena-context-bar" class="arena-context-bar hidden"></div>
           <div class="arena-hint">Tocca un nemico per selezionare il bersaglio:</div>
           <div id="arena-enemies" class="arena-enemies"></div>
@@ -203,18 +204,13 @@
       </aside>
     </main>
 
-    <!-- FLOATING JUMP TO CHOICES BUTTON (MOBILE) -->
-    <button type="button" id="btn-mob-jump" class="btn-mob-jump hidden">↓ Scelte</button>
 
-    <!-- BOTTOM DOCK (7 ON DESKTOP · 5 CLEAN NATIVE TABS ON ANDROID) -->
-    <nav class="hub-dock" aria-label="Azioni Rapide">
+    <!-- CLEAN 4-BUTTON BOTTOM DOCK (PG · SUB · BORSA · MENU) -->
+    <nav class="hub-dock dock-4" aria-label="Azioni Rapide">
       <button type="button" class="dock-btn" data-modal="equip_pg"><b>✦</b><span>PG</span></button>
       <button type="button" class="dock-btn" data-modal="prigioniere"><b>⛓</b><span>Sub <em id="dock-prig-n">0</em></span></button>
-      <button type="button" class="dock-btn hide-mobile" data-modal="tenda"><b>⛺</b><span>Tenda</span></button>
       <button type="button" class="dock-btn" data-modal="borsa"><b>🎒</b><span>Borsa</span></button>
-      <button type="button" class="dock-btn" data-modal="mappa"><b>🗺</b><span>Mappa</span></button>
-      <button type="button" class="dock-btn hide-mobile" data-modal="collezionabili"><b>🏆</b><span>Galleria</span></button>
-      <button type="button" class="dock-btn" data-modal="menu"><b>☰</b><span class="lbl-desk">Cronaca/Salva</span><span class="lbl-mob">Altro</span></button>
+      <button type="button" class="dock-btn" data-modal="menu"><b>☰</b><span>Menu</span></button>
     </nav>
   </div>
 
@@ -232,7 +228,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="audio.js?v=1.4"></script>
-  <script src="engine.js?v=1.4"></script>
+  <script src="audio.js?v=1.5"></script>
+  <script src="engine.js?v=1.5"></script>
 </body>
 </html>
