@@ -180,6 +180,7 @@
   let CATALOG = [];
   let CAT_MAP = {};
   let STORY = null;
+  let SCENES = null;
   let state = null;
   let formGenere = 'uomo';
   let formOrient = 'switch';
@@ -282,6 +283,8 @@
       flags: [],
       donePoints: [],
       cronaca: ['Ti sei risvegliato senza memoria nella Stanza 3 sopra la taverna di Ottavia.'],
+      storyFeed: [],
+      usedScenes: {},
       combat: null,
       updatedAt: new Date().toISOString()
     };
@@ -373,6 +376,8 @@
     if (!state.covo.tier) state.covo.tier = 'sotterraneo';
     if (typeof state.chastityKeyHolder === 'undefined') state.chastityKeyHolder = null;
     if (state.sera && !state.sera.mood) state.sera.mood = 'Giocosa';
+    if (!Array.isArray(state.storyFeed)) state.storyFeed = [];
+    if (!state.usedScenes || typeof state.usedScenes !== 'object') state.usedScenes = {};
   }
 
   function formatClock() {
@@ -513,8 +518,143 @@
     try { localStorage.setItem(SAVE_AUTO, JSON.stringify(state)); } catch (_) {}
   }
 
+
+  // ---------------- V1.1 NARRATIVE PROSE ENGINE & ANTI-REPETITION ----------------
+  function resolveGen(txt, genere) {
+    if (!txt) return '';
+    const g = genere || (state ? state.genere : 'uomo');
+    return String(txt).replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g, (_, m, f) => (g === 'donna' ? f : m));
+  }
+
+  function fmtProse(raw, genere) {
+    const clean = resolveGen(raw, genere);
+    const paras = clean.split(/\n+/).map(s => s.trim()).filter(Boolean);
+    return paras.map(p => {
+      let h = esc(p)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+        .replace(/«([^»]+)»/g, '<span class="dlg-q">«$1»</span>');
+      return '<p>' + h + '</p>';
+    }).join('');
+  }
+
+  function pickFreshScene(pool, key, vars, genere) {
+    if (!Array.isArray(pool) || !pool.length) return '';
+    ensureV1State();
+    const used = state.usedScenes[key] || (state.usedScenes[key] = []);
+    let cands = pool.filter((_, idx) => !used.includes(idx));
+    if (!cands.length) {
+      state.usedScenes[key] = [];
+      cands = pool.slice();
+    }
+    const chosen = cands[Math.floor(Math.random() * cands.length)];
+    const origIdx = pool.indexOf(chosen);
+    if (origIdx >= 0) state.usedScenes[key].push(origIdx);
+    let out = chosen;
+    if (vars) {
+      for (const [k, v] of Object.entries(vars)) {
+        out = out.replace(new RegExp('\\{' + k + '\\}', 'g'), v);
+      }
+    }
+    return resolveGen(out, genere);
+  }
+
+  function pushFeed(entry) {
+    ensureV1State();
+    state.storyFeed.push(entry);
+    if (state.storyFeed.length > 48) state.storyFeed.shift();
+    renderStoryFeed(true);
+  }
+
+  function badgeCls(lbl) {
+    const s = String(lbl || '');
+    if (/^\+|Vittoria|Sbloccata|Sbloccato|Riposo|Recuperato|Attiva|Permanente|LIVELLO/i.test(s) && !/Libido|Voglia|Stress/i.test(s)) return 'pos';
+    if (/^-|Sconfitta|Perso|Bloccata|Chiuso/i.test(s) && !/Dom/i.test(s)) return 'neg';
+    if (/Libido|Voglia|Culmine|Sera|Castità/i.test(s)) return 'lib';
+    return '';
+  }
+
+  function renderStoryFeed(scrollBottom) {
+    const el = $('story-feed');
+    if (!el || !state) return;
+    ensureV1State();
+    el.innerHTML = state.storyFeed.map(e => {
+      if (e.kind === 'divider') return '<div class="chron-divider">' + esc(e.text) + '</div>';
+      if (e.kind === 'choice') return '<div class="chron-choice">▸ ' + esc(e.text) + '</div>';
+      const kCls = e.kind === 'enemy' ? 'k-enemy' : e.kind === 'player' ? 'k-player' : e.kind === 'sera' ? 'k-sera' : e.kind === 'flashback' ? 'k-flashback' : 'k-story';
+      const headHtml = e.title ? '<div class="chron-head"><span>' + esc(e.title) + '</span>' + (e.tag ? '<span class="pill-muted">' + esc(e.tag) + '</span>' : '') + '</div>' : '';
+      const badgesHtml = (e.badges && e.badges.length)
+        ? '<div class="chron-badges">' + e.badges.map(b => '<span class="cbadge ' + badgeCls(b) + '">' + esc(b) + '</span>').join('') + '</div>'
+        : '';
+      return '<article class="chron-card ' + kCls + '">' + headHtml + '<div class="chron-prose">' + fmtProse(e.text, e.genere) + '</div>' + badgesHtml + '</article>';
+    }).join('');
+    if (scrollBottom !== false) {
+      requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; });
+    }
+  }
+
+  // ---------------- WORN ITEMS STRIP RIGHT UNDER STAT BARS ----------------
+  function renderWornStrip() {
+    const strip = $('worn-strip');
+    if (!strip || !state) return;
+    const eq = state.equip || {};
+    const chips = [];
+
+    const ICONS_BY_SLOT = {
+      viso: '👁', bocca: '🤐', collo: '⚙', polsi: '⛓', caviglie: '⛓',
+      seni: '🎀', castita: '🔒', giochi: '💉', posteriore: '🔌'
+    };
+    const WATCH_SLOTS = ['castita', 'posteriore', 'giochi', 'seni', 'bocca', 'viso', 'polsi', 'caviglie', 'collo'];
+
+    if (!eq.torace && !eq.gambe) {
+      chips.push({ slot: 'torace', ico: '🔥', label: 'Nudo / Esposto', cls: 'is-exposed' });
+    } else if (!eq.torace || !eq.gambe) {
+      chips.push({ slot: 'torace', ico: '🔥', label: 'Seminudo', cls: 'is-exposed' });
+    }
+
+    for (const sl of WATCH_SLOTS) {
+      const id = eq[sl];
+      if (!id) continue;
+      const it = CAT_MAP[id];
+      if (!it) continue;
+      const isBound = (sl === 'polsi' && areHandsBound()) || (sl === 'castita' && !!state.chastityKeyHolder) || sl === 'bocca' || sl === 'caviglie';
+      const isToy = sl === 'posteriore' || sl === 'giochi' || sl === 'seni' || sl === 'castita';
+      const shortName = it.nome.split('(')[0].trim();
+      chips.push({
+        slot: sl,
+        ico: ICONS_BY_SLOT[sl] || '✦',
+        label: shortName + (sl === 'castita' && state.chastityKeyHolder ? ' [Bloccata]' : ''),
+        cls: isBound ? 'is-bound' : (isToy ? 'is-toy' : '')
+      });
+    }
+
+    if (!chips.length) {
+      strip.classList.add('hidden');
+      strip.innerHTML = '';
+      return;
+    }
+    strip.classList.remove('hidden');
+    strip.innerHTML = chips.map(c =>
+      '<button type="button" class="worn-chip ' + c.cls + '" data-worn-slot="' + c.slot + '" title="Tocca per gestire questo slot">' + c.ico + ' ' + esc(c.label) + '</button>'
+    ).join('');
+    strip.querySelectorAll('[data-worn-slot]').forEach(b => {
+      b.onclick = () => {
+        sfx('click');
+        const sl = b.dataset.wornSlot;
+        if ((sl === 'castita' && state.chastityKeyHolder) || (sl === 'polsi' && areHandsBound())) {
+          openAskHelpModal(sl);
+        } else {
+          const def = SLOTS_DEF.find(s => s.key === sl);
+          if (def) equipTab = def.tab;
+          openEquipModal('pg', null);
+        }
+      };
+    });
+  }
+
   function setEvent(title, text, badges, isFlashback) {
-    activeEvent = { title, text, badges: badges || [], isFlashback: !!isFlashback };
+    const isSera = /Sera|Fata/i.test(title || '');
+    pushFeed({ kind: isFlashback ? 'flashback' : (isSera ? 'sera' : 'story'), title: title, text: text, badges: badges || [] });
     renderHub();
   }
 
@@ -549,6 +689,7 @@
       $('sera-state').textContent = 'Dormiente nel Marchio';
       $('sera-buff').textContent = 'Tocca il Marchio nella Stanza 3 per risvegliarla';
     }
+    renderWornStrip();
   }
 
   function checkCond(c) {
@@ -561,41 +702,32 @@
 
   function renderHub() {
     renderHud();
+    const h = STORY.hubs[state.hub];
+    if (h) {
+      $('loc-hero').style.backgroundImage = "url('" + (h.bg || 'assets/intro_bg.jpg') + "')";
+      $('loc-zone').textContent = h.zona;
+      $('loc-title').textContent = h.nome;
+      $('loc-sub').textContent = h.sottotitolo;
+    }
+
+    // Seed initial room prose if feed is empty (fresh start!)
+    if (!state.storyFeed.length && h) {
+      pushFeed({ kind: 'divider', text: h.nome + ' · ' + formatClock() });
+      pushFeed({ kind: 'story', title: h.nome, tag: h.zona, text: h.descrizione });
+    } else {
+      renderStoryFeed(false);
+    }
+
     if (state.combat) {
-      $('view-hub').classList.add('hidden');
-      $('view-combat').classList.remove('hidden');
+      $('panel-hub').classList.add('hidden');
+      $('panel-combat').classList.remove('hidden');
       renderCombat();
       return;
     }
-    $('view-combat').classList.add('hidden');
-    $('view-hub').classList.remove('hidden');
+    $('panel-combat').classList.add('hidden');
+    $('panel-hub').classList.remove('hidden');
 
-    const h = STORY.hubs[state.hub];
     if (!h) return;
-    $('loc-hero').style.backgroundImage = "url('" + (h.bg || 'assets/intro_bg.jpg') + "')";
-    $('loc-zone').textContent = h.zona;
-    $('loc-title').textContent = h.nome;
-    $('loc-sub').textContent = h.sottotitolo;
-
-    const cleared = (h.id === 'magazzino_sale' && hasFlag('magazzino_ripulito'))
-      || (h.id === 'bagni_cenere' && hasFlag('bagni_ripuliti'))
-      || (h.id === 'ponte_chiuse' && hasFlag('ponte_liberato'))
-      || (h.id === 'darsena_mastini' && hasFlag('capitolo_1_completato'));
-    $('loc-desc').innerHTML = fmtText(cleared && h.descrizione_ritorno ? h.descrizione_ritorno : h.descrizione);
-
-    const eb = $('event-banner');
-    if (activeEvent) {
-      eb.classList.remove('hidden');
-      eb.classList.toggle('is-flashback', !!activeEvent.isFlashback);
-      eb.innerHTML =
-        '<div class="event-banner-head"><span>' + esc(activeEvent.title) + '</span><button type="button" class="btn-sm" id="btn-close-ev">Chiudi</button></div>' +
-        '<div>' + fmtText(activeEvent.text) + '</div>' +
-        (activeEvent.badges.length ? '<div class="event-badges">' + activeEvent.badges.map(b => '<span class="ebadge">' + esc(b) + '</span>').join('') + '</div>' : '');
-      $('btn-close-ev').onclick = () => { activeEvent = null; eb.classList.add('hidden'); };
-    } else {
-      eb.classList.add('hidden');
-    }
-
     const visiblePts = (h.punti || []).filter(p => checkCond(p.condizioni) && !(p.una_volta && state.donePoints.includes(p.id)));
     $('points-count').textContent = visiblePts.length + ' disponibili';
     const grid = $('points-grid');
@@ -613,7 +745,7 @@
           '<div class="pt-title"><span>' + esc(pt.titolo) + '</span><span class="pt-tag">' + (done ? 'Visto' : (pt.tipo || 'Azione')) + '</span></div>' +
           '<div class="pt-sub">' + esc(pt.sottotitolo || '') + '</div>' +
         '</div>';
-      btn.onclick = () => handlePoint(pt);
+      btn.onclick = () => { sfx('click'); handlePoint(pt); };
       grid.appendChild(btn);
     }
   }
@@ -625,6 +757,15 @@
     if (!state.discoveredHubs.includes(hubId)) state.discoveredHubs.push(hubId);
     advanceMinutes(15);
     if (state.sera.sveglia) state.sera.forma = 'fata';
+    const dest = STORY.hubs[hubId];
+    if (dest) {
+      const cleared = (dest.id === 'magazzino_sale' && hasFlag('magazzino_ripulito'))
+        || (dest.id === 'bagni_cenere' && hasFlag('bagni_ripuliti'))
+        || (dest.id === 'ponte_chiuse' && hasFlag('ponte_liberato'))
+        || (dest.id === 'darsena_mastini' && hasFlag('capitolo_1_completato'));
+      pushFeed({ kind: 'divider', text: dest.nome + ' · ' + formatClock() + ' (' + currentPhaseName() + ')' });
+      pushFeed({ kind: 'story', title: dest.nome, tag: dest.zona, text: (cleared && dest.descrizione_ritorno) ? dest.descrizione_ritorno : dest.descrizione });
+    }
     autoSave();
     renderHub();
     // Truly random Dark Fairy Sera encounter (not guaranteed, never back-to-back)
@@ -797,6 +938,7 @@
 
   function handlePoint(pt) {
     if (!state.donePoints.includes(pt.id)) state.donePoints.push(pt.id);
+    if (!pt.scontro_id && pt.tipo !== 'negozio') pushFeed({ kind: 'choice', text: pt.titolo });
 
     if (pt.scontro_id) {
       openCombatIntro(pt.scontro_id);
@@ -884,8 +1026,8 @@
       if (naked) react = 'Appena scendi le scale completamente nud' + (state.genere === 'donna' ? 'a' : 'o') + ', metà della sala si zittisce di colpo! Ottavia scoppia a ridere battendo il panno sul bancone: «Hai fegato da vendere o la febbre ti ha fritto il cervello! Copriti col baule di sopra… oppure resta così se ti piace attirare guai.»';
       else if (gagged) react = 'Ottavia fissa il bavaglio che indossi alzando un sopracciglio: «Interessante scelta per fare colazione. Toglilo quando vuoi parlare di affari, tesoro.»';
       addLog('Sei sceso nella Taverna «La Lanterna Spenta» da Ottavia.');
-      activeEvent = { title: 'Ingresso in Taverna', text: react, badges: naked ? ['Reazione: Nudità!', '+2 EP Scena'] : ['Nuovo Hub Sbloccato'], isFlashback: false };
       travelTo('taverna_ottavia');
+      pushFeed({ kind: 'story', title: 'Ottavia ti Squadra', text: react, badges: naked ? ['Reazione: Nudità!', '+2 EP Scena'] : ['Nuovo Hub Sbloccato'] });
       return;
     }
 
@@ -1047,9 +1189,13 @@
     $('ci-back').onclick = () => { closeModal(); };
   }
 
-  function addCombatLog(kind, text) {
+  function addCombatLog(kind, text, title, badges, genere) {
     if (!state.combat) return;
-    state.combat.log.push({ kind: kind || 'sys', text: text });
+    if (kind === 'sep') {
+      pushFeed({ kind: 'divider', text: text });
+    } else {
+      pushFeed({ kind: kind || 'story', title: title || '', text: text, badges: badges || [], genere: genere });
+    }
   }
 
   function startCombat(id) {
@@ -1079,10 +1225,12 @@
       seraBuffNext: false,
       sottomessaUsed: false,
       lentItems: [],
-      log: [{ kind: 'sep', text: '✦ TURNO 1 ✦' }, { kind: 'sys', text: def.descrizione + (state.sera.sveglia ? '\nSera sussurra al tuo fianco: «Attento alle combo: puoi usare anche oggetti dalla Borsa in lotta!»' : '') }],
+      log: [],
       ended: null
     };
     combatTab = 'fisico';
+    pushFeed({ kind: 'divider', text: '⚔ SCONTRO · ' + def.nome + ' · TURNO 1 ⚔' });
+    pushFeed({ kind: 'story', title: def.nome, tag: 'Inizio Scontro', text: def.descrizione + (state.sera.sveglia ? '\nSera sfreccia accanto al tuo orecchio: «Scegli il bersaglio, strappa gli abiti e usa anche gli oggetti dalla Borsa se serve!»' : '') });
     setMusic('combat');
     sfx('hit');
     autoSave();
@@ -1144,7 +1292,7 @@
       if ($('sera-free')) $('sera-free').onclick = () => {
         c.seraCharge = 0;
         c.playerPosture = 'In piedi';
-        c.log.push('✦ **Sera** squarcia l\'aria in forma d\'ombra e spezza i vincoli attorno a te: torni **In piedi**!');
+        addCombatLog('sera', '**Sera** squarcia l\'aria in forma d\'ombra e spezza i vincoli attorno a te: torni **In piedi**!');
         renderCombat();
       };
       if ($('sera-distract')) $('sera-distract').onclick = () => {
@@ -1153,7 +1301,7 @@
         c.seraCharge = 0;
         en.postura = 'Sbilanciato';
         en.statuses.push({ nome: 'Shock', turni: 1 });
-        c.log.push('✦ **Sera** appare davanti a **' + en.nome + '** distraendol' + (en.genere === 'uomo' ? 'o' : 'a') + ': applicato **Shock (1t)** e combo interrotta!');
+        addCombatLog('sera', '**Sera** appare davanti a **' + en.nome + '** distraendol' + (en.genere === 'uomo' ? 'o' : 'a') + ': applicato **Shock (1t)** e combo interrotta!');
         renderCombat();
       };
       if ($('sera-flame')) $('sera-flame').onclick = () => {
@@ -1162,7 +1310,7 @@
         c.seraCharge = 0;
         c.seraBuffNext = true;
         en.abiti = downgradeClothes(en.abiti);
-        c.log.push('✦ **Sera** accende il tuo Marchio (+40% alla prossima mossa) e strappa i lacci di **' + en.nome + '** → Abiti: **' + en.abiti + '**!');
+        addCombatLog('sera', '**Sera** accende il tuo Marchio (+40% alla prossima mossa) e strappa i lacci di **' + en.nome + '** → Abiti: **' + en.abiti + '**!');
         renderCombat();
       };
       if ($('sott-help')) $('sott-help').onclick = () => {
@@ -1170,7 +1318,7 @@
         c.sottomessaUsed = true;
         state.stats.hp = clamp(state.stats.hp + 30, 1, state.stats.hp_max);
         if (en && !en.ko) en.postura = 'Sbilanciato';
-        c.log.push('★ La tua Sottomessa interviene al tuo fianco: recuperi **+30 HP** e sbilanci **' + (en ? en.nome : 'il nemico') + '**!');
+        addCombatLog('sera', 'La tua Sottomessa interviene al tuo fianco: recuperi **+30 HP** e sbilanci **' + (en ? en.nome : 'il nemico') + '**!');
         renderHud(); renderCombat();
       };
     } else {
@@ -1198,14 +1346,7 @@
       eWrap.appendChild(card);
     });
 
-    $('arena-log').innerHTML = c.log.slice(-14).map(entry => {
-      if (typeof entry === 'string') return '<div class="log-sys">' + fmtText(entry) + '</div>';
-      if (entry.kind === 'sep') return '<div class="turn-sep">' + esc(entry.text) + '</div>';
-      if (entry.kind === 'player') return '<div class="log-player">' + fmtText(entry.text) + '</div>';
-      if (entry.kind === 'enemy') return '<div class="log-enemy">' + fmtText(entry.text) + '</div>';
-      return '<div class="log-sys">' + fmtText(entry.text) + '</div>';
-    }).join('');
-    $('arena-log').scrollTop = $('arena-log').scrollHeight;
+    renderStoryFeed(true);
 
     // 4. Controls
     const ctrl = $('arena-controls');
@@ -1310,7 +1451,7 @@
       const sBtn = document.createElement('button');
       sBtn.type = 'button'; sBtn.className = 'move-btn';
       sBtn.innerHTML = '<b style="color:#fb7185">Arrenditi e Subisci</b><small>Cedi subito il controllo ai nemici</small>';
-      sBtn.onclick = () => { state.combat.ended = 'sconfitta'; state.combat.log.push('Abbassi le difese e ti arrendi ai nemici.'); renderCombat(); };
+      sBtn.onclick = () => { state.combat.ended = 'sconfitta'; addCombatLog('enemy', 'Abbassi le braccia lasciando scivolare l\'arma a terra: ti arrendi allo sguardo predatorio dei nemici.', 'Resa'); renderCombat(); };
       mGrid.appendChild(sBtn);
     } else {
       const moves = allPlayerMoves().filter(m => m.cat === combatTab);
@@ -1335,79 +1476,97 @@
     const pMods = calcEquipMods(state.equip);
     c.defending = false;
 
-    // Passive Voglia from equipped toys/plug/sounding
+    // Passive Voglia from equipped toys/plug/sounding (Narrative Prose!)
     if (pMods.lib_gen > 0) {
       const passiveLib = Math.max(2, Math.round(pMods.lib_gen / 8));
       state.stats.libido = clamp(state.stats.libido + passiveLib, 0, state.stats.libido_max);
-      c.log.push('Gli oggetti che indossi pulsano sulla pelle: **+' + passiveLib + ' Voglia**.');
+      const wornKey = state.equip.posteriore ? 'plug' : state.equip.castita ? 'castita' : state.equip.giochi === 'sonda_sounding' ? 'sounding' : state.equip.seni ? 'morsetti' : state.equip.viso ? 'benda' : null;
+      const wornLine = (SCENES && SCENES.combat_worn_prose && wornKey && SCENES.combat_worn_prose[wornKey])
+        ? SCENES.combat_worn_prose[wornKey]
+        : 'Gli oggetti che porti addosso pulsano contro la pelle calda a ogni scatto del tuo corpo.';
+      addCombatLog('sera', wornLine, 'Oggetti Indosso', ['+' + passiveLib + ' Voglia']);
     }
 
+    const cm = (SCENES && SCENES.combat_moves) ? SCENES.combat_moves : {};
+    const cr = (SCENES && SCENES.combat_reactions) ? SCENES.combat_reactions : {};
+
     if (m.id === 'break_free') {
+      pushFeed({ kind: 'choice', text: 'Divincolati & Spezza la Presa' });
       const chance = clamp(55 + effStat('atk') * 2 + effStat('spd') * 2 - (pMods.fuga < 0 ? 15 : 0), 35, 92);
       if (Math.random() * 100 < chance) {
         c.playerPosture = 'In piedi';
-        c.log.push('Ti divincoli con uno strattone secco e **spezzi la presa**: torni **In piedi**!');
+        addCombatLog('player', pickFreshScene(cm.break_free_ok, 'bf_ok') || 'Spezzi la presa con uno strattone violento e torni in piedi!', 'Presa Spezzata', ['Postura: In piedi']);
       } else {
-        c.log.push('Provi a liberarti ma la presa regge ancora! (Usa **Sera: Spezza Vincoli** o riprova)');
+        addCombatLog('player', pickFreshScene(cm.break_free_fail, 'bf_fail') || 'La presa regge ancora!', 'Bloccato', ['Ancora ' + c.playerPosture]);
       }
     } else if (m.id === 'flee') {
+      pushFeed({ kind: 'choice', text: 'Tenta la Fuga' });
       if (Math.random() * 100 < (m.chance || 40)) {
         c.ended = 'fuga';
-        c.log.push('Sfrutti un varco tra i nemici e **riesci a fuggire** prima che ti chiudano!');
+        addCombatLog('player', pickFreshScene(cm.flee_ok, 'fl_ok') || 'Riesci a fuggire nell\'ombra!', 'Fuga Riuscita', ['Ritirata']);
         renderHud(); renderCombat(); autoSave(); return;
       } else {
         c.playerPosture = 'Sbilanciato';
-        c.log.push('Provi a fuggire ma i nemici ti tagliano la strada lasciandoti **Sbilanciato**!');
+        addCombatLog('player', pickFreshScene(cm.flee_fail, 'fl_fail') || 'Ti tagliano la via di fuga!', 'Fuga Fallita', ['Sbilanciato']);
       }
     } else if (m.id === 'guard') {
+      pushFeed({ kind: 'choice', text: 'Guardia & Respiro' });
       c.defending = true;
       state.stats.mp = clamp(state.stats.mp + 12, 0, state.stats.mp_max);
       const calm = pMods.castita ? 6 : 18;
       state.stats.libido = clamp(state.stats.libido - calm, 0, state.stats.libido_max);
       if (c.playerPosture === 'Sbilanciato') c.playerPosture = 'In piedi';
-      c.log.push('Ti chiudi in **Guardia**: +12 MP, -' + calm + ' Voglia' + (pMods.castita ? ' (ridotto dalla Castità)' : '') + ' e dimezzi i colpi in arrivo.');
+      addCombatLog('player', pickFreshScene(cm.guard, 'mv_guard') || 'Alzi la guardia e riprendi fiato.', 'Guardia Attiva', ['+12 MP', '-' + calm + ' Voglia', 'Danni dimezzati']);
     } else if (m.id === 'use_pozione') {
+      pushFeed({ kind: 'choice', text: 'Bevi Fiala di Sangue Dolce' });
       removeBag('pozione_cura', 1);
       state.stats.hp = clamp(state.stats.hp + 60, 1, state.stats.hp_max);
-      c.log.push('Bevi una Fiala di Sangue Dolce (+60 HP).');
+      addCombatLog('player', 'Stappi al volo la **Fiala di Sangue Dolce** con i denti e la mandi giù d\'un fiato: un calore denso ti chiude i tagli e rimette subito in tiro i muscoli.', 'Tonico', ['+60 HP']);
     } else if (m.id === 'use_olio') {
+      pushFeed({ kind: 'choice', text: 'Usa Olio Afrodisiaco su ' + target.nome.split(',')[0] });
       removeBag('olio_caldo', 1);
       target.libido = clamp(target.libido + 25, 0, target.libido_max);
       target.prepared = true;
       target.abiti = downgradeClothes(target.abiti);
-      addCombatLog('player', 'Spargi Olio Afrodisiaco su **' + target.nome + '** (+25 Libido, Abiti: **' + target.abiti + '**).');
+      addCombatLog('player', 'Scagli il contenuto caldo della boccetta d\'**Olio Afrodisiaco** dritto sul petto e sui fianchi di **' + target.nome.split(',')[0] + '**: la pelle diventa subito lucida, scivolosa e bollente mentre gli abiti si incollano scivolando giù.', 'Olio Afrodisiaco', ['+25 Libido', 'Abiti: ' + target.abiti]);
     } else if (m.id === 'use_bag_toy') {
       const it = CAT_MAP[m.itemId];
       if (it && removeBag(it.id, 1)) {
+        pushFeed({ kind: 'choice', text: 'Usa ' + it.nome + ' su ' + target.nome.split(',')[0] });
         c.lentItems = c.lentItems || [];
         c.lentItems.push(it.id);
-        let msg = 'Tiri fuori **' + it.nome + '** dalla Borsa e lo applichi a forza su **' + target.nome + '**! ';
+        const badges = ['Oggetto: ' + it.nome];
+        let storyTxt = '';
         if (it.slot === 'bocca') {
           target.statuses.push({ nome: fixGender('Imbavagliata', target.genere), turni: 2 });
           target.libido = clamp(target.libido + 18, 0, target.libido_max);
-          msg += 'Bocca tappata (2t) e +18 Libido!';
+          storyTxt = 'Sfrutti un varco nella guardia per afferrare la mascella di **' + target.nome.split(',')[0] + '** e ficcargli a forza **' + it.nome + '** tra i denti, stringendo la fibbia dietro la nuca: le sue minacce si spengono in un mugolio roco e carico di saliva.';
+          badges.push('Imbavagliato 2t', '+18 Libido');
         } else if (it.slot === 'polsi' || it.slot === 'caviglie' || it.slot === 'collo') {
           target.statuses.push({ nome: fixGender('Legata', target.genere), turni: 2 });
           target.libido = clamp(target.libido + 16, 0, target.libido_max);
-          msg += 'Immobilizzat' + (target.genere === 'uomo' ? 'o' : 'a') + ' (2t) e +16 Libido!';
+          storyTxt = 'Scatti alle spalle di **' + target.nome.split(',')[0] + '** e gli chiudi di colpo **' + it.nome + '** addosso: uno scatto secco lo blocca sul posto, spezzandone la carica e lasciandolo esposto davanti a te.';
+          badges.push('Legato 2t', '+16 Libido');
         } else {
           target.abiti = downgradeClothes(target.abiti);
           target.libido = clamp(target.libido + 32, 0, target.libido_max);
-          msg += '+32 Libido e Abiti → **' + target.abiti + '**!';
+          storyTxt = 'Tiri fuori **' + it.nome + '** dalla Borsa e, bloccando i fianchi di **' + target.nome.split(',')[0] + '**, glielo premi a forza sulla pelle nuda: un brivido violento gli taglia il respiro mentre gli abiti cedono del tutto.';
+          badges.push('+32 Libido', 'Abiti: ' + target.abiti);
         }
-        if (target.libido >= target.libido_max && !target.culmine) { target.culmine = true; msg += ' → **AL CULMINE!**'; }
-        addCombatLog('player', msg);
+        if (target.libido >= target.libido_max && !target.culmine) { target.culmine = true; badges.push('AL CULMINE!'); }
+        addCombatLog('player', storyTxt, 'Attrezzo dalla Borsa', badges);
       }
     } else {
-      // Sul Filo hesitation risk (20%)
+      pushFeed({ kind: 'choice', text: m.nome + (m.aoe ? ' (Tutti)' : ' → ' + target.nome.split(',')[0]) });
       if (vt.id === 'filo' && Math.random() < 0.2) {
-        c.log.push('La tua Voglia **Sul Filo** ti annebbia la vista per un battito: perdi il tempo della mossa!');
+        addCombatLog('sera', 'Il calore bruciante della tua Voglia **Sul Filo** ti fa mancare il respiro per un istante fatale: la mano trema e perdi il tempo della mossa!', 'Esitazione (Sul Filo)', ['Turno perso']);
       } else {
         if (m.mp) state.stats.mp = Math.max(0, state.stats.mp - m.mp);
         const seraBoost = c.seraBuffNext ? 1.4 : 1.0;
         c.seraBuffNext = false;
         const targets = m.aoe ? c.enemies.filter(x => !x.ko) : [target];
         for (const en of targets) {
+          const N = en.nome.split(',')[0];
           const isWeak = en.debolezze.includes(m.tipo);
           const isRes = en.resistenze.includes(m.tipo);
           const mult = (isWeak ? 1.35 : isRes ? 0.72 : 1) * seraBoost;
@@ -1416,40 +1575,58 @@
           const clMult = clothesLibMult(en.abiti);
           const libDmg = m.lib > 0 ? Math.max(3, Math.round((m.lib + Math.round(effStat('ep') * vt.epMult * 0.45)) * mult * clMult)) : 0;
           const wasCulmine = en.culmine;
+          const prevClothes = en.abiti;
 
           en.hp = Math.max(0, en.hp - hpDmg);
           en.libido = Math.min(en.libido_max, en.libido + libDmg);
           if (m.defDown) en.defDown = Math.min(6, en.defDown + m.defDown);
           if (m.prepara) en.prepared = true;
 
-          let extraNote = '';
-          if (m.strip && en.abiti !== 'Esposto') {
-            en.abiti = downgradeClothes(en.abiti);
-            extraNote += ' · Abiti → **' + en.abiti + '**!';
-          }
-          if (m.sbilancia) {
-            en.postura = 'Sbilanciato';
-            extraNote += ' · **Sbilanciato**!';
-          }
+          const badges = [];
+          if (hpDmg > 0) badges.push('-' + hpDmg + ' HP ' + N);
+          if (libDmg > 0) badges.push('+' + libDmg + ' Libido ' + N);
+          if (isWeak) badges.push('Debolezza ' + m.tipo + '!');
+          if (m.strip && en.abiti !== 'Esposto') { en.abiti = downgradeClothes(en.abiti); badges.push('Abiti → ' + en.abiti); }
+          if (m.sbilancia) { en.postura = 'Sbilanciato'; badges.push(N + ' Sbilanciato'); }
           if (m.stato && Math.random() * 100 < m.stato.prob) {
             const stN = fixGender(m.stato.nome, en.genere);
             en.statuses.push({ nome: stN, turni: m.stato.turni });
-            extraNote += ' · Applicato **' + stN + '**!';
+            badges.push(stN + ' (' + m.stato.turni + 't)');
           }
 
-          let line = 'Usi **' + m.nome + '** su **' + en.nome + '**: ' + (hpDmg ? '-' + hpDmg + ' HP ' : '') + (libDmg ? '+' + libDmg + ' Libido ' : '') + (isWeak ? '(Debolezza!) ' : '') + (en.abiti === 'Coperto' && libDmg > 0 ? '(attenuato dagli abiti) ' : '') + extraNote;
-          if (en.hp <= 0) {
-            en.ko = true; line += ' → **' + en.nome + ' è KO!**';
-          } else if (wasCulmine && (m.cat === 'erotico' || m.cat === 'bdsm' || m.tipo === 'Piacere')) {
-            en.ko = true; line += ' → **' + en.nome + ' viene e si arrende!**';
-          } else if (en.libido >= en.libido_max && !en.culmine) {
-            en.culmine = true; line += ' → **AL CULMINE!**';
+          // Pick Rich Narrative Prose from SCENES.combat_moves!
+          let movePool = cm[m.id];
+          if (movePool && !Array.isArray(movePool) && typeof movePool === 'object') {
+            movePool = movePool[prevClothes] || movePool.Scomposto || movePool.Coperto;
           }
-          addCombatLog('player', line);
+          let storyParas = [];
+          const mainProse = pickFreshScene(movePool || cm.colpo_lama, 'mv_' + m.id + '_' + prevClothes, { N }, en.genere);
+          if (mainProse) storyParas.push(mainProse);
+
+          if (en.hp <= 0) {
+            en.ko = true;
+            storyParas.push(pickFreshScene(cr.ko, 'cr_ko', { N }, en.genere));
+            badges.push(N + ' KO!');
+          } else if (wasCulmine && (m.cat === 'erotico' || m.cat === 'bdsm' || m.tipo === 'Piacere')) {
+            en.ko = true;
+            storyParas.push(pickFreshScene(cr.climax_win, 'cr_clx', { N }, en.genere));
+            badges.push(N + ' viene: KO!');
+          } else if (en.libido >= en.libido_max && !en.culmine) {
+            en.culmine = true;
+            storyParas.push(pickFreshScene(cr.culmine, 'cr_cul', { N }, en.genere));
+            badges.push('AL CULMINE!');
+          } else {
+            const rKey = en.statuses.some(s => /Imbavagliat/i.test(s.nome)) ? 'gagged'
+              : en.statuses.some(s => /Legat/i.test(s.nome)) ? 'bound'
+              : en.abiti === 'Esposto' ? 'exposed' : 'normal';
+            storyParas.push(pickFreshScene(cr[rKey] || cr.normal, 'cr_' + rKey, { N }, en.genere));
+          }
+
+          addCombatLog('player', storyParas.join('\n'), m.nome + ' → ' + N, badges, en.genere);
         }
         if (c.enemies.every(x => x.ko)) {
           c.ended = 'vittoria';
-          c.log.push('**Vittoria!** Hai piegato tutti gli avversari.');
+          addCombatLog('sera', '**Vittoria!** Hai piegato tutti gli avversari in campo. Raccogli il bottino (o metti al guinzaglio chi hai sconfitto) dal pannello a destra.', 'Scontro Vinto');
           renderHud(); renderCombat(); autoSave(); return;
         }
       }
@@ -1460,7 +1637,7 @@
     for (const en of living) {
       const bound = en.statuses.find(s => /Legat|Shock/i.test(s.nome));
       if (bound) {
-        c.log.push('**' + en.nome + '** è ' + fixGender(bound.nome, en.genere) + ' e salta il turno!');
+        addCombatLog('enemy', '**' + en.nome + '** si dimena furiosamente ma è **' + fixGender(bound.nome, en.genere) + '** e non riesce a colpirti!', 'Turno di ' + en.nome.split(',')[0], ['Salta il turno']);
       } else {
         const isPinned = c.playerPosture === 'Bloccato' || c.playerPosture === 'In ginocchio';
         const isCombo = isPinned && (en.ruolo === 'Provocatore' || en.ruolo === 'Arcanista' || en.ruolo === 'Boss') && en.postura !== 'Sbilanciato';
@@ -1471,7 +1648,7 @@
         // Check Climax Defeat if player is at 100% Voglia and not defending
         if (state.stats.libido >= state.stats.libido_max && !c.defending && (em.tipo === 'Piacere' || en.mosse_erotiche.includes(em))) {
           c.ended = 'sconfitta';
-          c.log.push('**' + en.nome + '** sfrutta il tuo stato **AL CULMINE** con *' + em.nome + '*: il piacere ti travolge e crolli in ginocchio senza più forze!');
+          addCombatLog('enemy', em.desc + '\n**' + en.nome + '** approfitta del tuo stato **AL CULMINE**: il piacere esplode violento togliendoti il respiro e facendoti crollare in ginocchio senza più forze!', 'Turno di ' + en.nome.split(',')[0], ['Sconfitta per Piacere']);
           break;
         }
 
@@ -1502,7 +1679,11 @@
           }
         }
 
-        addCombatLog('enemy', (isCombo ? '🔥 **COMBO** · ' : '') + '**' + en.nome + '** usa *' + em.nome + '*: ' + em.desc + (pHp ? ' (-' + pHp + ' HP)' : '') + (pLib ? ' (+' + pLib + ' Voglia)' : '') + extraEnemy);
+        const enBadges = [];
+        if (isCombo) enBadges.push('🔥 COMBO!');
+        if (pHp) enBadges.push('-' + pHp + ' HP');
+        if (pLib) enBadges.push('+' + pLib + ' Voglia');
+        addCombatLog('enemy', em.desc + (extraEnemy ? '\n' + extraEnemy.replace(/^ → /, '') : ''), (isCombo ? '🔥 COMBO · ' : '') + en.nome.split(',')[0] + ' — ' + em.nome, enBadges);
         if (en.postura === 'Sbilanciato') en.postura = 'In piedi';
       }
       en.statuses.forEach(s => { s.turni -= 1; });
@@ -1513,7 +1694,7 @@
     if (!c.ended) {
       if (state.stats.hp <= 0) {
         c.ended = 'sconfitta';
-        c.log.push('**Sconfitta!** Crolli a terra sopraffatto.');
+        addCombatLog('enemy', 'Le forze ti abbandonano del tutto e crolli a terra sopraffatto.', 'Sconfitta');
       } else {
         c.turn += 1;
         addCombatLog('sep', '✦ TURNO ' + c.turn + ' ✦');
@@ -2429,37 +2610,41 @@
     $('modal-body').querySelectorAll('[data-mg]').forEach(b => b.onclick = () => {
       const act = b.dataset.mg;
       sfx('click');
+      const mStory = (SCENES && SCENES.masturbation_story) ? (SCENES.masturbation_story[state.genere] || SCENES.masturbation_story.uomo) : null;
+      const phaseIdx = Math.min(2, Math.max(0, mg.step - 1));
       if (act === 'fast') {
         mg.ecc = clamp(mg.ecc + 32, 0, 100); mg.ctrl = clamp(mg.ctrl - 15, 0, 100);
-        mg.log.push(isFemale ? 'Accelera il ritmo sul clitoride gonfio finché il respiro non si spezza in gemiti corti.' : 'Stringi la presa sul cazzo duro e acceleri su e giù fino a farti tremare le cosce.');
+        const line = (mStory && mStory.fast && mStory.fast[phaseIdx]) ? mStory.fast[phaseIdx] : 'Acceleri il ritmo fino a perdere il fiato.';
+        mg.log.push(line);
       } else if (act === 'deep') {
         mg.ecc = clamp(mg.ecc + 26, 0, 100); mg.ctrl = clamp(mg.ctrl + 8, 0, 100);
-        mg.log.push(isFemale ? 'Scivoli a fondo dentro la figa bagnata curvando le dita con precisione.' : 'Stuzzichi lentamente il glande umido e le palle tese mantenendo pieno controllo.');
+        const line = (mStory && mStory.deep && mStory.deep[phaseIdx]) ? mStory.deep[phaseIdx] : 'Approfondiva il tocco con pressione costante e profonda.';
+        mg.log.push(line);
       } else if (act === 'slow') {
         mg.ecc = clamp(mg.ecc + 12, 0, 100); mg.ctrl = clamp(mg.ctrl + 22, 0, 100);
-        mg.log.push('Rallenti il ritmo per riprendere il controllo del respiro e delle mani.');
+        const line = (mStory && mStory.slow) ? mStory.slow[phaseIdx % mStory.slow.length] : 'Rallenti il respiro riprendendo pieno controllo.';
+        mg.log.push(line);
       } else if (act === 'resist') {
         if (Math.random() < 0.65) {
           mg.ctrl = clamp(mg.ctrl + 18, 0, 100); mg.ecc = clamp(mg.ecc + 22, 0, 100);
-          mg.log.push('Stringi i denti resistendo alle unghie e alla bocca di Sera: guadagni slancio verso il culmine!');
+          mg.log.push('Stringi i denti resistendo alle unghie fredde e alla lingua sfrontata di **Sera**: il tuo corpo trema ma tieni salda la presa sul piacere!');
         } else {
           mg.ctrl = clamp(mg.ctrl - 35, 0, 100); mg.ecc = clamp(mg.ecc - 10, 0, 95);
-          mg.log.push('Sera si ferma di colpo soffiandoti sull\'inguine bollente: «Non così in fretta!» Il tuo Controllo crolla!');
+          mg.log.push('**Sera** ritira le labbra a un millimetro dal culmine soffiandoti sull\'inguine bollente con una risata crudele: «Non così in fretta!» Il tuo Controllo crolla!');
         }
       } else if (act === 'beg') {
         mg.ctrl = clamp(mg.ctrl - 30, 0, 100); mg.ecc = clamp(mg.ecc + 28, 0, 98);
-        mg.log.push('La implori senza fiato: Sera sorride crudele accelerando appena per poi bloccarti sul filo!');
+        mg.log.push('La implori col respiro spezzato: gli occhi d\'ambra di **Sera** brillano di sadismo puro mentre accelera due secondi soltanto per inchiodarti di nuovo sul filo!');
       } else if (act === 'grab') {
         if (Math.random() * 100 < 50 + Math.max(0, state.stats.dom_sub)) {
           mg.ecc = 100;
-          mg.log.push('Le afferri le ali scure tirandola giù con forza: Sera geme sorpresa mentre prendi il controllo e raggiungi il culmine!');
+          mg.log.push('Le afferri la base delle ali scure tirandola giù con forza: **Sera** caccia un gemito sorpreso mentre riprendi il comando e raggiungi finalmente il culmine!');
         } else {
           mg.ctrl = 0;
-          mg.log.push('Sera ti schiva con un lampo d\'ombra e ti inchioda i polsi sopra la testa ridendo: «Hai perso la sfida!»');
+          mg.log.push('**Sera** ti schiva in un lampo cremisi e ti inchioda i polsi sopra la testa ridendo: «Hai perso la sfida!»');
         }
       }
 
-      // Random Sera Interference on step 2 if awake and not yet appeared!
       mg.step += 1;
       if (state.sera.sveglia && !mg.seraHere && mg.ecc < 100 && mg.step === 2 && Math.random() < 0.48) {
         mg.seraHere = true;
@@ -2532,37 +2717,58 @@
     setMusic('intimate');
     sfx('magic');
     state.sera.forma = 'umana';
+    const mood = state.sera.mood || 'Giocosa';
+    const introPool = (SCENES && SCENES.sera_minigame && SCENES.sera_minigame.intro) ? SCENES.sera_minigame.intro : {};
+    const introTxt = resolveGen(introPool[mood] || introPool.Giocosa || 'Richiami **Sera** in forma umana davanti a te.');
     seraMg = {
       step: 1,
       piacere: 20,
-      dominio: state.sera.mood === 'Sadica' ? 30 : 60,
-      mood: state.sera.mood || 'Giocosa',
-      log: ['Richiami **Sera** dal Marchio Spezzato. In un lampo cremisi la Fata Oscura scende davanti a te in **forma umana**, ali scure spalancate e pelle calda. Mood attuale: **' + (state.sera.mood || 'Giocosa') + '**. «Mi hai chiamata, mio ' + (state.genere === 'donna' ? 'Signora' : 'Signore') + '? Vediamo chi piega chi stavolta.»']
+      dominio: mood === 'Sadica' ? 30 : 60,
+      mood: mood,
+      usedActs: { dom: 0, oral: 0, sub: 0 },
+      log: [introTxt]
     };
     renderSeraMinigame();
   }
 
+  function seraToyStory(it) {
+    const toys = (SCENES && SCENES.sera_minigame && SCENES.sera_minigame.toys) ? SCENES.sera_minigame.toys : {};
+    const hay = (it.id + ' ' + it.nome).toLowerCase();
+    let key = 'default';
+    if (/plug|coda/.test(hay)) key = 'plug';
+    else if (/benda|maschera|cappuccio|paraocchi/.test(hay)) key = 'benda';
+    else if (/polsier|manett|cord|guanti/.test(hay)) key = 'polsiere';
+    else if (/bavagl|apribocca|morso/.test(hay)) key = 'bavaglio';
+    else if (/morsett|pesi/.test(hay)) key = 'morsetti';
+    else if (/sounding|sonda/.test(hay)) key = 'sounding';
+    else if (/speculum/.test(hay)) key = 'speculum';
+    return (toys[key] || toys.default || 'Usi **{TOY}** su Sera.').replace(/\{TOY\}/g, it.nome);
+  }
+
   function renderSeraMinigame() {
     const sm = seraMg;
-    const bagToys = state.bag.filter(b => b.qty > 0 && CAT_MAP[b.id] && (CAT_MAP[b.id].tab === 'giochi' || CAT_MAP[b.id].tab === 'accessori')).slice(0, 3);
+    const bagToys = state.bag.filter(b => b.qty > 0 && CAT_MAP[b.id] && (CAT_MAP[b.id].tab === 'giochi' || CAT_MAP[b.id].tab === 'accessori')).slice(0, 4);
     const bars = '<div class="mg-bars">' +
       '<div class="mg-bar-box"><span>Piacere di Sera: <b>' + sm.piacere + '%</b></span><div class="s-bar"><i class="b-lib" style="width:' + sm.piacere + '%"></i></div></div>' +
       '<div class="mg-bar-box"><span>Tuo Controllo: <b>' + sm.dominio + '%</b></span><div class="s-bar"><i class="b-ds" style="width:' + sm.dominio + '%"></i></div></div>' +
     '</div>';
-    const logHtml = '<div class="fairy-card" style="max-height:38dvh;overflow-y:auto">' + sm.log.map(p => '<p style="margin:0 0 8px">' + fmtText(p) + '</p>').join('') + '</div>';
+    const logHtml = '<div class="fairy-card" id="sera-mg-log" style="max-height:42dvh;overflow-y:auto">' + sm.log.map(p => '<p style="margin:0 0 9px">' + fmtProse(p) + '</p>').join('') + '</div>';
 
     let ctrl = '';
     if (sm.step > 3 || sm.piacere >= 100) {
       ctrl = '<button type="button" class="btn-crimson w-full" id="sm-end">Chiudi la Sessione con Sera (+6 Fiducia, Libido 0)</button>';
     } else {
-      ctrl = '<div class="m-card"><strong>Fase ' + sm.step + ' / 3 — Gioca con Sera (' + sm.mood + ')</strong><div class="chip-row">' +
-        '<button type="button" class="btn-crimson" data-sm="dom">Afferrala per le ali e scopala duro (+35% Piacere, +15% Controllo)</button>' +
-        '<button type="button" class="btn-sm pink" data-sm="oral">Fatti succhiare / leccare in ginocchio (+30% Piacere, +5% Controllo)</button>' +
-        '<button type="button" class="btn-sm danger" data-sm="sub">Cedi il comando a Sera (+35% Piacere, -20% Controllo · +Sub)</button>' +
+      const phaseLbl = sm.step === 1 ? 'Approccio' : sm.step === 2 ? 'Escalation' : 'Culmine';
+      ctrl = '<div class="m-card"><strong>Fase ' + sm.step + ' / 3 (' + phaseLbl + ') — Sera (' + sm.mood + ')</strong><div class="chip-row">' +
+        '<button type="button" class="btn-crimson" data-sm="dom">Prendi il comando &amp; Afferra le Ali (+34% Piacere)</button>' +
+        '<button type="button" class="btn-sm pink" data-sm="oral">Bocca &amp; Lingua di Sera (+30% Piacere)</button>' +
+        '<button type="button" class="btn-sm danger" data-sm="sub">Cedi il comando a Sera (+35% Piacere · +Sub)</button>' +
         bagToys.map(b => '<button type="button" class="btn-sm ok" data-sm-toy="' + b.id + '">Usa: ' + esc(CAT_MAP[b.id].nome) + ' (+42% Piacere)</button>').join('') +
       '</div></div>';
     }
-    openModal('✦ Minigioco con Sera · Fase ' + Math.min(3, sm.step) + '/3', bars + logHtml + ctrl);
+    openModal('✦ Storia Privata con Sera · Fase ' + Math.min(3, sm.step) + '/3', bars + logHtml + ctrl);
+    const sml = $('sera-mg-log');
+    if (sml) sml.scrollTop = sml.scrollHeight;
 
     if ($('sm-end')) $('sm-end').onclick = () => {
       state.stats.libido = 0;
@@ -2575,29 +2781,27 @@
       }
       advanceMinutes(35);
       sfx('win'); setMusic('hub'); closeModal();
-      setEvent('Sessione con Sera Completata', 'Sera crolla tra le tue braccia con le ali che scintillano di rosa elettrico, sazia e senza fiato, prima di rimpicciolirsi e tornare sulla tua spalla.', ['+6 Fiducia Sera', 'Libido Azzerata', '+35 min']);
+      setEvent('Storia con Sera (' + sm.mood + ')', sm.log[sm.log.length - 1] + '\n\nSera crolla tra le tue braccia con le ali che scintillano di rosa elettrico, sazia e senza fiato, prima di rimpicciolirsi e tornare sulla tua spalla.', ['+6 Fiducia Sera', 'Libido Azzerata', '+35 min']);
       seraMg = null; autoSave();
     };
+
     $('modal-body').querySelectorAll('[data-sm]').forEach(b => b.onclick = () => {
       const a = b.dataset.sm;
       sfx('click');
-      if (a === 'dom') {
-        sm.piacere = clamp(sm.piacere + 35, 0, 100); sm.dominio = clamp(sm.dominio + 15, 0, 100);
-        sm.log.push('Le stringi la base sensibilissima delle ali scure tirandola indietro e affondi duro dentro la sua figa bollente: Sera urla sporca stringendoti tra spasmi infuocati.');
-      } else if (a === 'oral') {
-        sm.piacere = clamp(sm.piacere + 30, 0, 100); sm.dominio = clamp(sm.dominio + 5, 0, 100);
-        sm.log.push('Sera si inginocchia leccandoti con la sua lingua calda e affamata, fissandoti dal basso con gli occhi d\'ambra lucidi di saliva.');
-      } else {
-        sm.piacere = clamp(sm.piacere + 35, 0, 100); sm.dominio = clamp(sm.dominio - 20, 0, 100);
-        sm.log.push('Lasci che Sera ti ribalti a terra e ti cavalchi col suo ritmo spietato, mordendoti il collo e tenendoti i polsi inchiodati.');
-      }
+      const pool = (SCENES && SCENES.sera_minigame && SCENES.sera_minigame[a]) ? SCENES.sera_minigame[a] : ['Sera risponde con calore al tuo ritmo.'];
+      const idx = Math.min(pool.length - 1, sm.usedActs[a] || 0);
+      sm.usedActs[a] = (sm.usedActs[a] || 0) + 1;
+      sm.log.push(resolveGen(pool[idx]));
+      if (a === 'dom') { sm.piacere = clamp(sm.piacere + 34, 0, 100); sm.dominio = clamp(sm.dominio + 15, 0, 100); }
+      else if (a === 'oral') { sm.piacere = clamp(sm.piacere + 30, 0, 100); sm.dominio = clamp(sm.dominio + 5, 0, 100); }
+      else { sm.piacere = clamp(sm.piacere + 35, 0, 100); sm.dominio = clamp(sm.dominio - 20, 0, 100); }
       sm.step += 1; renderSeraMinigame();
     });
     $('modal-body').querySelectorAll('[data-sm-toy]').forEach(b => b.onclick = () => {
       const it = CAT_MAP[b.dataset.smToy];
       sfx('equip');
       sm.piacere = clamp(sm.piacere + 42, 0, 100); sm.dominio = clamp(sm.dominio + 10, 0, 100);
-      sm.log.push('Tiri fuori **' + it.nome + '** e lo usi su Sera senza tregua: le sue ali vibrano furiose e i suoi gemiti riempiono la stanza fino quasi al culmine!');
+      sm.log.push(seraToyStory(it));
       sm.step += 1; renderSeraMinigame();
     });
   }
@@ -2841,10 +3045,11 @@
     document.addEventListener('keydown', unlockOnce);
 
     try {
-      const [catR, stR] = await Promise.all([fetch('data/catalog.json?v=1.0'), fetch('data/story_ch1.json?v=1.0')]);
+      const [catR, stR, scR] = await Promise.all([fetch('data/catalog.json?v=1.1'), fetch('data/story_ch1.json?v=1.1'), fetch('data/scenes.json?v=1.1')]);
       CATALOG = await catR.json();
       CATALOG.forEach(it => { CAT_MAP[it.id] = it; });
       STORY = await stR.json();
+      SCENES = await scR.json();
     } catch (err) {
       document.body.innerHTML = '<div style="padding:24px;color:#fecdd3;font-family:sans-serif"><h3>Errore di caricamento</h3><p>Avvia il gioco tramite server locale (GitHub Pages, Vercel o Live Server), non da file://. Dettaglio: ' + esc(err.message) + '</p></div>';
       return;

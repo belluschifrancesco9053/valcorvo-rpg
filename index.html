@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#06060b" />
-  <title>KHARVEN v1.0 · Il Trono d'Ossidiana</title>
-  <link rel="stylesheet" href="style.css?v=1.0" />
+  <title>KHARVEN v1.1 · Il Trono d'Ossidiana</title>
+  <link rel="stylesheet" href="style.css?v=1.1" />
 </head>
 <body class="res-full">
   <div class="bg-atmosphere" aria-hidden="true"></div>
@@ -17,7 +17,7 @@
     <div class="title-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <header class="title-hero">
-      <div class="title-badge">DARK GOTHIC RPG · VERSIONE 1.0</div>
+      <div class="title-badge">DARK GOTHIC RPG · VERSIONE 1.1 · NARRATIVE EDITION</div>
       <h1 class="title-logo">KHARVEN</h1>
       <p class="title-tagline">Il Trono d'Ossidiana</p>
     </header>
@@ -57,7 +57,7 @@
   <section id="screen-start" class="screen-start hidden">
     <div class="start-card">
       <div class="start-crest">⚔</div>
-      <div class="start-eyebrow">CREAZIONE PROTAGONISTA · KHARVEN v1.0</div>
+      <div class="start-eyebrow">CREAZIONE PROTAGONISTA · KHARVEN v1.1</div>
       <h1 class="start-title">KHARVEN</h1>
       <p class="start-sub">Il Trono d'Ossidiana — La Camera di Ottavia</p>
 
@@ -136,15 +136,17 @@
         <div class="s-box clickable" data-stat="oro" title="Tocca per dettagli Oro"><span>ORO</span><b id="st-oro" class="gold-txt">35</b><div class="s-bar"><i class="b-oro" style="width:100%"></i></div></div>
       </div>
 
+      <div id="worn-strip" class="worn-strip hidden" aria-label="Oggetti indossati"></div>
+
       <div id="sera-bar" class="sera-bar clickable" title="Clicca per aprire la scheda di Sera e richiamarla">
         <span><b>Sera (Fata Oscura)</b> · <span id="sera-state">Dormiente nel Marchio</span></span>
         <span id="sera-buff" class="muted">Tocca qui per dettagli ▸</span>
       </div>
     </header>
 
-    <main id="hub-stage" class="hub-stage">
-      <!-- HUB MODE -->
-      <div id="view-hub" class="view-hub">
+    <main id="hub-stage" class="hub-stage narrative-layout">
+      <!-- LEFT COLUMN: ATMOSPHERIC BANNER + CONTINUOUS STORY CHRONICLE -->
+      <section class="story-col">
         <div id="loc-hero" class="loc-hero">
           <div class="loc-hero-overlay">
             <div id="loc-zone" class="loc-zone">LA LANTERNA SPENTA</div>
@@ -152,33 +154,31 @@
             <p id="loc-sub" class="loc-sub">Risveglio nei Bassifondi di Kharven</p>
           </div>
         </div>
+        <div id="story-feed" class="story-feed" role="log" aria-live="polite"></div>
+      </section>
 
-        <div id="event-banner" class="event-banner hidden"></div>
-
-        <section class="scene-card">
-          <div id="loc-desc" class="scene-desc"></div>
-        </section>
-
-        <div class="points-head">
-          <span>Punti Interattivi &amp; Uscite</span>
-          <span id="points-count" class="muted"></span>
+      <!-- RIGHT COLUMN: INTERACTIVE HUB POINTS OR MULTI-ENEMY COMBAT PANEL -->
+      <aside class="action-col">
+        <div id="panel-hub" class="panel-hub">
+          <div class="points-head">
+            <span>Azioni &amp; Punti Interattivi</span>
+            <span id="points-count" class="muted"></span>
+          </div>
+          <div id="points-grid" class="points-grid"></div>
         </div>
-        <div id="points-grid" class="points-grid"></div>
-      </div>
 
-      <!-- COMBAT ARENA MODE -->
-      <div id="view-combat" class="view-combat hidden">
-        <div class="arena-head">
-          <strong id="arena-title">Scontro</strong>
-          <span id="arena-turn" class="pill-gold">Turno 1</span>
+        <div id="panel-combat" class="panel-combat hidden">
+          <div class="arena-head">
+            <strong id="arena-title">Scontro</strong>
+            <span id="arena-turn" class="pill-gold">Turno 1</span>
+          </div>
+          <div id="arena-player-state" class="arena-player-state"></div>
+          <div id="arena-support-bar" class="arena-support-bar hidden"></div>
+          <div class="arena-hint">Tocca un nemico per selezionare il bersaglio:</div>
+          <div id="arena-enemies" class="arena-enemies"></div>
+          <div id="arena-controls" class="arena-controls"></div>
         </div>
-        <div id="arena-player-state" class="arena-player-state"></div>
-        <div id="arena-support-bar" class="arena-support-bar hidden"></div>
-        <div class="arena-hint">Tocca un nemico per selezionare il bersaglio (Ruoli, Abiti &amp; Combo attivi):</div>
-        <div id="arena-enemies" class="arena-enemies"></div>
-        <div id="arena-log" class="arena-log"></div>
-        <div id="arena-controls" class="arena-controls"></div>
-      </div>
+      </aside>
     </main>
 
     <nav class="hub-dock" aria-label="Azioni Rapide">
@@ -205,7 +205,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="audio.js?v=1.0"></script>
-  <script src="engine.js?v=1.0"></script>
+  <script src="audio.js?v=1.1"></script>
+  <script src="engine.js?v=1.1"></script>
 </body>
 </html>

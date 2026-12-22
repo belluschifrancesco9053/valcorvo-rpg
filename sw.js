@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kharven-v1-0-assets';
+const CACHE_NAME = 'kharven-v1-1-assets';
 const STATIC_ASSETS = [
   './assets/intro_bg.jpg',
   './assets/relics_table.jpg'
@@ -17,7 +17,6 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = e.request.url;
-  // Always hit network first for HTML, JS, CSS, JSON so updates never get stuck in old cache!
   if (/\.(html|js|css|json)(\?.*)?$/i.test(url) || url.endsWith('/')) {
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
     return;
