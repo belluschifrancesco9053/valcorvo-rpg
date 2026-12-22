@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#06060b" />
+  <title>KHARVEN · Il Trono d'Ossidiana (v9.2 Medical, Pet/Pony & Fata Oscura)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+
+  <!-- ================= START SCREEN ================= -->
+  <section id="screen-start" class="screen-start">
+    <div class="start-card">
+      <div class="start-crest">⚔</div>
+      <div class="start-eyebrow">DARK GOTHIC RPG HUB · CAPITOLO I</div>
+      <h1 class="start-title">KHARVEN</h1>
+      <p class="start-sub">Il Trono d'Ossidiana — La Camera di Ottavia</p>
+
+      <div id="continue-wrap" class="hidden">
+        <button id="btn-continue" type="button" class="btn-gold-outline w-full">
+          <span>Continua Partita Salvata</span>
+          <small id="continue-meta"></small>
+        </button>
+      </div>
+
+      <form id="form-new-game" class="start-form" autocomplete="off">
+        <div class="form-row">
+          <label for="in-name">Nome del Protagonista</label>
+          <input id="in-name" type="text" maxlength="22" value="Vesper" required />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>Genere</label>
+            <div class="seg" data-seg="genere">
+              <button type="button" class="seg-opt active" data-val="uomo">Uomo</button>
+              <button type="button" class="seg-opt" data-val="donna">Donna</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Inclinazione</label>
+            <div class="seg seg-3" data-seg="orientamento">
+              <button type="button" class="seg-opt" data-val="dom">Dom</button>
+              <button type="button" class="seg-opt active" data-val="switch">Switch</button>
+              <button type="button" class="seg-opt" data-val="sub">Sub</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Classe Iniziale</label>
+          <div class="class-grid" id="class-grid">
+            <button type="button" class="cls-card active" data-cls="ombra"><b>Ombra dei Canali</b><span>Agilità &amp; Seduzione</span></button>
+            <button type="button" class="cls-card" data-cls="cavaliere"><b>Cavaliere d'Ossidiana</b><span>Forza &amp; Resistenza</span></button>
+            <button type="button" class="cls-card" data-cls="arcanista"><b>Arcanista del Marchio</b><span>Magia &amp; Vincoli</span></button>
+            <button type="button" class="cls-card" data-cls="devoto"><b>Devoto delle Catene</b><span>Alto EP &amp; BDSM</span></button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-crimson w-full">Svegliati nella Stanza 3 →</button>
+        <div class="start-footer-btns">
+          <button type="button" id="btn-start-coll" class="btn-ghost">Collezionabili</button>
+          <button type="button" id="btn-start-load" class="btn-ghost">Carica / Importa</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= MAIN RPG HUB SHELL ================= -->
+  <div id="screen-game" class="hub-shell hidden">
+    <!-- TOP COMPACT HUD -->
+    <header class="hub-topbar">
+      <div class="top-id-row">
+        <div class="top-pg">
+          <strong id="hud-name">Vesper</strong>
+          <span id="hud-cls" class="pill-muted">Ombra · Lv.1</span>
+        </div>
+        <div class="top-loc">
+          <span id="hud-time" class="pill-gold">Notte</span>
+          <span id="hud-place">Stanza 3</span>
+        </div>
+      </div>
+
+      <div class="top-stats-grid">
+        <div class="s-box"><span>HP</span><b id="st-hp">100/100</b><div class="s-bar"><i id="bar-hp" class="b-hp"></i></div></div>
+        <div class="s-box"><span>MP</span><b id="st-mp">40/40</b><div class="s-bar"><i id="bar-mp" class="b-mp"></i></div></div>
+        <div class="s-box"><span>LIB</span><b id="st-lib">0/100</b><div class="s-bar"><i id="bar-lib" class="b-lib"></i></div></div>
+        <div class="s-box"><span>EP</span><b id="st-ep">12</b><div class="s-bar"><i id="bar-ep" class="b-ep"></i></div></div>
+        <div class="s-box"><span>D/S</span><b id="st-ds">0</b><div class="s-bar"><i id="bar-ds" class="b-ds"></i></div></div>
+        <div class="s-box"><span>ORO</span><b id="st-oro" class="gold-txt">35</b><div class="s-bar"><i class="b-oro" style="width:100%"></i></div></div>
+      </div>
+
+      <div id="sera-bar" class="sera-bar">
+        <span><b>Sera (Fata Oscura)</b> · <span id="sera-state">Dormiente nel Marchio</span></span>
+        <span id="sera-buff" class="muted">Esplora la stanza per risvegliarla</span>
+      </div>
+    </header>
+
+    <!-- CENTRAL INTERACTIVE STAGE (HUB BOARD OR MULTI-ENEMY ARENA) -->
+    <main id="hub-stage" class="hub-stage">
+      <!-- HUB MODE -->
+      <div id="view-hub" class="view-hub">
+        <div id="loc-hero" class="loc-hero">
+          <div class="loc-hero-overlay">
+            <div id="loc-zone" class="loc-zone">LA LANTERNA SPENTA</div>
+            <h2 id="loc-title" class="loc-title">Stanza 3 — Sopra la Taverna</h2>
+            <p id="loc-sub" class="loc-sub">Risveglio nei Bassifondi di Kharven</p>
+          </div>
+        </div>
+
+        <div id="event-banner" class="event-banner hidden"></div>
+
+        <section class="scene-card">
+          <div id="loc-desc" class="scene-desc"></div>
+        </section>
+
+        <div class="points-head">
+          <span>Punti Interattivi &amp; Uscite</span>
+          <span id="points-count" class="muted"></span>
+        </div>
+        <div id="points-grid" class="points-grid"></div>
+      </div>
+
+      <!-- COMBAT ARENA MODE (V9.1 TACTICAL) -->
+      <div id="view-combat" class="view-combat hidden">
+        <div class="arena-head">
+          <strong id="arena-title">Scontro</strong>
+          <span id="arena-turn" class="pill-gold">Turno 1</span>
+        </div>
+        <div id="arena-player-state" class="arena-player-state"></div>
+        <div id="arena-support-bar" class="arena-support-bar hidden"></div>
+        <div class="arena-hint">Tocca un nemico per selezionare il bersaglio (tieni d'occhio Ruoli, Abiti e Combo):</div>
+        <div id="arena-enemies" class="arena-enemies"></div>
+        <div id="arena-log" class="arena-log"></div>
+        <div id="arena-controls" class="arena-controls"></div>
+      </div>
+    </main>
+
+    <!-- BOTTOM CONTEXT DOCK -->
+    <nav class="hub-dock" aria-label="Azioni Rapide">
+      <button type="button" class="dock-btn" data-modal="equip_pg"><b>✦</b><span>Modifica PG</span></button>
+      <button type="button" class="dock-btn" data-modal="prigioniere"><b>⛓</b><span>Prigioniere <em id="dock-prig-n">0</em></span></button>
+      <button type="button" class="dock-btn" data-modal="tenda"><b>⛺</b><span>Tenda</span></button>
+      <button type="button" class="dock-btn" data-modal="borsa"><b>🎒</b><span>Borsa</span></button>
+      <button type="button" class="dock-btn" data-modal="mappa"><b>🗺</b><span>Mappa</span></button>
+      <button type="button" class="dock-btn" data-modal="collezionabili"><b>🏆</b><span>Galleria</span></button>
+      <button type="button" class="dock-btn" data-modal="menu"><b>☰</b><span>Cronaca/Salva</span></button>
+    </nav>
+  </div>
+
+  <!-- ================= MODAL OVERLAY ================= -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modal-title">Dettagli</h3>
+        <button type="button" id="btn-modal-close" class="modal-close">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="engine.js"></script>
+</body>
+</html>

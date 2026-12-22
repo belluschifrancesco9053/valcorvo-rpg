@@ -1,0 +1,12 @@
+===================================================================
+KHARVEN — IL TRONO D'OSSIDIANA (V9 RPG HUB) · GUIDA IMMAGINI
+===================================================================
+
+Metti le tue immagini nella cartella `assets/` con questi nomi:
+- assets/intro_bg.jpg        (sfondo principale — già incluso!)
+- assets/relics_table.jpg    (tavolo reliquie — già incluso!)
+- assets/gallery/gallery_01.jpg ... gallery_12.jpg
+- assets/bestiary/rissa_taverna.jpg, magazzino_rossa.jpg, bagni_coppia.jpg,
+                  bagni_pattuglia_3.jpg, ponte_chiuse.jpg, boss_marrok.jpg
+- assets/trophies/trophy_01.jpg ... trophy_05.jpg
+- assets/relics/relic_01.jpg, relic_03.jpg, relic_04.jpg, relic_06.jpg, relic_07.jpg
