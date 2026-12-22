@@ -4941,13 +4941,13 @@
 
     try {
       const [catR, stR, scR, ndR, emR, encR, trR] = await Promise.all([
-        fetch('data/catalog.json?v=1.5'),
-        fetch('data/story_ch1.json?v=1.5'),
-        fetch('data/scenes.json?v=1.5'),
-        fetch('data/story_nodes.json?v=1.5'),
-        fetch('data/enemy_moves.json?v=1.5'),
-        fetch('data/encounters.json?v=1.5'),
-        fetch('data/training.json?v=1.5')
+        fetch('data/catalog.json?v=1.5.1'),
+        fetch('data/story_ch1.json?v=1.5.1'),
+        fetch('data/scenes.json?v=1.5.1'),
+        fetch('data/story_nodes.json?v=1.5.1'),
+        fetch('data/enemy_moves.json?v=1.5.1'),
+        fetch('data/encounters.json?v=1.5.1'),
+        fetch('data/training.json?v=1.5.1')
       ]);
       CATALOG = await catR.json();
       CATALOG.forEach(it => { CAT_MAP[it.id] = it; });
