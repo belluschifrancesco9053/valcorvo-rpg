@@ -1,8 +1,8 @@
 {
   "meta": {
-    "titolo": "KHARVEN v1.2 — Il Trono d'Ossidiana",
+    "titolo": "KHARVEN v1.3 — Il Trono d'Ossidiana",
     "capitolo": 1,
-    "sottotitolo": "Capitolo I — Percorsi Narrativi, 100+ Interazioni & S26 Mobile",
+    "sottotitolo": "Capitolo I — Spedizioni Reali, Reputazione & 200+ Abiti",
     "hub_iniziale": "stanza_ottavia"
   },
   "mosse_base": [
@@ -1345,7 +1345,10 @@
           "titolo": "Mercato Clandestino (Sera / Notte)",
           "sottotitolo": "Castità, Sounding, Latex, Plug XL, Collari E-Stim",
           "tipo": "negozio",
-          "azione": "shop_clandestino"
+          "azione": "shop_clandestino",
+          "condizioni": {
+            "solo_notte": true
+          }
         },
         {
           "id": "pz_ambulatorio",
@@ -1366,7 +1369,10 @@
           "titolo": "Mercato Notturno degli Schiavi (18:00–05:59)",
           "sottotitolo": "Compra Femboy, Pet e Ponygirl già pronti o vendi i tuoi Prigionieri",
           "tipo": "negozio",
-          "azione": "apri_mercato_schiavi"
+          "azione": "apri_mercato_schiavi",
+          "condizioni": {
+            "solo_notte": true
+          }
         },
         {
           "id": "pz_mondo_vivo",
@@ -1384,34 +1390,34 @@
         },
         {
           "id": "pz_magazzino",
-          "titolo": "Pista 1 — Il Magazzino del Sale",
-          "sottotitolo": "Percorso a 3 Tratti reversibili · Vicoli del Sale, Imboscata & Rossa",
+          "titolo": "Spedizione — I Vicoli e il Magazzino del Sale",
+          "sottotitolo": "I carichi rubati a Ottavia · 3 Tratti andata/ritorno · Rossa la Tagliagole",
           "tipo": "missione",
           "azione": "avvia_rotta_magazzino"
         },
         {
           "id": "pz_bagni",
-          "titolo": "Pista 2 — I Bagni di Cenere",
-          "sottotitolo": "Vapore, strozzini (1 vs 2 / 1 vs 3) e prigionieri",
+          "titolo": "Spedizione — I Condotti e i Bagni di Cenere",
+          "sottotitolo": "Le terme dei debitori · 3 Tratti andata/ritorno · Kora, Dren & Vael",
           "tipo": "missione",
-          "vai_a": "bagni_cenere"
+          "azione": "avvia_rotta_bagni"
         },
         {
           "id": "pz_ponte",
-          "titolo": "Pista 3 — Il Ponte delle Chiuse",
-          "sottotitolo": "Percorso a 3 Tratti · Perquisizione Multi-Fase, Cattura & Vance/Leda",
+          "titolo": "Spedizione — La Banchina e il Ponte delle Chiuse",
+          "sottotitolo": "Dogana corrotta di Vance & Leda · 3 Tratti · Perquisizione & Corpo di Guardia",
           "tipo": "missione",
           "azione": "avvia_rotta_ponte"
         },
         {
           "id": "pz_darsena",
-          "titolo": "BOSS — La Darsena dei Mastini",
-          "sottotitolo": "Affronta Marrok e reclama il Primo Sigillo d'Ossidiana",
+          "titolo": "Spedizione BOSS — I Moli Bruciati e la Darsena di Marrok",
+          "sottotitolo": "3 Tratti fino al Capo dei Mastini · Conquista il Primo Sigillo d'Ossidiana!",
           "tipo": "scontro",
           "condizioni": {
             "richiede_flag": "magazzino_ripulito"
           },
-          "vai_a": "darsena_mastini"
+          "azione": "avvia_rotta_darsena"
         },
         {
           "id": "pz_taverna",

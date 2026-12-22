@@ -14,7 +14,7 @@
     "debuff_txt": "Nessuno",
     "desc": "Stoffa scura rammendata alla meglio. Copre le ferite e ti rende presentabile in taverna.",
     "slots": 2,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Torace"
   },
   {
     "id": "corsetto_cuoio",
@@ -35,7 +35,7 @@
     "debuff_txt": "-1 SPD",
     "desc": "Cuoio nero oliato con fibbie d'ottone: slancia la figura e protegge il busto.",
     "slots": 2,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Torace"
   },
   {
     "id": "busto_rigido",
@@ -57,7 +57,7 @@
     "debuff_txt": "+10% Stress, -1 SPD",
     "desc": "Stecche d'acciaio e cuoio stretto: impone postura rigida. Se liberi chi lo indossa, torna in Borsa.",
     "slots": 2,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Torace"
   },
   {
     "id": "imbracatura_cuoio",
@@ -79,7 +79,7 @@
     "debuff_txt": "-1 DEF, +5% Stress",
     "desc": "Cinghie incrociate sulla pelle nuda con anelli d'acciaio sul petto e sulla schiena.",
     "slots": 2,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Torace"
   },
   {
     "id": "catsuit_latex",
@@ -100,7 +100,7 @@
     "debuff_txt": "-2 DEF, +8% Stress",
     "desc": "Latex alchemico nero aderente come una seconda pelle, con cerniere strategiche.",
     "slots": 3,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Torace"
   },
   {
     "id": "corazza_canale",
@@ -121,7 +121,7 @@
     "debuff_txt": "-1 EP, -1 SPD",
     "desc": "Piastre brunite su cuoio spesso: ottima per sopravvivere agli scontri multipli.",
     "slots": 3,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Torace"
   },
   {
     "id": "intimo_lino",
@@ -138,7 +138,7 @@
     "debuff_txt": "Nessuno",
     "desc": "Semplice e comoda sotto gli abiti da viaggio.",
     "slots": 1,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Intimo"
   },
   {
     "id": "perizoma_pizzo",
@@ -157,7 +157,7 @@
     "debuff_txt": "-1 DEF",
     "desc": "Pizzo nero lavorato con apertura centrale per accesso immediato.",
     "slots": 1,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Intimo"
   },
   {
     "id": "perizoma_catene",
@@ -178,7 +178,7 @@
     "debuff_txt": "-1 DEF, +6% Stress",
     "desc": "Maglie fredde e tintinnanti che scivolano sulla carne a ogni passo.",
     "slots": 1,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Intimo"
   },
   {
     "id": "pantaloni_viaggio",
@@ -196,7 +196,7 @@
     "debuff_txt": "Nessuno",
     "desc": "Pantaloni scuri consumati ma resistenti, adatti ai vicoli fangosi.",
     "slots": 1,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Gambe"
   },
   {
     "id": "chaps_aperti",
@@ -216,7 +216,7 @@
     "debuff_txt": "-2 DEF",
     "desc": "Fasciano le gambe lasciando completamente scoperte le natiche e l'inguine.",
     "slots": 1,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Gambe"
   },
   {
     "id": "calze_rete",
@@ -233,7 +233,7 @@
     "debuff_txt": "Nessuno",
     "desc": "Rete fitta fino a metà coscia: un classico della Corte di Velluto.",
     "slots": 1,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Gambe"
   },
   {
     "id": "stivali_consumati",
@@ -250,7 +250,7 @@
     "debuff_txt": "Nessuno",
     "desc": "Suola spessa contro il fango dei canali di Kharven.",
     "slots": 1,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Calzature"
   },
   {
     "id": "stivali_tacco_alto",
@@ -270,7 +270,7 @@
     "debuff_txt": "-1 SPD",
     "desc": "Cuoio lucido fino alla coscia: impongono presenza ma rallentano la corsa.",
     "slots": 1,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Calzature"
   },
   {
     "id": "stivali_ballet",
@@ -292,7 +292,7 @@
     "debuff_txt": "-3 SPD, +12% Stress",
     "desc": "Costringono chi li porta a camminare in punta di piedi a passi minuscoli.",
     "slots": 1,
-    "shop_cat": "Vestiario"
+    "shop_cat": "Vestiario: Calzature"
   },
   {
     "id": "benda_stoffa",
@@ -433,7 +433,8 @@
     "debuff_txt": "+6% Stress",
     "desc": "Pesante collare ribattuto con anello frontale per guinzaglio corto.",
     "slots": 1,
-    "shop_cat": "Vincoli"
+    "shop_cat": "Vincoli",
+    "capture_tool": true
   },
   {
     "id": "collare_estim",
@@ -454,7 +455,8 @@
     "debuff_txt": "+14% Stress",
     "desc": "Invia piccole scosse calibrate a distanza se chi lo porta disobbedisce.",
     "slots": 1,
-    "shop_cat": "Vincoli"
+    "shop_cat": "Vincoli",
+    "capture_tool": true
   },
   {
     "id": "polsiere_cuoio",
@@ -495,7 +497,8 @@
     "debuff_txt": "-3 ATK, +8% Stress",
     "desc": "Acciaio pesante della Forgia delle Catene: praticamente impossibile liberarsi da soli.",
     "slots": 1,
-    "shop_cat": "Vincoli"
+    "shop_cat": "Vincoli",
+    "capture_tool": true
   },
   {
     "id": "corde_shibari",
@@ -516,7 +519,8 @@
     "debuff_txt": "+4% Stress",
     "desc": "Seta e canapa morbida: meno punitiva del ferro ma molto più sensuale.",
     "slots": 1,
-    "shop_cat": "Vincoli"
+    "shop_cat": "Vincoli",
+    "capture_tool": true
   },
   {
     "id": "cavigliere_catena",
@@ -1076,7 +1080,8 @@
     "buff_txt": "+3 EP, +22% Controllo, -25% Fuga (Set Petplay)",
     "debuff_txt": "Tintinna a ogni passo (+4% Stress)",
     "desc": "Collare largo foderato di velluto con campanello d'ottone e guinzaglio corto da passeggio.",
-    "shop_cat": "Pet & Pony"
+    "shop_cat": "Pet & Pony",
+    "capture_tool": true
   },
   {
     "id": "finimenti_pony",
@@ -1240,5 +1245,4740 @@
     "debuff_txt": "Richiede Finimenti Ponyplay indosso",
     "desc": "Struttura da carico pesante per trasformare il tuo pony umano in un vero portatore da spedizione.",
     "shop_cat": "Borse & Cons."
+  },
+  {
+    "id": "corda_guinzaglio",
+    "nome": "Corda da Cattura con Guinzaglio",
+    "tab": "accessori",
+    "slot": "collo",
+    "shop": "bottega",
+    "shop_cat": "Vincoli",
+    "prezzo": 25,
+    "slots": 1,
+    "capture_tool": true,
+    "buff": {
+      "ctrl": 15,
+      "fuga": -15
+    },
+    "debuff": {
+      "stress": 4
+    },
+    "buff_txt": "Necessario per Catturare nemici · +15% Controllo, -15% Fuga",
+    "debuff_txt": "+4% Stress",
+    "desc": "Corda intrecciata robusta con nodo scorsoio di sicurezza e maniglia: indispensabile in Borsa per mettere al guinzaglio un avversario sconfitto."
+  },
+  {
+    "id": "cl_torace_0_std",
+    "nome": "Camicia di Lino Grezzo",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 14,
+    "slots": 1,
+    "buff": {
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Semplice e facile da ricomprare dopo una brutta rissa nei vicoli."
+  },
+  {
+    "id": "cl_torace_0_c",
+    "nome": "Camicia di Lino Grezzo Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 16,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Semplice e facile da ricomprare dopo una brutta rissa nei vicoli."
+  },
+  {
+    "id": "cl_torace_1_std",
+    "nome": "Gilet di Stoffa dei Moli",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 18,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Leggero e consumato, tipico degli scaricatori dei Bassifondi."
+  },
+  {
+    "id": "cl_torace_1_c",
+    "nome": "Gilet di Stoffa dei Moli Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 21,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "spd": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 SPD, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Leggero e consumato, tipico degli scaricatori dei Bassifondi."
+  },
+  {
+    "id": "cl_torace_2_std",
+    "nome": "Tunica Lunga da Viandante",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 22,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "res": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Copre fino a metà coscia riparando dalla nebbia dei canali."
+  },
+  {
+    "id": "cl_torace_2_c",
+    "nome": "Tunica Lunga da Viandante Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 25,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "res": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 RES, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Copre fino a metà coscia riparando dalla nebbia dei canali."
+  },
+  {
+    "id": "cl_torace_3_std",
+    "nome": "Mantella Logora da Taverna",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 20,
+    "slots": 1,
+    "buff": {
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Stoffa spessa che nasconde lividi e segni di corde."
+  },
+  {
+    "id": "cl_torace_3_c",
+    "nome": "Mantella Logora da Taverna Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 23,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Stoffa spessa che nasconde lividi e segni di corde."
+  },
+  {
+    "id": "cl_torace_4_std",
+    "nome": "Camicia Aperta sul Petto",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 34,
+    "slots": 1,
+    "buff": {
+      "ep": 2
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+2 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lacci sciolti fino allo sterno: attira sguardi nei vicoli."
+  },
+  {
+    "id": "cl_torace_4_c",
+    "nome": "Camicia Aperta sul Petto Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 39,
+    "slots": 1,
+    "buff": {
+      "ep": 3
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lacci sciolti fino allo sterno: attira sguardi nei vicoli."
+  },
+  {
+    "id": "cl_torace_4_o",
+    "nome": "Camicia Aperta sul Petto d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 42,
+    "slots": 1,
+    "buff": {
+      "ep": 2,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+2 EP, +1 DEF",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lacci sciolti fino allo sterno: attira sguardi nei vicoli."
+  },
+  {
+    "id": "cl_torace_4_v",
+    "nome": "Camicia Aperta sul Petto della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 46,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +1 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lacci sciolti fino allo sterno: attira sguardi nei vicoli."
+  },
+  {
+    "id": "cl_torace_5_std",
+    "nome": "Corpetto di Tela Allacciato",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 42,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "ep": 2
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Semplice ma aderente, segna bene la vita."
+  },
+  {
+    "id": "cl_torace_5_c",
+    "nome": "Corpetto di Tela Allacciato Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 48,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Semplice ma aderente, segna bene la vita."
+  },
+  {
+    "id": "cl_torace_5_o",
+    "nome": "Corpetto di Tela Allacciato d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 52,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "ep": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Semplice ma aderente, segna bene la vita."
+  },
+  {
+    "id": "cl_torace_5_v",
+    "nome": "Corpetto di Tela Allacciato della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 57,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "ep": 4,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +4 EP, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Semplice ma aderente, segna bene la vita."
+  },
+  {
+    "id": "cl_torace_6_std",
+    "nome": "Giacca di Cuoio dei Contrabbandieri",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 68,
+    "slots": 2,
+    "buff": {
+      "def": 3,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Cuoio elastico oliato, ottima per muoversi in fretta."
+  },
+  {
+    "id": "cl_torace_6_c",
+    "nome": "Giacca di Cuoio dei Contrabbandieri Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 78,
+    "slots": 2,
+    "buff": {
+      "def": 3,
+      "spd": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +1 SPD, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Cuoio elastico oliato, ottima per muoversi in fretta."
+  },
+  {
+    "id": "cl_torace_6_o",
+    "nome": "Giacca di Cuoio dei Contrabbandieri d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 85,
+    "slots": 2,
+    "buff": {
+      "def": 4,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Cuoio elastico oliato, ottima per muoversi in fretta."
+  },
+  {
+    "id": "cl_torace_6_v",
+    "nome": "Giacca di Cuoio dei Contrabbandieri della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 92,
+    "slots": 2,
+    "buff": {
+      "def": 3,
+      "spd": 1,
+      "ep": 2,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +1 SPD, +2 EP, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Cuoio elastico oliato, ottima per muoversi in fretta."
+  },
+  {
+    "id": "cl_torace_7_std",
+    "nome": "Soprabito Lungo di Kharven",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 88,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "dom": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+3 DEF, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cappotto gotico fino alle ginocchia con colletto alto."
+  },
+  {
+    "id": "cl_torace_7_c",
+    "nome": "Soprabito Lungo di Kharven Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 101,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "dom": 2,
+      "ep": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+3 DEF, +2 Dom, +1 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cappotto gotico fino alle ginocchia con colletto alto."
+  },
+  {
+    "id": "cl_torace_7_o",
+    "nome": "Soprabito Lungo di Kharven d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 110,
+    "slots": 1,
+    "buff": {
+      "def": 4,
+      "dom": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+4 DEF, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cappotto gotico fino alle ginocchia con colletto alto."
+  },
+  {
+    "id": "cl_torace_7_v",
+    "nome": "Soprabito Lungo di Kharven della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 119,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "dom": 3,
+      "ep": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+3 DEF, +3 Dom, +2 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cappotto gotico fino alle ginocchia con colletto alto."
+  },
+  {
+    "id": "cl_torace_8_std",
+    "nome": "Corsetto in Velluto Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 95,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 2
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +2 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Velluto rosso sangue della Corte di Velluto con stecche flessibili."
+  },
+  {
+    "id": "cl_torace_8_c",
+    "nome": "Corsetto in Velluto Cremisi Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 109,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "dom": 2
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP, +2 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Velluto rosso sangue della Corte di Velluto con stecche flessibili."
+  },
+  {
+    "id": "cl_torace_8_o",
+    "nome": "Corsetto in Velluto Cremisi d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 119,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 2,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +2 Dom, +1 DEF",
+    "debuff_txt": "-1 DEF",
+    "desc": "Velluto rosso sangue della Corte di Velluto con stecche flessibili."
+  },
+  {
+    "id": "cl_torace_8_v",
+    "nome": "Corsetto in Velluto Cremisi della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 128,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "dom": 3
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+6 EP, +3 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Velluto rosso sangue della Corte di Velluto con stecche flessibili."
+  },
+  {
+    "id": "cl_torace_9_std",
+    "nome": "Corsetto Sotto-Seno in Pelle",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 112,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 10
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+5 EP, +10% Controllo",
+    "debuff_txt": "-2 DEF",
+    "desc": "Sostiene e solleva il petto lasciandolo completamente scoperto."
+  },
+  {
+    "id": "cl_torace_9_c",
+    "nome": "Corsetto Sotto-Seno in Pelle Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 129,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "ctrl": 10
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+6 EP, +10% Controllo",
+    "debuff_txt": "-2 DEF",
+    "desc": "Sostiene e solleva il petto lasciandolo completamente scoperto."
+  },
+  {
+    "id": "cl_torace_9_o",
+    "nome": "Corsetto Sotto-Seno in Pelle d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 140,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 10,
+      "def": 1
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+5 EP, +10% Controllo, +1 DEF",
+    "debuff_txt": "-2 DEF",
+    "desc": "Sostiene e solleva il petto lasciandolo completamente scoperto."
+  },
+  {
+    "id": "cl_torace_9_v",
+    "nome": "Corsetto Sotto-Seno in Pelle della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 151,
+    "slots": 1,
+    "buff": {
+      "ep": 7,
+      "ctrl": 10,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+7 EP, +10% Controllo, +1 Dom",
+    "debuff_txt": "-2 DEF",
+    "desc": "Sostiene e solleva il petto lasciandolo completamente scoperto."
+  },
+  {
+    "id": "cl_torace_10_std",
+    "nome": "Camiciola di Seta Trasparente",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 74,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "lib_gen": 10
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+4 EP, +10% Sensibilità",
+    "debuff_txt": "-2 DEF",
+    "desc": "Seta scura impalpabile che lascia intravedere ogni dettaglio."
+  },
+  {
+    "id": "cl_torace_10_c",
+    "nome": "Camiciola di Seta Trasparente Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 85,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 10
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+5 EP, +10% Sensibilità",
+    "debuff_txt": "-2 DEF",
+    "desc": "Seta scura impalpabile che lascia intravedere ogni dettaglio."
+  },
+  {
+    "id": "cl_torace_10_o",
+    "nome": "Camiciola di Seta Trasparente d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 92,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "lib_gen": 10,
+      "def": 1
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+4 EP, +10% Sensibilità, +1 DEF",
+    "debuff_txt": "-2 DEF",
+    "desc": "Seta scura impalpabile che lascia intravedere ogni dettaglio."
+  },
+  {
+    "id": "cl_torace_10_v",
+    "nome": "Camiciola di Seta Trasparente della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 100,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "lib_gen": 10,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+6 EP, +10% Sensibilità, +1 Dom",
+    "debuff_txt": "-2 DEF",
+    "desc": "Seta scura impalpabile che lascia intravedere ogni dettaglio."
+  },
+  {
+    "id": "cl_torace_11_std",
+    "nome": "Corazza Borchiata dei Vicoli",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 135,
+    "slots": 2,
+    "buff": {
+      "def": 5,
+      "atk": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+5 DEF, +1 ATK",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio bollito con borchie d'acciaio sulle spalle."
+  },
+  {
+    "id": "cl_torace_11_c",
+    "nome": "Corazza Borchiata dei Vicoli Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 155,
+    "slots": 2,
+    "buff": {
+      "def": 5,
+      "atk": 1,
+      "ep": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+5 DEF, +1 ATK, +1 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio bollito con borchie d'acciaio sulle spalle."
+  },
+  {
+    "id": "cl_torace_11_o",
+    "nome": "Corazza Borchiata dei Vicoli d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 169,
+    "slots": 2,
+    "buff": {
+      "def": 6,
+      "atk": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+6 DEF, +1 ATK",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio bollito con borchie d'acciaio sulle spalle."
+  },
+  {
+    "id": "cl_torace_11_v",
+    "nome": "Corazza Borchiata dei Vicoli della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 182,
+    "slots": 2,
+    "buff": {
+      "def": 5,
+      "atk": 1,
+      "ep": 2,
+      "dom": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+5 DEF, +1 ATK, +2 EP, +1 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio bollito con borchie d'acciaio sulle spalle."
+  },
+  {
+    "id": "cl_torace_12_std",
+    "nome": "Giacca da Duellante d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 148,
+    "slots": 1,
+    "buff": {
+      "def": 4,
+      "atk": 2,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 DEF, +2 ATK, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Taglio aristocratico scuro, perfetto per chi comanda."
+  },
+  {
+    "id": "cl_torace_12_c",
+    "nome": "Giacca da Duellante d'Ossidiana Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 170,
+    "slots": 1,
+    "buff": {
+      "def": 4,
+      "atk": 2,
+      "spd": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 DEF, +2 ATK, +1 SPD, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Taglio aristocratico scuro, perfetto per chi comanda."
+  },
+  {
+    "id": "cl_torace_12_o",
+    "nome": "Giacca da Duellante d'Ossidiana d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 185,
+    "slots": 1,
+    "buff": {
+      "def": 5,
+      "atk": 2,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+5 DEF, +2 ATK, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Taglio aristocratico scuro, perfetto per chi comanda."
+  },
+  {
+    "id": "cl_torace_12_v",
+    "nome": "Giacca da Duellante d'Ossidiana della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 200,
+    "slots": 1,
+    "buff": {
+      "def": 4,
+      "atk": 2,
+      "spd": 1,
+      "ep": 2,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 DEF, +2 ATK, +1 SPD, +2 EP, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Taglio aristocratico scuro, perfetto per chi comanda."
+  },
+  {
+    "id": "cl_torace_13_std",
+    "nome": "Body in Pizzo Nero Aperto",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 118,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 15
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 4
+    },
+    "buff_txt": "+5 EP, +15% Sensibilità",
+    "debuff_txt": "-2 DEF, +4% Stress",
+    "desc": "Pizzo gotico a trama larga con aperture strategiche sul seno e sull'inguine."
+  },
+  {
+    "id": "cl_torace_13_c",
+    "nome": "Body in Pizzo Nero Aperto Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 136,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "lib_gen": 15
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 4
+    },
+    "buff_txt": "+6 EP, +15% Sensibilità",
+    "debuff_txt": "-2 DEF, +4% Stress",
+    "desc": "Pizzo gotico a trama larga con aperture strategiche sul seno e sull'inguine."
+  },
+  {
+    "id": "cl_torace_13_o",
+    "nome": "Body in Pizzo Nero Aperto d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 148,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 15,
+      "def": 1
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 4
+    },
+    "buff_txt": "+5 EP, +15% Sensibilità, +1 DEF",
+    "debuff_txt": "-2 DEF, +4% Stress",
+    "desc": "Pizzo gotico a trama larga con aperture strategiche sul seno e sull'inguine."
+  },
+  {
+    "id": "cl_torace_13_v",
+    "nome": "Body in Pizzo Nero Aperto della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 159,
+    "slots": 1,
+    "buff": {
+      "ep": 7,
+      "lib_gen": 15,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 4
+    },
+    "buff_txt": "+7 EP, +15% Sensibilità, +1 Dom",
+    "debuff_txt": "-2 DEF, +4% Stress",
+    "desc": "Pizzo gotico a trama larga con aperture strategiche sul seno e sull'inguine."
+  },
+  {
+    "id": "cl_torace_14_std",
+    "nome": "Camicia da Schiavo in Velo",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 62,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 12
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 5
+    },
+    "buff_txt": "+4 EP, +12% Controllo",
+    "debuff_txt": "-2 DEF, +5% Stress",
+    "desc": "Sottile velo nero aperto sui fianchi, usato nelle aste notturne."
+  },
+  {
+    "id": "cl_torace_14_c",
+    "nome": "Camicia da Schiavo in Velo Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 71,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 12
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 5
+    },
+    "buff_txt": "+5 EP, +12% Controllo",
+    "debuff_txt": "-2 DEF, +5% Stress",
+    "desc": "Sottile velo nero aperto sui fianchi, usato nelle aste notturne."
+  },
+  {
+    "id": "cl_torace_14_o",
+    "nome": "Camicia da Schiavo in Velo d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 78,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 12,
+      "def": 1
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 5
+    },
+    "buff_txt": "+4 EP, +12% Controllo, +1 DEF",
+    "debuff_txt": "-2 DEF, +5% Stress",
+    "desc": "Sottile velo nero aperto sui fianchi, usato nelle aste notturne."
+  },
+  {
+    "id": "cl_torace_14_v",
+    "nome": "Camicia da Schiavo in Velo della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 84,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "ctrl": 12,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 5
+    },
+    "buff_txt": "+6 EP, +12% Controllo, +1 Dom",
+    "debuff_txt": "-2 DEF, +5% Stress",
+    "desc": "Sottile velo nero aperto sui fianchi, usato nelle aste notturne."
+  },
+  {
+    "id": "cl_torace_15_std",
+    "nome": "Busto Imperiale della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 185,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "ep": 5,
+      "dom": 4
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+3 DEF, +5 EP, +4 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Broccato nero e filo d'oro: incute rispetto nei quartieri bassi."
+  },
+  {
+    "id": "cl_torace_15_c",
+    "nome": "Busto Imperiale della Corte Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 213,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "ep": 6,
+      "dom": 4
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+3 DEF, +6 EP, +4 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Broccato nero e filo d'oro: incute rispetto nei quartieri bassi."
+  },
+  {
+    "id": "cl_torace_15_o",
+    "nome": "Busto Imperiale della Corte d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 231,
+    "slots": 1,
+    "buff": {
+      "def": 4,
+      "ep": 5,
+      "dom": 4
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+4 DEF, +5 EP, +4 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Broccato nero e filo d'oro: incute rispetto nei quartieri bassi."
+  },
+  {
+    "id": "cl_torace_15_v",
+    "nome": "Busto Imperiale della Corte della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 250,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "ep": 7,
+      "dom": 5
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+3 DEF, +7 EP, +5 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Broccato nero e filo d'oro: incute rispetto nei quartieri bassi."
+  },
+  {
+    "id": "cl_torace_16_std",
+    "nome": "Imbracatura di Catene sul Petto",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 155,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 15,
+      "atk": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 7
+    },
+    "buff_txt": "+5 EP, +15% Controllo, +1 ATK",
+    "debuff_txt": "-1 DEF, +7% Stress",
+    "desc": "Maglie d'argento e cuoio incrociate direttamente sulla carne nuda."
+  },
+  {
+    "id": "cl_torace_16_c",
+    "nome": "Imbracatura di Catene sul Petto Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 178,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "ctrl": 15,
+      "atk": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 7
+    },
+    "buff_txt": "+6 EP, +15% Controllo, +1 ATK",
+    "debuff_txt": "-1 DEF, +7% Stress",
+    "desc": "Maglie d'argento e cuoio incrociate direttamente sulla carne nuda."
+  },
+  {
+    "id": "cl_torace_16_o",
+    "nome": "Imbracatura di Catene sul Petto d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 194,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 15,
+      "atk": 1,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 7
+    },
+    "buff_txt": "+5 EP, +15% Controllo, +1 ATK, +1 DEF",
+    "debuff_txt": "-1 DEF, +7% Stress",
+    "desc": "Maglie d'argento e cuoio incrociate direttamente sulla carne nuda."
+  },
+  {
+    "id": "cl_torace_16_v",
+    "nome": "Imbracatura di Catene sul Petto della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 209,
+    "slots": 1,
+    "buff": {
+      "ep": 7,
+      "ctrl": 15,
+      "atk": 1,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 7
+    },
+    "buff_txt": "+7 EP, +15% Controllo, +1 ATK, +1 Dom",
+    "debuff_txt": "-1 DEF, +7% Stress",
+    "desc": "Maglie d'argento e cuoio incrociate direttamente sulla carne nuda."
+  },
+  {
+    "id": "cl_torace_17_std",
+    "nome": "Abito Lungo da Cerimonia Spaccato",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 162,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "mag": 3
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +3 MAG",
+    "debuff_txt": "-1 DEF",
+    "desc": "Spacco vertiginoso lungo la coscia e maniche ampie ricamate."
+  },
+  {
+    "id": "cl_torace_17_c",
+    "nome": "Abito Lungo da Cerimonia Spaccato Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 186,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "mag": 3
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP, +3 MAG",
+    "debuff_txt": "-1 DEF",
+    "desc": "Spacco vertiginoso lungo la coscia e maniche ampie ricamate."
+  },
+  {
+    "id": "cl_torace_17_o",
+    "nome": "Abito Lungo da Cerimonia Spaccato d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 202,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "mag": 3,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +3 MAG, +1 DEF",
+    "debuff_txt": "-1 DEF",
+    "desc": "Spacco vertiginoso lungo la coscia e maniche ampie ricamate."
+  },
+  {
+    "id": "cl_torace_17_v",
+    "nome": "Abito Lungo da Cerimonia Spaccato della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 219,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "mag": 3,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+6 EP, +3 MAG, +1 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Spacco vertiginoso lungo la coscia e maniche ampie ricamate."
+  },
+  {
+    "id": "cl_torace_18_std",
+    "nome": "Corazza dell'Inquisitrice",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 215,
+    "slots": 2,
+    "buff": {
+      "def": 6,
+      "res": 3,
+      "dom": 3
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+6 DEF, +3 RES, +3 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Piastra leggera brunita con sigilli del Coro dell'Eclissi."
+  },
+  {
+    "id": "cl_torace_18_c",
+    "nome": "Corazza dell'Inquisitrice Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 247,
+    "slots": 2,
+    "buff": {
+      "def": 6,
+      "res": 3,
+      "dom": 3,
+      "ep": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+6 DEF, +3 RES, +3 Dom, +1 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Piastra leggera brunita con sigilli del Coro dell'Eclissi."
+  },
+  {
+    "id": "cl_torace_18_o",
+    "nome": "Corazza dell'Inquisitrice d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 269,
+    "slots": 2,
+    "buff": {
+      "def": 7,
+      "res": 3,
+      "dom": 3
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+7 DEF, +3 RES, +3 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Piastra leggera brunita con sigilli del Coro dell'Eclissi."
+  },
+  {
+    "id": "cl_torace_18_v",
+    "nome": "Corazza dell'Inquisitrice della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 290,
+    "slots": 2,
+    "buff": {
+      "def": 6,
+      "res": 3,
+      "dom": 4,
+      "ep": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+6 DEF, +3 RES, +4 Dom, +2 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Piastra leggera brunita con sigilli del Coro dell'Eclissi."
+  },
+  {
+    "id": "cl_torace_19_std",
+    "nome": "Tuta in Lattice Lucido Aperta",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 250,
+    "slots": 1,
+    "buff": {
+      "ep": 7,
+      "spd": 2,
+      "lib_gen": 20
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 8
+    },
+    "buff_txt": "+7 EP, +2 SPD, +20% Sensibilità",
+    "debuff_txt": "-2 DEF, +8% Stress",
+    "desc": "Lattice nero aderentissimo con seno e inguine esposti."
+  },
+  {
+    "id": "cl_torace_19_c",
+    "nome": "Tuta in Lattice Lucido Aperta Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 288,
+    "slots": 1,
+    "buff": {
+      "ep": 8,
+      "spd": 2,
+      "lib_gen": 20
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 8
+    },
+    "buff_txt": "+8 EP, +2 SPD, +20% Sensibilità",
+    "debuff_txt": "-2 DEF, +8% Stress",
+    "desc": "Lattice nero aderentissimo con seno e inguine esposti."
+  },
+  {
+    "id": "cl_torace_19_o",
+    "nome": "Tuta in Lattice Lucido Aperta d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 312,
+    "slots": 1,
+    "buff": {
+      "ep": 7,
+      "spd": 2,
+      "lib_gen": 20,
+      "def": 1
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 8
+    },
+    "buff_txt": "+7 EP, +2 SPD, +20% Sensibilità, +1 DEF",
+    "debuff_txt": "-2 DEF, +8% Stress",
+    "desc": "Lattice nero aderentissimo con seno e inguine esposti."
+  },
+  {
+    "id": "cl_torace_19_v",
+    "nome": "Tuta in Lattice Lucido Aperta della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 338,
+    "slots": 1,
+    "buff": {
+      "ep": 9,
+      "spd": 2,
+      "lib_gen": 20,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 8
+    },
+    "buff_txt": "+9 EP, +2 SPD, +20% Sensibilità, +1 Dom",
+    "debuff_txt": "-2 DEF, +8% Stress",
+    "desc": "Lattice nero aderentissimo con seno e inguine esposti."
+  },
+  {
+    "id": "cl_torace_20_std",
+    "nome": "Mantello con Cappuccio dell'Ombra",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 110,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "spd": 3,
+      "mag": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +3 SPD, +1 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Nasconde il volto e confonde i nemici nei vicoli nebbiosi."
+  },
+  {
+    "id": "cl_torace_20_c",
+    "nome": "Mantello con Cappuccio dell'Ombra Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 126,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "spd": 3,
+      "mag": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +3 SPD, +1 MAG, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Nasconde il volto e confonde i nemici nei vicoli nebbiosi."
+  },
+  {
+    "id": "cl_torace_20_o",
+    "nome": "Mantello con Cappuccio dell'Ombra d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 138,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "spd": 3,
+      "mag": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +3 SPD, +1 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Nasconde il volto e confonde i nemici nei vicoli nebbiosi."
+  },
+  {
+    "id": "cl_torace_20_v",
+    "nome": "Mantello con Cappuccio dell'Ombra della Corte",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 148,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "spd": 3,
+      "mag": 1,
+      "ep": 2,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +3 SPD, +1 MAG, +2 EP, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Nasconde il volto e confonde i nemici nei vicoli nebbiosi."
+  },
+  {
+    "id": "cl_intimo_0_std",
+    "nome": "Slip di Cotone Scuro",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 12,
+    "slots": 1,
+    "buff": {
+      "res": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Essenziale ed economico, per non restare scoperti."
+  },
+  {
+    "id": "cl_intimo_0_c",
+    "nome": "Slip di Cotone Scuro Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 14,
+    "slots": 1,
+    "buff": {
+      "res": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 RES, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Essenziale ed economico, per non restare scoperti."
+  },
+  {
+    "id": "cl_intimo_1_std",
+    "nome": "Braghe Corte di Lino",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 15,
+    "slots": 1,
+    "buff": {
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Intimo robusto da viaggio."
+  },
+  {
+    "id": "cl_intimo_1_c",
+    "nome": "Braghe Corte di Lino Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 17,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Intimo robusto da viaggio."
+  },
+  {
+    "id": "cl_intimo_2_std",
+    "nome": "Boxer Aderenti Neri",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 22,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Comodi per combattere e correre."
+  },
+  {
+    "id": "cl_intimo_2_c",
+    "nome": "Boxer Aderenti Neri Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 25,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "spd": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 SPD, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Comodi per combattere e correre."
+  },
+  {
+    "id": "cl_intimo_3_std",
+    "nome": "Perizoma di Seta Nera",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 44,
+    "slots": 1,
+    "buff": {
+      "ep": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Seta fresca che scivola sulla pelle a ogni passo."
+  },
+  {
+    "id": "cl_intimo_3_c",
+    "nome": "Perizoma di Seta Nera Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 51,
+    "slots": 1,
+    "buff": {
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Seta fresca che scivola sulla pelle a ogni passo."
+  },
+  {
+    "id": "cl_intimo_3_o",
+    "nome": "Perizoma di Seta Nera d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 55,
+    "slots": 1,
+    "buff": {
+      "ep": 2,
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 EP, +1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Seta fresca che scivola sulla pelle a ogni passo."
+  },
+  {
+    "id": "cl_intimo_3_v",
+    "nome": "Perizoma di Seta Nera della Corte",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 59,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Seta fresca che scivola sulla pelle a ogni passo."
+  },
+  {
+    "id": "cl_intimo_4_std",
+    "nome": "Perizoma Cremisi con Lacci",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 58,
+    "slots": 1,
+    "buff": {
+      "ep": 3
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lacci sottili sui fianchi facili da strappare o slacciare."
+  },
+  {
+    "id": "cl_intimo_4_c",
+    "nome": "Perizoma Cremisi con Lacci Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 67,
+    "slots": 1,
+    "buff": {
+      "ep": 4
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lacci sottili sui fianchi facili da strappare o slacciare."
+  },
+  {
+    "id": "cl_intimo_4_o",
+    "nome": "Perizoma Cremisi con Lacci d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 72,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+3 EP, +1 DEF",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lacci sottili sui fianchi facili da strappare o slacciare."
+  },
+  {
+    "id": "cl_intimo_4_v",
+    "nome": "Perizoma Cremisi con Lacci della Corte",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 78,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP, +1 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lacci sottili sui fianchi facili da strappare o slacciare."
+  },
+  {
+    "id": "cl_intimo_5_std",
+    "nome": "Reggicalze Gotico in Pizzo",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 72,
+    "slots": 1,
+    "buff": {
+      "ep": 4
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Fascia ricamata con quattro giarrettiere d'ottone."
+  },
+  {
+    "id": "cl_intimo_5_c",
+    "nome": "Reggicalze Gotico in Pizzo Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 83,
+    "slots": 1,
+    "buff": {
+      "ep": 5
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Fascia ricamata con quattro giarrettiere d'ottone."
+  },
+  {
+    "id": "cl_intimo_5_o",
+    "nome": "Reggicalze Gotico in Pizzo d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 90,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +1 DEF",
+    "debuff_txt": "-1 DEF",
+    "desc": "Fascia ricamata con quattro giarrettiere d'ottone."
+  },
+  {
+    "id": "cl_intimo_5_v",
+    "nome": "Reggicalze Gotico in Pizzo della Corte",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 97,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+6 EP, +1 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Fascia ricamata con quattro giarrettiere d'ottone."
+  },
+  {
+    "id": "cl_intimo_6_std",
+    "nome": "Intimo Aperto sul Cavallo",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 84,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "lib_gen": 15
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 4
+    },
+    "buff_txt": "+4 EP, +15% Sensibilità",
+    "debuff_txt": "-1 DEF, +4% Stress",
+    "desc": "Progettato per dare accesso diretto senza sfilare nulla."
+  },
+  {
+    "id": "cl_intimo_6_c",
+    "nome": "Intimo Aperto sul Cavallo Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 97,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 15
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 4
+    },
+    "buff_txt": "+5 EP, +15% Sensibilità",
+    "debuff_txt": "-1 DEF, +4% Stress",
+    "desc": "Progettato per dare accesso diretto senza sfilare nulla."
+  },
+  {
+    "id": "cl_intimo_6_o",
+    "nome": "Intimo Aperto sul Cavallo d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 105,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "lib_gen": 15,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 4
+    },
+    "buff_txt": "+4 EP, +15% Sensibilità, +1 DEF",
+    "debuff_txt": "-1 DEF, +4% Stress",
+    "desc": "Progettato per dare accesso diretto senza sfilare nulla."
+  },
+  {
+    "id": "cl_intimo_6_v",
+    "nome": "Intimo Aperto sul Cavallo della Corte",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 113,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "lib_gen": 15,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 4
+    },
+    "buff_txt": "+6 EP, +15% Sensibilità, +1 Dom",
+    "debuff_txt": "-1 DEF, +4% Stress",
+    "desc": "Progettato per dare accesso diretto senza sfilare nulla."
+  },
+  {
+    "id": "cl_intimo_7_std",
+    "nome": "Perizoma con Perle Stimolanti",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 115,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 22
+    },
+    "debuff": {
+      "stress": 7
+    },
+    "buff_txt": "+5 EP, +22% Sensibilità",
+    "debuff_txt": "+7% Stress",
+    "desc": "Filo di perle dure che sfrega continuamente a ogni passo."
+  },
+  {
+    "id": "cl_intimo_7_c",
+    "nome": "Perizoma con Perle Stimolanti Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 132,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "lib_gen": 22
+    },
+    "debuff": {
+      "stress": 7
+    },
+    "buff_txt": "+6 EP, +22% Sensibilità",
+    "debuff_txt": "+7% Stress",
+    "desc": "Filo di perle dure che sfrega continuamente a ogni passo."
+  },
+  {
+    "id": "cl_intimo_7_o",
+    "nome": "Perizoma con Perle Stimolanti d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 144,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 22,
+      "def": 1
+    },
+    "debuff": {
+      "stress": 7
+    },
+    "buff_txt": "+5 EP, +22% Sensibilità, +1 DEF",
+    "debuff_txt": "+7% Stress",
+    "desc": "Filo di perle dure che sfrega continuamente a ogni passo."
+  },
+  {
+    "id": "cl_intimo_7_v",
+    "nome": "Perizoma con Perle Stimolanti della Corte",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 155,
+    "slots": 1,
+    "buff": {
+      "ep": 7,
+      "lib_gen": 22,
+      "dom": 1
+    },
+    "debuff": {
+      "stress": 7
+    },
+    "buff_txt": "+7 EP, +22% Sensibilità, +1 Dom",
+    "debuff_txt": "+7% Stress",
+    "desc": "Filo di perle dure che sfrega continuamente a ogni passo."
+  },
+  {
+    "id": "cl_intimo_8_std",
+    "nome": "Slip in Lattice Lucido con Zip",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 128,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 8
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 6
+    },
+    "buff_txt": "+5 EP, +8% Controllo",
+    "debuff_txt": "-1 DEF, +6% Stress",
+    "desc": "Cerniera integrale dal davanti fino al retro."
+  },
+  {
+    "id": "cl_intimo_8_c",
+    "nome": "Slip in Lattice Lucido con Zip Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 147,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "ctrl": 8
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 6
+    },
+    "buff_txt": "+6 EP, +8% Controllo",
+    "debuff_txt": "-1 DEF, +6% Stress",
+    "desc": "Cerniera integrale dal davanti fino al retro."
+  },
+  {
+    "id": "cl_intimo_8_o",
+    "nome": "Slip in Lattice Lucido con Zip d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 160,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 8,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 6
+    },
+    "buff_txt": "+5 EP, +8% Controllo, +1 DEF",
+    "debuff_txt": "-1 DEF, +6% Stress",
+    "desc": "Cerniera integrale dal davanti fino al retro."
+  },
+  {
+    "id": "cl_intimo_8_v",
+    "nome": "Slip in Lattice Lucido con Zip della Corte",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 173,
+    "slots": 1,
+    "buff": {
+      "ep": 7,
+      "ctrl": 8,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 6
+    },
+    "buff_txt": "+7 EP, +8% Controllo, +1 Dom",
+    "debuff_txt": "-1 DEF, +6% Stress",
+    "desc": "Cerniera integrale dal davanti fino al retro."
+  },
+  {
+    "id": "cl_intimo_9_std",
+    "nome": "Sospensorio in Cuoio con Anelli",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 96,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "atk": 1,
+      "ctrl": 10
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +1 ATK, +10% Controllo",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cuoio morbido nero con anelli d'acciaio sui fianchi."
+  },
+  {
+    "id": "cl_intimo_9_c",
+    "nome": "Sospensorio in Cuoio con Anelli Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 110,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "atk": 1,
+      "ctrl": 10
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP, +1 ATK, +10% Controllo",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cuoio morbido nero con anelli d'acciaio sui fianchi."
+  },
+  {
+    "id": "cl_intimo_9_o",
+    "nome": "Sospensorio in Cuoio con Anelli d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 120,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "atk": 1,
+      "ctrl": 10,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +1 ATK, +10% Controllo, +1 DEF",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cuoio morbido nero con anelli d'acciaio sui fianchi."
+  },
+  {
+    "id": "cl_intimo_9_v",
+    "nome": "Sospensorio in Cuoio con Anelli della Corte",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 130,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "atk": 1,
+      "ctrl": 10,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+6 EP, +1 ATK, +10% Controllo, +1 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cuoio morbido nero con anelli d'acciaio sui fianchi."
+  },
+  {
+    "id": "cl_intimo_10_std",
+    "nome": "Culotte Trasparenti Ricamate",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 54,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "res": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +1 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Velo nero con ricami floreali della Corte di Velluto."
+  },
+  {
+    "id": "cl_intimo_10_c",
+    "nome": "Culotte Trasparenti Ricamate Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 62,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "res": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +1 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Velo nero con ricami floreali della Corte di Velluto."
+  },
+  {
+    "id": "cl_intimo_10_o",
+    "nome": "Culotte Trasparenti Ricamate d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 68,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "res": 1,
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +1 RES, +1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Velo nero con ricami floreali della Corte di Velluto."
+  },
+  {
+    "id": "cl_intimo_10_v",
+    "nome": "Culotte Trasparenti Ricamate della Corte",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 73,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "res": 1,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+5 EP, +1 RES, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Velo nero con ricami floreali della Corte di Velluto."
+  },
+  {
+    "id": "cl_intimo_11_std",
+    "nome": "Cinturino Inguinale a Catena",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 136,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 14,
+      "lib_gen": 18
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 8
+    },
+    "buff_txt": "+5 EP, +14% Controllo, +18% Sensibilità",
+    "debuff_txt": "-1 DEF, +8% Stress",
+    "desc": "Acciaio freddo stretto tra le cosce."
+  },
+  {
+    "id": "cl_intimo_11_c",
+    "nome": "Cinturino Inguinale a Catena Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 156,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "ctrl": 14,
+      "lib_gen": 18
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 8
+    },
+    "buff_txt": "+6 EP, +14% Controllo, +18% Sensibilità",
+    "debuff_txt": "-1 DEF, +8% Stress",
+    "desc": "Acciaio freddo stretto tra le cosce."
+  },
+  {
+    "id": "cl_intimo_11_o",
+    "nome": "Cinturino Inguinale a Catena d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 170,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 14,
+      "lib_gen": 18,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 8
+    },
+    "buff_txt": "+5 EP, +14% Controllo, +18% Sensibilità, +1 DEF",
+    "debuff_txt": "-1 DEF, +8% Stress",
+    "desc": "Acciaio freddo stretto tra le cosce."
+  },
+  {
+    "id": "cl_intimo_11_v",
+    "nome": "Cinturino Inguinale a Catena della Corte",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 184,
+    "slots": 1,
+    "buff": {
+      "ep": 7,
+      "ctrl": 14,
+      "lib_gen": 18,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 8
+    },
+    "buff_txt": "+7 EP, +14% Controllo, +18% Sensibilità, +1 Dom",
+    "debuff_txt": "-1 DEF, +8% Stress",
+    "desc": "Acciaio freddo stretto tra le cosce."
+  },
+  {
+    "id": "cl_intimo_12_std",
+    "nome": "Fascia Intima da Schiavo",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 48,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "ctrl": 12
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+3 EP, +12% Controllo",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Semplice striscia di stoffa legata sui fianchi."
+  },
+  {
+    "id": "cl_intimo_12_c",
+    "nome": "Fascia Intima da Schiavo Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 55,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 12
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+4 EP, +12% Controllo",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Semplice striscia di stoffa legata sui fianchi."
+  },
+  {
+    "id": "cl_intimo_12_o",
+    "nome": "Fascia Intima da Schiavo d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 60,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "ctrl": 12,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+3 EP, +12% Controllo, +1 DEF",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Semplice striscia di stoffa legata sui fianchi."
+  },
+  {
+    "id": "cl_intimo_12_v",
+    "nome": "Fascia Intima da Schiavo della Corte",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 65,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 12,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+5 EP, +12% Controllo, +1 Dom",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Semplice striscia di stoffa legata sui fianchi."
+  },
+  {
+    "id": "cl_intimo_13_std",
+    "nome": "Intimo Alchemico Profumato",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 92,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "mag": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +2 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Tessuto intriso d'ambra che amplifica la presenza."
+  },
+  {
+    "id": "cl_intimo_13_c",
+    "nome": "Intimo Alchemico Profumato Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 106,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "mag": 2
+    },
+    "debuff": {},
+    "buff_txt": "+5 EP, +2 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Tessuto intriso d'ambra che amplifica la presenza."
+  },
+  {
+    "id": "cl_intimo_13_o",
+    "nome": "Intimo Alchemico Profumato d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 115,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "mag": 2,
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +2 MAG, +1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Tessuto intriso d'ambra che amplifica la presenza."
+  },
+  {
+    "id": "cl_intimo_13_v",
+    "nome": "Intimo Alchemico Profumato della Corte",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 124,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "mag": 2,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+6 EP, +2 MAG, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Tessuto intriso d'ambra che amplifica la presenza."
+  },
+  {
+    "id": "cl_intimo_14_std",
+    "nome": "Tanga in Pizzo con Fiocchi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 50,
+    "slots": 1,
+    "buff": {
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Delicato e provocante sotto qualsiasi abito."
+  },
+  {
+    "id": "cl_intimo_14_c",
+    "nome": "Tanga in Pizzo con Fiocchi Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 57,
+    "slots": 1,
+    "buff": {
+      "ep": 4
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Delicato e provocante sotto qualsiasi abito."
+  },
+  {
+    "id": "cl_intimo_14_o",
+    "nome": "Tanga in Pizzo con Fiocchi d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 62,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Delicato e provocante sotto qualsiasi abito."
+  },
+  {
+    "id": "cl_intimo_14_v",
+    "nome": "Tanga in Pizzo con Fiocchi della Corte",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 68,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+5 EP, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Delicato e provocante sotto qualsiasi abito."
+  },
+  {
+    "id": "cl_intimo_15_std",
+    "nome": "Jockstrap Borchiato dei Canali",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 88,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 2
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +2 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cuoio e borchie lasciando le natiche del tutto esposte."
+  },
+  {
+    "id": "cl_intimo_15_c",
+    "nome": "Jockstrap Borchiato dei Canali Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 101,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "dom": 2
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP, +2 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cuoio e borchie lasciando le natiche del tutto esposte."
+  },
+  {
+    "id": "cl_intimo_15_o",
+    "nome": "Jockstrap Borchiato dei Canali d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 110,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 2,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +2 Dom, +1 DEF",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cuoio e borchie lasciando le natiche del tutto esposte."
+  },
+  {
+    "id": "cl_intimo_15_v",
+    "nome": "Jockstrap Borchiato dei Canali della Corte",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 119,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "dom": 3
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+6 EP, +3 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cuoio e borchie lasciando le natiche del tutto esposte."
+  },
+  {
+    "id": "cl_gambe_0_std",
+    "nome": "Calzoni Logori da Viaggio",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 16,
+    "slots": 1,
+    "buff": {
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Economici e resistenti al fango dei canali."
+  },
+  {
+    "id": "cl_gambe_0_c",
+    "nome": "Calzoni Logori da Viaggio Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 18,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Economici e resistenti al fango dei canali."
+  },
+  {
+    "id": "cl_gambe_1_std",
+    "nome": "Pantaloni di Tela Nera",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 24,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Taglio dritto da cittadino dei Bassifondi."
+  },
+  {
+    "id": "cl_gambe_1_c",
+    "nome": "Pantaloni di Tela Nera Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 28,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "spd": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 SPD, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Taglio dritto da cittadino dei Bassifondi."
+  },
+  {
+    "id": "cl_gambe_2_std",
+    "nome": "Gonna Corta di Lana Scura",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 26,
+    "slots": 1,
+    "buff": {
+      "spd": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 SPD, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Comoda e facile da sollevare."
+  },
+  {
+    "id": "cl_gambe_2_c",
+    "nome": "Gonna Corta di Lana Scura Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 30,
+    "slots": 1,
+    "buff": {
+      "spd": 1,
+      "ep": 2
+    },
+    "debuff": {},
+    "buff_txt": "+1 SPD, +2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Comoda e facile da sollevare."
+  },
+  {
+    "id": "cl_gambe_3_std",
+    "nome": "Pantaloni Stretti in Cuoio",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 78,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "ep": 2
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Fasciano cosce e natiche proteggendo dai graffi."
+  },
+  {
+    "id": "cl_gambe_3_c",
+    "nome": "Pantaloni Stretti in Cuoio Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 90,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Fasciano cosce e natiche proteggendo dai graffi."
+  },
+  {
+    "id": "cl_gambe_3_o",
+    "nome": "Pantaloni Stretti in Cuoio d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 98,
+    "slots": 1,
+    "buff": {
+      "def": 4,
+      "ep": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 DEF, +2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Fasciano cosce e natiche proteggendo dai graffi."
+  },
+  {
+    "id": "cl_gambe_3_v",
+    "nome": "Pantaloni Stretti in Cuoio della Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 105,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "ep": 4,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +4 EP, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Fasciano cosce e natiche proteggendo dai graffi."
+  },
+  {
+    "id": "cl_gambe_4_std",
+    "nome": "Gonna Gotica con Spacco Alto",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 64,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "spd": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+3 EP, +1 SPD",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lascia intravedere la coscia a ogni passo."
+  },
+  {
+    "id": "cl_gambe_4_c",
+    "nome": "Gonna Gotica con Spacco Alto Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 74,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "spd": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +1 SPD",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lascia intravedere la coscia a ogni passo."
+  },
+  {
+    "id": "cl_gambe_4_o",
+    "nome": "Gonna Gotica con Spacco Alto d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 80,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "spd": 1,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+3 EP, +1 SPD, +1 DEF",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lascia intravedere la coscia a ogni passo."
+  },
+  {
+    "id": "cl_gambe_4_v",
+    "nome": "Gonna Gotica con Spacco Alto della Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 86,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "spd": 1,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP, +1 SPD, +1 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lascia intravedere la coscia a ogni passo."
+  },
+  {
+    "id": "cl_gambe_5_std",
+    "nome": "Minigonna in Pelle con Fibbie",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 86,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +1 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cortissima, con fibbie laterali in ottone lucido."
+  },
+  {
+    "id": "cl_gambe_5_c",
+    "nome": "Minigonna in Pelle con Fibbie Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 99,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP, +1 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cortissima, con fibbie laterali in ottone lucido."
+  },
+  {
+    "id": "cl_gambe_5_o",
+    "nome": "Minigonna in Pelle con Fibbie d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 108,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 1,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +1 Dom, +1 DEF",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cortissima, con fibbie laterali in ottone lucido."
+  },
+  {
+    "id": "cl_gambe_5_v",
+    "nome": "Minigonna in Pelle con Fibbie della Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 116,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "dom": 2
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+6 EP, +2 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cortissima, con fibbie laterali in ottone lucido."
+  },
+  {
+    "id": "cl_gambe_6_std",
+    "nome": "Calze Autoreggenti di Seta",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 48,
+    "slots": 1,
+    "buff": {
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Bordo in pizzo nero fino a metà coscia."
+  },
+  {
+    "id": "cl_gambe_6_c",
+    "nome": "Calze Autoreggenti di Seta Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 55,
+    "slots": 1,
+    "buff": {
+      "ep": 4
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Bordo in pizzo nero fino a metà coscia."
+  },
+  {
+    "id": "cl_gambe_6_o",
+    "nome": "Calze Autoreggenti di Seta d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 60,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Bordo in pizzo nero fino a metà coscia."
+  },
+  {
+    "id": "cl_gambe_6_v",
+    "nome": "Calze Autoreggenti di Seta della Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 65,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+5 EP, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Bordo in pizzo nero fino a metà coscia."
+  },
+  {
+    "id": "cl_gambe_7_std",
+    "nome": "Calze a Rete Larga",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 56,
+    "slots": 1,
+    "buff": {
+      "ep": 4
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Trama larga provocante, molto amata nei locali notturni."
+  },
+  {
+    "id": "cl_gambe_7_c",
+    "nome": "Calze a Rete Larga Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 64,
+    "slots": 1,
+    "buff": {
+      "ep": 5
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Trama larga provocante, molto amata nei locali notturni."
+  },
+  {
+    "id": "cl_gambe_7_o",
+    "nome": "Calze a Rete Larga d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 70,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +1 DEF",
+    "debuff_txt": "-1 DEF",
+    "desc": "Trama larga provocante, molto amata nei locali notturni."
+  },
+  {
+    "id": "cl_gambe_7_v",
+    "nome": "Calze a Rete Larga della Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 76,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+6 EP, +1 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Trama larga provocante, molto amata nei locali notturni."
+  },
+  {
+    "id": "cl_gambe_8_std",
+    "nome": "Leggings in Lattice Lucido",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 142,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "spd": 2
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+5 EP, +2 SPD",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Aderentissimi e scivolosi sotto le mani."
+  },
+  {
+    "id": "cl_gambe_8_c",
+    "nome": "Leggings in Lattice Lucido Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 163,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "spd": 2
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+6 EP, +2 SPD",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Aderentissimi e scivolosi sotto le mani."
+  },
+  {
+    "id": "cl_gambe_8_o",
+    "nome": "Leggings in Lattice Lucido d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 178,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "spd": 2,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+5 EP, +2 SPD, +1 DEF",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Aderentissimi e scivolosi sotto le mani."
+  },
+  {
+    "id": "cl_gambe_8_v",
+    "nome": "Leggings in Lattice Lucido della Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 192,
+    "slots": 1,
+    "buff": {
+      "ep": 7,
+      "spd": 2,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+7 EP, +2 SPD, +1 Dom",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Aderentissimi e scivolosi sotto le mani."
+  },
+  {
+    "id": "cl_gambe_9_std",
+    "nome": "Pantaloni con Cerniera Posteriore",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 132,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 12
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+4 EP, +12% Controllo",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Cuoio morbido con zip apribile sul retro."
+  },
+  {
+    "id": "cl_gambe_9_c",
+    "nome": "Pantaloni con Cerniera Posteriore Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 152,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 12
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+5 EP, +12% Controllo",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Cuoio morbido con zip apribile sul retro."
+  },
+  {
+    "id": "cl_gambe_9_o",
+    "nome": "Pantaloni con Cerniera Posteriore d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 165,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 12,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+4 EP, +12% Controllo, +1 DEF",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Cuoio morbido con zip apribile sul retro."
+  },
+  {
+    "id": "cl_gambe_9_v",
+    "nome": "Pantaloni con Cerniera Posteriore della Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 178,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "ctrl": 12,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+6 EP, +12% Controllo, +1 Dom",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Cuoio morbido con zip apribile sul retro."
+  },
+  {
+    "id": "cl_gambe_10_std",
+    "nome": "Cosciali di Cuoio Borchiato",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 125,
+    "slots": 1,
+    "buff": {
+      "def": 4,
+      "atk": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 DEF, +1 ATK",
+    "debuff_txt": "Nessuno",
+    "desc": "Protezione rinforzata da combattente dei vicoli."
+  },
+  {
+    "id": "cl_gambe_10_c",
+    "nome": "Cosciali di Cuoio Borchiato Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 144,
+    "slots": 1,
+    "buff": {
+      "def": 4,
+      "atk": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 DEF, +1 ATK, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Protezione rinforzata da combattente dei vicoli."
+  },
+  {
+    "id": "cl_gambe_10_o",
+    "nome": "Cosciali di Cuoio Borchiato d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 156,
+    "slots": 1,
+    "buff": {
+      "def": 5,
+      "atk": 1
+    },
+    "debuff": {},
+    "buff_txt": "+5 DEF, +1 ATK",
+    "debuff_txt": "Nessuno",
+    "desc": "Protezione rinforzata da combattente dei vicoli."
+  },
+  {
+    "id": "cl_gambe_10_v",
+    "nome": "Cosciali di Cuoio Borchiato della Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 169,
+    "slots": 1,
+    "buff": {
+      "def": 4,
+      "atk": 1,
+      "ep": 2,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 DEF, +1 ATK, +2 EP, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Protezione rinforzata da combattente dei vicoli."
+  },
+  {
+    "id": "cl_gambe_11_std",
+    "nome": "Gonna Trasparente da Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 92,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 10
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+5 EP, +10% Sensibilità",
+    "debuff_txt": "-2 DEF",
+    "desc": "Velo lungo fino alle caviglie che non nasconde nulla."
+  },
+  {
+    "id": "cl_gambe_11_c",
+    "nome": "Gonna Trasparente da Corte Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 106,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "lib_gen": 10
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+6 EP, +10% Sensibilità",
+    "debuff_txt": "-2 DEF",
+    "desc": "Velo lungo fino alle caviglie che non nasconde nulla."
+  },
+  {
+    "id": "cl_gambe_11_o",
+    "nome": "Gonna Trasparente da Corte d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 115,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 10,
+      "def": 1
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+5 EP, +10% Sensibilità, +1 DEF",
+    "debuff_txt": "-2 DEF",
+    "desc": "Velo lungo fino alle caviglie che non nasconde nulla."
+  },
+  {
+    "id": "cl_gambe_11_v",
+    "nome": "Gonna Trasparente da Corte della Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 124,
+    "slots": 1,
+    "buff": {
+      "ep": 7,
+      "lib_gen": 10,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+7 EP, +10% Sensibilità, +1 Dom",
+    "debuff_txt": "-2 DEF",
+    "desc": "Velo lungo fino alle caviglie che non nasconde nulla."
+  },
+  {
+    "id": "cl_gambe_12_std",
+    "nome": "Pantaloni Larghi da Contrabbandiere",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 58,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "spd": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +2 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Pieni di tasche nascoste per muoversi di notte."
+  },
+  {
+    "id": "cl_gambe_12_c",
+    "nome": "Pantaloni Larghi da Contrabbandiere Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 67,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "spd": 2,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +2 SPD, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Pieni di tasche nascoste per muoversi di notte."
+  },
+  {
+    "id": "cl_gambe_12_o",
+    "nome": "Pantaloni Larghi da Contrabbandiere d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 72,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "spd": 2
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +2 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Pieni di tasche nascoste per muoversi di notte."
+  },
+  {
+    "id": "cl_gambe_12_v",
+    "nome": "Pantaloni Larghi da Contrabbandiere della Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 78,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "spd": 2,
+      "ep": 2,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +2 SPD, +2 EP, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Pieni di tasche nascoste per muoversi di notte."
+  },
+  {
+    "id": "cl_gambe_13_std",
+    "nome": "Pantaloncini Corti in Cuoio",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 76,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "spd": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +1 SPD",
+    "debuff_txt": "-1 DEF",
+    "desc": "Taglio bassissimo che lascia scoperte le pieghe delle natiche."
+  },
+  {
+    "id": "cl_gambe_13_c",
+    "nome": "Pantaloncini Corti in Cuoio Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 87,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "spd": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP, +1 SPD",
+    "debuff_txt": "-1 DEF",
+    "desc": "Taglio bassissimo che lascia scoperte le pieghe delle natiche."
+  },
+  {
+    "id": "cl_gambe_13_o",
+    "nome": "Pantaloncini Corti in Cuoio d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 95,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "spd": 1,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +1 SPD, +1 DEF",
+    "debuff_txt": "-1 DEF",
+    "desc": "Taglio bassissimo che lascia scoperte le pieghe delle natiche."
+  },
+  {
+    "id": "cl_gambe_13_v",
+    "nome": "Pantaloncini Corti in Cuoio della Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 103,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "spd": 1,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+6 EP, +1 SPD, +1 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Taglio bassissimo che lascia scoperte le pieghe delle natiche."
+  },
+  {
+    "id": "cl_gambe_14_std",
+    "nome": "Fasce di Cinghie sulle Cosce",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 104,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 14
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 6
+    },
+    "buff_txt": "+4 EP, +14% Controllo",
+    "debuff_txt": "-2 DEF, +6% Stress",
+    "desc": "Cinghie nere strette sulle cosce nude con anelli d'acciaio."
+  },
+  {
+    "id": "cl_gambe_14_c",
+    "nome": "Fasce di Cinghie sulle Cosce Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 120,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 14
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 6
+    },
+    "buff_txt": "+5 EP, +14% Controllo",
+    "debuff_txt": "-2 DEF, +6% Stress",
+    "desc": "Cinghie nere strette sulle cosce nude con anelli d'acciaio."
+  },
+  {
+    "id": "cl_gambe_14_o",
+    "nome": "Fasce di Cinghie sulle Cosce d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 130,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 14,
+      "def": 1
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 6
+    },
+    "buff_txt": "+4 EP, +14% Controllo, +1 DEF",
+    "debuff_txt": "-2 DEF, +6% Stress",
+    "desc": "Cinghie nere strette sulle cosce nude con anelli d'acciaio."
+  },
+  {
+    "id": "cl_gambe_14_v",
+    "nome": "Fasce di Cinghie sulle Cosce della Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 140,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "ctrl": 14,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 6
+    },
+    "buff_txt": "+6 EP, +14% Controllo, +1 Dom",
+    "debuff_txt": "-2 DEF, +6% Stress",
+    "desc": "Cinghie nere strette sulle cosce nude con anelli d'acciaio."
+  },
+  {
+    "id": "cl_gambe_15_std",
+    "nome": "Braghe da Cavaliere d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 156,
+    "slots": 1,
+    "buff": {
+      "def": 5,
+      "res": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+5 DEF, +2 RES",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio doppio con piastre leggere sulle ginocchia."
+  },
+  {
+    "id": "cl_gambe_15_c",
+    "nome": "Braghe da Cavaliere d'Ossidiana Cremisi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 179,
+    "slots": 1,
+    "buff": {
+      "def": 5,
+      "res": 2,
+      "ep": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+5 DEF, +2 RES, +1 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio doppio con piastre leggere sulle ginocchia."
+  },
+  {
+    "id": "cl_gambe_15_o",
+    "nome": "Braghe da Cavaliere d'Ossidiana d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 195,
+    "slots": 1,
+    "buff": {
+      "def": 6,
+      "res": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+6 DEF, +2 RES",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio doppio con piastre leggere sulle ginocchia."
+  },
+  {
+    "id": "cl_gambe_15_v",
+    "nome": "Braghe da Cavaliere d'Ossidiana della Corte",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 211,
+    "slots": 1,
+    "buff": {
+      "def": 5,
+      "res": 2,
+      "ep": 2,
+      "dom": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+5 DEF, +2 RES, +2 EP, +1 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio doppio con piastre leggere sulle ginocchia."
+  },
+  {
+    "id": "cl_calzature_0_std",
+    "nome": "Scarpe Logore dei Moli",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 14,
+    "slots": 1,
+    "buff": {
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Suola semplice per non camminare scalzi sul selciato."
+  },
+  {
+    "id": "cl_calzature_0_c",
+    "nome": "Scarpe Logore dei Moli Cremisi",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 16,
+    "slots": 1,
+    "buff": {
+      "spd": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 SPD, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Suola semplice per non camminare scalzi sul selciato."
+  },
+  {
+    "id": "cl_calzature_1_std",
+    "nome": "Stivaletti Bassi di Cuoio",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 28,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Pratici per correre tra i ponti di Kharven."
+  },
+  {
+    "id": "cl_calzature_1_c",
+    "nome": "Stivaletti Bassi di Cuoio Cremisi",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 32,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "spd": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 SPD, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Pratici per correre tra i ponti di Kharven."
+  },
+  {
+    "id": "cl_calzature_2_std",
+    "nome": "Stivali Alti da Viaggio",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 62,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Arrivano al ginocchio proteggendo dal fango."
+  },
+  {
+    "id": "cl_calzature_2_c",
+    "nome": "Stivali Alti da Viaggio Cremisi",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 71,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "spd": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +1 SPD, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Arrivano al ginocchio proteggendo dal fango."
+  },
+  {
+    "id": "cl_calzature_2_o",
+    "nome": "Stivali Alti da Viaggio d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 78,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Arrivano al ginocchio proteggendo dal fango."
+  },
+  {
+    "id": "cl_calzature_2_v",
+    "nome": "Stivali Alti da Viaggio della Corte",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 84,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "spd": 1,
+      "ep": 2,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +1 SPD, +2 EP, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Arrivano al ginocchio proteggendo dal fango."
+  },
+  {
+    "id": "cl_calzature_3_std",
+    "nome": "Stivali Militari Ferrati",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 98,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "atk": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+3 DEF, +2 ATK",
+    "debuff_txt": "-1 SPD",
+    "desc": "Punta rinforzata per calci pesanti in lotta."
+  },
+  {
+    "id": "cl_calzature_3_c",
+    "nome": "Stivali Militari Ferrati Cremisi",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 113,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "atk": 2,
+      "ep": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+3 DEF, +2 ATK, +1 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Punta rinforzata per calci pesanti in lotta."
+  },
+  {
+    "id": "cl_calzature_3_o",
+    "nome": "Stivali Militari Ferrati d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 122,
+    "slots": 1,
+    "buff": {
+      "def": 4,
+      "atk": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+4 DEF, +2 ATK",
+    "debuff_txt": "-1 SPD",
+    "desc": "Punta rinforzata per calci pesanti in lotta."
+  },
+  {
+    "id": "cl_calzature_3_v",
+    "nome": "Stivali Militari Ferrati della Corte",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 132,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "atk": 2,
+      "ep": 2,
+      "dom": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+3 DEF, +2 ATK, +2 EP, +1 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Punta rinforzata per calci pesanti in lotta."
+  },
+  {
+    "id": "cl_calzature_4_std",
+    "nome": "Tacchi a Spillo in Vernice Nera",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 84,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+4 EP, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Eleganti, rumorosi sul selciato e provocanti."
+  },
+  {
+    "id": "cl_calzature_4_c",
+    "nome": "Tacchi a Spillo in Vernice Nera Cremisi",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 97,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "dom": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+5 EP, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Eleganti, rumorosi sul selciato e provocanti."
+  },
+  {
+    "id": "cl_calzature_4_o",
+    "nome": "Tacchi a Spillo in Vernice Nera d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 105,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 2,
+      "def": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+4 EP, +2 Dom, +1 DEF",
+    "debuff_txt": "-1 SPD",
+    "desc": "Eleganti, rumorosi sul selciato e provocanti."
+  },
+  {
+    "id": "cl_calzature_4_v",
+    "nome": "Tacchi a Spillo in Vernice Nera della Corte",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 113,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "dom": 3
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+6 EP, +3 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Eleganti, rumorosi sul selciato e provocanti."
+  },
+  {
+    "id": "cl_calzature_5_std",
+    "nome": "Stivali alla Coscia con Lacci",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 138,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "dom": 3
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+5 EP, +3 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio lucido stretto fino all'inguine con lacci posteriori."
+  },
+  {
+    "id": "cl_calzature_5_c",
+    "nome": "Stivali alla Coscia con Lacci Cremisi",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 159,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "dom": 3
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+6 EP, +3 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio lucido stretto fino all'inguine con lacci posteriori."
+  },
+  {
+    "id": "cl_calzature_5_o",
+    "nome": "Stivali alla Coscia con Lacci d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 172,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "dom": 3,
+      "def": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+5 EP, +3 Dom, +1 DEF",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio lucido stretto fino all'inguine con lacci posteriori."
+  },
+  {
+    "id": "cl_calzature_5_v",
+    "nome": "Stivali alla Coscia con Lacci della Corte",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 186,
+    "slots": 1,
+    "buff": {
+      "ep": 7,
+      "dom": 4
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+7 EP, +4 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Cuoio lucido stretto fino all'inguine con lacci posteriori."
+  },
+  {
+    "id": "cl_calzature_6_std",
+    "nome": "Sandali alla Schiava con Cinghie",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 66,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "ctrl": 10
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+3 EP, +10% Controllo",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cinghie incrociate fino al polpaccio."
+  },
+  {
+    "id": "cl_calzature_6_c",
+    "nome": "Sandali alla Schiava con Cinghie Cremisi",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 76,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 10
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +10% Controllo",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cinghie incrociate fino al polpaccio."
+  },
+  {
+    "id": "cl_calzature_6_o",
+    "nome": "Sandali alla Schiava con Cinghie d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 82,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "ctrl": 10,
+      "def": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+3 EP, +10% Controllo, +1 DEF",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cinghie incrociate fino al polpaccio."
+  },
+  {
+    "id": "cl_calzature_6_v",
+    "nome": "Sandali alla Schiava con Cinghie della Corte",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 89,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 10,
+      "dom": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP, +10% Controllo, +1 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cinghie incrociate fino al polpaccio."
+  },
+  {
+    "id": "cl_calzature_7_std",
+    "nome": "Stivali Zeppa Gotici",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 112,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "ep": 3,
+      "dom": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+2 DEF, +3 EP, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Suola alta con fibbie pesanti d'argento."
+  },
+  {
+    "id": "cl_calzature_7_c",
+    "nome": "Stivali Zeppa Gotici Cremisi",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 129,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "ep": 4,
+      "dom": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+2 DEF, +4 EP, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Suola alta con fibbie pesanti d'argento."
+  },
+  {
+    "id": "cl_calzature_7_o",
+    "nome": "Stivali Zeppa Gotici d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 140,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "ep": 3,
+      "dom": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+3 DEF, +3 EP, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Suola alta con fibbie pesanti d'argento."
+  },
+  {
+    "id": "cl_calzature_7_v",
+    "nome": "Stivali Zeppa Gotici della Corte",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 151,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "ep": 5,
+      "dom": 3
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+2 DEF, +5 EP, +3 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Suola alta con fibbie pesanti d'argento."
+  },
+  {
+    "id": "cl_calzature_8_std",
+    "nome": "Stivali in Lattice Lucido",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 168,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "dom": 2
+    },
+    "debuff": {
+      "spd": -1,
+      "stress": 5
+    },
+    "buff_txt": "+6 EP, +2 Dom",
+    "debuff_txt": "-1 SPD, +5% Stress",
+    "desc": "Aderiscono come vernice fino a metà coscia."
+  },
+  {
+    "id": "cl_calzature_8_c",
+    "nome": "Stivali in Lattice Lucido Cremisi",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 193,
+    "slots": 1,
+    "buff": {
+      "ep": 7,
+      "dom": 2
+    },
+    "debuff": {
+      "spd": -1,
+      "stress": 5
+    },
+    "buff_txt": "+7 EP, +2 Dom",
+    "debuff_txt": "-1 SPD, +5% Stress",
+    "desc": "Aderiscono come vernice fino a metà coscia."
+  },
+  {
+    "id": "cl_calzature_8_o",
+    "nome": "Stivali in Lattice Lucido d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 210,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "dom": 2,
+      "def": 1
+    },
+    "debuff": {
+      "spd": -1,
+      "stress": 5
+    },
+    "buff_txt": "+6 EP, +2 Dom, +1 DEF",
+    "debuff_txt": "-1 SPD, +5% Stress",
+    "desc": "Aderiscono come vernice fino a metà coscia."
+  },
+  {
+    "id": "cl_calzature_8_v",
+    "nome": "Stivali in Lattice Lucido della Corte",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 227,
+    "slots": 1,
+    "buff": {
+      "ep": 8,
+      "dom": 3
+    },
+    "debuff": {
+      "spd": -1,
+      "stress": 5
+    },
+    "buff_txt": "+8 EP, +3 Dom",
+    "debuff_txt": "-1 SPD, +5% Stress",
+    "desc": "Aderiscono come vernice fino a metà coscia."
+  },
+  {
+    "id": "cl_calzature_9_std",
+    "nome": "Calzari Silenziosi dell'Ombra",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 122,
+    "slots": 1,
+    "buff": {
+      "spd": 4,
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 SPD, +1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Suola morbida per muoversi senza fare rumore."
+  },
+  {
+    "id": "cl_calzature_9_c",
+    "nome": "Calzari Silenziosi dell'Ombra Cremisi",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 140,
+    "slots": 1,
+    "buff": {
+      "spd": 4,
+      "def": 1,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 SPD, +1 DEF, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Suola morbida per muoversi senza fare rumore."
+  },
+  {
+    "id": "cl_calzature_9_o",
+    "nome": "Calzari Silenziosi dell'Ombra d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 152,
+    "slots": 1,
+    "buff": {
+      "spd": 4,
+      "def": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 SPD, +2 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Suola morbida per muoversi senza fare rumore."
+  },
+  {
+    "id": "cl_calzature_9_v",
+    "nome": "Calzari Silenziosi dell'Ombra della Corte",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 165,
+    "slots": 1,
+    "buff": {
+      "spd": 4,
+      "def": 1,
+      "ep": 2,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 SPD, +1 DEF, +2 EP, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Suola morbida per muoversi senza fare rumore."
+  },
+  {
+    "id": "cl_calzature_10_std",
+    "nome": "Stivali con Speroni d'Ottone",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 144,
+    "slots": 1,
+    "buff": {
+      "atk": 2,
+      "dom": 4,
+      "ep": 3
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+2 ATK, +4 Dom, +3 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Un solo passo annuncia chi comanda nella stanza."
+  },
+  {
+    "id": "cl_calzature_10_c",
+    "nome": "Stivali con Speroni d'Ottone Cremisi",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 166,
+    "slots": 1,
+    "buff": {
+      "atk": 2,
+      "dom": 4,
+      "ep": 4
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+2 ATK, +4 Dom, +4 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Un solo passo annuncia chi comanda nella stanza."
+  },
+  {
+    "id": "cl_calzature_10_o",
+    "nome": "Stivali con Speroni d'Ottone d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 180,
+    "slots": 1,
+    "buff": {
+      "atk": 2,
+      "dom": 4,
+      "ep": 3,
+      "def": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+2 ATK, +4 Dom, +3 EP, +1 DEF",
+    "debuff_txt": "-1 SPD",
+    "desc": "Un solo passo annuncia chi comanda nella stanza."
+  },
+  {
+    "id": "cl_calzature_10_v",
+    "nome": "Stivali con Speroni d'Ottone della Corte",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 194,
+    "slots": 1,
+    "buff": {
+      "atk": 2,
+      "dom": 5,
+      "ep": 5
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+2 ATK, +5 Dom, +5 EP",
+    "debuff_txt": "-1 SPD",
+    "desc": "Un solo passo annuncia chi comanda nella stanza."
+  },
+  {
+    "id": "cl_calzature_11_std",
+    "nome": "Scarpe da Corte in Velluto",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 88,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "mag": 2
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +2 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Ricamate in oro scuro, raffinate e leggere."
+  },
+  {
+    "id": "cl_calzature_11_c",
+    "nome": "Scarpe da Corte in Velluto Cremisi",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 101,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "mag": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +2 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Ricamate in oro scuro, raffinate e leggere."
+  },
+  {
+    "id": "cl_calzature_11_o",
+    "nome": "Scarpe da Corte in Velluto d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 110,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "mag": 2,
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +2 MAG, +1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Ricamate in oro scuro, raffinate e leggere."
+  },
+  {
+    "id": "cl_calzature_11_v",
+    "nome": "Scarpe da Corte in Velluto della Corte",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 119,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "mag": 2,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+5 EP, +2 MAG, +1 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Ricamate in oro scuro, raffinate e leggere."
   }
 ]

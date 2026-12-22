@@ -92,7 +92,7 @@
       {
         "id": "rt_domina_cattura_nira",
         "titolo": "Piega Nira sul tavolo davanti a tutta la taverna e mettila al guinzaglio! (Scena Esplicita + Cattura Nira)",
-        "sub": "Prendi Nira come tua prima Prigioniera · +8 Dom · Libido 0",
+        "sub": "⛓ Richiede Corda/Collare/Manette in Borsa (si sposta sul prigioniero) · Prendi Nira come tua prima Prigioniera · +8 Dom · Libido 0",
         "esito_uomo": "Afferri **Nira** per i capelli tirandola su di peso e la sbatti prona sopra il tavolo scuro davanti agli occhi spalancati dei clienti e di Bram stordito a terra. Le strappi via i pantaloni fino alle caviglie lasciandole scoperte le chiappe sode e la figa già zuppa per la foga dello scontro: «Avevi tanta voglia di schiacciarmela in faccia prima, troia dei Mastini.» Ti liberi il cazzo duro e la sfondi da dietro in un colpo secco che fa scricchiolare il legno del tavolo. Nira urla roco tra i fischi della taverna mentre la scopi con colpi pesanti, schiaffeggiandole il culo a ogni spinta finché non viene tremando attorno a te proprio mentre ti svuoti caldo dentro di lei. Quando le chiudi una corda al collo, si alza sulle gambe molli e ti segue docile al guinzaglio!",
         "esito_donna": "Afferri **Nira** per i capelli e la rovesci di schiena sul tavolo davanti a tutta la taverna ammutolita, inchiodandole i polsi con una mano e sedendoti a cavalcioni del suo viso con la tua figa calda dritta sulle sue labbra: «Prima volevi farmi leccare a forza, adesso tocca a te, troia dei Mastini!» Sotto il peso delle tue cosce Nira cede e lavora di lingua con una foga disperata finché non ti fa esplodere sul suo viso, poi le affondi le dita dentro facendola schizzare tremante sul legno. Quando le chiudi il guinzaglio al collo, china il capo sconfitta e si unisce a te!",
         "esito": "Domini Nira sul tavolo davanti a tutta la taverna e la metti al tuo guinzaglio.",
@@ -113,9 +113,13 @@
             "rango": "prigioniera",
             "ruolo": "Servizio Taverna / Disciplina / Raccolta Crediti",
             "note": "Piegata sul tavolo della Lanterna Spenta davanti a tutti: lingua lunga ma obbediente sotto il guinzaglio."
-          }
+          },
+          "timore": 6
         },
-        "next_node": "ottavia_dopo_rissa"
+        "next_node": "ottavia_dopo_rissa",
+        "condizioni": {
+          "richiede_cattura_tool": true
+        }
       },
       {
         "id": "rt_umilia_lascia",
@@ -316,7 +320,7 @@
       {
         "id": "mrv_cattura_subito",
         "titolo": "Legale subito i polsi, recupera il Registro di Ottavia e metti Rossa al guinzaglio!",
-        "sub": "Aggiunge Rossa alle Prigioniere · +55 Oro · Schiaffo di Dominio sbloccato",
+        "sub": "⛓ Richiede Corda/Collare/Manette in Borsa (si sposta sul prigioniero) · Aggiunge Rossa alle Prigioniere · +55 Oro · Schiaffo di Dominio sbloccato",
         "esito": "Le serri le mani dietro la schiena con la sua stessa cinghia e le chiudi il guinzaglio attorno al collo. Rossa tira una volta sola poi abbassa gli occhi mordendosi il labbro: «Va bene… portami pure via, padrone.» Recuperi il Registro dei Carichi per Ottavia!",
         "effetti": {
           "oro": 55,
@@ -343,9 +347,16 @@
             "rango": "prigioniera",
             "ruolo": "Forza / Ricognizione / Lavoro in Taverna",
             "note": "Orgogliosa e calda, catturata nel Magazzino del Sale."
+          },
+          "escort_return": {
+            "from": "Capannone del Sale",
+            "steps": 2,
+            "dest": "piazza_canali"
           }
         },
-        "return_hub": "magazzino_sale"
+        "condizioni": {
+          "richiede_cattura_tool": true
+        }
       }
     ]
   },
@@ -394,7 +405,7 @@
       {
         "id": "mrs2_anale_cattura",
         "titolo": "Spostati nel suo culo stretto fino al culmine, prendi il Registro e mettila al guinzaglio! (Cattura Rossa)",
-        "sub": "+55 Oro · +75 XP · Rossa al seguito con 68% Obbedienza · Libido 0",
+        "sub": "⛓ Richiede Corda/Collare/Manette in Borsa (si sposta sul prigioniero) · +55 Oro · +75 XP · Rossa al seguito con 68% Obbedienza · Libido 0",
         "esito_uomo": "Spalmi i suoi stessi umori bollenti tra le sue natiche rosse e spingi la punta del cazzo contro l'anello stretto: «Adesso ti prendo anche qui, così non dimentichi a chi appartieni.» Rossa geme acuto inarcandosi sotto di te mentre affondi un centimetro alla volta e le lavori il clitoride con la mano libera: in pochi colpi esplode in un secondo orgasmo squassante proprio mentre ti svuoti caldo dentro il suo culo. Quando le chiudi il guinzaglio al collo, ti bacia lo stivale ansimando: «Sono tua, mio Signore.»",
         "esito_donna": "Spalmi i suoi umori tra le chiappe arrossate e le affondi le dita unte nel culo stretto mentre premi il pollice sul clitoride gonfio finché Rossa non crolla in uno spasmo furioso sui sacchi. Quando le chiudi il guinzaglio al collo, abbassa lo sguardo devota: «Ti seguo dovunque, mia Signora.»",
         "esito": "La pieghi fino all'ultimo limite, recuperi il Registro di Ottavia e metti Rossa al tuo guinzaglio.",
@@ -415,9 +426,16 @@
             "rango": "prigioniera",
             "ruolo": "Forza / Ricognizione / Lavoro in Taverna",
             "note": "Spezzata sui sacchi di sale: obbediente, calda e già vicina alla Consacrazione."
+          },
+          "escort_return": {
+            "from": "Capannone del Sale",
+            "steps": 2,
+            "dest": "piazza_canali"
           }
         },
-        "return_hub": "magazzino_sale"
+        "condizioni": {
+          "richiede_cattura_tool": true
+        }
       },
       {
         "id": "mrs2_finisci_oro",
@@ -444,32 +462,35 @@
     "testo": "Rossa e il suo Sgherro ti catturano sui sacchi di sale, ti ammanettano, ti usano senza pietà e ti chiudono nel retrobottega del magazzino!",
     "scelte": [
       {
-        "id": "mrc_chiama_sera",
-        "titolo": "Chiama Sera dal Marchio Spezzato per far saltare la serratura e scappare!",
-        "sub": "Sera sfonda il catenaccio in un lampo d'ombra (tieni il Plug/Manette finché non te li fai togliere)",
-        "esito": "Appena sussurri il suo nome, **Sera** esplode fuori dal Marchio ridendo sarcastica: «Che figura pessima, mio {Signore/Signora}…» Con una scarica cremisi fa saltare il lucchetto della finestra posteriore lasciandoti sgusciare fuori nella nebbia dei canali verso la Piazza.",
+        "id": "mag_rossa_sconfitta_forza",
+        "titolo": "Tenta di forzare la serratura o le catene con le tue forze! (Rischio Fallimento)",
+        "sub": "Se riesci: scappi ma devi fare il viaggio di ritorno a piedi così come sei! Se fallisci: fatica e punizione!",
         "effetti": {
-          "hp_pct": 45,
-          "libido": -100,
-          "oro": -15,
-          "dom_sub": -8,
-          "force_equip": "plug_piccolo"
-        },
-        "return_hub": "piazza_canali"
+          "hard_escape": {
+            "kind": "force",
+            "dc": 10,
+            "from": "Magazzino del Sale",
+            "steps": 2,
+            "dest": "piazza_canali",
+            "force_equip": "plug_piccolo",
+            "force_castita_enemy": null
+          }
+        }
       },
       {
-        "id": "mrc_forza_porta",
-        "titolo": "Sfrutta la distrazione delle guardie e forza la finestra sul canale con le spalle",
-        "sub": "Fuga rocambolesca (-10 HP, ma +2 Dom per non esserti arreso)",
-        "esito": "Quando senti Rossa ridere lontano col vino, dai due spallate secche alle assi marce della finestra posteriore, ti butti sul molo umido e sparisci nella nebbia tornando in Piazza.",
+        "id": "mag_rossa_sconfitta_sera",
+        "titolo": "Implora Sera (Fata Oscura) di aiutarti a scappare!",
+        "sub": "Non è gratis: in base al suo Mood può pretendere un favore, lasciarti un sigillo sui vestiti o rifiutare!",
         "effetti": {
-          "hp_pct": 35,
-          "libido": -100,
-          "oro": -15,
-          "dom_sub": -4,
-          "force_equip": "manette_acciaio"
-        },
-        "return_hub": "piazza_canali"
+          "hard_escape": {
+            "kind": "sera",
+            "from": "Magazzino del Sale",
+            "steps": 2,
+            "dest": "piazza_canali",
+            "force_equip": "plug_piccolo",
+            "force_castita_enemy": null
+          }
+        }
       }
     ]
   },
@@ -660,18 +681,35 @@
     "testo": "Vance e Leda ti incatenano alla panca di ferro del Corpo di Guardia, ti usano senza pietà fino a farti venire tremando e ti lasciano chiuso in cella.",
     "scelte": [
       {
-        "id": "pcg_fuga_sera",
-        "titolo": "Richiama Sera dal Marchio Spezzato per sciogliere le catene della panca e fuggire!",
-        "sub": "Sera ti libera dalle catene della cella (ma la Castità resta chiusa finché non batti Leda o convinci Sera!)",
-        "esito": "**Sera** scivola attraverso la grata in una nuvola cremisi, ti sfila il bavaglio ridendo bassa («Ma guarda in che stato ti ritrovo…») e fa saltare il catenaccio della porta posteriore. Ti rivesti in fretta e scappi lungo i canali verso la Piazza giurando vendetta!",
+        "id": "ponte_cattura_guardia_forza",
+        "titolo": "Tenta di forzare la serratura o le catene con le tue forze! (Rischio Fallimento)",
+        "sub": "Se riesci: scappi ma devi fare il viaggio di ritorno a piedi così come sei! Se fallisci: fatica e punizione!",
         "effetti": {
-          "hp_pct": 45,
-          "libido": -100,
-          "oro": -15,
-          "dom_sub": -8,
-          "force_castita_enemy": "ponte_chiuse"
-        },
-        "return_hub": "piazza_canali"
+          "hard_escape": {
+            "kind": "force",
+            "dc": 10,
+            "from": "Corpo di Guardia delle Chiuse",
+            "steps": 2,
+            "dest": "piazza_canali",
+            "force_equip": null,
+            "force_castita_enemy": "ponte_chiuse"
+          }
+        }
+      },
+      {
+        "id": "ponte_cattura_guardia_sera",
+        "titolo": "Implora Sera (Fata Oscura) di aiutarti a scappare!",
+        "sub": "Non è gratis: in base al suo Mood può pretendere un favore, lasciarti un sigillo sui vestiti o rifiutare!",
+        "effetti": {
+          "hard_escape": {
+            "kind": "sera",
+            "from": "Corpo di Guardia delle Chiuse",
+            "steps": 2,
+            "dest": "piazza_canali",
+            "force_equip": null,
+            "force_castita_enemy": "ponte_chiuse"
+          }
+        }
       }
     ]
   },
@@ -685,7 +723,7 @@
       {
         "id": "pv_domina_cattura",
         "titolo": "Piega Leda sul parapetto davanti a Vance, svuota la cassa e mettila al guinzaglio! (Scena Esplicita + Cattura)",
-        "sub": "+75 Oro · +100 XP · Frustata Incrociata · Cattura Leda l'Inquisitrice!",
+        "sub": "⛓ Richiede Corda/Collare/Manette in Borsa (si sposta sul prigioniero) · +75 Oro · +100 XP · Frustata Incrociata · Cattura Leda l'Inquisitrice!",
         "esito_uomo": "Le tiri giù i pantaloni d'ordinanza davanti agli occhi sbarrati di Vance ammanettato e le spalanchi le cosce muscolose contro la pietra del ponte. «Adesso la perquisizione la faccio io, Inquisitrice.» Le affondi il cazzo duro nella figa bollente fino alla base strappandole un urlo roco che rimbalza sull'acqua del canale: la scopi con colpi secchi e profondi finché la fiera guardia non esplode in un orgasmo tremante proprio mentre ti svuoti caldo dentro di lei. Quando le chiudi il guinzaglio al collo, china la testa sconfitta e ti segue docile!",
         "esito_donna": "Le strappi via la divisa sul parapetto davanti a Vance impotente e la costringi in ginocchio a usare la bocca sulla tua figa bollente finché non ti fa venire forte contro le sue labbra, poi la lavori a fondo con le dita finché non cede tremando sul selciato. Quando le chiudi il guinzaglio al collo, accetta il suo nuovo padrone senza fiatare!",
         "esito": "Domini Leda sul parapetto, svuoti la cassa del ponte e la metti al tuo guinzaglio.",
@@ -710,9 +748,16 @@
             "rango": "prigioniera",
             "ruolo": "Guardia Covo / Disciplina / Scorta",
             "note": "Ex Inquisitrice del Ponte delle Chiuse, domata davanti al suo Caporale."
+          },
+          "escort_return": {
+            "from": "Il Ponte delle Chiuse",
+            "steps": 2,
+            "dest": "piazza_canali"
           }
         },
-        "return_hub": "ponte_chiuse"
+        "condizioni": {
+          "richiede_cattura_tool": true
+        }
       },
       {
         "id": "pv_solo_oro",
@@ -757,9 +802,10 @@
       {
         "id": "tv_cattura_vex",
         "titolo": "Piega Vex nel vicolo, incassa la taglia (+38 Oro) e mettila al guinzaglio! (Cattura Vex)",
-        "sub": "Puoi catturare anche Vex (se non l'hai già) · +38 Oro · +45 XP",
+        "sub": "⛓ Richiede Corda/Collare/Manette in Borsa (si sposta sul prigioniero) · Puoi catturare anche Vex (se non l'hai già) · +38 Oro · +45 XP",
         "condizioni": {
-          "vieta_flag": "ha_prig_vex"
+          "vieta_flag": "ha_prig_vex",
+          "richiede_cattura_tool": true
         },
         "esito": "La sbatti contro il muro del vicolo piegandola sotto il tuo ritmo finché non smette di ringhiare, poi le chiudi il guinzaglio al collo e raccogli la sua taglia (+38 Oro).",
         "effetti": {
@@ -780,9 +826,13 @@
             "rango": "prigioniera",
             "ruolo": "Ricognizione / Taverna / Furti",
             "note": "Agile e sfrontata, presa in un vicolo cieco durante una taglia."
+          },
+          "escort_return": {
+            "from": "Vicolo Cieco dei Bassifondi",
+            "steps": 2,
+            "dest": "piazza_canali"
           }
-        },
-        "return_hub": "piazza_canali"
+        }
       },
       {
         "id": "tv_incassa",
@@ -873,7 +923,7 @@
       {
         "id": "bgv_cattura",
         "titolo": "Domina Kora sul bordo della vasca calda e mettila al guinzaglio! (Cattura Kora)",
-        "sub": "+65 Oro · +90 XP · Morso e Respiro Caldo · Kora si unisce come Prigioniera",
+        "sub": "⛓ Richiede Corda/Collare/Manette in Borsa (si sposta sul prigioniero) · +65 Oro · +90 XP · Morso e Respiro Caldo · Kora si unisce come Prigioniera",
         "esito": "La pieghi sul marmo caldo nel vapore denso prendendoti tutto il piacere che ti deve finché non trema arresa sotto di te, poi le agganci il guinzaglio al collo!",
         "effetti": {
           "oro": 65,
@@ -900,9 +950,16 @@
             "rango": "prigioniera",
             "ruolo": "Disciplina / Club / Addestramento",
             "note": "Domata nel vapore dei Bagni di Cenere."
+          },
+          "escort_return": {
+            "from": "I Bagni di Cenere",
+            "steps": 2,
+            "dest": "piazza_canali"
           }
         },
-        "return_hub": "bagni_cenere"
+        "condizioni": {
+          "richiede_cattura_tool": true
+        }
       },
       {
         "id": "bgv_lascia",
@@ -932,18 +989,35 @@
     "testo": "Dren ti solleva di peso incatenandoti nudo alla colonna di pietra bollente dei Bagni, mentre **Kora** ti serra un **Collare di Ferro** attorno al collo e ti frusta e stimola nel vapore soffocante finché non crolli in un orgasmo forzato. Solo quando escono a controllare i debitori, Sera scioglie gli anelli permettendoti di scappare verso la Piazza.",
     "scelte": [
       {
-        "id": "bgs_fuga",
-        "titolo": "Fuggi nel vapore verso la Piazza (-20 Oro, Collare di Ferro addosso)",
-        "sub": "Rientra in Piazza per rimetterti in sesto",
-        "esito": "Scappi mezzo vestito fuori dai Bagni di Cenere con il collare di ferro ancora freddo sulla pelle.",
+        "id": "bagni_sconfitta_forza",
+        "titolo": "Tenta di forzare la serratura o le catene con le tue forze! (Rischio Fallimento)",
+        "sub": "Se riesci: scappi ma devi fare il viaggio di ritorno a piedi così come sei! Se fallisci: fatica e punizione!",
         "effetti": {
-          "hp_pct": 45,
-          "libido": -100,
-          "oro": -20,
-          "dom_sub": -8,
-          "force_equip": "collare_ferro"
-        },
-        "return_hub": "piazza_canali"
+          "hard_escape": {
+            "kind": "force",
+            "dc": 10,
+            "from": "Bagni di Cenere",
+            "steps": 3,
+            "dest": "piazza_canali",
+            "force_equip": "collare_ferro",
+            "force_castita_enemy": null
+          }
+        }
+      },
+      {
+        "id": "bagni_sconfitta_sera",
+        "titolo": "Implora Sera (Fata Oscura) di aiutarti a scappare!",
+        "sub": "Non è gratis: in base al suo Mood può pretendere un favore, lasciarti un sigillo sui vestiti o rifiutare!",
+        "effetti": {
+          "hard_escape": {
+            "kind": "sera",
+            "from": "Bagni di Cenere",
+            "steps": 3,
+            "dest": "piazza_canali",
+            "force_equip": "collare_ferro",
+            "force_castita_enemy": null
+          }
+        }
       }
     ]
   },
@@ -1028,17 +1102,242 @@
     "testo": "Marrok ti schiaccia sulle assi del molo con lo stivale sul petto mentre la sua Guardia ti spoglia e ti umilia davanti ai bracieri ridendo feroce: «Questo è il tuo limite, fantasma!» Proprio prima che Marrok ti getti incatenato nel canale, **Sera** esplode in un vortice cremisi accecando entrambi e trascinandoti via nell'ombra fino alla porta della Taverna.",
     "scelte": [
       {
-        "id": "bms_ok",
-        "titolo": "Riprendi fiato davanti alla Lanterna Spenta (-25 Oro)",
-        "sub": "Sali di livello, migliora l'equipaggiamento e torna a prenderti il Sigillo!",
-        "esito": "Cadi sulle ginocchia davanti alla porta di Ottavia col fiato corto ma vivo.",
+        "id": "boss_marrok_sconfitta_forza",
+        "titolo": "Tenta di forzare la serratura o le catene con le tue forze! (Rischio Fallimento)",
+        "sub": "Se riesci: scappi ma devi fare il viaggio di ritorno a piedi così come sei! Se fallisci: fatica e punizione!",
         "effetti": {
-          "hp_pct": 45,
-          "libido": -100,
-          "oro": -25,
-          "dom_sub": -8
+          "hard_escape": {
+            "kind": "force",
+            "dc": 10,
+            "from": "Darsena dei Mastini",
+            "steps": 3,
+            "dest": "taverna_ottavia",
+            "force_equip": "manette_acciaio",
+            "force_castita_enemy": null
+          }
+        }
+      },
+      {
+        "id": "boss_marrok_sconfitta_sera",
+        "titolo": "Implora Sera (Fata Oscura) di aiutarti a scappare!",
+        "sub": "Non è gratis: in base al suo Mood può pretendere un favore, lasciarti un sigillo sui vestiti o rifiutare!",
+        "effetti": {
+          "hard_escape": {
+            "kind": "sera",
+            "from": "Darsena dei Mastini",
+            "steps": 3,
+            "dest": "taverna_ottavia",
+            "force_equip": "manette_acciaio",
+            "force_castita_enemy": null
+          }
+        }
+      }
+    ]
+  },
+  "bagni_tratto1": {
+    "id": "bagni_tratto1",
+    "luogo": "Condotti Sulfurei",
+    "tratto": "Tratto 1/3 — Verso i Bagni di Cenere",
+    "bg": "assets/relics_table.jpg",
+    "testo": "Lasci alle spalle i ponti affollati della Piazza scendendo lungo la scalinata umida dei **Condotti Sulfurei**. Già da cento passi il calore sale dalle grate di ferro nel selciato portando odore di zolfo, olio profumato e sudore antico. Qui i **Mastini del Canale** mandano i debitori insolventi: chi entra nei Bagni di Cenere senza oro spesso esce col collare di ferro per finire venduto alla Corte di Velluto.\n\nLungo il muro gocciolante noti due passaggi: il corridoio largo illuminato da bracieri dove passano i mercenari di Kora, oppure un cunicolo di servizio basso dietro le caldaie da cui si sentono gemiti smorzati e il fischio ritmico di una frusta.",
+    "scelte": [
+      {
+        "id": "bg1_caldaie",
+        "titolo": "Infilati nel cunicolo dietro le caldaie per spiare l'Anticamera del Vapore",
+        "sub": "Via furtiva · Trovi un deposito d'olio e impari la posizione di Kora (+1 Olio Afrodisiaco, +15 XP)",
+        "esito": "Strisci tra i tubi di rame bollenti evitando le sentinelle: in una nicchia trovi una boccetta d'**Olio Afrodisiaco** dimenticata dalle domatrici e arrivi dritto sul ballatoio dell'Anticamera del Vapore!",
+        "effetti": {
+          "item": "olio_caldo",
+          "xp": 15,
+          "flag": "bagni_via_caldaie"
         },
-        "return_hub": "taverna_ottavia"
+        "next_node": "bagni_tratto2"
+      },
+      {
+        "id": "bg1_corridoio",
+        "titolo": "Scendi dal corridoio principale a passo fermo fino all'Anticamera",
+        "sub": "Via diretta (+2 Timore)",
+        "esito": "Attraversi il vapore denso lungo le colonne nere fino alle pesanti tende di velluto umido dell'Anticamera.",
+        "effetti": {
+          "timore": 2
+        },
+        "next_node": "bagni_tratto2"
+      },
+      {
+        "id": "bg1_torna",
+        "titolo": "Risali le scale verso la Piazza dei Canali",
+        "sub": "Spedizione reversibile",
+        "esito": "Ripercorri i gradini umidi rientrando nella Piazza dei Canali.",
+        "return_hub": "piazza_canali"
+      }
+    ]
+  },
+  "bagni_tratto2": {
+    "id": "bagni_tratto2",
+    "luogo": "Anticamera del Vapore",
+    "tratto": "Tratto 2/3 — Le Valvole delle Vasche",
+    "bg": "assets/relics_table.jpg",
+    "testo": "L'**Anticamera del Vapore** è una sala circolare di pietra nera avvolta in nuvole bianche. Oltre l'arco centrale intravedi la grande vasca termale dove **Kora la Frustatrice** passeggia sul bordo col frustino a doppia coda mentre **Dren il Bruto** sorveglia un giovane femboy in calze a rete e gabbia di castità legato alla colonna.\n\nAccanto al tuo fianco sporge una grossa **valvola d'ottone** che regola la pressione del vapore sulfureo diretto dentro la sala principale. **Sera** indica la ruota di ferro ridendo maliziosa: «Un giro completo e quella sala si riempie di vapore bollente in tre secondi: Kora e Dren non vedranno nemmeno da che parte arrivi!»",
+    "scelte": [
+      {
+        "id": "bg2_valvola",
+        "titolo": "Spalanca la valvola del vapore bollente per accecare Kora e Dren! (Vantaggio Tattico)",
+        "sub": "Kora e Dren partiranno con -18 HP, +16 Libido e Sbilanciati!",
+        "condizioni": {
+          "vieta_flag": "bagni_vapore_aperto"
+        },
+        "esito": "Giri la ruota d'ottone con uno stridore secco: un getto bianco e rovente esplode dai bocchettoni invadendo le vasche tra le imprecazioni furiose di Kora e Dren!",
+        "effetti": {
+          "xp": 20,
+          "flag": "bagni_vapore_aperto"
+        },
+        "next_node": "bagni_tratto3"
+      },
+      {
+        "id": "bg2_entra",
+        "titolo": "Scosta la tenda umida ed entra nella Sala delle Vasche",
+        "sub": "Tratto 3/3 — Confronto con Kora & Dren",
+        "esito": "Scosti il velluto pesante entrando nel cuore rovente dei Bagni di Cenere.",
+        "next_node": "bagni_tratto3"
+      },
+      {
+        "id": "bg2_indietro",
+        "titolo": "Torna indietro ai Condotti Sulfurei (Tratto 1/3)",
+        "sub": "Percorso reversibile",
+        "esito": "Arretri oltre l'arco rientrando nei Condotti Sulfurei.",
+        "next_node": "bagni_tratto1"
+      }
+    ]
+  },
+  "bagni_tratto3": {
+    "id": "bagni_tratto3",
+    "luogo": "I Bagni di Cenere — Sala delle Vasche",
+    "tratto": "Tratto 3/3 — Kora la Frustatrice & Dren il Bruto",
+    "bg": "assets/relics_table.jpg",
+    "testo": "Il calore umido ti incolla subito gli abiti alla pelle. Al centro della vasca nera, **Kora la Frustatrice** — pelle lucida di vapore, corsetto slacciato e frusta a doppia coda in mano — si ferma squadrandoti con un sorriso crudele mentre **Dren il Bruto** serra i pugni nudi bloccando l'uscita.\n\n«Guarda chi viene a cercare guai nel mio regno,» fa schioccare la frusta Kora. «Dren, piegalo sul bordo di marmo che vediamo quanto dura prima di finire legato accanto a Vael!»",
+    "scelte": [
+      {
+        "id": "bg3_assalto_vapore",
+        "titolo": "Sfrutta la nuvola di vapore bollente e attacca per primo! (Vantaggio Tattico)",
+        "sub": "Kora e Dren partono con -18 HP, +16 Libido e Legato 1t!",
+        "condizioni": {
+          "richiede_flag": "bagni_vapore_aperto"
+        },
+        "esito": "Sbuchi dalla nebbia rovente colpendo entrambi prima che riescano a riprendere fiato!",
+        "effetti": {
+          "avvia_scontro": "bagni_coppia",
+          "bonus_scontro": {
+            "hp_delta": -18,
+            "lib_delta": 16,
+            "legato": 1
+          }
+        }
+      },
+      {
+        "id": "bg3_combatti",
+        "titolo": "Affronta Kora la Frustatrice & Dren il Bruto (1 vs 2)",
+        "sub": "Scontro doppio · Kora catturabile + Flashback III + Sblocca Vael & Ronda 1 vs 3",
+        "esito": "Avanzi sul marmo bagnato: Kora fa sibilare la frusta mentre Dren carica a testa bassa!",
+        "effetti": {
+          "avvia_scontro": "bagni_coppia"
+        }
+      },
+      {
+        "id": "bg3_ritira",
+        "titolo": "Arretra nell'Anticamera del Vapore",
+        "sub": "Ritirati prima dello scontro",
+        "esito": "Esci prima che Dren ti chiuda l'uscita, tornando nell'Anticamera.",
+        "next_node": "bagni_tratto2"
+      }
+    ]
+  },
+  "darsena_tratto1": {
+    "id": "darsena_tratto1",
+    "luogo": "Moli Bruciati",
+    "tratto": "Tratto 1/3 — Verso la Darsena dei Mastini",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Oltre l'ultimo ponte dei Bassifondi la città si spegne in un dedalo di palafitte annerite: i **Moli Bruciati**, territorio personale di **Marrok, Capo dei Mastini**. Bracieri cremisi ardono lungo l'acqua oleosa e il tuo **Mezzo Collare Spezzato** pulsa sempre più caldo contro la pelle: dentro quella darsena c'è il **Primo Sigillo d'Ossidiana**, un quarto del potere che i Quattro Vicari ti hanno strappato la notte dell'Eclissi.\n\nUna vedetta con balestra sorveglia la passerella di legno che porta ai bracieri d'ingresso.",
+    "scelte": [
+      {
+        "id": "dr1_silenzia",
+        "titolo": "Fai distrarre la vedetta da Sera e mettila fuori gioco in silenzio (+1 Fiala di Sangue Dolce)",
+        "sub": "Recuperi rifornimenti prima del Boss (+1 Fiala, +20 XP)",
+        "esito": "Sera lancia un bagliore scuro sull'acqua; mentre la vedetta si sporge a guardare, la stendi con un colpo secco alla nuca e le sfili una **Fiala di Sangue Dolce** prima di avanzare sulla passerella.",
+        "effetti": {
+          "item": "pozione_cura",
+          "xp": 20,
+          "timore": 3
+        },
+        "next_node": "darsena_tratto2"
+      },
+      {
+        "id": "dr1_avanza",
+        "titolo": "Avanza allo scoperto sulla Passerella dei Bracieri",
+        "sub": "Via diretta verso Marrok (+3 Timore)",
+        "esito": "La vedetta ti riconosce dalla fama che ormai corre per i Bassifondi e preferisce buttarsi in acqua piuttosto che affrontarti!",
+        "effetti": {
+          "timore": 3
+        },
+        "next_node": "darsena_tratto2"
+      },
+      {
+        "id": "dr1_torna",
+        "titolo": "Torna indietro alla Piazza dei Canali",
+        "sub": "Preparati meglio prima del Boss",
+        "esito": "Rientri verso le luci della Piazza dei Canali.",
+        "return_hub": "piazza_canali"
+      }
+    ]
+  },
+  "darsena_tratto2": {
+    "id": "darsena_tratto2",
+    "luogo": "Passerella dei Bracieri",
+    "tratto": "Tratto 2/3 — Le Catene della Darsena",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Sulla **Passerella dei Bracieri** l'odore di ferro arroventato e pece bruciata è soffocante. Davanti a te si apre l'enorme portone della **Darsena dei Mastini**: attraverso le assi vedi **Marrok** con la sua catena d'ancora e la sua **Guardia Scelta** accanto a un braciere gigante. Il tuo Marchio Spezzato vibra con tanta forza da farti formicolare le dita: puoi incanalare la carica del Marchio adesso per entrare già al massimo dell'energia.",
+    "scelte": [
+      {
+        "id": "dr2_carica",
+        "titolo": "Respira a fondo e sincronizzati con Sera e il Marchio (+30 HP, +20 MP)",
+        "sub": "Entra nel combattimento contro il Boss al massimo delle forze!",
+        "esito": "Sera ti posa le mani calde sulle spalle in forma umana: un brivido d'ossidiana ti chiude le ferite e riempie le vene di energia (+30 HP, +20 MP). Ora sei pronto per Marrok!",
+        "effetti": {
+          "hp": 30,
+          "mp": 20
+        },
+        "next_node": "darsena_tratto3"
+      },
+      {
+        "id": "dr2_indietro",
+        "titolo": "Torna ai Moli Bruciati (Tratto 1/3)",
+        "sub": "Percorso reversibile",
+        "esito": "Arretri verso i Moli Bruciati.",
+        "next_node": "darsena_tratto1"
+      }
+    ]
+  },
+  "darsena_tratto3": {
+    "id": "darsena_tratto3",
+    "luogo": "La Darsena dei Mastini",
+    "tratto": "Tratto 3/3 — BOSS: Marrok & Guardia Scelta",
+    "bg": "assets/intro_bg.jpg",
+    "testo": "Spalanchi il portone della **Darsena dei Mastini** con un calcio che fa tremare le travi. **Marrok**, enorme e segnato di cicatrici, fa strisciare la pesante ancora d'acciaio sul legno; sul suo petto brilla di luce nera il **Primo Sigillo d'Ossidiana**. Al suo fianco la sua **Guardia Scelta** srotola catene e bavaglio con un sorriso feroce.\n\n«Ottavia ti ha rimesso in piedi e hai fatto cadere i miei luogotenenti…» ringhia Marrok caricando la catena. «Bene! Allora vedrai dal vivo perché i Quattro Vicari hanno sepolto il tuo nome nella notte dell'Eclissi!»",
+    "scelte": [
+      {
+        "id": "dr3_boss",
+        "titolo": "«Quel Sigillo appartiene a me.» — Affronta Marrok & Guardia Scelta! (BOSS 1 vs 2)",
+        "sub": "Scontro finale di Capitolo 1 · Primo Sigillo d'Ossidiana + Flashback IV!",
+        "esito": "Il Marchio sul tuo collo divampa di luce cremisi mentre carichi dritto sul molo!",
+        "effetti": {
+          "avvia_scontro": "boss_marrok"
+        }
+      },
+      {
+        "id": "dr3_ritira",
+        "titolo": "Indietreggia sulla Passerella dei Bracieri",
+        "sub": "Ritirati per preparare pozioni o livelli",
+        "esito": "Richiudi il portone prima che Marrok carichi, tornando sulla Passerella.",
+        "next_node": "darsena_tratto2"
       }
     ]
   }
