@@ -1,5 +1,58 @@
 [
   {
+    "id": "morsetti_capezzoli_catena",
+    "nome": "Morsetti per Capezzoli con Catena",
+    "cat": "restrizioni",
+    "subcat": "Disciplina",
+    "slot": "accessorio",
+    "prig_slot": "seni",
+    "shop": "mercato_nero",
+    "prezzo": 95,
+    "buff": {
+      "ep": 3
+    },
+    "buff_txt": "+25% Libido generata, +15% Sottomissione",
+    "debuff_txt": "+10% Fatica/Dolore cumulativo",
+    "desc": "Pinze morbide collegate da una catenella d'ottone che tira a ogni respiro.",
+    "slots": 1
+  },
+  {
+    "id": "collare_ferro_prig",
+    "nome": "Collare di Ferro Battuto",
+    "cat": "restrizioni",
+    "subcat": "Collo & Testa",
+    "slot": "collo",
+    "prig_slot": "testa",
+    "shop": "fucina",
+    "prezzo": 85,
+    "buff": {
+      "dom": 3
+    },
+    "buff_txt": "+25% Controllo, -20% Rischio Fuga",
+    "debuff_txt": "+5 Stress/ciclo, -10% Affinità",
+    "desc": "Pesante collare in ferro battuto con anello d'acciaio per guinzaglio corto.",
+    "slots": 1
+  },
+  {
+    "id": "busto_da_sola",
+    "nome": "Busto da Sola (Corsetto Rigido)",
+    "cat": "vestiario",
+    "subcat": "Pelle & Cuoio",
+    "slot": "abito",
+    "prig_slot": "busto",
+    "shop": "fucina",
+    "prezzo": 120,
+    "buff": {
+      "def": 2,
+      "ep": 2,
+      "dom": 2
+    },
+    "buff_txt": "+20% Controllo, +15% Valore, +2 EP",
+    "debuff_txt": "+10% Fatica/Stress, -15% Resistenza",
+    "desc": "Busto rigido in cuoio e stecche d'acciaio: modella la postura della prigioniera. Se la liberi, torna automaticamente in borsa.",
+    "slots": 2
+  },
+  {
     "id": "dildo_silicone_m",
     "nome": "Dildo in Silicone Nero (Medio)",
     "cat": "penetrazione",
