@@ -1,12 +1,14 @@
-===================================================================
-KHARVEN — IL TRONO D'OSSIDIANA (V9 RPG HUB) · GUIDA IMMAGINI
-===================================================================
+GUIDA IMMAGINI — KHARVEN v1.7.2
 
-Metti le tue immagini nella cartella `assets/` con questi nomi:
-- assets/intro_bg.jpg        (sfondo principale — già incluso!)
-- assets/relics_table.jpg    (tavolo reliquie — già incluso!)
-- assets/gallery/gallery_01.jpg ... gallery_12.jpg
-- assets/bestiary/rissa_taverna.jpg, magazzino_rossa.jpg, bagni_coppia.jpg,
-                  bagni_pattuglia_3.jpg, ponte_chiuse.jpg, boss_marrok.jpg
-- assets/trophies/trophy_01.jpg ... trophy_05.jpg
-- assets/relics/relic_01.jpg, relic_03.jpg, relic_04.jpg, relic_06.jpg, relic_07.jpg
+Immagini già incluse e pronte in assets/:
+- assets/intro_bg.jpg        -> Sfondo principale / schermata titolo e hub
+- assets/relics_table.jpg    -> Sfondo sale interne, altari e reliquie
+- assets/account_bg.jpg      -> Sfondo dedicato schermata Account & Cloud Sync
+- assets/account_crest.png   -> Stemma in ossidiana e oro (Accesso / Crea Profilo / Profilo Connesso)
+- assets/recovery_key.png    -> Chiave runica (Recupero e Reset Password)
+
+Cartelle opzionali per artwork personalizzati dei collezionabili (se vuoi aggiungerli in futuro):
+- assets/bestiary/<id_scontro>.jpg  (es. assets/bestiary/rissa_taverna.jpg)
+- assets/gallery/<id_scena>.jpg     (es. assets/gallery/gallery_01.jpg)
+- assets/relics/<id_reliquia>.jpg   (es. assets/relics/relic_01.jpg)
+- assets/trophies/<id_trofeo>.jpg   (es. assets/trophies/trophy_01.jpg)
