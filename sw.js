@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kharven-v1-5-1-assets';
+const CACHE_NAME = 'kharven-v1-7-assets';
 const STATIC_ASSETS = [
   './assets/intro_bg.jpg',
   './assets/relics_table.jpg'
