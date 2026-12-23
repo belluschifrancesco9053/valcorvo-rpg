@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#06060b" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>KHARVEN v1.7 · Il Trono d'Ossidiana</title>
-  <link rel="stylesheet" href="style.css?v=1.7" />
+  <title>KHARVEN v1.7.2 · Il Trono d'Ossidiana</title>
+  <link rel="stylesheet" href="style.css?v=1.7.2" />
 </head>
 <body class="res-full">
   <div class="bg-atmosphere" aria-hidden="true"></div>
@@ -18,13 +18,17 @@
     <div class="title-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <header class="title-hero">
-      <div class="title-badge">DARK GOTHIC RPG · VERSIONE 1.7 · CAPITOLO I DEFINITIVO</div>
+      <div class="title-badge">DARK GOTHIC RPG · VERSIONE 1.7.2 · CLOUD & ACCOUNT</div>
       <h1 class="title-logo">KHARVEN</h1>
       <p class="title-tagline">Il Trono d'Ossidiana</p>
     </header>
 
     <div class="title-bottom-bar">
       <div class="title-bottom-left">
+        <button type="button" id="btn-title-account" class="title-btn-side">
+          <span class="tb-ico">☁</span>
+          <span id="title-account-lbl">Account / Cloud</span>
+        </button>
         <button type="button" id="btn-title-settings" class="title-btn-side">
           <span class="tb-ico">⚙</span>
           <span>Impostazioni</span>
@@ -54,11 +58,104 @@
     </div>
   </section>
 
+  <!-- ================= DEDICATED ACCOUNT / CLOUD SCREEN (V1.7.2) ================= -->
+  <section id="screen-account" class="screen-account hidden" aria-label="Account e Cloud Sync">
+    <div class="account-bg" aria-hidden="true"></div>
+    <div class="account-vignette" aria-hidden="true"></div>
+    <div class="account-wrap">
+      <div class="account-panel">
+        <div class="account-head">
+          <img id="account-hero-img" src="assets/account_crest.png" alt="Stemma di Kharven" class="account-hero-img" onerror="this.style.display='none'">
+          <div class="account-kicker">KHARVEN · ARCHIVIO DEL TRONO</div>
+          <h2 id="account-title" class="account-title">Account &amp; Cloud Sync</h2>
+          <p id="account-subtitle" class="account-subtitle">Sincronizza salvataggi, slot, galleria e trofei tra PC e telefono.</p>
+        </div>
+
+        <div id="account-tabs" class="account-tabs">
+          <button type="button" class="acc-tab active" data-acc-tab="login">Accedi</button>
+          <button type="button" class="acc-tab" data-acc-tab="signup">Crea profilo</button>
+          <button type="button" class="acc-tab" data-acc-tab="recover">Recupera</button>
+        </div>
+
+        <!-- VIEW: LOGIN -->
+        <form id="acc-view-login" class="acc-view">
+          <label class="acc-label" for="acc-login-email">Email</label>
+          <input type="email" id="acc-login-email" class="cloud-input" placeholder="nome@esempio.com" autocomplete="email" required>
+          <label class="acc-label" for="acc-login-pass">Password</label>
+          <input type="password" id="acc-login-pass" class="cloud-input" placeholder="La tua password" autocomplete="current-password" required>
+          <div class="acc-actions">
+            <button type="submit" class="btn-crimson acc-submit">Accedi al Cloud</button>
+            <button type="button" id="acc-go-recover" class="btn-sm acc-link-btn">Password dimenticata?</button>
+          </div>
+        </form>
+
+        <!-- VIEW: SIGNUP -->
+        <form id="acc-view-signup" class="acc-view hidden">
+          <label class="acc-label" for="acc-signup-email">Email</label>
+          <input type="email" id="acc-signup-email" class="cloud-input" placeholder="nome@esempio.com" autocomplete="email" required>
+          <label class="acc-label" for="acc-signup-pass">Password (min. 6 caratteri)</label>
+          <input type="password" id="acc-signup-pass" class="cloud-input" placeholder="Crea una password sicura" autocomplete="new-password" minlength="6" required>
+          <label class="acc-label" for="acc-signup-pass2">Conferma Password</label>
+          <input type="password" id="acc-signup-pass2" class="cloud-input" placeholder="Ripeti la password" autocomplete="new-password" minlength="6" required>
+          <div class="acc-actions">
+            <button type="submit" class="btn-sm ok acc-submit">Crea Profilo Cloud</button>
+          </div>
+        </form>
+
+        <!-- VIEW: RECOVER -->
+        <form id="acc-view-recover" class="acc-view hidden">
+          <p class="muted" style="font-size:12.5px;margin:0 0 6px">Inserisci l'email del tuo profilo: ti invieremo un link sicuro per impostare una nuova password.</p>
+          <label class="acc-label" for="acc-recover-email">Email account</label>
+          <input type="email" id="acc-recover-email" class="cloud-input" placeholder="nome@esempio.com" autocomplete="email" required>
+          <div class="acc-actions">
+            <button type="submit" class="btn-crimson acc-submit">Invia link di recupero</button>
+            <button type="button" id="acc-back-login" class="btn-sm acc-link-btn">Torna all'accesso</button>
+          </div>
+        </form>
+
+        <!-- VIEW: RESET PASSWORD (from email link #access_token=...&type=recovery) -->
+        <form id="acc-view-reset" class="acc-view hidden">
+          <p class="muted" style="font-size:12.5px;margin:0 0 6px">Link di recupero verificato. Scegli ora la nuova password del tuo account.</p>
+          <label class="acc-label" for="acc-reset-pass">Nuova Password (min. 6 caratteri)</label>
+          <input type="password" id="acc-reset-pass" class="cloud-input" placeholder="Nuova password" autocomplete="new-password" minlength="6" required>
+          <label class="acc-label" for="acc-reset-pass2">Conferma Nuova Password</label>
+          <input type="password" id="acc-reset-pass2" class="cloud-input" placeholder="Ripeti la nuova password" autocomplete="new-password" minlength="6" required>
+          <div class="acc-actions">
+            <button type="submit" class="btn-sm ok acc-submit">Salva Nuova Password</button>
+          </div>
+        </form>
+
+        <!-- VIEW: CONNECTED PROFILE -->
+        <div id="acc-view-profile" class="acc-view hidden">
+          <div class="acc-profile-box">
+            <div class="m-row">
+              <span>Account connesso</span>
+              <span class="pill-gold" id="acc-profile-email">-</span>
+            </div>
+            <div class="cloud-status" id="acc-profile-status">Stato: Pronto</div>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="btn-sm ok" id="acc-btn-push">⬆ Salva su Cloud</button>
+            <button type="button" class="btn-sm" id="acc-btn-pull">⬇ Scarica da Cloud</button>
+            <button type="button" class="btn-sm danger" id="acc-btn-logout">Esci</button>
+          </div>
+        </div>
+
+        <div id="acc-msg" class="acc-msg hidden" role="status"></div>
+
+        <div class="account-footer">
+          <button type="button" id="btn-account-back" class="btn-sm">← Continua in locale / Chiudi</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
   <!-- ================= CHARACTER CREATION SCREEN ================= -->
   <section id="screen-start" class="screen-start hidden">
     <div class="start-card">
       <div class="start-crest">⚔</div>
-      <div class="start-eyebrow">CREAZIONE PROTAGONISTA · KHARVEN v1.7</div>
+      <div class="start-eyebrow">CREAZIONE PROTAGONISTA · KHARVEN v1.7.2</div>
       <h1 class="start-title">KHARVEN</h1>
       <p class="start-sub">Il Trono d'Ossidiana — La Camera di Ottavia</p>
 
@@ -229,7 +326,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="audio.js?v=1.7"></script>
-  <script src="engine.js?v=1.7"></script>
+  <script src="audio.js?v=1.7.2"></script>
+  <script src="engine.js?v=1.7.2"></script>
 </body>
 </html>

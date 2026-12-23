@@ -1411,10 +1411,310 @@
 
   function advanceTime(steps) { advanceMinutes((steps || 1) * 180); }
 
+
+  // ---------------- V1.7.1 SUPABASE CLOUD SYNC (EMAIL + PASSWORD + RLS) ----------------
+  const SUPABASE_URL = 'https://oqzngaqorrzltpslmqyd.supabase.co';
+  const SUPABASE_PUB_KEY = 'sb_publishable_ao3Ayu3wTQGcqEzxYiMS8A_QlSIJ3_u';
+  const SAVE_SB_SESSION = 'kharven_sb_session';
+  let cloudSyncTimer = null;
+  let cloudStatusText = 'Non connesso';
+
+  function sbGetSession() {
+    try { return JSON.parse(localStorage.getItem(SAVE_SB_SESSION) || 'null'); } catch (_) { return null; }
+  }
+  function sbSetSession(sess) {
+    try {
+      if (sess) localStorage.setItem(SAVE_SB_SESSION, JSON.stringify(sess));
+      else localStorage.removeItem(SAVE_SB_SESSION);
+    } catch (_) {}
+  }
+  function sbHeaders(token) {
+    const h = {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_PUB_KEY
+    };
+    if (token) h['Authorization'] = 'Bearer ' + token;
+    return h;
+  }
+
+  async function sbRefreshIfNeeded() {
+    const sess = sbGetSession();
+    if (!sess || !sess.refresh_token) return null;
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (sess.expires_at && sess.expires_at > nowSec + 60) return sess;
+    try {
+      const r = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST',
+        headers: sbHeaders(null),
+        body: JSON.stringify({ refresh_token: sess.refresh_token })
+      });
+      if (!r.ok) { sbSetSession(null); return null; }
+      const d = await r.json();
+      const next = {
+        access_token: d.access_token,
+        refresh_token: d.refresh_token,
+        expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600),
+        user: d.user || sess.user
+      };
+      sbSetSession(next);
+      return next;
+    } catch (_) {
+      return sess;
+    }
+  }
+
+  async function sbAuthRequest(path, email, password) {
+    const r = await fetch(SUPABASE_URL + path, {
+      method: 'POST',
+      headers: sbHeaders(null),
+      body: JSON.stringify({ email: email.trim(), password })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      throw new Error(d.msg || d.error_description || d.error || ('Errore auth ' + r.status));
+    }
+    if (!d.access_token) {
+      throw new Error('Account creato! Verifica email se richiesto oppure accedi.');
+    }
+    const sess = {
+      access_token: d.access_token,
+      refresh_token: d.refresh_token,
+      expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600),
+      user: d.user
+    };
+    sbSetSession(sess);
+    cloudStatusText = 'Connesso: ' + (sess.user && sess.user.email ? sess.user.email : 'Utente');
+    return sess;
+  }
+
+  function buildCloudBundle() {
+    let slots = {}, coll = {}, sett = {};
+    try { slots = JSON.parse(localStorage.getItem(SAVE_SLOTS) || '{}'); } catch (_) {}
+    try { coll = JSON.parse(localStorage.getItem(SAVE_COLL) || '{}'); } catch (_) {}
+    try { sett = JSON.parse(localStorage.getItem(SAVE_SETTINGS) || '{}'); } catch (_) {}
+    return {
+      auto: state || (function() { try { return JSON.parse(localStorage.getItem(SAVE_AUTO) || 'null'); } catch (_) { return null; } })(),
+      slots,
+      coll,
+      settings: sett,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  function applyCloudBundle(bundle) {
+    if (!bundle || typeof bundle !== 'object') return false;
+    if (bundle.slots) try { localStorage.setItem(SAVE_SLOTS, JSON.stringify(bundle.slots)); } catch (_) {}
+    if (bundle.coll) try { localStorage.setItem(SAVE_COLL, JSON.stringify(bundle.coll)); } catch (_) {}
+    if (bundle.settings) try { localStorage.setItem(SAVE_SETTINGS, JSON.stringify(bundle.settings)); } catch (_) {}
+    if (bundle.auto) {
+      try { localStorage.setItem(SAVE_AUTO, JSON.stringify(bundle.auto)); } catch (_) {}
+      state = bundle.auto;
+      ensureV1State();
+      enterGame();
+      return true;
+    }
+    return false;
+  }
+
+  async function cloudPush(silent) {
+    const sess = await sbRefreshIfNeeded();
+    if (!sess || !sess.user || !sess.user.id) {
+      if (!silent) toast('Accedi prima al Cloud Sync nel Menu!');
+      return false;
+    }
+    try {
+      const bundle = buildCloudBundle();
+      const payload = {
+        user_id: sess.user.id,
+        save_data: bundle,
+        updated_at: bundle.updatedAt
+      };
+      const r = await fetch(SUPABASE_URL + '/rest/v1/kharven_saves?on_conflict=user_id', {
+        method: 'POST',
+        headers: Object.assign(sbHeaders(sess.access_token), { 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+        body: JSON.stringify(payload)
+      });
+      if (!r.ok) {
+        const errTxt = await r.text().catch(() => '');
+        throw new Error('HTTP ' + r.status + ' ' + errTxt.slice(0, 80));
+      }
+      cloudStatusText = 'Sincronizzato ' + new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+      if (!silent) toast('☁ Salvataggio caricato su Cloud!');
+      return true;
+    } catch (e) {
+      cloudStatusText = 'Errore sync: ' + (e.message || e);
+      if (!silent) toast('Errore Cloud Sync: ' + (e.message || e));
+      return false;
+    }
+  }
+
+  async function cloudPull(silent) {
+    const sess = await sbRefreshIfNeeded();
+    if (!sess || !sess.user || !sess.user.id) {
+      if (!silent) toast('Accedi prima al Cloud Sync nel Menu!');
+      return null;
+    }
+    try {
+      const r = await fetch(SUPABASE_URL + '/rest/v1/kharven_saves?user_id=eq.' + encodeURIComponent(sess.user.id) + '&select=save_data,updated_at', {
+        method: 'GET',
+        headers: sbHeaders(sess.access_token)
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const rows = await r.json();
+      if (!rows || !rows.length || !rows[0].save_data) {
+        if (!silent) toast('Nessun salvataggio trovato sul Cloud per questo account.');
+        return null;
+      }
+      const row = rows[0];
+      if (!silent) {
+        applyCloudBundle(row.save_data);
+        cloudStatusText = 'Scaricato da Cloud (' + new Date(row.updated_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) + ')';
+        toast('☁ Salvataggio scaricato dal Cloud!');
+      }
+      return row;
+    } catch (e) {
+      cloudStatusText = 'Errore download: ' + (e.message || e);
+      if (!silent) toast('Errore download Cloud: ' + (e.message || e));
+      return null;
+    }
+  }
+
+  function scheduleCloudPush() {
+    if (!sbGetSession()) return;
+    if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(() => { cloudPush(true); }, 3000);
+  }
+
+
+  // ---------------- V1.7.2 DEDICATED ACCOUNT / RECOVERY / RESET SCREEN ----------------
+  let recoveryAccessToken = null;
+
+  function setAccMsg(text, kind) {
+    const el = $('acc-msg');
+    if (!el) return;
+    if (!text) { el.classList.add('hidden'); el.textContent = ''; return; }
+    el.classList.remove('hidden', 'is-err', 'is-ok');
+    if (kind === 'err') el.classList.add('is-err');
+    else if (kind === 'ok') el.classList.add('is-ok');
+    el.textContent = text;
+  }
+
+  function updateTitleAccountLabel() {
+    const lbl = $('title-account-lbl');
+    if (!lbl) return;
+    const sess = sbGetSession();
+    lbl.textContent = (sess && sess.user && sess.user.email)
+      ? 'Cloud: ' + sess.user.email.split('@')[0]
+      : 'Account / Cloud';
+  }
+
+  function setAccountView(view) {
+    const views = ['login', 'signup', 'recover', 'reset', 'profile'];
+    views.forEach(v => {
+      const el = $('acc-view-' + v);
+      if (el) el.classList.toggle('hidden', v !== view);
+    });
+    const tabs = $('account-tabs');
+    if (tabs) {
+      tabs.classList.toggle('hidden', view === 'reset' || view === 'profile');
+      tabs.querySelectorAll('.acc-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.accTab === view);
+      });
+    }
+    const img = $('account-hero-img');
+    const title = $('account-title');
+    const sub = $('account-subtitle');
+    if (view === 'recover' || view === 'reset') {
+      if (img) { img.src = 'assets/recovery_key.png'; img.style.display = ''; }
+      if (title) title.textContent = view === 'reset' ? 'Nuova Password' : 'Recupero Password';
+      if (sub) sub.textContent = view === 'reset'
+        ? 'Imposta la nuova chiave d\'accesso per il tuo archivio Cloud.'
+        : 'Ripristina l\'accesso al tuo profilo Kharven tramite email.';
+    } else if (view === 'signup') {
+      if (img) { img.src = 'assets/account_crest.png'; img.style.display = ''; }
+      if (title) title.textContent = 'Crea Profilo Cloud';
+      if (sub) sub.textContent = 'Salva automaticamente partite, slot e galleria su PC e telefono.';
+    } else if (view === 'profile') {
+      if (img) { img.src = 'assets/account_crest.png'; img.style.display = ''; }
+      const sess = sbGetSession();
+      if (title) title.textContent = 'Profilo Connesso';
+      if (sub) sub.textContent = 'Sincronizzazione Cloud attiva con Supabase.';
+      if ($('acc-profile-email')) $('acc-profile-email').textContent = (sess && sess.user && sess.user.email) ? sess.user.email : 'Utente';
+      if ($('acc-profile-status')) $('acc-profile-status').textContent = 'Stato: ' + cloudStatusText;
+    } else {
+      if (img) { img.src = 'assets/account_crest.png'; img.style.display = ''; }
+      if (title) title.textContent = 'Accedi al Cloud';
+      if (sub) sub.textContent = 'Riprendi la tua partita da qualsiasi dispositivo.';
+    }
+    setAccMsg('', '');
+  }
+
+  function openAccountScreen(preferredView) {
+    const scr = $('screen-account');
+    if (!scr) return;
+    scr.classList.remove('hidden');
+    if (preferredView) {
+      setAccountView(preferredView);
+    } else if (recoveryAccessToken) {
+      setAccountView('reset');
+    } else if (sbGetSession() && sbGetSession().user) {
+      setAccountView('profile');
+    } else {
+      setAccountView('login');
+    }
+    updateTitleAccountLabel();
+  }
+
+  function closeAccountScreen() {
+    const scr = $('screen-account');
+    if (scr) scr.classList.add('hidden');
+    updateTitleAccountLabel();
+  }
+
+  async function sbRecoverPassword(email) {
+    const redirectTo = window.location.origin + window.location.pathname;
+    const r = await fetch(SUPABASE_URL + '/auth/v1/recover', {
+      method: 'POST',
+      headers: sbHeaders(null),
+      body: JSON.stringify({ email: email.trim(), redirect_to: redirectTo })
+    });
+    if (!r.ok) {
+      const d = await r.json().catch(() => ({}));
+      throw new Error(d.msg || d.error_description || d.error || ('Errore invio (' + r.status + ')'));
+    }
+    return true;
+  }
+
+  async function sbUpdatePassword(newPassword, accessToken) {
+    const r = await fetch(SUPABASE_URL + '/auth/v1/user', {
+      method: 'PUT',
+      headers: sbHeaders(accessToken),
+      body: JSON.stringify({ password: newPassword })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      throw new Error(d.msg || d.error_description || d.error || ('Errore aggiornamento (' + r.status + ')'));
+    }
+    return d;
+  }
+
+  function checkRecoveryHashOnLoad() {
+    const h = window.location.hash || '';
+    if (!h.includes('type=recovery') || !h.includes('access_token=')) return;
+    const params = new URLSearchParams(h.replace(/^#/, ''));
+    const tok = params.get('access_token');
+    if (tok) {
+      recoveryAccessToken = tok;
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
+      setTimeout(() => openAccountScreen('reset'), 120);
+    }
+  }
+
   function autoSave() {
     if (!state) return;
     state.updatedAt = new Date().toISOString();
     try { localStorage.setItem(SAVE_AUTO, JSON.stringify(state)); } catch (_) {}
+    scheduleCloudPush();
   }
 
 
@@ -2026,10 +2326,12 @@
     state.sera.lastEventTurn = 0;
     const domPenalty = Math.max(0, Math.round(((state.sera.dominio || 25) - 50) * 0.4));
     const subBias = state.stats.dom_sub < -8 ? 22 : (state.stats.dom_sub > 15 ? -15 : 0);
+    const privateHubs = ['covo_sotterraneo', 'stanza_ottavia', 'ambulatorio_cerusica'];
+    const isPrivatePlace = privateHubs.includes(state.hub) || triggerSrc === 'rest';
     const roll = Math.random() * 100;
     if (roll < clamp(44 + subBias - domPenalty, 16, 75)) {
       startSeraDominanceStruggle(null, false);
-    } else if (roll < 74) {
+    } else if (isPrivatePlace || roll < 74) {
       openSeraSubTeaseEvent();
     } else {
       openSeraPublicMischiefEvent();
@@ -7119,7 +7421,59 @@
       '<button type="button" class="qm-btn" id="qm-set"><b>⚙</b><span>Impostazioni</span></button>' +
       '<button type="button" class="qm-btn" id="qm-guide"><b>?</b><span>Guida Tattica</span></button>' +
     '</div>' : '';
-    openModal('Menu, Tenda, Galleria & Salva', quickGrid + '<div class="m-card"><strong>Slot Manuali</strong>' + slotHtml + '</div>' + modHtml + logHtml);
+    const sbSess = sbGetSession();
+    const cloudHtml = sbSess && sbSess.user
+      ? '<div class="cloud-card">' +
+          '<div class="m-row"><strong>☁ Cloud Sync (Supabase)</strong><span class="pill-gold">' + esc(sbSess.user.email || 'Connesso') + '</span></div>' +
+          '<div class="cloud-status" id="cl-status">Stato: ' + esc(cloudStatusText) + '</div>' +
+          '<div class="chip-row">' +
+            '<button type="button" class="btn-sm ok" id="cl-push">⬆ Salva su Cloud</button>' +
+            '<button type="button" class="btn-sm" id="cl-pull">⬇ Scarica da Cloud</button>' +
+            '<button type="button" class="btn-sm" id="cl-open-acc">Profilo</button><button type="button" class="btn-sm danger" id="cl-logout">Esci</button>' +
+          '</div>' +
+        '</div>'
+      : '<div class="cloud-card">' +
+          '<div class="m-row"><strong>☁ Cloud Sync (Supabase)</strong><span class="pill-muted">Offline</span></div>' +
+          '<div class="muted" style="font-size:11.5px">Sincronizza Auto-Save, Slot, Galleria/Trofei e Impostazioni tra PC e telefono.</div>' +
+          '<input type="email" id="cl-email" class="cloud-input" placeholder="Email account">' +
+          '<input type="password" id="cl-pass" class="cloud-input" placeholder="Password (min. 6 caratteri)">' +
+          '<div class="chip-row">' +
+            '<button type="button" class="btn-crimson" id="cl-login">Accedi</button>' +
+            '<button type="button" class="btn-sm ok" id="cl-signup">Registrati</button>' +
+          '</div>' +
+          '<div class="cloud-status" id="cl-status"></div>' +
+        '</div>';
+    openModal('Menu, Cloud, Galleria & Salva', quickGrid + cloudHtml + '<div class="m-card"><strong>Slot Manuali</strong>' + slotHtml + '</div>' + modHtml + logHtml);
+    if ($('cl-login')) $('cl-login').onclick = async () => {
+      const em = ($('cl-email').value || '').trim(), pw = $('cl-pass').value || '';
+      if (!em || pw.length < 6) { toast('Inserisci email valida e password di almeno 6 caratteri.'); return; }
+      try {
+        await sbAuthRequest('/auth/v1/token?grant_type=password', em, pw);
+        toast('☁ Accesso effettuato!');
+        openMenuModal();
+        const remote = await cloudPull(true);
+        if (remote && remote.updated_at && (!state || !state.updatedAt || new Date(remote.updated_at) > new Date(state.updatedAt))) {
+          if (confirm('Trovato un salvataggio Cloud più recente (' + new Date(remote.updated_at).toLocaleString('it-IT') + '). Vuoi scaricarlo ora?')) {
+            applyCloudBundle(remote.save_data);
+            toast('☁ Partita allineata al Cloud!');
+          }
+        }
+      } catch (e) { toast('Errore login: ' + e.message); if ($('cl-status')) $('cl-status').textContent = e.message; }
+    };
+    if ($('cl-signup')) $('cl-signup').onclick = async () => {
+      const em = ($('cl-email').value || '').trim(), pw = $('cl-pass').value || '';
+      if (!em || pw.length < 6) { toast('Inserisci email valida e password di almeno 6 caratteri.'); return; }
+      try {
+        await sbAuthRequest('/auth/v1/signup', em, pw);
+        toast('☁ Account creato e connesso!');
+        if (state) await cloudPush(true);
+        openMenuModal();
+      } catch (e) { toast('Errore registrazione: ' + e.message); if ($('cl-status')) $('cl-status').textContent = e.message; }
+    };
+    if ($('cl-push')) $('cl-push').onclick = async () => { await cloudPush(false); if ($('cl-status')) $('cl-status').textContent = 'Stato: ' + cloudStatusText; };
+    if ($('cl-pull')) $('cl-pull').onclick = async () => { await cloudPull(false); };
+    if ($('cl-open-acc')) $('cl-open-acc').onclick = () => { closeModal(); openAccountScreen('profile'); };
+    if ($('cl-logout')) $('cl-logout').onclick = () => { sbSetSession(null); cloudStatusText = 'Disconnesso'; toast('Disconnesso dal Cloud.'); openMenuModal(); };
     if ($('qm-mappa')) $('qm-mappa').onclick = () => openMapModal();
     if ($('qm-tenda')) $('qm-tenda').onclick = () => openTendaModal();
     if ($('qm-guide')) $('qm-guide').onclick = () => openGuideModal();
@@ -7246,17 +7600,17 @@
 
     try {
       const [catR, stR, scR, ndR, emR, encR, trR, smR, bnR, clR, nlR] = await Promise.all([
-        fetch('data/catalog.json?v=1.7'),
-        fetch('data/story_ch1.json?v=1.7'),
-        fetch('data/scenes.json?v=1.7'),
-        fetch('data/story_nodes.json?v=1.7'),
-        fetch('data/enemy_moves.json?v=1.7'),
-        fetch('data/encounters.json?v=1.7'),
-        fetch('data/training.json?v=1.7'),
-        fetch('data/sub_moves.json?v=1.7'),
-        fetch('data/bounties.json?v=1.7'),
-        fetch('data/clinic_procedures.json?v=1.7'),
-        fetch('data/nightlife.json?v=1.7')
+        fetch('data/catalog.json?v=1.7.2'),
+        fetch('data/story_ch1.json?v=1.7.2'),
+        fetch('data/scenes.json?v=1.7.2'),
+        fetch('data/story_nodes.json?v=1.7.2'),
+        fetch('data/enemy_moves.json?v=1.7.2'),
+        fetch('data/encounters.json?v=1.7.2'),
+        fetch('data/training.json?v=1.7.2'),
+        fetch('data/sub_moves.json?v=1.7.2'),
+        fetch('data/bounties.json?v=1.7.2'),
+        fetch('data/clinic_procedures.json?v=1.7.2'),
+        fetch('data/nightlife.json?v=1.7.2')
       ]);
       CATALOG = await catR.json();
       CATALOG.forEach(it => { CAT_MAP[it.id] = it; });
@@ -7360,6 +7714,95 @@
       else if (m === 'collezionabili') openCollectiblesModal('galleria');
       else if (m === 'menu') openMenuModal();
     });
+
+    if ($('btn-title-account')) $('btn-title-account').onclick = () => { sfx('click'); openAccountScreen(); };
+    if ($('btn-account-back')) $('btn-account-back').onclick = () => { sfx('click'); closeAccountScreen(); };
+    if ($('acc-go-recover')) $('acc-go-recover').onclick = () => { sfx('click'); setAccountView('recover'); };
+    if ($('acc-back-login')) $('acc-back-login').onclick = () => { sfx('click'); setAccountView('login'); };
+    document.querySelectorAll('[data-acc-tab]').forEach(b => b.onclick = () => {
+      sfx('click'); setAccountView(b.dataset.accTab);
+    });
+    if ($('acc-view-login')) $('acc-view-login').onsubmit = async (e) => {
+      e.preventDefault();
+      const em = ($('acc-login-email').value || '').trim();
+      const pw = $('acc-login-pass').value || '';
+      setAccMsg('Accesso in corso...', '');
+      try {
+        await sbAuthRequest('/auth/v1/token?grant_type=password', em, pw);
+        setAccMsg('Accesso effettuato! Verifica salvataggi Cloud...', 'ok');
+        const remote = await cloudPull(true);
+        if (remote && remote.updated_at && (!state || !state.updatedAt || new Date(remote.updated_at) > new Date(state.updatedAt))) {
+          if (confirm('Trovato un salvataggio Cloud più recente (' + new Date(remote.updated_at).toLocaleString('it-IT') + '). Vuoi scaricarlo ora?')) {
+            applyCloudBundle(remote.save_data);
+            toast('☁ Partita allineata al Cloud!');
+          }
+        }
+        setAccountView('profile');
+        updateTitleAccountLabel();
+      } catch (err) {
+        setAccMsg(err.message || 'Credenziali non valide.', 'err');
+      }
+    };
+    if ($('acc-view-signup')) $('acc-view-signup').onsubmit = async (e) => {
+      e.preventDefault();
+      const em = ($('acc-signup-email').value || '').trim();
+      const pw = $('acc-signup-pass').value || '';
+      const pw2 = $('acc-signup-pass2').value || '';
+      if (pw !== pw2) { setAccMsg('Le due password non coincidono.', 'err'); return; }
+      setAccMsg('Creazione profilo...', '');
+      try {
+        await sbAuthRequest('/auth/v1/signup', em, pw);
+        if (state) await cloudPush(true);
+        setAccMsg('Profilo creato e connesso al Cloud!', 'ok');
+        setAccountView('profile');
+        updateTitleAccountLabel();
+      } catch (err) {
+        setAccMsg(err.message || 'Impossibile creare il profilo.', 'err');
+      }
+    };
+    if ($('acc-view-recover')) $('acc-view-recover').onsubmit = async (e) => {
+      e.preventDefault();
+      const em = ($('acc-recover-email').value || '').trim();
+      setAccMsg('Invio email di recupero...', '');
+      try {
+        await sbRecoverPassword(em);
+        setAccMsg('Email inviata! Controlla la posta (anche Spam) e apri il link per impostare la nuova password.', 'ok');
+      } catch (err) {
+        setAccMsg(err.message || 'Errore durante l\'invio.', 'err');
+      }
+    };
+    if ($('acc-view-reset')) $('acc-view-reset').onsubmit = async (e) => {
+      e.preventDefault();
+      const pw = $('acc-reset-pass').value || '';
+      const pw2 = $('acc-reset-pass2').value || '';
+      if (pw !== pw2) { setAccMsg('Le due password non coincidono.', 'err'); return; }
+      setAccMsg('Aggiornamento password...', '');
+      try {
+        await sbUpdatePassword(pw, recoveryAccessToken);
+        recoveryAccessToken = null;
+        setAccMsg('Password aggiornata con successo! Ora puoi accedere.', 'ok');
+        setTimeout(() => setAccountView('login'), 900);
+      } catch (err) {
+        setAccMsg(err.message || 'Impossibile aggiornare la password.', 'err');
+      }
+    };
+    if ($('acc-btn-push')) $('acc-btn-push').onclick = async () => {
+      await cloudPush(false);
+      if ($('acc-profile-status')) $('acc-profile-status').textContent = 'Stato: ' + cloudStatusText;
+    };
+    if ($('acc-btn-pull')) $('acc-btn-pull').onclick = async () => {
+      await cloudPull(false);
+      if ($('acc-profile-status')) $('acc-profile-status').textContent = 'Stato: ' + cloudStatusText;
+    };
+    if ($('acc-btn-logout')) $('acc-btn-logout').onclick = () => {
+      sbSetSession(null);
+      cloudStatusText = 'Disconnesso';
+      updateTitleAccountLabel();
+      setAccountView('login');
+      setAccMsg('Disconnesso dal Cloud.', '');
+    };
+    updateTitleAccountLabel();
+    checkRecoveryHashOnLoad();
 
     showTitleScreen();
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

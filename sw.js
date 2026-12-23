@@ -1,7 +1,10 @@
-const CACHE_NAME = 'kharven-v1-7-assets';
+const CACHE_NAME = 'kharven-v1-7-2-assets';
 const STATIC_ASSETS = [
   './assets/intro_bg.jpg',
-  './assets/relics_table.jpg'
+  './assets/relics_table.jpg',
+  './assets/account_bg.jpg',
+  './assets/account_crest.png',
+  './assets/recovery_key.png'
 ];
 
 self.addEventListener('install', (e) => {
