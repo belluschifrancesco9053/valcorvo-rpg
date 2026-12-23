@@ -168,6 +168,102 @@
       "lv10": "sub_estim_scarica",
       "area5": "medical",
       "area10": "medical"
+    },
+    "prig_lyssa": {
+      "aff": [
+        "impatto",
+        "bondage",
+        "gola"
+      ],
+      "lim": [
+        "pet",
+        "medical",
+        "anale"
+      ],
+      "lv5": "sub_lyssa_frusta",
+      "lv10": "sub_lyssa_panca",
+      "area5": "impatto",
+      "area10": "bondage"
+    },
+    "prig_mirella": {
+      "aff": [
+        "edging",
+        "bondage",
+        "medical"
+      ],
+      "lim": [
+        "pet",
+        "impatto",
+        "anale"
+      ],
+      "lv5": "sub_mirella_inc",
+      "lv10": "sub_mirella_altare",
+      "area5": "edging",
+      "area10": "bondage"
+    },
+    "prig_sable": {
+      "aff": [
+        "pet",
+        "anale",
+        "impatto"
+      ],
+      "lim": [
+        "medical",
+        "edging",
+        "gola"
+      ],
+      "lv5": "sub_sable_morso",
+      "lv10": "sub_sable_calore",
+      "area5": "pet",
+      "area10": "anale"
+    },
+    "prig_yvette": {
+      "aff": [
+        "edging",
+        "anale",
+        "gola"
+      ],
+      "lim": [
+        "pet",
+        "impatto",
+        "medical"
+      ],
+      "lv5": "sub_yvette_sigillo",
+      "lv10": "sub_yvette_velluto",
+      "area5": "edging",
+      "area10": "anale"
+    },
+    "prig_zara": {
+      "aff": [
+        "edging",
+        "anale",
+        "gola"
+      ],
+      "lim": [
+        "medical",
+        "pet",
+        "bondage"
+      ],
+      "lv5": "sub_zara_forbice",
+      "lv10": "sub_zara_veleno",
+      "area5": "edging",
+      "area10": "anale"
+    },
+    "prig_astrid": {
+      "aff": [
+        "impatto",
+        "bondage",
+        "anale"
+      ],
+      "lim": [
+        "pet",
+        "medical",
+        "gola"
+      ],
+      "lv5": "sub_astrid_presa",
+      "lv10": "sub_astrid_trono",
+      "area5": "impatto",
+      "area10": "bondage"
     }
   },
   "disciplines": [
@@ -370,65 +466,205 @@
   ],
   "step_prose": {
     "gola": [
-      "Tiri **{P}** in ginocchio tra le tue gambe tenendol{o/a} per la nuca: le labbra si schiudono umide mentre imponi i primi affondi calibrati per prendere misura della gola.",
-      "Spingi più a fondo superando il palato: **{P}** trattiene un conato strozzato con gli occhi lucidi mentre le/gli ordini di respirare dal naso senza ritrarsi.",
-      "La saliva densa inizia a colare dal mento di **{P}** sul petto nudo: il ritmo si fa regolare e padrone mentre la strettoia della gola cede centimetro dopo centimetro.",
-      "Tieni la testa di **{P}** premuta contro il bacino per lunghi secondi, costringendol{o/a} a subire la pienezza totale fino alla radice mentre le sue mani tremano lungo le cosce.",
-      "Ultimo passaggio di maestria: **{P}** accoglie ormai ogni spinta profonda senza più opporsi, la gola completamente sottomessa al tuo ritmo feroce!"
+      "Fai scendere **{P}** in ginocchio tra i tuoi stivali afferrandol{o/a} con mano salda alla radice dei capelli. Le labbra si schiudono umide mentre imponi i primi affondi lenti e misurati sulla lingua calda, lasciando che la saliva ricopra bene la pelle prima di spingere oltre i denti.",
+      "Senza lasciare allentare la mascella, guidi la testa di **{P}** più a fondo fino a premere con decisione contro l'arco del palato: un primo conato secco le/gli fa inumidire gli occhi, ma tieni la nuca ferma ordinandole di respirare dal naso e rilassare la gola.",
+      "La barriera cede di colpo: affondi nella strettoia calda della gola di **{P}** mentre fili lunghi di saliva densa colano dal mento sul petto nudo. Prendi un ritmo regolare e padrone che trasforma ogni gorgoglio umido in pura sottomissione.",
+      "Inchiodi la faccia di **{P}** contro il tuo bacino tenendol{o/a} fino alla radice per cinque secondi lunghissimi: senti le pareti della gola contrarsi disperate attorno a te mentre le sue mani tremano lungo le cosce cercando appoggio.",
+      "Ultimo affondo di maestria: **{P}** non oppone più alcun riflesso né resistenza. La sua gola ormai aperta accoglie ogni tua spinta profonda con un abbandono totale mentre il respiro si sincronizza al tuo dominio!"
     ],
     "anale": [
-      "Pieghi **{P}** in avanti con i fianchi esposti e versi un filo tiepido di olio lubrificante tra le natiche arrossate, iniziando a massaggiare lentamente l'anello stretto.",
-      "Inserisci le prime dita unte d'olio caldo ruotando con fermezza: il muscolo di **{P}** oppone la prima resistenza tesa prima di iniziare a cedere sotto il tuo calore.",
-      "Aumenti il calibro e la profondità: **{P}** stringe i denti con un gemito profondo mentre l'anello si allarga visibilmente attorno alla pressione costante.",
-      "L'olio scivola lucido tra le chiappe mentre alterni movimenti circolari e affondi decisi: il bruciore iniziale lascia spazio a un senso di riempimento intenso e ipnotico.",
-      "Spingi oltre la soglia di conforto: le gambe di **{P}** tremano visibilmente mentre le pareti interne si adattano alla nuova dilatazione senza più chiudersi.",
-      "A metà percorso **{P}** respira profondo con la schiena inarcata, il corpo ormai caldo e aperto mentre gestisci con cura tensione e ritmo.",
-      "Riunendo le dita (o affiancando il secondo calibro ben lubrificato), premi deciso contro l'apertura ormai lucida e dilatata: **{P}** caccia un urlo strozzato di meraviglia e resa!",
-      "Il punto più duro cede con uno scatto caldo e profondo: l'anello di **{P}** avvolge stretto l'intera massa in profondità mentre ogni muscolo pelvico pulsa furioso!",
-      "Mantieni la pienezza estrema con movimenti corti e controllati: **{P}** piange di eccitazione mista a fatica, ormai oltre ogni suo vecchio limite mentale.",
-      "Spinta decisiva in profondità: **{P}** trema in uno spasmo lungo e incontrollabile attorno al riempimento estremo, completamente spezzat{o/a} e docile.",
-      "Gli ultimi due passaggi del Doppio Anale sono puri: entrambi i calibri scorrono paralleli e unti d'olio dentro l'unico anello aperto di **{P}** tra gemiti rotti!",
-      "TRAGUARDO ESTREMO RAGGIUNTO: **{P}** regge l'intero ciclo di 12 step di Doppio Anale tremando sul bordo dell'estasi totale — il suo corpo ora risponde ciecamente al tuo dominio!"
+      "Pieghi **{P}** in avanti esponendo del tutto le natiche nude alla luce bassa della sala. Fai colare un filo tiepido d'olio lungo il solco e inizi a massaggiare l'anello stretto col pollice, sciogliendo la prima tensione nervosa finché la pelle non diventa lucida e calda.",
+      "Appoggi la punta di due dita ben unte contro l'ingresso e premi con costanza inesorabile: lo sfintere di **{P}** oppone una morsa tesa per qualche secondo, poi si schiude lento lasciandoti scivolare dentro fino alle nocche con un sospiro profondo.",
+      "Aumenti il calibro passando a tre dita (o al primo fallo alchemico liscio): muovi il polso in cerchi lenti che allargano il bordo muscolare centimetro dopo centimetro mentre **{P}** stringe i denti sentendo l'anello cedere al nuovo diametro.",
+      "L'olio lucido risuona umido a ogni movimento mentre affondi più in profondità toccando i nervi interni: il bruciore iniziale lascia spazio a un'onda pesante di riempimento che fa inarcare la schiena di **{P}** contro la presa.",
+      "Spingi oltre la vecchia soglia di conforto, lavorando l'apertura finché l'anello non resta visibilmente dilatato anche quando ritiri appena la pressione. Le cosce di **{P}** tremano calde mentre il suo corpo inizia a ricordare la nuova elasticità.",
+      "A metà del percorso la respirazione di **{P}** è ormai profonda e cadenzata: sfrutti il rilassamento per introdurre il calibro pieno con una spinta continua e implacabile che la/lo riempie fin nel basso ventre.",
+      "Passi allo stadio estremo: riunisci le dita a cuneo ben lubrificate (o affianchi il secondo calibro lucido d'olio) premendo dritto sull'apertura dilatata di **{P}**. I bordi si tendono al massimo mentre **{P}** trattiene il fiato aggrappandosi al supporto!",
+      "Con uno scatto caldo e profondo l'ostacolo più duro cede di colpo! L'anello di **{P}** si spalanca inghiottendo l'intera massa oltre lo sfintere mentre un brivido violento corre lungo tutta la colonna vertebrale fino alle spalle.",
+      "Mantieni quella pienezza estrema con movimenti corti, lenti e chirurgici: ogni centimetro che scorre dentro fa vibrare le pareti interne di **{P}**, strappandole gemiti rotti tra fatica fisica e un'eccitazione travolgente.",
+      "Decimo stadio raggiunto: **{P}** regge ormai la dilatazione del **Fisting / Calibro Estremo** con il corpo scosso da contrazioni involontarie di piacere e resa, la mente completamente svuotata di ogni orgoglio residuo!",
+      "Spingi l'asticella verso il limite assoluto del **Doppio Anale**: entrambi i calibri lucidi d'olio scorrono ora paralleli dentro l'unico anello dilatato di **{P}**, allargando la carne oltre ogni confine immaginato prima di stanotte!",
+      "DODICESIMO STEP — MAESTRIA ASSOLUTA: con un ritmo sincronizzato e profondo porti **{P}** fino in fondo al Doppio Anale nello stesso buco! Un'ondata travolgente la/lo scuote da capo a piedi, incidendo nella sua carne e nella sua mente un dominio che non dimenticherà mai più!"
     ],
     "bondage": [
-      "Passi le corde oliate attorno ai polsi e al petto di **{P}** serrando i primi nodi simmetrici che le bloccano le spalle indietro.",
-      "Stringi l'imbracatura lungo il torso e le cosce: ogni respiro di **{P}** tende la canapa contro la pelle calda e i capezzoli scoperti.",
-      "Applichi benda scura e bavaglio teso: privata della vista e della voce, **{P}** sussulta a ogni tuo passo silenzioso attorno a lei.",
-      "Alzi la tensione della corda fino a lasciarl{o/a} in punta di piedi, del tutto impotente e dipendente dal tuo equilibrio.",
-      "Esplori la carne tesa e sensibilissima di **{P}** finché l'impotenza fisica non si trasforma in abbandono mentale totale!"
+      "Srotoli le matasse di canapa morbida oliata avvolgendo i polsi di **{P}** dietro la schiena con un nodo stretto e preciso che le/gli spinge subito il petto in fuori e le spalle indietro.",
+      "Fai passare la corda attorno al busto disegnando un'imbracatura simmetrica che stringe sopra e sotto il seno: a ogni respiro di **{P}** la canapa morde la pelle calda amplificando ogni battito del cuore.",
+      "Leghi anche le cosce e le caviglie in posizione esposta, poi cali una benda scura sugli occhi privandol{o/a} della vista: senza sapere da che lato arrivi il prossimo tocco, **{P}** si irrigidisce a ogni tuo passo.",
+      "Agganci la corda superiore aumentando la trazione finché **{P}** non resta sollevat{o/a} sulle punte dei piedi, completamente impotente e sospes{o/a} all'equilibrio che decidi tu.",
+      "Giri lentamente attorno al suo corpo immobilizzato alternando unghie, respiro caldo sul collo e carezze tra le gambe: l'impotenza fisica assoluta si scioglie in abbandono mentale totale!"
     ],
     "impatto": [
-      "Pieghi **{P}** sul supporto esponendo le natiche nude e fai cadere i primi colpi di riscaldamento col palmo e col paddle piatto.",
-      "Alzi l'intensità con una serie ritmica sulle chiappe e sull'interno coscia: **{P}** deve contare ogni schiocco ad alta voce senza sbagliare.",
-      "La pelle è ormai rosso vivo e bollente sotto le tue dita: alterni frustino veloce a carezze lente per fondere dolore ed eccitazione.",
-      "Colpisci preciso sui bordi sensibili mentre la voce di **{P}** si incrina in gemiti umidi tra una cifra e l'altra.",
-      "Ultimo ciclo di colpi secchi seguiti da una presa decisa tra le gambe: **{P}** trema arresa e accesa come brace viva!"
+      "Pieghi **{P}** esponendo completamente le natiche e il retro delle cosce, poi fai cadere una prima serie di colpi piatti e larghi per scaldare la pelle e svegliare la circolazione.",
+      "Passi al paddle di cuoio e al frustino corto imponendo il conteggio ad alta voce: ogni schiocco risuona secco contro le mura di pietra lasciando strisce scarlatte simmetriche mentre **{P}** lotta per non saltare un numero.",
+      "La carne è ormai bollente e sensibilissima sotto il tuo palmo: alterni due colpi secchi a una carezza lenta lungo l'interno coscia, spingendo la risposta nervosa dal dolore puro all'eccitazione liquida.",
+      "Colpisci preciso sui bordi inferiori delle chiappe e sui fianchi mentre la voce di **{P}** si spezza in gemiti umidi tra una cifra e l'altra, il corpo ormai in fiamme.",
+      "Chiudi la sequenza con tre schiocchi calibrati seguiti da una mano decisa dritta sul sesso bagnato: il contrasto fa tremare le ginocchia di **{P}** suggellando la disciplina!"
     ],
     "edging": [
-      "Stendi **{P}** bloccata a croce iniziando una stimolazione leggera e mirata sul punto più sensibile finché il respiro non accelera.",
-      "Porti la sua eccitazione rapidamente verso il picco… e ritiri le mani di colpo a mezzo secondo dallo scoppio!",
-      "Mentre **{P}** implora ansimando riprendi subito il ritmo ancora più sporco, spingendol{o/a} una seconda volta sul filo del precipizio.",
-      "Secondo stop improvviso: le cosce di **{P}** tremano convulse mentre il suo corpo brucia di frustrazione dolce.",
-      "Mantieni una vibrazione costante al 95% della soglia per lunghi minuti di tortura lenta, giocando col suo autocontrollo.",
-      "Terzo picco sfiorato: **{P}** giura qualsiasi cosa con la voce spezzata pur di avere il tuo permesso.",
-      "Chiusura magistrale: decidi tu il destino del suo orgasmo, sigillando il controllo assoluto sul suo piacere!"
+      "Stendi **{P}** bloccata a croce e inizi con tocchi leggerissimi e mirati sul punto più sensibile, costringendol{o/a} a seguire il ritmo lento delle tue dita mentre l'eccitazione inizia a salire.",
+      "Acceleri bruscamente portando **{P}** al primo picco in meno di un minuto… e ritiri le mani di colpo a mezzo secondo dallo scoppio, lasciandol{o/a} a gemere a vuoto contro le cinghie!",
+      "Prima che il battito cali riprendi ancora più sporco e profondo, spingendo il suo corpo una seconda volta sull'orlo esatto del precipizio tra suppliche sempre più roche.",
+      "Secondo stop glaciale: le cosce di **{P}** tremano convulse mentre l'eccitazione trattenuta le/gli annebbia la vista, facendol{o/a} contorcere inutilmente.",
+      "Applichi una stimolazione costante al 95% della soglia per lunghi minuti di tortura dolce, giocando col suo respiro e con le sue implorazioni finché non giura obbedienza cieca.",
+      "Terzo picco sfiorato e negato con una risata bassa al suo orecchio: la volontà di **{P}** è ormai completamente nelle tue mani.",
+      "Ultimo atto: decidi tu il destino del suo culmine, dimostrando che persino il suo piacere più intimo risponde solo al tuo permesso!"
     ],
     "pet": [
-      "Agganci il guinzaglio corto e fai scendere **{P}** a quattro zampe sul pavimento: nessuna parola umana permessa.",
-      "Inserisci il plug a coda lubrificato e imponi la postura perfetta con schiena inarcata e testa bassa al tuo stivale.",
-      "Guidi **{P}** in giri cadenzati al passo del frustino e del fischio, correggendo ogni esitazione con uno strattone secco.",
-      "Comandi la posa di sottomissione completa: **{P}** ti pulisce gli stivali e aspetta immobile il segnale per muoversi.",
-      "Condizionamento inciso a fondo: **{P}** risponde ormai d'istinto a ogni fischio e trazione di redini come un pet perfetto!"
+      "Fai scattare il guinzaglio corto sul collare di **{P}** costringendol{o/a} subito a quattro zampe sul pavimento freddo: da questo istante nessuna parola umana è tollerata.",
+      "Inserisci il plug a coda lubrificato e correggi la postura con un colpo leggero di frustino finché la schiena non resta ben inarcata e lo sguardo fissato ai tuoi stivali.",
+      "Guidi **{P}** in giri cadenzati lungo la sala al solo suono del fischio e degli strattoni brevi di guinzaglio, fermandol{o/a} in posa esposta a ogni ordine secco.",
+      "Comandi il servizio a terra: **{P}** striscia fino ai tuoi piedi pulendoti la punta degli stivali con la lingua mentre le/gli tieni la nuca sotto il palmo.",
+      "Condizionamento completo: ormai basta un solo tintinnio del moschettone per far scendere **{P}** sulle ginocchia in attesa del prossimo ordine!"
     ],
     "medical": [
-      "Blocchi caviglie alle staffe e polsi alle cinghie del lettino d'acciaio, indossando i guanti neri in lattice lucido.",
-      "Esegui l'ispezione tattile fredda sotto la lampada bianca, misurando la risposta nervosa di **{P}**.",
-      "Inserisci lo speculum d'acciaio lubrificato girando la vite finché il clic metallico non lascia l'apertura esposta alla luce.",
-      "Prepari l'infusione tiepida con la cannula dell'enema: il liquido riempie lentamente il ventre di **{P}** sotto il tuo controllo.",
-      "Gestisci la fase di ritenzione tappando subito con il plug freddo mentre **{P}** trema contro le staffe.",
-      "Sfili la pressione clinica e lubrifichi la sottile sonda uretrale d'argento facendola scivolare piano in profondità.",
-      "Alterni metallo freddo e stimolazione interna profonda (prostata / punto G) portando la sensibilità al massimo.",
-      "Procedura clinica conclusa: il corpo di **{P}** è completamente aperto, obbediente e condizionato al lettino!"
+      "Fai stendere **{P}** sul lettino d'acciaio freddo serrando caviglie alle staffe laterali e polsi alle cinghie di cuoio mentre fai schioccare i guanti neri in lattice lucido.",
+      "Esegui l'ispezione tattile fredda sotto la lampada bianca, esplorando pelle, polso e risposta muscolare con distacco chirurgico che fa impennare la tensione.",
+      "Lubrifichi lo speculum d'acciaio e lo introduci con calma inesorabile, girando la vite finché il clic metallico non blocca l'apertura del tutto esposta sotto la luce.",
+      "Appendi la sacca dell'enema all'asta, inserisci la cannula lubrificata in profondità e apri la valvola d'ottone: il flusso tiepido riempie lentamente il ventre di **{P}** tra sussulti nelle cinghie.",
+      "Chiudi la fase di riempimento tappando subito l'uscita con un plug freddo: **{P}** trema trattenendo la pressione interna per lunghi minuti sotto il tuo cronometro silenzioso.",
+      "Dopo lo svuotamento clinico, afferri la sonda uretrale d'argento immersa nell'olio e la guidi con mano fermissima in profondità, strappando un brivido elettrico lungo tutto il bacino.",
+      "Alterni metallo gelido e pressione profonda sui nervi interni (prostata / punto G), trasformando la vulnerabilità clinica in un'onda continua di resa e calore.",
+      "Referto completato: il corpo di **{P}** è completamente aperto, obbediente e condizionato agli strumenti clinici!"
     ]
-  }
+  },
+  "sub_voices": {
+    "prig_nira": {
+      "reb": "«Smettila di ghignare, bastardo… se mi slacci un polso ti stacco la pelle a morsi!» ringhia Nira con gli occhi che bruciano.",
+      "mid": "«Ngh… cazzo, non così veloce…» ansima Nira mordendosi il labbro mentre il suo corpo tradisce già la sua lingua lunga.",
+      "sub": "«Sì, mio {Signore/Signora}… usami pure quanto vuoi, sono tutta tua…» sussurra Nira con gli occhi umidi e lucidi.",
+      "pain": "«Agh! Maledizione, brucia da impazzire— rallenta un secondo!» sibila Nira stringendo i denti fino a far scricchiolare la mascella.",
+      "gagged": "«Mmmph! Ngggh—!» mugola Nira dietro il bavaglio teso, gli occhi feroci che ti fissano mentre un filo di saliva le scivola sul mento."
+    },
+    "prig_vex": {
+      "reb": "«Hai avuto solo fortuna nel vicolo, stronzo! Non mi pieghi certo così!» sputa Vex tirando contro la presa.",
+      "mid": "«C-cazzo… le mani ti tremano meno di quanto credevo…» fiata Vex, le cosce già calde contro il legno.",
+      "sub": "«Fallo ancora… giuro che non scappo più, padrone…» geme Vex inarcando la schiena sotto il tuo palmo.",
+      "pain": "«Ahia! Porca troia, così mi spacchi—!» caccia un fischio acuto Vex irrigidendo le spalle.",
+      "gagged": "«Hmph! Mmmgh!» si dimena Vex provando a imprecare contro il cuoio che le tappa la bocca."
+    },
+    "prig_rossa": {
+      "reb": "«Tutto qui quello che sai fare? Nei moli ho incassato di peggio ridendo!» ti sfida Rossa con un ghigno feroce e i capelli ramati incollati dal sudore.",
+      "mid": "«Maledetto… mi stai mandando il sangue in pappa…» ringhia Rossa con la voce che le si incrina proprio mentre spingi.",
+      "sub": "«Sfonda tutto, mio {Signore/Signora}… voglio sentirlo fino a domani…» ansima Rossa con uno sguardo selvaggio e ormai del tutto arreso.",
+      "pain": "«Cazzo! Questo fa male sul serio— tieni fermo un attimo che prendo fiato!» ringhia Rossa con le nocche bianche.",
+      "gagged": "«Grrrmph! Nghh!» ringhia Rossa dietro il bavaglio, il seno pieno che sale e scende furioso a ogni respiro dal naso."
+    },
+    "prig_kora": {
+      "reb": "«Ero io a tenere la frusta ai Bagni, ricordi? Vediamo quanto reggi prima di perdere il ritmo!» ti provoca Kora con superbia bollente.",
+      "mid": "«Ah… maledizione, sai esattamente dove premere…» lascia scappare Kora inarcando il collo sudato.",
+      "sub": "«Sì… insegnami a stare dall'altra parte della frusta, padrone…» mormora Kora tremando di resa.",
+      "pain": "«Nghh— troppo! Anche per me è troppo in un colpo solo!» ansima Kora con gli occhi spalancati.",
+      "gagged": "«Mmmph— hhgh!» geme Kora attraverso il bavaglio, le palpebre che tremano a ogni nuova onda di pressione."
+    },
+    "prig_leda": {
+      "reb": "«Un'Inquisitrice non si spezza davanti a un fuorilegge dei canali!» sibila Leda tenendo il mento alto nonostante il respiro rotto.",
+      "mid": "«N-non guardarmi così… maledizione, smetti di toccarmi lì…» balbetta Leda mentre la sua compostezza marziale va in frantumi.",
+      "sub": "«Ai tuoi ordini, mio {Signore/Signora}… disponga del mio corpo come crede…» sussurra Leda con obbedienza glaciale e bollente.",
+      "pain": "«Agh! Cazzo, la tensione è al limite—!» trattiene un grido Leda serrando gli occhi.",
+      "gagged": "«Nngh! Mmmph!» soffoca Leda dietro il bavaglio, le guance accese di vergogna feroce."
+    },
+    "prig_vael": {
+      "reb": "«Piano… ti prego, non sono abituato a questo ritmo!» fiata Vael con le gambe sottili che già tremano.",
+      "mid": "«Oh dèi… sento il calore salire fino allo stomaco… non fermarti così…» geme Vael stringendo le dita.",
+      "sub": "«Sono il tuo giocattolo, mio {Signore/Signora}… riempimi come vuoi…» sospira Vael con gli occhi lucidi di piacere puro.",
+      "pain": "«Ti prego, un secondo solo— brucia troppo!» piagnucola Vael con il fiato spezzato.",
+      "gagged": "«Mmmh! Ngh— mmm!» geme alto Vael dietro il bavaglio, le ciglia bagnate di lacrime e desiderio."
+    },
+    "sch_loren": {
+      "reb": "«A-aspetta, dammi almeno un secondo per respirare!» ansima Loren arrossendo fino al collo.",
+      "mid": "«Ngh… è così pieno… ma continua, ti prego…» sussurra Loren tremolante.",
+      "sub": "«Usa la mia bocca e il mio culo quanto vuoi, padrone…» mormora Loren completamente sciolto.",
+      "pain": "«Agh! Piano— fa male, mi si chiudono le gambe!» sussulta Loren.",
+      "gagged": "«Mmmph… hnghh!» mugola Loren dal naso, gli occhi supplichevoli incollati ai tuoi."
+    },
+    "sch_kuro": {
+      "reb": "Kuro ringhia basso dalla gola come un animale messo all'angolo, strattonando il collare con respiro furioso.",
+      "mid": "Un uggiolio roco e caldo sfugge a Kuro mentre china il capo sottomettendosi al tuo passo.",
+      "sub": "Kuro emette un gemito basso e devoto, appoggiando la fronte contro la tua coscia in piena obbedienza.",
+      "pain": "Un guaito secco e strozzato sfugge a Kuro mentre i muscoli si tendono allo spasimo!",
+      "gagged": "«Ghh— mmmph!» ansima Kuro dietro il morso/bavaglio, tremando sulle ginocchia."
+    },
+    "sch_elena": {
+      "reb": "«Non sono una bestia da soma qualunque!» sbuffa Elena tendendo le gambe scolpite contro le cinghie.",
+      "mid": "«Ah… le redini così strette mi fanno perdere la testa…» ansima Elena col petto lucido di sudore.",
+      "sub": "«Guidami dove vuoi, padrone… reggerò qualsiasi peso per te…» mormora Elena col fiato pesante.",
+      "pain": "«Nngh— fermo un battito, i muscoli mi bruciano!» sibila Elena a denti stretti.",
+      "gagged": "«Hmph! Mmmgh!» sbuffa Elena attraverso il morso lucido di saliva."
+    },
+    "sch_mira": {
+      "reb": "«Conosco bene questi ferri e questi trucchi: non mi fai impressione!» ti sfida Mira con uno sguardo orgoglioso.",
+      "mid": "«Cazzo… hai mano più ferma di Vespera…» sospira Mira mentre il bacino si inarca da solo.",
+      "sub": "«Apri, esamina, prendi tutto ciò che vuoi…» mormora Mira con respiro ipnotico e arreso.",
+      "pain": "«Agh! Troppa pressione — rallenta prima di strappare!» avverte Mira con la voce che trema.",
+      "gagged": "«Mmmph— agh!» si tende Mira dietro il bavaglio, lo sguardo dilatato dallo sforzo."
+    },
+    "default": {
+      "reb": "«Non finisce qui…» sibila {P} con lo sguardo ancora pieno di sfida.",
+      "mid": "«Ngh… continua così…» ansima {P} perdendo controllo sul proprio respiro.",
+      "sub": "«Sì, mio {Signore/Signora}…» mormora {P} in resa totale.",
+      "pain": "«Agh! Piano, brucia troppo!» stringe i denti {P}.",
+      "gagged": "«Mmmph! Nghh!» mugola {P} dietro il bavaglio teso."
+    },
+    "prig_lyssa": {
+      "reb": "«Sotto i ponti ero io a far piangere la gente, non dimenticarlo!» ringhia Lyssa tirando contro i lacci.",
+      "mid": "«C-cazzo… hai la mano pesante quanto la mia…» ansima Lyssa col seno che sussulta.",
+      "sub": "«Sì, padrone… usa pure la mia frusta su di me finché vuoi…» mormora Lyssa arrossendo.",
+      "pain": "«Agh! Maledizione, così brucia troppo— rallenta un secondo!» sibila Lyssa.",
+      "gagged": "«Mmmph! Ngggh!» si dimena Lyssa contro il bavaglio lucido di saliva."
+    },
+    "prig_mirella": {
+      "reb": "«Il mio corpo conosce l'ombra e il fuoco: non mi spezzi così facilmente!» declama Mirella con gli occhi spiritati.",
+      "mid": "«Oh dèi dell'Eclissi… che calore…» sospira Mirella inarcando la schiena.",
+      "sub": "«Consacrami ancora, mio {Signore/Signora}… il mio corpo è il tuo altare…» prega Mirella.",
+      "pain": "«Ah! Troppa penitenza in un colpo solo—!» sussulta Mirella stringendo i denti.",
+      "gagged": "«Mmmh… hnghh!» geme Mirella dietro il bavaglio, lo sguardo estatico rivolto in alto."
+    },
+    "prig_sable": {
+      "reb": "Sable ringhia selvaggia mostrando i denti e tirando il collare con furia animale!",
+      "mid": "I ringhi di Sable si sciolgono in un ansimare caldo e affamato mentre spinge indietro i fianchi!",
+      "sub": "Sable emette un guaito devoto appoggiando la guancia alla tua coscia, completamente domata.",
+      "pain": "Un guaito acuto e feroce sfugge a Sable mentre le zampe le tremano!",
+      "gagged": "«Grrrmph! Nghh!» sbuffa Sable dal naso dietro il morso."
+    },
+    "prig_yvette": {
+      "reb": "«Alla Corte di Velluto la disciplina è un'arte: mostrami se sei all'altezza!» ti provoca Yvette.",
+      "mid": "«Mmm… finalmente qualcuno che sa davvero usare le mani…» mormora Yvette con un sorriso rotto.",
+      "sub": "«Ti appartengo anima e corpo, mio {Signore/Signora}… portami con te nella Corte…» sussurra Yvette.",
+      "pain": "«Agh! Piano, barbaro dei canali — non strappare la seta!» sibila Yvette ansimando.",
+      "gagged": "«Mmmph— hhgh!» geme Yvette con eleganza ormai spezzata dietro il bavaglio."
+    },
+    "prig_zara": {
+      "reb": "«Nella sabbia della Fossa ne ho stesi dieci più grossi di te!» sibila Zara contorcendosi lucida di sudore.",
+      "mid": "«Ngh… maledizione, sei più bravo di quanto pensassi…» ansima Zara schiudendo le labbra.",
+      "sub": "«Prendimi ancora, Campione… la tua Vipera è tutta tua…» mormora Zara tremando calda.",
+      "pain": "«Agh! Piano, porca troia — così mi spezzi!» sibila Zara stringendo i denti.",
+      "gagged": "«Mmmph! Ngggh!» ringhia Zara dietro il bavaglio con gli occhi accesi."
+    },
+    "prig_astrid": {
+      "reb": "«Colpisci pure più forte! Una Valchiria non piange davanti a nessuno!» ti sfida Astrid con orgoglio feroce.",
+      "mid": "«Cazzo… le mie gambe non dovrebbero tremare così…» ringhia Astrid con la voce incrinata.",
+      "sub": "«Mi hai battuta nella sabbia e mi hai conquistata qui… disponi di me, padrone.» sussurra Astrid arresa.",
+      "pain": "«Nngh— questo brucia come ferro vivo!» sbuffa Astrid coi muscoli tesi allo spasimo.",
+      "gagged": "«Grrrmph! Hnghh!» trattiene il fiato Astrid dietro il bavaglio teso."
+    }
+  },
+  "fatigue_prose": {
+    "mild": [
+      "Il sudore inizia a scorrere lucido lungo la schiena e le tempie di **{P}**: il respiro si fa più corto e profondo, segno che lo sforzo prolungato comincia a farsi sentire nei muscoli.",
+      "Le spalle di **{P}** salgono e scendono a ritmo serrato; la pelle è arrossata e umida, e senti un leggero tremito nelle cosce che tradisce la fatica accumulata."
+    ],
+    "heavy": [
+      "**Fatica Pesante:** le ginocchia di **{P}** tremano vistosamente e la voce esce ormai solo a scatti rotti dal fiato corto. Ogni nuovo movimento costa il doppio dello sforzo ai suoi muscoli ormai sfibrati.",
+      "**Fatica Pesante:** un velo denso di sudore bagna il petto e i fianchi di **{P}**; le braccia cedono contro i vincoli e lo sguardo si fa appannato dalla stanchezza fisica — il Dolore ora morde molto più forte!"
+    ],
+    "critical": [
+      "**⚠ SFINIMENTO IMMINENTE:** **{P}** regge a malapena la testa sollevata, il corpo scosso da tremiti continui e il petto in affanno furioso. Un altro passo azzardato rischia di spezzarne del tutto le ultime forze!",
+      "**⚠ SFINIMENTO IMMINENTE:** le gambe di **{P}** non la/lo sostengono quasi più e ogni gemito muore in un sibilo esaurito: sei a un soffio dal farl{o/a} crollare sfinit{o/a}!"
+    ]
+  },
+  "force_bridges": [
+    "Senza concederle neppure un secondo per riprendere fiato, stringi ancora più forte la presa e la trascini subito nel passaggio successivo!",
+    "Ignori il suo sussulto e spingi oltre con una determinazione spietata, fondendo i due stadi in un unico assalto continuo:",
+    "Prima che i suoi muscoli possano richiudersi o riorganizzarsi, forzi il ritmo di un altro grado senza pietà:"
+  ]
 }

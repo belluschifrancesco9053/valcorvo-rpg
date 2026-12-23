@@ -1,0 +1,1220 @@
+{
+  "departments": [
+    {
+      "id": "anale",
+      "target": "sub",
+      "ico": "🍑",
+      "nome": "Reparto 1 · Dilatazione & Chirurgia Anale",
+      "desc": "10 procedure progressive: alzano la base permanente di Elasticità Anale e abbattono il Dolore in Fisting e Doppio Anale."
+    },
+    {
+      "id": "gola",
+      "target": "sub",
+      "ico": "👄",
+      "nome": "Reparto 2 · Gola & Soppressione Riflessi",
+      "desc": "8 procedure orali/cliniche: eliminano il riflesso del vomito, alzano Elasticità Gola e potenziano il Deep Throat."
+    },
+    {
+      "id": "dolore",
+      "target": "sub",
+      "ico": "🔥",
+      "nome": "Reparto 3 · Dolore, Endorfine & Limiti Duri",
+      "desc": "8 procedure di condizionamento nervoso: +HP in Party, -Dolore globale e trasformazione di Limiti Duri in Affinità!"
+    },
+    {
+      "id": "estim",
+      "target": "sub",
+      "ico": "⚡",
+      "nome": "Reparto 4 · E-Stim, Sounding & Ipersensibilità",
+      "desc": "8 procedure elettriche e uretrali: +Magia Party, +Voglia base e condizionamento interno profondo."
+    },
+    {
+      "id": "metab",
+      "target": "sub",
+      "ico": "💉",
+      "nome": "Reparto 5 · Resistenza & Metabolismo",
+      "desc": "8 procedure rigeneranti e depurative: recupero Energie più rapido e durata ridotta di Sfinita/Indolenzita."
+    },
+    {
+      "id": "pg",
+      "target": "pg",
+      "ico": "🩺",
+      "nome": "Reparto 6 · Procedure & Modifiche sul PG",
+      "desc": "8 procedure di Vespera direttamente su di te: miglioramenti permanenti a HP/MP/EP/RES/ENE o compenso da Paziente!"
+    }
+  ],
+  "procedures": [
+    {
+      "id": "cl_an_1",
+      "dept": "anale",
+      "target": "sub",
+      "access": "anal",
+      "cost": 35,
+      "reqArea": "anale",
+      "reqAreaLv": 0,
+      "reqPgLv": 1,
+      "nome": "Valutazione Sfinterica & Speculum Calibrato",
+      "bonus_txt": "Perm: Min Elasticità Anale +8% · -2 Dolore Anale · +5% Asserv.",
+      "perm": {
+        "minElAnale": 8,
+        "painRedArea": [
+          "anale",
+          2
+        ],
+        "ob": 5
+      },
+      "intro": "Dottoressa Vespera fissa le caviglie di **{P}** alle staffe alte e fa scorrere una lampada fredda lungo le natiche scoperte: «Prima di spingere oltre i suoi limiti, misuriamo esattamente quanto cede la muscolatura.»",
+      "phase1": "Con guanti neri in lattice lucido d'olio tiepido, {A} introduce lo speculum anale graduato girando la vite di due tacche esatte. Le pareti interne di **{P}** vibrano sotto il metallo freddo mentre un unguento rilassante viene spalmato in profondità su tutto l'anello.",
+      "phase2": "Quando lo speculum viene sfilato lento, il muscolo resta morbido e visibilmente più ricettivo: l'unguento lascia un ricordo elastico permanente che non si richiuderà mai più del tutto (+8% base minima Elasticità Anale, -2 Dolore Anale)."
+    },
+    {
+      "id": "cl_an_2",
+      "dept": "anale",
+      "target": "sub",
+      "access": "anal",
+      "cost": 48,
+      "reqArea": "anale",
+      "reqAreaLv": 1,
+      "reqPgLv": 1,
+      "nome": "Infusione di Olio Miorilassante Profondo",
+      "bonus_txt": "Perm: Min Elasticità Anale +8% · -2 Dolore Anale · +15% Voglia Sub",
+      "perm": {
+        "minElAnale": 8,
+        "painRedArea": [
+          "anale",
+          2
+        ],
+        "voglia": 15,
+        "ob": 5
+      },
+      "intro": "Sulla panca clinica a novanta **{P}** sente il freddo della cannula d'argento appoggiarsi al solco delle chiappe mentre Vespera scalda una fiala ambrata di olio miorilassante distillato da radici di palude.",
+      "phase1": "{A} spinge la cannula in profondità e inietta lentamente l'olio caldo all'interno: **{P}** caccia un sospiro profondo sentendo un calore denso sciogliere ogni nodo muscolare nel basso ventre mentre due dita massaggiano in cerchio l'ingresso.",
+      "phase2": "Trattenuta l'infusione per dieci minuti sotto un plug d'acciaio, la muscolatura interna di **{P}** si rilassa in modo definitivo, rendendo ogni futura dilatazione molto più scorrevole."
+    },
+    {
+      "id": "cl_an_3",
+      "dept": "anale",
+      "target": "sub",
+      "access": "anal",
+      "cost": 62,
+      "reqArea": "anale",
+      "reqAreaLv": 2,
+      "reqPgLv": 2,
+      "nome": "Serie di Coni Dilatatori d'Acciaio (4 Calibri)",
+      "bonus_txt": "Perm: Min Elasticità Anale +10% · +1 Area Lv Anale · -2 Dolore Anale",
+      "perm": {
+        "minElAnale": 10,
+        "areaLv": [
+          "anale",
+          1
+        ],
+        "painRedArea": [
+          "anale",
+          2
+        ],
+        "ob": 6
+      },
+      "intro": "Sul carrello brillano quattro coni d'acciaio lucido dal diametro crescente, immersi in olio tiepido. **{P}** deglutisce fissando il quarto cilindro mentre le cinghie le bloccano i fianchi.",
+      "phase1": "{A} lavora con precisione cronometrata: primo, secondo e terzo cono scorrono uno dopo l'altro tenendo fermo l'anello per tre minuti ciascuno finché **{P}** smette di stringere i denti e inizia a gemere basso; infine il quarto cono scivola oltre il bordo con uno scatto caldo!",
+      "phase2": "Lo sfintere di **{P}** ha superato una soglia fisica reale: guadagna subito **+1 Livello Anale**, +10% Elasticità minima permanente e -2 Dolore su tutti gli step anali."
+    },
+    {
+      "id": "cl_an_4",
+      "dept": "anale",
+      "target": "sub",
+      "access": "anal",
+      "cost": 78,
+      "reqArea": "anale",
+      "reqAreaLv": 3,
+      "reqPgLv": 2,
+      "nome": "Massaggio Prostatico / Punto A Chirurgico",
+      "bonus_txt": "Perm: -3 Dolore Anale · +20% Voglia Base · +8% Asserv.",
+      "perm": {
+        "painRedArea": [
+          "anale",
+          3
+        ],
+        "voglia": 20,
+        "ob": 8
+      },
+      "intro": "«Se il cervello collega la pressione anale al piacere puro,» spiega Vespera regolando la lampada, «il dolore smette di esistere.» **{P}** resta bloccata sulle staffe con le cosce spalancate.",
+      "phase1": "Con la mano interamente guantata e lubrificata, {A} entra in profondità premendo con ritmo chirurgico sul fascio nervoso interno anteriore (prostata / parete profonda), tenendo contemporaneamente ferma l'altra mano sull'inguine fino a far vibrare tutto il bacino di **{P}**.",
+      "phase2": "Un orgasmo interno secco e travolgente riprogramma i riflessi nervosi di **{P}**: da oggi l'addestramento anale le fa molto meno male (-3 Dolore permanente) e la accende prima."
+    },
+    {
+      "id": "cl_an_5",
+      "dept": "anale",
+      "target": "sub",
+      "access": "anal",
+      "cost": 95,
+      "reqArea": "anale",
+      "reqAreaLv": 4,
+      "reqPgLv": 3,
+      "nome": "Palloncino Dilatatore Pneumatico a Pompa",
+      "bonus_txt": "Perm: Min Elasticità Anale +12% · -3 Dolore Anale · +10% Asserv.",
+      "perm": {
+        "minElAnale": 12,
+        "painRedArea": [
+          "anale",
+          3
+        ],
+        "ob": 10
+      },
+      "intro": "Vespera mostra la sonda flessibile collegata a una pompetta d'ottone con manometro: «Questa allarga dall'interno in modo uniforme, senza strappi — preparazione obbligatoria per il Fisting.»",
+      "phase1": "Inserita la sonda lubrificata ben oltre l'anello, {A} aziona la pompa lenta un colpo dopo l'altro. **{P}** inarca la schiena tremando mentre sente la sfera morbida gonfiarsi dentro fino a riempire completamente il bacino, tenendola dilatata per quindici minuti tra brividi e gemiti strozzati.",
+      "phase2": "Quando la valvola sfiata e la sonda scivola fuori, l'apertura di **{P}** è morbida e pronta a calibri ben superiori (+12% Elasticità minima permanente, -3 Dolore Anale)."
+    },
+    {
+      "id": "cl_an_6",
+      "dept": "anale",
+      "target": "sub",
+      "access": "anal",
+      "cost": 115,
+      "reqArea": "anale",
+      "reqAreaLv": 5,
+      "reqPgLv": 3,
+      "nome": "Siero Desensibilizzante & Preparazione Fisting",
+      "bonus_txt": "Perm: -4 Dolore Anale · Min Elasticità Anale +10% · +1 Area Lv Anale",
+      "perm": {
+        "painRedArea": [
+          "anale",
+          4
+        ],
+        "minElAnale": 10,
+        "areaLv": [
+          "anale",
+          1
+        ],
+        "ob": 8
+      },
+      "intro": "Preparazione clinica mirata per i 10 step di Fisting Anale: Vespera distilla un balsamo tiepido che attutisce le fibre dolorifiche lasciando intatta la sensibilità erotica.",
+      "phase1": "{A} applica il balsamo in profondità passando da tre a quattro dita riunite e infine facendo scivolare le nocche oltre lo sfintere di **{P}** sotto il controllo attento del polso: niente panico, solo respiro guidato e apertura millimetrica.",
+      "phase2": "Il corpo di **{P}** memorizza la misura piena della mano: da oggi il Fisting Anale parte con un vantaggio enorme (-4 Dolore Anale, +10% Elasticità minima, +1 Livello Anale)."
+    },
+    {
+      "id": "cl_an_7",
+      "dept": "anale",
+      "target": "sub",
+      "access": "anal",
+      "cost": 135,
+      "reqArea": "anale",
+      "reqAreaLv": 5,
+      "reqPgLv": 3,
+      "nome": "Ritenzione Prolungata con Plug d'Ossidiana Calda",
+      "bonus_txt": "Perm: Min Elasticità Anale +12% · +20% Voglia · +8% Asserv.",
+      "perm": {
+        "minElAnale": 12,
+        "voglia": 20,
+        "ob": 8
+      },
+      "intro": "Un pesante cilindro levigato in ossidiana scaldata a bagnomaria attende sul vassoio sterile. **{P}** viene bloccata in ginocchio sul lettino basso col bacino sollevato.",
+      "phase1": "{A} guida il peso caldo del minerale fino a farlo scattare completamente dentro l'anello di **{P}**, sigillandolo con una fascia elastica per quarantacinque minuti mentre Vespera controlla la dilatazione dei muscoli pelvici.",
+      "phase2": "Il peso costante rimodella la memoria elastica del pavimento pelvico di **{P}**: la sua base minima di Elasticità sale di altri +12% permanenti!"
+    },
+    {
+      "id": "cl_an_8",
+      "dept": "anale",
+      "target": "sub",
+      "access": "anal",
+      "cost": 160,
+      "reqArea": "anale",
+      "reqAreaLv": 6,
+      "reqPgLv": 4,
+      "nome": "Protocollo Doppio Speculum Parallelo",
+      "bonus_txt": "Perm: Min Elasticità Anale +12% · -4 Dolore Anale (Chiave per Doppio Anale!)",
+      "perm": {
+        "minElAnale": 12,
+        "painRedArea": [
+          "anale",
+          4
+        ],
+        "ob": 10
+      },
+      "intro": "«Per reggere due calibri insieme nello stesso buco serve abituare i tessuti alla pressione laterale doppia,» annuncia Vespera affiancando due divaricatori sottili lucidati d'olio.",
+      "phase1": "Sotto la luce bianca della sala, {A} introduce prima il primo strumento e poi, un millimetro alla volta, affianca il secondo nello stesso ingresso anale di **{P}**. Le gambe tremano nelle staffe tra urla strozzate e lacrime lucide finché entrambi i cilindri non scorrono paralleli senza resistenza!",
+      "phase2": "Soglia storica superata: **{P}** ora sopporta la doppia pressione simultanea con un drastico calo del Dolore (-4 permanente) e +12% Elasticità minima."
+    },
+    {
+      "id": "cl_an_9",
+      "dept": "anale",
+      "target": "sub",
+      "access": "anal",
+      "cost": 190,
+      "reqArea": "anale",
+      "reqAreaLv": 7,
+      "reqPgLv": 4,
+      "nome": "Elettro-Rilassamento Pelvico Profondo",
+      "bonus_txt": "Perm: -5 Dolore Anale · +1 Area Lv Anale · -15% Durata Indolenzita",
+      "perm": {
+        "painRedArea": [
+          "anale",
+          5
+        ],
+        "areaLv": [
+          "anale",
+          1
+        ],
+        "soreMult": -0.15,
+        "ob": 10
+      },
+      "intro": "Due placche d'argento vengono fissate sui glutei di **{P}** collegate al condensatore a bassa frequenza di Vespera mentre una sonda liscia misura la contrazione interna.",
+      "phase1": "A ogni impulso ritmico, {A} comanda allo sfintere di **{P}** di aprirsi a comando invece di chiudersi per riflesso: dopo venti minuti di impulsi alternati a dilatazione manuale, il corpo ubbidisce persino involontariamente!",
+      "phase2": "Riflesso di chiusura completamente domato: -5 Dolore Anale permanente, +1 Livello Anale e recupero muscolare più veloce (-15% durata Indolenzita)."
+    },
+    {
+      "id": "cl_an_10",
+      "dept": "anale",
+      "target": "sub",
+      "access": "anal",
+      "cost": 240,
+      "reqArea": "anale",
+      "reqAreaLv": 8,
+      "reqPgLv": 5,
+      "nome": "★ Maestria Clinica — Sigillo d'Elasticità Permanente",
+      "bonus_txt": "Perm: Elasticità Anale Minima al 70%+ · -6 Dolore Anale · +15% Asserv.",
+      "perm": {
+        "minElAnale": 25,
+        "painRedArea": [
+          "anale",
+          6
+        ],
+        "ob": 15
+      },
+      "intro": "Il protocollo finale del Reparto Anale di Dottoressa Vespera: una combinazione di sieri alchemici della Corte di Velluto, dilatazione pneumatica estrema e fissazione nervosa.",
+      "phase1": "Per un'ora intera {A} guida **{P}** attraverso ogni stadio della dilatazione fino a lasciarla spalancata, lucida d'olio e tremante di piacere puro sotto gli elettrodi d'argento, suggellando il trattamento con un orgasmo profondo.",
+      "phase2": "Capolavoro clinico completato: l'anello di **{P}** mantiene permanentemente un'elasticità altissima anche a distanza di giorni e il Doppio Anale 12 Step diventa finalmente domabile!"
+    },
+    {
+      "id": "cl_go_1",
+      "dept": "gola",
+      "target": "sub",
+      "access": "oral",
+      "cost": 32,
+      "reqArea": "gola",
+      "reqAreaLv": 0,
+      "reqPgLv": 1,
+      "nome": "Esame Faringeo & Apribocca a Vite",
+      "bonus_txt": "Perm: Min Elasticità Gola +10% · -2 Dolore Gola · +5% Asserv.",
+      "perm": {
+        "minElGola": 10,
+        "painRedArea": [
+          "gola",
+          2
+        ],
+        "ob": 5
+      },
+      "intro": "**{P}** siede legata sulla sedia clinica reclinabile mentre Vespera unge le ganasce imbottite dell'apribocca metallico a vite.",
+      "phase1": "{A} blocca la mascella di **{P}** spalancata al massimo e introduce una bacchetta di vetro lucido scendendo fino all'arco del palato, abituandola a tenere la lingua piatta e respirare regolare dal naso mentre la saliva cola sul mento.",
+      "phase2": "La prima barriera psicologica cede: **{P}** guadagna +10% base minima di Elasticità Gola e -2 Dolore su tutti gli step di Deep Throat."
+    },
+    {
+      "id": "cl_go_2",
+      "dept": "gola",
+      "target": "sub",
+      "access": "oral",
+      "cost": 46,
+      "reqArea": "gola",
+      "reqAreaLv": 1,
+      "reqPgLv": 1,
+      "nome": "Nebulizzazione Alchemica Anti-Conato",
+      "bonus_txt": "Perm: -3 Dolore Gola · Min Elasticità Gola +10% · +6% Asserv.",
+      "perm": {
+        "painRedArea": [
+          "gola",
+          3
+        ],
+        "minElGola": 10,
+        "ob": 6
+      },
+      "intro": "Un atomizzatore di ottone spruzza una nebbia fresca alla menta nera e belladonna diluita dritta in fondo alla gola esposta di **{P}**.",
+      "phase1": "Appena il siero addormenta il riflesso del vomito, {A} spinge un tubo morbido di silicone lubrificato ben oltre l'esofago superiore: gli occhi di **{P}** si inumidiscono ma non c'è nemmeno un conato!",
+      "phase2": "Il riflesso faringeo di **{P}** è drasticamente indebolito in modo permanente (-3 Dolore Gola, +10% Elasticità Gola)."
+    },
+    {
+      "id": "cl_go_3",
+      "dept": "gola",
+      "target": "sub",
+      "access": "oral",
+      "cost": 65,
+      "reqArea": "gola",
+      "reqAreaLv": 2,
+      "reqPgLv": 2,
+      "nome": "Sondaggio Esofageo con Tubi Graduati",
+      "bonus_txt": "Perm: +1 Area Lv Gola · Min Elasticità Gola +12% · -2 Dolore Gola",
+      "perm": {
+        "areaLv": [
+          "gola",
+          1
+        ],
+        "minElGola": 12,
+        "painRedArea": [
+          "gola",
+          2
+        ],
+        "ob": 8
+      },
+      "intro": "Tre tubi lucidi di diametro crescente attendono sul vassoio d'acciaio mentre la testa di **{P}** viene reclinata oltre il bordo del lettino allineando perfettamente bocca e trachea.",
+      "phase1": "{A} inserisce i tubi uno dopo l'altro tenendo fermo il mento di **{P}** e misurando i secondi di apnea controllata: la gola si modella attorno al cilindro più grosso tra fiati umidi e totale sottomissione.",
+      "phase2": "Allineamento perfetto acquisito: **+1 Livello Gola**, +12% Elasticità minima Gola e -2 Dolore Gola permanenti."
+    },
+    {
+      "id": "cl_go_4",
+      "dept": "gola",
+      "target": "sub",
+      "access": "oral",
+      "cost": 82,
+      "reqArea": "gola",
+      "reqAreaLv": 3,
+      "reqPgLv": 2,
+      "nome": "Disciplina della Salivazione & Apnea Guidata",
+      "bonus_txt": "Perm: -3 Dolore Gola · +18% Voglia · +8% Asserv.",
+      "perm": {
+        "painRedArea": [
+          "gola",
+          3
+        ],
+        "voglia": 18,
+        "ob": 8
+      },
+      "intro": "Vespera applica due gocce di estratto agrumato amaro sotto la lingua di **{P}** provocando un flusso abbondante di saliva lucida prima di inclinarle la testa indietro.",
+      "phase1": "{A} allena **{P}** a lubrificare autonomamente ogni affondo profondo mantenendo il controllo del respiro per venti secondi pieni senza mai serrare i denti.",
+      "phase2": "Da oggi la gola di **{P}** si prepara da sola al solo odore del tuo comando (-3 Dolore Gola, +18% Voglia)."
+    },
+    {
+      "id": "cl_go_5",
+      "dept": "gola",
+      "target": "sub",
+      "access": "oral",
+      "cost": 102,
+      "reqArea": "gola",
+      "reqAreaLv": 4,
+      "reqPgLv": 3,
+      "nome": "Panca da Facefuck Clinico a Testa Rovesciata",
+      "bonus_txt": "Perm: Min Elasticità Gola +15% · -3 Dolore Gola · +1 Area Lv Gola",
+      "perm": {
+        "minElGola": 15,
+        "painRedArea": [
+          "gola",
+          3
+        ],
+        "areaLv": [
+          "gola",
+          1
+        ],
+        "ob": 10
+      },
+      "intro": "Stesa di schiena sul lettino con la testa che pende oltre il cuscino cervicale, **{P}** guarda il soffitto a testa in giù mentre le sue braccia sono bloccate lungo i fianchi.",
+      "phase1": "In posizione rovesciata la gola diventa un canale dritto e privo di ostacoli: {A} usa un grosso calibratore d'ossidiana (o il proprio corpo) affondando fino alla radice a ritmo costante mentre **{P}** geme e sbava sul proprio viso.",
+      "phase2": "Condizionamento profondo completato: +1 Livello Gola, +15% Elasticità minima e -3 Dolore Gola."
+    },
+    {
+      "id": "cl_go_6",
+      "dept": "gola",
+      "target": "sub",
+      "access": "oral",
+      "cost": 128,
+      "reqArea": "gola",
+      "reqAreaLv": 5,
+      "reqPgLv": 3,
+      "nome": "Soppressione Definitiva del Riflesso Faringeo",
+      "bonus_txt": "Perm: -4 Dolore Gola · +10% Asserv. · +10 HP Party Sub",
+      "perm": {
+        "painRedArea": [
+          "gola",
+          4
+        ],
+        "ob": 10,
+        "bonusHp": 10
+      },
+      "intro": "Vespera prepara una micro-iniezione alchemica lungo i lati del collo di **{P}** prima di avviare una sessione intensa di stimolazione profonda.",
+      "phase1": "Sotto l'effetto del siero, {A} spinge a fondo per cinque minuti ininterrotti senza che la gola di **{P}** abbia il minimo sussulto di rigetto: solo calore, pressione e uno sguardo completamente devoto.",
+      "phase2": "Il riflesso del vomito è spento definitivamente (-4 Dolore Gola, +10 HP per la Sub in combattimento)."
+    },
+    {
+      "id": "cl_go_7",
+      "dept": "gola",
+      "target": "sub",
+      "access": "oral",
+      "cost": 155,
+      "reqArea": "gola",
+      "reqAreaLv": 6,
+      "reqPgLv": 4,
+      "nome": "Condizionamento Orale da Sottomissione Totale",
+      "bonus_txt": "Perm: Min Elasticità Gola +15% · +25% Voglia · +12% Asserv.",
+      "perm": {
+        "minElGola": 15,
+        "voglia": 25,
+        "ob": 12
+      },
+      "intro": "Sulla sedia clinica **{P}** viene collegata a un lieve stimolatore pelvico che si attiva soltanto quando la sua gola è completamente riempita.",
+      "phase1": "A ogni affondo profondo di {A}, una scarica di puro piacere accende l'inguine di **{P}**; appena si ritira, il piacere si spegne. Dopo venti minuti è **{P}** stessa a spingere la testa in avanti implorando di avere la gola piena!",
+      "phase2": "Riflesso pavloviano fissato: la gola di **{P}** ora brama letteralmente il riempimento (+15% Elasticità minima Gola, +25% Voglia)."
+    },
+    {
+      "id": "cl_go_8",
+      "dept": "gola",
+      "target": "sub",
+      "access": "oral",
+      "cost": 195,
+      "reqArea": "gola",
+      "reqAreaLv": 7,
+      "reqPgLv": 5,
+      "nome": "★ Maestria Clinica — Gola Senza Fondo",
+      "bonus_txt": "Perm: -5 Dolore Gola · +1 Area Lv Gola · +15% Asserv.",
+      "perm": {
+        "painRedArea": [
+          "gola",
+          5
+        ],
+        "areaLv": [
+          "gola",
+          1
+        ],
+        "ob": 15
+      },
+      "intro": "Il grado supremo del Reparto Gola: controllo perfetto di mascella, palato, saliva e respiro anche sotto sforzo estremo.",
+      "phase1": "{A} conduce una prova finale spietata tra apribocca, immersione totale e vibrazione faringea: **{P}** supera ogni secondo con gli occhi lucidi e un abbandono che lascia perfino Vespera ammirata.",
+      "phase2": "Certificato di Maestria registrato: **{P}** è ora una virtuosa del Deep Throat (-5 Dolore Gola, +1 Livello Gola)."
+    },
+    {
+      "id": "cl_do_1",
+      "dept": "dolore",
+      "target": "sub",
+      "access": "general",
+      "cost": 40,
+      "reqArea": "impatto",
+      "reqAreaLv": 0,
+      "reqPgLv": 1,
+      "nome": "Mappatura delle Soglie Nervose (Ghiaccio & Ago)",
+      "bonus_txt": "Perm: -2 Dolore GLOBALE · +10 HP Party Sub · +5% Asserv.",
+      "perm": {
+        "painRedArea": [
+          "all",
+          2
+        ],
+        "bonusHp": 10,
+        "ob": 5
+      },
+      "intro": "Stesa nuda sul lettino d'acciaio con i polsi fissati sopra la testa, **{P}** sente la punta fredda di una rotella dentata Wartenberg scorrere lenta dalle costole fino all'interno coscia.",
+      "phase1": "{A} alterna passaggi di rotella metallica, cubetti di ghiaccio alchemico e cera tiepida annotando ogni sussulto di **{P}** finché il brivido di paura non lascia spazio a un'allerta bollente.",
+      "phase2": "Il sistema nervoso di **{P}** gestisce meglio lo shock fisico: **-2 Dolore su TUTTE le discipline** e +10 HP in combattimento Party!"
+    },
+    {
+      "id": "cl_do_2",
+      "dept": "dolore",
+      "target": "sub",
+      "access": "general",
+      "cost": 58,
+      "reqArea": "impatto",
+      "reqAreaLv": 1,
+      "reqPgLv": 2,
+      "nome": "Siero Endorfinico & Frusta Clinica Calibrata",
+      "bonus_txt": "Perm: -3 Dolore Impatto · +15 HP Party Sub · +1 Area Lv Impatto",
+      "perm": {
+        "painRedArea": [
+          "impatto",
+          3
+        ],
+        "bonusHp": 15,
+        "areaLv": [
+          "impatto",
+          1
+        ],
+        "ob": 7
+      },
+      "intro": "Una piccola dose di estratto di papavero cremisi accelera il rilascio naturale di endorfine nelle vene di **{P}** prima che Vespera la fissi in piedi alla croce clinica.",
+      "phase1": "{A} lascia cadere dodici frustate secche e perfettamente spaziate su glutei e schiena: al sesto colpo le lacrime di **{P}** si trasformano in un respiro profondo ed euforico mentre la pelle brucia di piacere!",
+      "phase2": "Connessione dolore-piacere rafforzata: +1 Livello Impatto, -3 Dolore Impatto e +15 HP permanenti in combattimento."
+    },
+    {
+      "id": "cl_do_3",
+      "dept": "dolore",
+      "target": "sub",
+      "access": "general",
+      "cost": 76,
+      "reqArea": "bondage",
+      "reqAreaLv": 1,
+      "reqPgLv": 2,
+      "nome": "Privazione Sensoriale in Vasca / Cappuccio Chiuso",
+      "bonus_txt": "Perm: -3 Dolore Bondage · +1 Area Lv Bondage · +10% Asserv.",
+      "perm": {
+        "painRedArea": [
+          "bondage",
+          3
+        ],
+        "areaLv": [
+          "bondage",
+          1
+        ],
+        "ob": 10
+      },
+      "intro": "Un cappuccio di lattice opaco, tappi auricolari e cinghie strette isolano completamente **{P}** dal mondo esterno per trenta minuti sul lettino.",
+      "phase1": "Nel buio assoluto {A} alterna minuti di silenzio gelido a tocchi improvvisi di metallo caldo, frustino e dita umide: privata di ogni riferimento, la mente di **{P}** si arrende del tutto alla tua guida.",
+      "phase2": "Ansia da immobilizzazione cancellata: +1 Livello Bondage, -3 Dolore Bondage e +10% Asservimento."
+    },
+    {
+      "id": "cl_do_4",
+      "dept": "dolore",
+      "target": "sub",
+      "access": "general",
+      "cost": 98,
+      "reqArea": "impatto",
+      "reqAreaLv": 2,
+      "reqPgLv": 3,
+      "nome": "Agopuntura Erotica sui Capezzoli & Fianchi",
+      "bonus_txt": "Perm: -2 Dolore GLOBALE · +20% Voglia · +2 Forza Party Sub",
+      "perm": {
+        "painRedArea": [
+          "all",
+          2
+        ],
+        "voglia": 20,
+        "forza": 2,
+        "ob": 8
+      },
+      "intro": "Sei aghi sterili finissimi brillano sotto la lampada mentre **{P}** trattiene il fiato inchiodata con le spalle aperte.",
+      "phase1": "Con mano ferma da chirurgo, {A} inserisce gli aghi nei punti di tensione attorno al seno e ai fianchi: un pizzicore secco esplode in un flusso caldo di adrenalina pura che fa drizzare i capezzoli e bagnare le cosce di **{P}**!",
+      "phase2": "Tempra fisica elevata: -2 Dolore globale, +2 Forza per la Sub in lotta e +20% Voglia."
+    },
+    {
+      "id": "cl_do_5",
+      "dept": "dolore",
+      "target": "sub",
+      "access": "general",
+      "cost": 125,
+      "reqArea": "impatto",
+      "reqAreaLv": 3,
+      "reqPgLv": 3,
+      "nome": "Riprogrammazione Nervi — Spezza 1° Limite Duro!",
+      "bonus_txt": "Perm: RIMUOVE 1 LIMITE DURO della Sub (diventa Neutro!) · +10% Asserv.",
+      "perm": {
+        "removeLimit": true,
+        "ob": 10
+      },
+      "intro": "«Ogni prigioniera arriva qui con paure rigide che la bloccano,» dice Vespera preparando un infuso di ambra scura e stimolatori nervosi. «Oggi cancelliamo uno dei suoi **Limiti Duri**.»",
+      "phase1": "Combinando respirazione forzata, stimolazione mirata sul punto di maggior piacere ed esposizione graduata alla sua area più temuta, {A} guida **{P}** oltre il blocco mentale finché il rifiuto istintivo non si scioglie in un gemito arreso.",
+      "phase2": "Blocco rimosso definitivamente! Uno dei **Limiti Duri** di **{P}** è stato cancellato e ora è un'area neutra addestrabile senza malus!"
+    },
+    {
+      "id": "cl_do_6",
+      "dept": "dolore",
+      "target": "sub",
+      "access": "general",
+      "cost": 150,
+      "reqArea": "bondage",
+      "reqAreaLv": 3,
+      "reqPgLv": 4,
+      "nome": "Sospensione Clinica ad Imbracatura Prolungata",
+      "bonus_txt": "Perm: +25 HP Party Sub · -3 Dolore GLOBALE · +10% Asserv.",
+      "perm": {
+        "bonusHp": 25,
+        "painRedArea": [
+          "all",
+          3
+        ],
+        "ob": 10
+      },
+      "intro": "Agganciata per busto, bacino e caviglie ai paranchi d'acciaio della sala, **{P}** viene sollevata a un metro da terra completamente sospesa nel vuoto.",
+      "phase1": "{A} alterna oscillazioni lente, schiocchi di paddle sotto le chiappe sospese e stimolazione diretta mentre **{P}** impara a rilassare i muscoli invece di combattere contro le cinghie.",
+      "phase2": "Resistenza straordinaria acquisita: **+25 HP permanenti** per la Sub in Party e **-3 Dolore su tutte le discipline**!"
+    },
+    {
+      "id": "cl_do_7",
+      "dept": "dolore",
+      "target": "sub",
+      "access": "general",
+      "cost": 185,
+      "reqArea": "impatto",
+      "reqAreaLv": 4,
+      "reqPgLv": 4,
+      "nome": "Riprogrammazione Profonda — Spezza 2° Limite Duro!",
+      "bonus_txt": "Perm: RIMUOVE un altro LIMITE DURO della Sub · +12% Asserv.",
+      "perm": {
+        "removeLimit": true,
+        "ob": 12
+      },
+      "intro": "Seconda seduta avanzata di desensibilizzazione psico-fisica: Vespera alza la dose del siero d'ambra pronta a smantellare l'ultima resistenza radicata di **{P}**.",
+      "phase1": "Attraverso quarantacinque minuti di condizionamento intenso sul lettino tra calore, legatura e orgasmo forzato, {A} distrugge la barriera residua lasciando **{P}** tremante e del tutto aperta.",
+      "phase2": "Un secondo **Limite Duro** di **{P}** è stato eliminato per sempre dalla sua scheda!"
+    },
+    {
+      "id": "cl_do_8",
+      "dept": "dolore",
+      "target": "sub",
+      "access": "general",
+      "cost": 235,
+      "reqArea": "impatto",
+      "reqAreaLv": 5,
+      "reqPgLv": 5,
+      "nome": "★ Conversione Masochista — Crea una Nuova Affinità!",
+      "bonus_txt": "Perm: TRASFORMA 1 area Neutra in AFFINITÀ ★ · +20 HP Party · -3 Dolore",
+      "perm": {
+        "addAffinity": true,
+        "bonusHp": 20,
+        "painRedArea": [
+          "all",
+          3
+        ],
+        "ob": 15
+      },
+      "intro": "Il capolavoro psico-clinico della Cerusica: non solo eliminare la resistenza, ma accendere un autentico desiderio carnale verso una nuova disciplina!",
+      "phase1": "Con elettrodi sul piacere, siero d'ossidiana e un ritmo implacabile di stimolazione combinata, {A} porta **{P}** a tre picchi consecutivi fino a riscrivere il modo in cui il suo corpo reagisce al comando.",
+      "phase2": "Riprogrammazione riuscita! **{P}** guadagna una **nuova Affinità ★ permanente**, +20 HP in Party e -3 Dolore globale!"
+    },
+    {
+      "id": "cl_es_1",
+      "dept": "estim",
+      "target": "sub",
+      "access": "genital",
+      "cost": 42,
+      "reqArea": "medical",
+      "reqAreaLv": 0,
+      "reqPgLv": 1,
+      "nome": "Calibrazione Sounding — Sonde Uretrali Sottili",
+      "bonus_txt": "Perm: -3 Dolore Medical · +1 Area Lv Medical · +6% Asserv.",
+      "perm": {
+        "painRedArea": [
+          "medical",
+          3
+        ],
+        "areaLv": [
+          "medical",
+          1
+        ],
+        "ob": 6
+      },
+      "intro": "Tre sonde d'argento sottilissime riposano nel bagno d'olio sterile mentre le cosce di **{P}** vengono fissate ben aperte alle staffe.",
+      "phase1": "{A} pulisce l'ingresso uretrale con tampone gelido e lascia scivolare la prima sonda d'argento col suo solo peso: un brivido elettrico attraversa subito il basso ventre di **{P}** mentre il metallo freddo scende in profondità.",
+      "phase2": "Prima barriera uretrale superata: +1 Livello Medical e -3 Dolore permanente sulle procedure cliniche."
+    },
+    {
+      "id": "cl_es_2",
+      "dept": "estim",
+      "target": "sub",
+      "access": "general",
+      "cost": 55,
+      "reqArea": "edging",
+      "reqAreaLv": 0,
+      "reqPgLv": 1,
+      "nome": "Elettrodi Superficiali Ritmici (Bassa Frequenza)",
+      "bonus_txt": "Perm: -3 Dolore Edging · +18% Voglia · +2 Magia Party Sub",
+      "perm": {
+        "painRedArea": [
+          "edging",
+          3
+        ],
+        "voglia": 18,
+        "magia": 2,
+        "ob": 6
+      },
+      "intro": "Vespera applica gel conduttore freddo sull'interno coscia e sul basso ventre di **{P}**, fissando quattro dischetti di rame collegati alla bobina d'ottone.",
+      "phase1": "Al primo giro di manopola un formicolio caldo avvolge tutto l'inguine di **{P}**; {A} modula la frequenza in onde crescenti portandola sul filo della voglia senza nemmeno toccarla con le mani!",
+      "phase2": "Risposta nervosa amplificata: -3 Dolore in Edging, +2 Magia per la Sub in combattimento e +18% Voglia."
+    },
+    {
+      "id": "cl_es_3",
+      "dept": "estim",
+      "target": "sub",
+      "access": "genital",
+      "cost": 74,
+      "reqArea": "medical",
+      "reqAreaLv": 1,
+      "reqPgLv": 2,
+      "nome": "Sonda Bipolare Interna & Impulsi Pelvici",
+      "bonus_txt": "Perm: +1 Area Lv Edging · -3 Dolore Medical · +22% Voglia",
+      "perm": {
+        "areaLv": [
+          "edging",
+          1
+        ],
+        "painRedArea": [
+          "medical",
+          3
+        ],
+        "voglia": 22,
+        "ob": 8
+      },
+      "intro": "La sonda bipolare liscia lucida d'olio trasparente viene collegata al regolatore d'impulsi mentre **{P}** respira forte sulle staffe.",
+      "phase1": "{A} inserisce la sonda in profondità e avvia la modalità pulsata: i muscoli interni di **{P}** iniziano a contrarsi ritmicamente da soli a ogni scarica strappandole gemiti rotti e incontrollabili!",
+      "phase2": "Condizionamento interno profondo: +1 Livello Edging, -3 Dolore Medical e sensibilità accesa."
+    },
+    {
+      "id": "cl_es_4",
+      "dept": "estim",
+      "target": "sub",
+      "access": "genital",
+      "cost": 94,
+      "reqArea": "medical",
+      "reqAreaLv": 2,
+      "reqPgLv": 2,
+      "nome": "Sounding Avanzato — Sonde Medie & Vibrazione",
+      "bonus_txt": "Perm: -4 Dolore Medical · +1 Area Lv Medical · +10% Asserv.",
+      "perm": {
+        "painRedArea": [
+          "medical",
+          4
+        ],
+        "areaLv": [
+          "medical",
+          1
+        ],
+        "ob": 10
+      },
+      "intro": "Vespera sceglie una sonda d'argento di calibro medio con impugnatura a diapason: «Oggi impariamo a trasformare il metallo uretrale in vibrazione pura.»",
+      "phase1": "Una volta inserita fino in fondo la sonda nell'uretra di **{P}**, {A} fa vibrare il diapason d'argento: l'onda sonora corre direttamente dentro il bacino facendole inarcare tutta la schiena tra spasmi mozzafiato!",
+      "phase2": "Maestria uretrale accresciuta: +1 Livello Medical, -4 Dolore Medical e +10% Asservimento."
+    },
+    {
+      "id": "cl_es_5",
+      "dept": "estim",
+      "target": "sub",
+      "access": "general",
+      "cost": 118,
+      "reqArea": "edging",
+      "reqAreaLv": 2,
+      "reqPgLv": 3,
+      "nome": "Protocollo Orgasmo Forzato a Condensatore",
+      "bonus_txt": "Perm: -4 Dolore Edging · +3 Magia Party Sub · +10% Asserv.",
+      "perm": {
+        "painRedArea": [
+          "edging",
+          4
+        ],
+        "magia": 3,
+        "ob": 10
+      },
+      "intro": "«Nessuna volontà regge tre minuti di scarica continua al livello cinque,» sussurra Vespera fissando gli elettrodi sull'inguine e sul seno di **{P}**.",
+      "phase1": "{A} porta la manopola in zona rossa senza mai staccare il contatto: **{P}** implode in un orgasmo involontario devastante seguito subito da un secondo picco da sovrastimolazione finché non crolla senza fiato!",
+      "phase2": "Controllo sul culmine assoluto: -4 Dolore Edging, +3 Magia in Party e +10% Asservimento."
+    },
+    {
+      "id": "cl_es_6",
+      "dept": "estim",
+      "target": "sub",
+      "access": "genital",
+      "cost": 144,
+      "reqArea": "medical",
+      "reqAreaLv": 3,
+      "reqPgLv": 3,
+      "nome": "Circuito Chiuso — Sonda Uretrale + Plug Conduttivo",
+      "bonus_txt": "Perm: -3 Dolore Anale & Medical · +25% Voglia · +12% Asserv.",
+      "perm": {
+        "painRedArea": [
+          "anale",
+          3
+        ],
+        "voglia": 25,
+        "ob": 12
+      },
+      "intro": "Due canali elettrici — uno anteriore uretrale e uno posteriore anale — vengono collegati allo stesso circuito d'ottone creando un campo continuo attraverso tutto il bacino di **{P}**.",
+      "phase1": "Appena {A} chiude il circuito a bassa intensità, un ponte di puro calore elettrico attraversa **{P}** da parte a parte tenendola sospesa in un tremito estatico per venti minuti interi.",
+      "phase2": "I nervi anteriori e posteriori di **{P}** ora lavorano all'unisono (-3 Dolore Anale permanente, +25% Voglia)."
+    },
+    {
+      "id": "cl_es_7",
+      "dept": "estim",
+      "target": "sub",
+      "access": "general",
+      "cost": 172,
+      "reqArea": "edging",
+      "reqAreaLv": 4,
+      "reqPgLv": 4,
+      "nome": "Siero Ipersensibilizzante della Corte",
+      "bonus_txt": "Perm: +1 Area Lv Edging · +3 Magia Party Sub · +25% Voglia",
+      "perm": {
+        "areaLv": [
+          "edging",
+          1
+        ],
+        "magia": 3,
+        "voglia": 25,
+        "ob": 12
+      },
+      "intro": "Una lozione trasparente e profumata di ambra rara viene massaggiata da Vespera su ogni zona erogena di **{P}** prima di una sessione di edging calibrato.",
+      "phase1": "Persino un soffio d'aria sulla pelle di **{P}** ora strappa brividi visibili: {A} la guida attraverso quattro falsi picchi consecutivi scolpendo una sensibilità permanente fuori dal comune.",
+      "phase2": "La pelle di **{P}** è ormai una corda tesa al tuo tocco (+1 Livello Edging, +3 Magia Party)."
+    },
+    {
+      "id": "cl_es_8",
+      "dept": "estim",
+      "target": "sub",
+      "access": "genital",
+      "cost": 215,
+      "reqArea": "medical",
+      "reqAreaLv": 5,
+      "reqPgLv": 5,
+      "nome": "★ Maestria Clinica — Nervi d'Argento",
+      "bonus_txt": "Perm: -5 Dolore Medical & Edging · +4 Magia Party · +15% Asserv.",
+      "perm": {
+        "painRedArea": [
+          "medical",
+          5
+        ],
+        "magia": 4,
+        "ob": 15
+      },
+      "intro": "Il trattamento finale di elettro-condizionamento: sonda d'argento calibrata, scariche sincronizzate e rilascio guidato sotto l'occhio clinico di Vespera.",
+      "phase1": "{A} orchestra la sessione come uno strumento musicale: ogni giro di manopola strappa a **{P}** esattamente il gemito, la contrazione e la resa che comandi tu.",
+      "phase2": "Protocollo maestro completato: **{P}** risponde all'elettricità e agli strumenti clinici con devozione assoluta (+4 Magia Party, -5 Dolore Medical)."
+    },
+    {
+      "id": "cl_mt_1",
+      "dept": "metab",
+      "target": "sub",
+      "access": "anal",
+      "cost": 36,
+      "reqArea": "anale",
+      "reqAreaLv": 0,
+      "reqPgLv": 1,
+      "nome": "Enema Depurativo alle Erbe dei Canali",
+      "bonus_txt": "Perm: Recupero Energie Sub +15% · Azzeramento Stress · +100% Energie ora!",
+      "perm": {
+        "eneRecMult": 0.15,
+        "fullEne": true,
+        "stress": -30,
+        "ob": 5
+      },
+      "intro": "La sacca di gomma scura pende sopra il lettino piena di un infuso verde-oro tiepido. **{P}** si piega sulla panca clinica pronta per la pulizia profonda.",
+      "phase1": "{A} inserisce la cannula lubrificata e lascia scorrere l'infuso depurativo finché il ventre di **{P}** non si tende pieno; dopo una breve ritenzione controllata e lo svuotamento completo, le tossine e la fatica sembrano svanire dal suo corpo.",
+      "phase2": "Metabolismo purificato: **{P}** torna subito al 100% di Energie e da oggi recupera il **+15% più velocemente** in ogni riposo!"
+    },
+    {
+      "id": "cl_mt_2",
+      "dept": "metab",
+      "target": "sub",
+      "access": "general",
+      "cost": 52,
+      "reqArea": "impatto",
+      "reqAreaLv": 0,
+      "reqPgLv": 1,
+      "nome": "Massaggio Miofasciale & Balsamo Rigenerante",
+      "bonus_txt": "Perm: Durata Sfinita/Indolenzita -15% · Rimuove stati attuali ora!",
+      "perm": {
+        "soreMult": -0.15,
+        "clearStates": true,
+        "stress": -25,
+        "ob": 5
+      },
+      "intro": "Vespera scalda tra i guanti un balsamo scuro all'arnica e zolfo termale mentre **{P}** giace prona sul lettino coi muscoli tesi dagli addestramenti.",
+      "phase1": "{A} lavora in profondità su spalle, schiena, glutei e cosce sciogliendo ogni contrattura con pressioni lente e decise finché il respiro di **{P}** non si fa lungo e caldo.",
+      "phase2": "Eventuali stati di *Sfinita* o *Indolenzita* spariscono subito e da oggi la loro durata è ridotta del **-15% permanente**!"
+    },
+    {
+      "id": "cl_mt_3",
+      "dept": "metab",
+      "target": "sub",
+      "access": "general",
+      "cost": 72,
+      "reqArea": "pet",
+      "reqAreaLv": 0,
+      "reqPgLv": 2,
+      "nome": "Tonico Muscolare da Soma & Ponyplay",
+      "bonus_txt": "Perm: +1 Area Lv Pet/Pony · +15 HP Party · Recupero Energie +15%",
+      "perm": {
+        "areaLv": [
+          "pet",
+          1
+        ],
+        "bonusHp": 15,
+        "eneRecMult": 0.15,
+        "ob": 6
+      },
+      "intro": "Un composto ferruginoso usato dagli stallieri della Corte di Velluto per temprare cosce e resistenza respiratoria delle loro migliori ponygirl.",
+      "phase1": "Somministrato il tonico tiepido, {A} sottopone **{P}** a venti minuti di postura imposta sulle staffe e trazione con redini finché i muscoli delle gambe non bruciano e si adattano allo sforzo.",
+      "phase2": "Resistenza da pony acquisita: +1 Livello Pet/Pony, +15 HP in Party e +15% velocità di recupero Energie!"
+    },
+    {
+      "id": "cl_mt_4",
+      "dept": "metab",
+      "target": "sub",
+      "access": "anal",
+      "cost": 92,
+      "reqArea": "anale",
+      "reqAreaLv": 1,
+      "reqPgLv": 2,
+      "nome": "Infusione Alchemica Nutriente (Enema Tonico)",
+      "bonus_txt": "Perm: Durata Sfinita/Indolenzita -15% · +2 Forza Party · +100% Energie ora",
+      "perm": {
+        "soreMult": -0.15,
+        "forza": 2,
+        "fullEne": true,
+        "ob": 7
+      },
+      "intro": "Un liquido dorato ricco di sali e stimolanti organici viene preparato per l'assorbimento diretto interno, molto più rapido di qualsiasi pozione bevuta.",
+      "phase1": "{A} somministra l'infusione tiepida lasciandola assorbire lentamente mentre **{P}** sente un'ondata di forza vitale risalire dai fianchi fino al petto, chiudendo lividi e stanchezza.",
+      "phase2": "Corpo rigenerato in profondità: +2 Forza in Party, +100% Energie immediate e altro -15% permanente sulla durata degli stati di fatica!"
+    },
+    {
+      "id": "cl_mt_5",
+      "dept": "metab",
+      "target": "sub",
+      "access": "general",
+      "cost": 115,
+      "reqArea": "bondage",
+      "reqAreaLv": 1,
+      "reqPgLv": 3,
+      "nome": "Bagno Termale Sulfureo & Respirazione Profonda",
+      "bonus_txt": "Perm: Recupero Energie Sub +20% · -2 Dolore GLOBALE · Stress 0",
+      "perm": {
+        "eneRecMult": 0.2,
+        "painRedArea": [
+          "all",
+          2
+        ],
+        "stress": -100,
+        "ob": 8
+      },
+      "intro": "Nella vasca di pietra nera annessa alla sala clinica bolle acqua sulfurea profumata di pino scuro: **{P}** vi viene immersa legata a mezz'acqua con il mento sorretto.",
+      "phase1": "{A} alterna immersione bollente e getti d'acqua gelida sulla nuca e sul seno di **{P}**, riattivando la circolazione profonda e azzerando ogni traccia di stress accumulato.",
+      "phase2": "Recupero accelerato (+20% velocità Energie), -2 Dolore globale e mente completamente limpida."
+    },
+    {
+      "id": "cl_mt_6",
+      "dept": "metab",
+      "target": "sub",
+      "access": "general",
+      "cost": 140,
+      "reqArea": "edging",
+      "reqAreaLv": 2,
+      "reqPgLv": 3,
+      "nome": "Trasfusione di Linfa Cremisi (Tempra Estrema)",
+      "bonus_txt": "Perm: +25 HP Party Sub · Rimuove stati ora · -15% Durata Sfinita/Indolenzita",
+      "perm": {
+        "bonusHp": 25,
+        "clearStates": true,
+        "soreMult": -0.15,
+        "ob": 9
+      },
+      "intro": "Vespera estrae una fiala sigillata di linfa cremisi alchemica: «Costa cara, ma rimette in piedi i tessuti lacerati in un terzo del tempo normale.»",
+      "phase1": "Mentre la linfa scorre tiepida nella vena del braccio legato di **{P}**, la pelle si colora subito di salute e il battito si fa pieno e potente sotto i guanti di {A}.",
+      "phase2": "Resistenza superiore: +25 HP permanenti in Party e -15% ulteriore sulla durata di Sfinita e Indolenzita!"
+    },
+    {
+      "id": "cl_mt_7",
+      "dept": "metab",
+      "target": "sub",
+      "access": "general",
+      "cost": 170,
+      "reqArea": "pet",
+      "reqAreaLv": 2,
+      "reqPgLv": 4,
+      "nome": "Allenamento Cardiovascolare Sotto Vincoli",
+      "bonus_txt": "Perm: Recupero Energie Sub +25% · +3 Forza Party · +10% Asserv.",
+      "perm": {
+        "eneRecMult": 0.25,
+        "forza": 3,
+        "ob": 10
+      },
+      "intro": "Con corsetto stretto, morso respiratorio e cavigliere pesanti, **{P}** affronta un percorso di resistenza clinica sotto il cronometro implacabile di Vespera.",
+      "phase1": "{A} non le permette un secondo di sosta finché la capacità polmonare non si adatta al peso e alla costrizione, trasformando il fiato corto in resistenza pura.",
+      "phase2": "Fiato d'acciaio: **+25% recupero Energie** e **+3 Forza** permanenti in combattimento!"
+    },
+    {
+      "id": "cl_mt_8",
+      "dept": "metab",
+      "target": "sub",
+      "access": "general",
+      "cost": 210,
+      "reqArea": "medical",
+      "reqAreaLv": 3,
+      "reqPgLv": 5,
+      "nome": "★ Elisir della Resistenza Infinita",
+      "bonus_txt": "Perm: Recupero Energie +30% · Durata Stati -20% · +30 HP Party!",
+      "perm": {
+        "eneRecMult": 0.3,
+        "soreMult": -0.2,
+        "bonusHp": 30,
+        "fullEne": true,
+        "clearStates": true,
+        "ob": 12
+      },
+      "intro": "Il distillato più prezioso dell'Ambulatorio: un cocktail rigenerativo riservato ai campioni e alle schiave d'élite della Corte di Velluto.",
+      "phase1": "Somministrato tra vapori caldi e massaggio nervoso completo, l'elisir incendia le vene di **{P}** rigenerandone ogni fibra e moltiplicando stabilmente la sua capacità di recupero.",
+      "phase2": "Trasformazione completata! **{P}** ora regge sessioni estreme una dietro l'altra recuperando energie a velocità doppia!"
+    },
+    {
+      "id": "cl_pg_1",
+      "dept": "pg",
+      "target": "pg",
+      "access": "general",
+      "cost": 55,
+      "payOro": 28,
+      "reqPgLv": 1,
+      "nome": "Visita Clinica Completa & Tempra del Corpo",
+      "bonus_txt": "Potenzia (-55 Oro): +15 HP Max perm. | Oppure Paziente (+28 Oro, +40 HP, +Dolore Sub XP)",
+      "perm": {
+        "pgHpMax": 15,
+        "pgSubXp": [
+          "dolore",
+          45
+        ]
+      },
+      "intro": "Ti spogli e sali sul lettino freddo dell'Ambulatorio sotto lo sguardo chirurgico di **Dottoressa Vespera**, che serra polsi e caviglie alle staffe con efficienza glaciale.",
+      "phase1": "Vespera conduce un'ispezione tattile spietata alternando siero rigenerante, pinze calibrate e controllo del polso mentre il tuo corpo resta del tutto esposto sotto la lampada bianca.",
+      "phase2": "Quando le cinghie scattano aperte senti i muscoli più compatti e reattivi: la tua soglia fisica è salita in modo permanente!"
+    },
+    {
+      "id": "cl_pg_2",
+      "dept": "pg",
+      "target": "pg",
+      "access": "anal",
+      "cost": 65,
+      "payOro": 34,
+      "reqPgLv": 1,
+      "nome": "Ispezione con Speculum Anale & Enema Tonico",
+      "bonus_txt": "Potenzia (-65 Oro): +15 ENE Max & +2 RES perm. | Oppure Paziente (+34 Oro, +Anale Sub XP)",
+      "perm": {
+        "pgEneMax": 15,
+        "pgRes": 2,
+        "pgSubXp": [
+          "anale",
+          65
+        ]
+      },
+      "intro": "Pieghi il busto sulla panca clinica a novanta mentre Vespera fa tintinnare lo speculum anale e appende la sacca del tonico caldo all'asta sopra di te.",
+      "phase1": "Dopo aver sfilato eventuali oggetti già presenti, Vespera apre lentamente l'anello con la vite metallica e avvia l'infusione tiepida: la pressione interna ti fa tremare le ginocchia nelle cinghie finché l'assorbimento non ti riempie di energia pulita.",
+      "phase2": "Pulito, aperto e temprato: la tua resistenza mentale e fisica fa un balzo netto (e la barra *Anale* del PG fa un salto di esperienza!)."
+    },
+    {
+      "id": "cl_pg_3",
+      "dept": "pg",
+      "target": "pg",
+      "access": "oral",
+      "cost": 72,
+      "reqPgLv": 2,
+      "payOro": 36,
+      "nome": "Condizionamento Gola con Apribocca & Sonda",
+      "bonus_txt": "Potenzia (-72 Oro): +3 EP & +10 MP Max perm. | Oppure Paziente (+36 Oro, +Gola Sub XP)",
+      "perm": {
+        "pgEp": 3,
+        "pgMpMax": 10,
+        "pgSubXp": [
+          "gola",
+          70
+        ]
+      },
+      "intro": "Reclinat{o/a} sulla sedia clinica con l'apribocca metallico fissato tra i denti, osservi Vespera lubrificare i cilindri di vetro graduati con calma spietata.",
+      "phase1": "Vespera spinge il tubo lucido fin dentro la tua gola tenendoti la testa ferma e insegnandoti a dominare respiro e riflessi mentre la saliva ti cola sul petto nudo.",
+      "phase2": "La mascella e il controllo respiratorio si rafforzano permanentemente: +3 EP, +10 MP Max e enorme esperienza sulla barra *Gola*!"
+    },
+    {
+      "id": "cl_pg_4",
+      "dept": "pg",
+      "target": "pg",
+      "access": "genital",
+      "cost": 90,
+      "reqPgLv": 2,
+      "payOro": 42,
+      "nome": "Sounding Uretrale & Calibrazione E-Stim sul PG",
+      "bonus_txt": "Potenzia (-90 Oro): +4 EP & +15 MP Max perm. | Oppure Paziente (+42 Oro, +Edging Sub XP)",
+      "perm": {
+        "pgEp": 4,
+        "pgMpMax": 15,
+        "pgSubXp": [
+          "edging",
+          75
+        ]
+      },
+      "intro": "Bloccato sulle staffe con l'inguine completamente esposto alla lampada, senti l'argento gelido della sonda uretrale sfiorarti il punto più vulnerabile.",
+      "phase1": "Vespera fa scivolare la sonda in profondità e collega il condensatore a bassa frequenza: scariche ritmiche ti attraversano tutto il bacino spingendoti al limite del Subspace senza lasciarti esplodere!",
+      "phase2": "I tuoi nervi pelvici ora incanalano l'energia del Marchio con potenza molto maggiore (+4 EP, +15 MP Max permanenti!)."
+    },
+    {
+      "id": "cl_pg_5",
+      "dept": "pg",
+      "target": "pg",
+      "access": "general",
+      "cost": 110,
+      "reqPgLv": 3,
+      "payOro": 48,
+      "nome": "Iniezione di Siero d'Ossidiana (Forza & Difesa)",
+      "bonus_txt": "Potenzia (-110 Oro): +2 ATK, +2 DEF, +15 HP Max perm. | Oppure Paziente (+48 Oro, +Dolore XP)",
+      "perm": {
+        "pgAtk": 2,
+        "pgDef": 2,
+        "pgHpMax": 15,
+        "pgSubXp": [
+          "dolore",
+          70
+        ]
+      },
+      "intro": "Vespera preleva una fiala nera densa distillata da schegge d'ossidiana: «Brucerà nelle vene come ferro liquido per dieci minuti. Se reggi senza svenire, la tua pelle diventerà dura come cuoio bollito.»",
+      "phase1": "Appena l'ago entra nel braccio bloccato, un fuoco gelido ti percorre le spalle e il petto strappandoti un ringhio roco contro le cinghie finché il tuo Collare Spezzato non risuona assorbendo il siero!",
+      "phase2": "Il dolore si placa lasciando muscoli densi e reattivi: **+2 ATK, +2 DEF, +15 HP Max permanenti**!"
+    },
+    {
+      "id": "cl_pg_6",
+      "dept": "pg",
+      "target": "pg",
+      "access": "general",
+      "cost": 135,
+      "reqPgLv": 3,
+      "payOro": 52,
+      "nome": "Camera di Privazione & Controllo Subspace",
+      "bonus_txt": "Potenzia (-135 Oro): +3 MAG, +3 RES, +4 EP perm. | Oppure Paziente (+52 Oro, +Bondage XP)",
+      "perm": {
+        "pgMag": 3,
+        "pgRes": 3,
+        "pgEp": 4,
+        "pgSubXp": [
+          "bondage",
+          80
+        ]
+      },
+      "intro": "Legat{o/a} stretto con cappuccio chiuso e sensori d'argento sul Collare Spezzato, resti sospeso nel buio assoluto mentre Vespera stimola i tuoi nervi senza preavviso.",
+      "phase1": "Senza vista né voce impari a leggere il calore, il respiro e l'aura del Marchio anche da immobilizzato, trasformando ogni scossa in concentrazione pura.",
+      "phase2": "Quando il cappuccio viene sfilato la tua lucidità mentale è affilata come una lama (**+3 MAG, +3 RES, +4 EP permanenti**!)."
+    },
+    {
+      "id": "cl_pg_7",
+      "dept": "pg",
+      "target": "pg",
+      "access": "anal",
+      "cost": 165,
+      "reqPgLv": 4,
+      "payOro": 60,
+      "nome": "Protocollo Estremo — Doppia Stimolazione Clinica",
+      "bonus_txt": "Potenzia (-165 Oro): +25 HP Max, +5 EP, +2 SPD perm. | Oppure Paziente (+60 Oro, +Anale/Servizio XP)",
+      "perm": {
+        "pgHpMax": 25,
+        "pgEp": 5,
+        "pgSpd": 2,
+        "pgSubXp": [
+          "anale",
+          85
+        ]
+      },
+      "intro": "Sulle staffe alte, Vespera unisce elettrostimolazione interna, dilatazione progressiva e siero endorfinico in un'unica seduta al limite della resistenza umana.",
+      "phase1": "Per mezz'ora intera il tuo corpo oscilla sul confine esatto tra estasi e sovraccarico mentre le mani guantate di Vespera calibrano ogni scarica fino a farti esplodere in un orgasmo che riscrive i tuoi riflessi!",
+      "phase2": "Scendi dal lettino con le gambe calde ma un corpo profondamente potenziato: **+25 HP Max, +5 EP, +2 SPD permanenti**!"
+    },
+    {
+      "id": "cl_pg_8",
+      "dept": "pg",
+      "target": "pg",
+      "access": "general",
+      "cost": 220,
+      "reqPgLv": 5,
+      "payOro": 75,
+      "nome": "★ Chirurgia del Marchio — Sintonizzazione Totale",
+      "bonus_txt": "Potenzia (-220 Oro): +30 HP Max, +20 MP Max, +6 EP, +2 Tutte Stat! | Oppure Paziente (+75 Oro)",
+      "perm": {
+        "pgHpMax": 30,
+        "pgMpMax": 20,
+        "pgEp": 6,
+        "pgAtk": 2,
+        "pgDef": 2,
+        "pgMag": 2,
+        "pgRes": 2,
+        "pgSpd": 2,
+        "pgSubXp": [
+          "edging",
+          100
+        ]
+      },
+      "intro": "L'opera somma di Dottoressa Vespera: con un ago d'argento runico incide micro-canali di risonanza proprio lungo il bordo della pelle sotto il tuo **Mezzo Collare Spezzato**.",
+      "phase1": "Sotto un flusso continuo di energia scarlatta e siero d'ossidiana, il tuo corpo brucia come una fucina mentre persino **Sera** scende in forma umana a tenerti ferme le mani ridendo eccitata della tua tempra!",
+      "phase2": "Il sigillo si stabilizza con un bagliore nero-oro: hai raggiunto la **Sintonizzazione Totale** (+30 HP Max, +20 MP Max, +6 EP e +2 a tutte le statistiche base) — pronto a salire nella **Corte di Velluto**!"
+    }
+  ]
+}

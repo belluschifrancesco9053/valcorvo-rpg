@@ -155,6 +155,42 @@
     ],
     "sub_double_anal": [
       "Con la tecnica estrema perfezionata nel tuo Covo pieghi **{N}** bloccandol{o/a} a terra e scateni il **Doppio Anale Estremo** usando fallo alchemico XL e il tuo corpo (o Sera al tuo fianco): un grido rotto squarcia la stanza mentre ogni difesa di **{N}** crolla in briciole tra spasmi incontrollabili!"
+    ],
+    "sub_lyssa_frusta": [
+      "Fai fischiare il cuoio con il taglio secco appreso da Lyssa, aprendo gli abiti di **{N}** e lasciandogli due scie roventi sulle cosce!"
+    ],
+    "sub_lyssa_panca": [
+      "Pieghi **{N}** di traverso immobilizzandol{o/a} con la tecnica della Dogana Clandestina e scaricando una serie brutale di schiocchi sulle natiche scoperte!"
+    ],
+    "sub_mirella_inc": [
+      "Spezzi un'ampolla di **Incenso dell'Eclissi** ai piedi dei nemici: una nube viola dolcissima avvolge l'intera sala infiammando la Libido di tutti gli avversari!"
+    ],
+    "sub_mirella_altare": [
+      "Tracci nell'aria il sigillo profano di Sorella Mirella: fili d'ombra calda stringono **{N}** spogliandone la volontà e le difese!"
+    ],
+    "sub_sable_morso": [
+      "Ti lanci addosso a **{N}** con la furia selvaggia di Sable, azzannandogli il collo sudato e sbattendol{o/a} fuori equilibrio!"
+    ],
+    "sub_sable_calore": [
+      "Travolgi **{N}** a terra con un assalto carnale spietato e animale, senza lasciargli respiro finché la sua Libido non esplode!"
+    ],
+    "sub_yvette_sigillo": [
+      "Fai brillare l'**Anello Runico di Velluto** contro il fianco di **{N}**: una scarica scarlatta manda subito in spasmo tutti i nervi del bersaglio!"
+    ],
+    "sub_yvette_velluto": [
+      "Con l'arte raffinata e spietata della **Corte di Velluto** avvolgi **{N}** in una combinazione di tocchi chirurgici e aura d'ombra che gli svuota ogni resistenza!"
+    ],
+    "sub_zara_forbice": [
+      "Scivoli addosso a **{N}** con la tecnica fluida della Fossa, chiudendol{o/a} in una forbice stretta e bollente che gli toglie respiro ed equilibrio!"
+    ],
+    "sub_zara_veleno": [
+      "Usando l'arte nuda di Zara ti avvolgi completamente attorno a **{N}** travolgendol{o/a} di carezze spietate e pressione continua finché la sua difesa non si scioglie!"
+    ],
+    "sub_astrid_presa": [
+      "Piombi su **{N}** con la potenza brutale appresa da Astrid, strappandogli di dosso i vestiti con una scarica devastante di colpi!"
+    ],
+    "sub_astrid_trono": [
+      "Schiacci **{N}** faccia a terra con lo stivale sulla schiena come nella sabbia rossa della Fossa, bloccandol{o/a} impotente e acceso per due turni pieni!"
     ]
   },
   "combat_reactions": {
@@ -260,6 +296,148 @@
         "Fermi le dita per un battito lungo e controlli il respiro, assaporando il calore che pulsa tra le gambe senza cedere subito.",
         "Rallenti in carezze leggere lungo le labbra intime, riprendendo il pieno controllo prima della prossima ondata di piacere."
       ]
+    }
+  },
+  "sera_worn_interactions": {
+    "posteriore": {
+      "use": [
+        "Invece di aggiungere altro, affondi due dita sulla base del **{TOY}** che **Sera** ha già dentro il culo: lo fai ruotare lentamente e lo spingi un centimetro più a fondo finché le sue ali non vibrano furiose e lei caccia un gemito acuto!",
+        "Tiri fuori appena mezzo centimetro il **{TOY}** già inserito in **Sera**, poi lo riaffondi secco contro i suoi nervi interni: la Fata Oscura inarca la schiena stringendoti le braccia con le unghie!"
+      ],
+      "remove": "Sfili con lentezza esasperante il **{TOY}** dall'anello caldo di **Sera**, ascoltando lo schiocco umido e il suo sospiro vuoto mentre lo riponi in Borsa."
+    },
+    "giochi": {
+      "use": [
+        "Aumenti al massimo l'intensità di **{TOY}** che **Sera** porta già addosso: una scarica calda le attraversa subito il basso ventre facendole tremare le cosce e illuminare le ali di scintille rosa!",
+        "Premi con precisione sul **{TOY}** già applicato su **Sera**, giocando col suo ritmo finché la Fata Oscura non perde del tutto il fiato!"
+      ],
+      "remove": "Spegni e sfili con calma **{TOY}** dal corpo caldo di **Sera**, rimettendolo al sicuro nella tua Borsa."
+    },
+    "polsi": {
+      "use": [
+        "Afferri le braccia di **Sera** già bloccate dietro la schiena da **{TOY}** e gliele sollevi appena costringendola a inarcare il petto nudo verso di te: senza poter usare le mani può solo subire le tue carezze e i tuoi morsi!",
+        "Dai uno strattone secco a **{TOY}** che serra i polsi di **Sera**, inchiodandola contro di te mentre i suoi occhi d'ambra bruciano di impotenza eccitata!"
+      ],
+      "remove": "Apri le fibbie di **{TOY}** liberando finalmente i polsi segnati di **Sera** e riponi il vincolo in Borsa."
+    },
+    "bocca": {
+      "use": [
+        "Stringi di un buco le cinghie di **{TOY}** che già tappa la bocca sfacciata di **Sera**, facendole colare un filo di saliva sul mento mentre le sue proteste muoiono in un mugolio bollente!",
+        "Spingi due dita sul **{TOY}** tra le labbra di **Sera** tenendole il mento alto per goderti i suoi gemiti strozzati!"
+      ],
+      "remove": "Slacci la fibbia dietro la nuca sfilando **{TOY}** dalla bocca umida di **Sera**: lei riprende fiato leccandosi le labbra con un sorriso pericoloso."
+    },
+    "viso": {
+      "use": [
+        "Approfittando che **Sera** è già accecata da **{TOY}**, la sfiori senza alcun preavviso sul collo, sui capezzoli e tra le cosce: al buio ogni tuo tocco la fa sussultare il doppio!",
+        "Sussurri al suo orecchio mentre **{TOY}** le copre gli occhi, tenendola sospesa nell'attesa prima di affondare la mano sul suo sesso caldo!"
+      ],
+      "remove": "Sfili **{TOY}** dal viso di **Sera**: i suoi occhi d'ambra brillano subito dilatati nella penombra."
+    },
+    "seni": {
+      "use": [
+        "Tiri ritmicamente la catenella di **{TOY}** già agganciati ai capezzoli duri di **Sera**: la Fata Oscura caccia un grido acuto che le fa spalancare le ali contro le tue spalle!",
+        "Fai oscillare e pizzichi **{TOY}** sul seno nudo di **Sera**, trasformando il pizzicore in una vampa bollente che le bagna subito le cosce!"
+      ],
+      "remove": "Allenti una dopo l'altra le prese di **{TOY}** dai capezzoli arrossati di **Sera**, strappandole un ultimo brivido acuto mentre riponi l'oggetto."
+    },
+    "collo": {
+      "use": [
+        "Avvolgi la mano attorno a **{TOY}** già chiuso al collo di **Sera** e la tiri corta contro il tuo petto: basta quella pressione ferma sulla gola per farle tremare le ginocchia!",
+        "Strattoni **{TOY}** costringendo **Sera** a inarcare il collo esposto sotto le tue labbra mentre il ferro le ricorda chi comanda!"
+      ],
+      "remove": "Apri la chiusura di **{TOY}** dal collo di **Sera** e lo rimetti in Borsa."
+    },
+    "default": {
+      "use": [
+        "Sfrutti il **{TOY}** che **Sera** ha già addosso giocandoci con crudeltà calibrata finché le sue ali non vibrano di scintille cremisi!",
+        "Tormenti **Sera** usando proprio il **{TOY}** già chiuso sul suo corpo, spingendola ancora più vicina al culmine!"
+      ],
+      "remove": "Slacci e rimuovi **{TOY}** da **Sera**, rimettendolo nella tua Borsa."
+    }
+  },
+  "sera_struggle": {
+    "positions": {
+      "in_piedi": {
+        "label": "Faccia a Faccia (In piedi)",
+        "desc": "Sera ti gira attorno con le ali spiegate cercando l'apertura per farti cadere."
+      },
+      "al_muro": {
+        "label": "Schiacciat{o/a} contro il Muro",
+        "desc": "Sera ti ha spinto con la schiena contro la pietra fredda, premendoti il petto e l'inguine addosso."
+      },
+      "a_cavalcioni": {
+        "label": "A Terra — Sera a Cavalcioni su di Te!",
+        "desc": "Ti ha mandato di schiena e ti monta sopra bloccandoti il torace tra le sue cosce bollenti."
+      },
+      "fili_ombra": {
+        "label": "Polsi Bloccati da Fili d'Ombra!",
+        "desc": "Fili scarlatti evocati da Sera ti tirano le braccia sopra la testa lasciandoti il torso esposto."
+      },
+      "a_terra_sotto": {
+        "label": "Schiacciat{o/a} Sotto le Sue Cosce!",
+        "desc": "Sera ti tiene la testa e le spalle schiacciate a terra a un passo dal piegarti del tutto!"
+      },
+      "ribaltata_sera": {
+        "label": "Vantaggio Tuo — Sera Ribaltata Sotto di Te!",
+        "desc": "Hai spezzato la sua presa e tieni la Fata Oscura bloccata sotto il tuo peso!"
+      }
+    },
+    "sera_counters": {
+      "in_piedi": [
+        "Sera fa schioccare le ali sollevando una vampata calda di profumo d'ambra che ti annebbia i riflessi mentre ti graffia il petto con le unghie gelide.",
+        "Con una piroetta fulminea ti sfila dietro la schiena, ti morde forte la base del collo e ti stringe l'inguine da dietro ridendo bassa.",
+        "Un'onda di scintille rosa ti colpisce gli stinchi facendoti inciampare contro il suo torso caldo mentre le sue dita ti slacciano i vestiti.",
+        "Sera ti afferra per il **Mezzo Collare Spezzato** tirandoti verso le sue labbra per un bacio violento e affamato che ti ruba l'aria.",
+        "Ti sferra una ginocchiata morbida e studiata proprio tra le cosce, trasformando il colpo in una scarica bruciante di Voglia."
+      ],
+      "al_muro": [
+        "Sera ti inchioda le spalle contro la pietra fredda e strofina la sua figa bollente contro la tua coscia fissandoti a un millimetro dagli occhi.",
+        "Mentre ti tiene premut{o/a} al muro, la sua mano libera scivola senza vergogna dentro i tuoi pantaloni stringendoti il sesso con ritmo crudele.",
+        "Ti afferra il mento costringendoti a guardarla mentre ti lecca lento dalla gola fino all'orecchio: «Senti come batti forte contro il muro?»",
+        "Fa scattare un filo d'ombra attorno alla tua vita incollandoti alla parete mentre ti pizzica forte i capezzoli attraverso i panni.",
+        "Sera ride bassa contro la tua bocca e ti preme il ginocchio dritto sull'inguine finché non ti strappa un gemito strozzato."
+      ],
+      "a_cavalcioni": [
+        "Seduta a cavalcioni sul tuo petto, Sera ondeggia lenta lasciando scivolare il proprio calore umido proprio sopra la tua faccia: «Respira bene, padrone!»",
+        "Ti inchioda i polsi a terra sopra la testa e abbassa i fianchi strusciandosi spietatamente contro il tuo sesso gonfio senza concederti sollievo.",
+        "Ti schiaffeggia piano le guance dall'alto con un sorriso sadico mentre le sue ali oscure si chiudono intorno a entrambi come una gabbia.",
+        "Sera si china a morderti il labbro inferiore e il collo mentre spinge il bacino contro il tuo con una cadenza ipnotica che ti svuota la lucidità.",
+        "Afferra il **{TOY}** facendolo strisciare freddo lungo il tuo ventre scoperto mentre ti tiene bloccato tra le sue cosce muscolose."
+      ],
+      "fili_ombra": [
+        "I fili scarlatti si stringono di un altro giro attorno ai tuoi polsi tirandoti le braccia in alto mentre Sera ti esplora liberamente petto e inguine.",
+        "Sera ti gira lentamente intorno accarezzandoti i fianchi scoperti e sussurrando che sei molto più bello quando non puoi alzare un dito.",
+        "Mentre i fili ti tengono teso, la Fata Oscura scende in ginocchio per stuzzicarti con la punta della lingua bollente fermandosi sempre un attimo prima del limite!",
+        "Ti fa schioccare una frustata leggera di energia viola sulle cosce, trasformando il pizzicore in una vampa che corre dritta all'inguine.",
+        "Sera approfitta delle tue braccia bloccate per premerti **{TOY}** sulla pelle nuda ridendo del tuo respiro affannoso."
+      ],
+      "a_terra_sotto": [
+        "Sera ti schiaccia completamente sotto di sé bloccandoti la testa tra le cosce fradicie: il suo odore caldo e il suo peso ti tolgono ogni aria!",
+        "«Un altro secondo e sei mio del tutto!» ride Sera stringendoti il collo con una mano mentre con l'altra ti munge a ritmo spietato.",
+        "Le sue ali crepitano di scariche elettriche che ti paralizzano i muscoli mentre ti fa strisciare la faccia contro la sua pelle bollente.",
+        "Sera fa scattare la fibbia di **{TOY}** a un centimetro dal tuo corpo pregustando la tua resa finale!",
+        "Ti soffoca tra un bacio feroce e una stretta implacabile sull'inguine che ti fa vedere le stelle."
+      ],
+      "ribaltata_sera": [
+        "Anche schiacciata sotto di te, Sera inarca i fianchi contro i tuoi con un gemito sporco provando a distrarti con la sua figa bollente!",
+        "Le sue gambe scattano attorno alla tua vita stringendoti forte per ribaltare di nuovo la posizione mentre ti morde la spalla!",
+        "«Agh— non giocare sporco!» sibila Sera provando a liberare le ali con una scarica di scintille cremisi che ti brucia le dita!",
+        "Sera ti sputa un sorriso provocante dal basso e affonda le unghie nei tuoi fianchi nudi per farti perdere il controllo!",
+        "Con un guizzo felino cerca di infilare il ginocchio tra i vostri petti per spingerti via e tornare in piedi!"
+      ]
+    },
+    "player_worn_react": {
+      "naked": "Il fatto che tu sia già nud{o/a} gioca tutto a favore di Sera: ogni suo sfioramento scivola dritto sulla carne viva!",
+      "castita": "Sera picchietta maliziosa col dito sulla tua **Castità chiusa** ridendo: «Con quello addosso sei ancora più facile da far impazzire!»",
+      "plug": "Ogni tuo movimento brusco spinge il **plug** che porti dentro contro i tuoi nervi, mandandoti brividi che Sera legge subito nei tuoi occhi!",
+      "bound": "Con le mani già vincolate, strapparti dalla sua presa richiede il doppio dello sforzo!"
+    },
+    "sera_worn_react": {
+      "polsi": "Le braccia di Sera, ancora segnate/bloccate dal vincolo che le hai messo, rallentano la sua presa dandoti un margine in più!",
+      "posteriore": "A ogni scatto delle sue gambe il plug che Sera porta ancora dentro le strappa un sussulto involontario che ne indebolisce la carica!",
+      "bocca": "Con il bavaglio che ancora le tappa la bocca, le provocazioni di Sera escono solo come mugolii furiosi e carichi di desiderio!",
+      "collo": "Il collare ancora chiuso al collo di Sera risuona al tuo comando, facendole vacillare per un attimo la sicurezza!"
     }
   }
 }

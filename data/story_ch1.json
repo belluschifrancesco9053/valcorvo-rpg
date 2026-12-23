@@ -1,8 +1,8 @@
 {
   "meta": {
-    "titolo": "KHARVEN v1.5 — Il Trono d'Ossidiana",
+    "titolo": "KHARVEN v1.7 — Il Trono d'Ossidiana",
     "capitolo": 1,
-    "sottotitolo": "Capitolo I — Party in Lotta, Training 12 Step & Sera 3–10 Step",
+    "sottotitolo": "Capitolo I Definitivo — Giorno/Notte Reale, Fossa, Bisca & Club",
     "hub_iniziale": "stanza_ottavia"
   },
   "mosse_base": [
@@ -437,6 +437,149 @@
         "prob": 90
       },
       "desc": "[Master 12 Step] Tecnica estrema appresa col Doppio Anale: manda quasi istantaneamente Al Culmine (-6 DEF, Shock 2t)!"
+    },
+    "sub_lyssa_frusta": {
+      "id": "sub_lyssa_frusta",
+      "cat": "bdsm",
+      "nome": "Schiocco del Pizzo",
+      "mp": 7,
+      "tipo": "Vincolo",
+      "hp": 15,
+      "lib": 28,
+      "strip": true,
+      "desc": "[Lyssa Lv.5] Frustata secca che strappa gli abiti e brucia le cosce."
+    },
+    "sub_lyssa_panca": {
+      "id": "sub_lyssa_panca",
+      "cat": "bdsm",
+      "nome": "Disciplina della Panca",
+      "mp": 11,
+      "tipo": "Vincolo",
+      "hp": 18,
+      "lib": 42,
+      "stato": {
+        "nome": "Legato",
+        "turni": 2,
+        "prob": 85
+      },
+      "desc": "[Lyssa Lv.10] Piega e blocca il nemico per 2 turni sotto una scarica di colpi."
+    },
+    "sub_mirella_inc": {
+      "id": "sub_mirella_inc",
+      "cat": "magia",
+      "nome": "Incenso dell'Eclissi",
+      "mp": 9,
+      "tipo": "Ombra",
+      "hp": 8,
+      "lib": 34,
+      "aoe": true,
+      "desc": "[Mirella Lv.5] Nube afrodisiaca ad AREA che accende la Libido di tutti i nemici!"
+    },
+    "sub_mirella_altare": {
+      "id": "sub_mirella_altare",
+      "cat": "magia",
+      "nome": "Rito dell'Altare Profano",
+      "mp": 13,
+      "tipo": "Ombra",
+      "hp": 16,
+      "lib": 48,
+      "defDown": 5,
+      "desc": "[Mirella Lv.10] Incanto d'ombra e piacere che sbriciola la difesa nemica (-5 DEF)."
+    },
+    "sub_sable_morso": {
+      "id": "sub_sable_morso",
+      "cat": "fisico",
+      "nome": "Morso Selvaggio al Collo",
+      "mp": 6,
+      "tipo": "Fisico",
+      "hp": 20,
+      "lib": 24,
+      "sbilancia": true,
+      "desc": "[Sable Lv.5] Assalto feroce al collo che sbilancia e infiamma il bersaglio."
+    },
+    "sub_sable_calore": {
+      "id": "sub_sable_calore",
+      "cat": "erotico",
+      "nome": "Monta Animale Senza Freni",
+      "mp": 12,
+      "tipo": "Piacere",
+      "hp": 18,
+      "lib": 50,
+      "desc": "[Sable Lv.10] Furia carnale che travolge il bersaglio portandolo subito al limite!"
+    },
+    "sub_yvette_sigillo": {
+      "id": "sub_yvette_sigillo",
+      "cat": "magia",
+      "nome": "Anello Runico di Velluto",
+      "mp": 9,
+      "tipo": "Ombra",
+      "hp": 12,
+      "lib": 38,
+      "stato": {
+        "nome": "Shock",
+        "turni": 1,
+        "prob": 85
+      },
+      "desc": "[Yvette Lv.5] Scarica d'élite della Corte che manda in spasmo il bersaglio."
+    },
+    "sub_yvette_velluto": {
+      "id": "sub_yvette_velluto",
+      "cat": "erotico",
+      "nome": "Estasi della Corte di Velluto",
+      "mp": 15,
+      "tipo": "Piacere",
+      "hp": 16,
+      "lib": 58,
+      "defDown": 5,
+      "desc": "[Yvette Lv.10] Arte suprema della Corte: manda quasi istantaneamente Al Culmine!"
+    },
+    "sub_zara_forbice": {
+      "id": "sub_zara_forbice",
+      "cat": "erotico",
+      "nome": "Forbice Oliata della Vipera",
+      "mp": 8,
+      "tipo": "Piacere",
+      "hp": 10,
+      "lib": 36,
+      "sbilancia": true,
+      "desc": "[Zara Lv.5] Chiude la testa o i fianchi del nemico tra cosce lucide d'olio (Sbilancia + alta Libido)."
+    },
+    "sub_zara_veleno": {
+      "id": "sub_zara_veleno",
+      "cat": "erotico",
+      "nome": "Bacio Velenoso della Fossa",
+      "mp": 13,
+      "tipo": "Piacere",
+      "hp": 14,
+      "lib": 54,
+      "defDown": 5,
+      "desc": "[Zara Lv.10] Presa nuda e spietata che manda quasi subito Al Culmine (-5 DEF)."
+    },
+    "sub_astrid_presa": {
+      "id": "sub_astrid_presa",
+      "cat": "fisico",
+      "nome": "Spezzaguardia della Valchiria",
+      "mp": 8,
+      "tipo": "Fisico",
+      "hp": 28,
+      "lib": 16,
+      "strip": true,
+      "desc": "[Astrid Lv.5] Carica brutale che strappa gli abiti e spezza l'armatura nemica."
+    },
+    "sub_astrid_trono": {
+      "id": "sub_astrid_trono",
+      "cat": "bdsm",
+      "nome": "Dominio della Sabbia Rossa",
+      "mp": 14,
+      "tipo": "Vincolo",
+      "hp": 24,
+      "lib": 48,
+      "stato": {
+        "nome": "Legato",
+        "turni": 2,
+        "prob": 90
+      },
+      "desc": "[Astrid Lv.10] Schiaccia e immobilizza il bersaglio per 2 turni sotto il tuo stivale!"
     }
   },
   "collezionabili": {
@@ -532,6 +675,16 @@
         "titolo": "Sigillo dei Bassifondi",
         "file": "trophy_05.jpg",
         "desc": "Hai sconfitto Marrok e aperto la salita verso la Corte di Velluto."
+      },
+      {
+        "id": "tr_corvus",
+        "nome": "Frusta Spezzata di Ser Corvus",
+        "desc": "Hai completato la Taglia d'Élite Lv.5 conquistando la Torre di Guardia Nord!"
+      },
+      {
+        "id": "tr_fossa_re",
+        "nome": "Corona di Ferro della Fossa Clandestina",
+        "desc": "Hai battuto Re Vargo nella sabbia rossa diventando Campione Indiscusso della Fossa Clandestina!"
       }
     ],
     "reliquie": [
@@ -564,6 +717,11 @@
         "titolo": "Primo Sigillo d'Ossidiana",
         "file": "relic_06.jpg",
         "desc": "Un quarto della chiave necessaria per salire al Trono d'Ossidiana."
+      },
+      {
+        "id": "rel_lettera_convoglio",
+        "nome": "Lettera di Convoglio della Corte di Velluto",
+        "desc": "Ordine sigillato strappato a Ser Corvus sulla Torre Nord: apre i segreti dei convogli verso il Capitolo 2 — La Corte di Velluto."
       }
     ]
   },
@@ -1474,6 +1632,13 @@
           }
         },
         {
+          "id": "st3_dormi",
+          "titolo": "Dormi sul Letto (Gratis · 7 Ore · Full ENE/HP/MP)",
+          "sottotitolo": "Recupera 100% Sonno/Energie, HP e MP nella Stanza 3",
+          "tipo": "esamina",
+          "azione": "dormi_stanza3"
+        },
+        {
           "id": "st3_baule",
           "titolo": "Baule dei Vestiti & Oggetti",
           "sottotitolo": "Abiti logori, Polsiere, Benda e un gioco nascosto nel doppiofondo",
@@ -1560,6 +1725,13 @@
           "azione": "ottavia_privato"
         },
         {
+          "id": "tav_caffe",
+          "titolo": "Caffè Nero Speziato di Ottavia (12 Oro · Max 1/giorno)",
+          "sottotitolo": "Tonico d'emergenza: +25% Energie/Sonno per tirare avanti quando sei stanco",
+          "tipo": "esamina",
+          "azione": "caffe_ottavia"
+        },
+        {
           "id": "tav_rissa",
           "titolo": "Caccia i Due Strozzini dai Tavoli (1 vs 2)",
           "sottotitolo": "Due sgherri dei Mastini stanno molestando le cameriere!",
@@ -1604,7 +1776,9 @@
           "tipo": "uscita",
           "vai_a": "piazza_canali"
         }
-      ]
+      ],
+      "descrizione_giorno": "La luce chiara del giorno entra dalle finestre alte della **Lanterna Spenta**, illuminando i tavoli di quercia puliti e il fumo leggero del camino. Di giorno la sala è frequentata da scaricatori, mercanti di passaggio e corrieri; dietro il bancone **Ottavia** prepara il caffè nero speziato e tiene d'occhio i conti del quartiere.",
+      "descrizione_notte": "Di notte la **Lanterna Spenta** è una fornace bassa di birra scura, sudore e risate rauche. Le fiamme del camino tingono di rosso i volti di mercenari, cacciatori di taglie e nobili in incognito mentre **Ottavia** governa il bancone con mano di ferro — e le mance notturne per chi serve in sala sono molto più pesanti e sporche."
     },
     "piazza_canali": {
       "id": "piazza_canali",
@@ -1616,56 +1790,119 @@
       "punti": [
         {
           "id": "pz_bottega",
-          "titolo": "Bottega del Cuoio & Vincoli",
-          "sottotitolo": "Vestiario, Busto da Sola, Polsiere, Tenda, Pozioni e Oli",
+          "titolo": "Bottega del Cuoio & Abiti (Aperta di Giorno)",
+          "sottotitolo": "200+ abiti normali & BDSM, corde da cattura, lubrificanti, tende e vincoli",
           "tipo": "negozio",
+          "condizioni": {
+            "solo_giorno": true
+          },
           "azione": "shop_bottega"
         },
         {
-          "id": "pz_clandestino",
-          "titolo": "Mercato Clandestino (Sera / Notte)",
-          "sottotitolo": "Castità, Sounding, Latex, Plug XL, Collari E-Stim",
+          "id": "pz_fiera_giorno",
+          "titolo": "Fiera dei Mercanti & Sarto dei Canali (Solo Giorno)",
+          "sottotitolo": "Offerte giornaliere a sconto -30%, commissioni diurne e voci del quartiere",
           "tipo": "negozio",
-          "azione": "shop_clandestino",
+          "condizioni": {
+            "solo_giorno": true
+          },
+          "azione": "apri_fiera_giorno"
+        },
+        {
+          "id": "pz_corsa_pony",
+          "titolo": "Gara Diurna dei Pony sul Canale (Solo Giorno)",
+          "sottotitolo": "Scommetti o iscrivi una tua Sub in finimenti Ponyplay per oro e Timore!",
+          "tipo": "missione",
+          "condizioni": {
+            "solo_giorno": true
+          },
+          "azione": "apri_corsa_pony"
+        },
+        {
+          "id": "pz_clandestino",
+          "titolo": "Mercato Clandestino (Solo Notte)",
+          "sottotitolo": "Lattice, Set Bunny/Mistress/Suora, Fallo XL, Strap-on Doppio e Padiglione",
+          "tipo": "negozio",
           "condizioni": {
             "solo_notte": true
-          }
+          },
+          "azione": "shop_clandestino"
+        },
+        {
+          "id": "pz_mercato_schiavi",
+          "titolo": "Mercato Notturno degli Schiavi (Solo Notte)",
+          "sottotitolo": "Compra schiavi addestrati, riscatta compagne catturate o vendi prigioniere",
+          "tipo": "negozio",
+          "condizioni": {
+            "solo_notte": true
+          },
+          "azione": "apri_mercato_schiavi"
+        },
+        {
+          "id": "pz_fossa_lotte",
+          "titolo": "⚔ La Fossa delle Lotte Clandestine (Solo Notte)",
+          "sottotitolo": "5 Campioni Unici (2 catturabili!), Lotta Svestita, Handicap ×3 & Ring Sub!",
+          "tipo": "scontro",
+          "condizioni": {
+            "solo_notte": true
+          },
+          "azione": "apri_fossa_lotte"
+        },
+        {
+          "id": "pz_bisca",
+          "titolo": "🎲 La Bisca del Pegno Corporale (Solo Notte)",
+          "sottotitolo": "Dadi truccati: punta Oro, un vestito, una Sub al guinzaglio o il tuo corpo!",
+          "tipo": "png",
+          "condizioni": {
+            "solo_notte": true
+          },
+          "azione": "apri_bisca"
+        },
+        {
+          "id": "pz_club_vizio",
+          "titolo": "🔥 Il Palco del Vizio — Club Sotterraneo (Solo Notte)",
+          "sottotitolo": "Usa performer sul palco o esibisciti col tuo Set BDSM per mance pesanti!",
+          "tipo": "png",
+          "condizioni": {
+            "solo_notte": true
+          },
+          "azione": "apri_club_vizio"
+        },
+        {
+          "id": "pz_caccia_notte",
+          "titolo": "🌙 Ronda & Caccia Notturna nei Vicoli (Solo Notte)",
+          "sottotitolo": "Cerca prede, nobili ubriachi, pet fuggiti o un incontro sui tetti con Sera",
+          "tipo": "missione",
+          "condizioni": {
+            "solo_notte": true
+          },
+          "azione": "apri_caccia_notte"
         },
         {
           "id": "pz_ambulatorio",
-          "titolo": "Ambulatorio della Cerusica (Medical Play)",
-          "sottotitolo": "Visite cliniche lunghe (Dom o Sub), Speculum, Enema, Sounding & Negozio Clinico",
-          "tipo": "negozio",
+          "titolo": "Ambulatorio della Cerusica (6 Reparti · 50 Procedure)",
+          "sottotitolo": "Dottoressa Vespera · Potenziamenti permanenti su Sub & PG, catalogo clinico",
+          "tipo": "uscita",
           "vai_a": "ambulatorio_cerusica"
         },
         {
           "id": "pz_bacheca",
-          "titolo": "Bacheca delle Taglie (Contratti Oro & XP)",
-          "sottotitolo": "Contratti ripetibili Lv.1 e Lv.2 per salire di livello e fare Oro",
+          "titolo": "Bacheca delle Taglie (5 Spedizioni Uniche Lv.1–5)",
+          "sottotitolo": "5 ministorie complete con mini-dungeon e ritorno a piedi (spariscono una volta fatte)",
           "tipo": "missione",
           "azione": "apri_bacheca"
         },
         {
-          "id": "pz_mercato_schiavi",
-          "titolo": "Mercato Notturno degli Schiavi (18:00–05:59)",
-          "sottotitolo": "Compra Femboy, Pet e Ponygirl già pronti o vendi i tuoi Prigionieri",
-          "tipo": "negozio",
-          "azione": "apri_mercato_schiavi",
-          "condizioni": {
-            "solo_notte": true
-          }
-        },
-        {
           "id": "pz_mondo_vivo",
           "titolo": "Passeggia tra i Passanti, Pet & Pony in Piazza",
-          "sottotitolo": "Incontri vivi dei Bassifondi: sottomessi al guinzaglio, carri ponyplay o sfila con le tue",
-          "tipo": "png",
+          "sottotitolo": "Storie vive dei Bassifondi legate al tuo Set, Timore e scorta attiva",
+          "tipo": "esamina",
           "azione": "mondo_vivo_piazza"
         },
         {
           "id": "pz_cambia_ora",
-          "titolo": "Attendi il Cambio di Luce",
-          "sottotitolo": "Passa tra Giorno e Notte (attiva il ciclo Covo/Sottomesse)",
+          "titolo": "Attendi il Cambio di Luce (+3 Ore)",
+          "sottotitolo": "Fai scorrere il tempo tra Giorno (Bottega/Fiera/Pony) e Notte (Fossa/Bisca/Club/Mercati)",
           "tipo": "esamina",
           "azione": "cambia_ora"
         },
@@ -1703,11 +1940,13 @@
         {
           "id": "pz_taverna",
           "titolo": "Rientra alla Lanterna Spenta",
-          "sottotitolo": "Torna da Ottavia e al tuo Covo",
+          "sottotitolo": "Torna da Ottavia o al tuo Covo",
           "tipo": "uscita",
           "vai_a": "taverna_ottavia"
         }
-      ]
+      ],
+      "descrizione_giorno": "La luce grigia del giorno filtra tra i tetti spioventi illuminando i canali nebbiosi di **Kharven**. Di giorno i Bassifondi appartengono ai commerci aperti: la **Bottega del Cuoio & Abiti** ha le vetrine spalancate, le bancarelle della **Fiera dei Mercanti** espongono sete e abiti scontati, e lungo il molo largo i padroni fanno gareggiare **ponygirl e ponyboy in finimenti** tra le scommesse della folla.\n\nQuando calerà la sera (`18:00`), le botteghe oneste chiuderanno le serrande lasciando spazio al vero volto notturno del quartiere: Mercato Clandestino, Mercato degli Schiavi, Fossa delle Lotte, Bisca e Palco del Vizio.",
+      "descrizione_notte": "Le lanterne cremisi si riflettono sull'acqua nera dei canali mentre la nebbia sale dai ponti di pietra. Di notte le botteghe oneste hanno chiuso le serrande e la **Piazza dei Canali** rivela la sua anima più spudorata: tra le arcate umide si accendono il **Mercato Clandestino** e il **Mercato Notturno degli Schiavi**, dai sotterranei del porto sale il boato della **Fossa delle Lotte Clandestine**, dietro le tende rosse vibrano la **Bisca del Pegno Corporale** e il **Palco del Vizio**, mentre nei vicoli bui si apre la caccia."
     },
     "magazzino_sale": {
       "id": "magazzino_sale",
@@ -1737,7 +1976,7 @@
           "condizioni": {
             "richiede_flag": "magazzino_ripulito"
           },
-          "esito": "Sul molo ormai sicuro incontri due facchini di Ottavia che caricano le botti ridendo sollevati. Uno di loro ti allunga una borsa nascosta che Rossa aveva murato dietro una trave (+35 Oro e 1 Fiala di Sangue Dolce).",
+          "esito": "Il vecchio capannone lungo il canale ora profuma di sale asciutto e legno lavorato invece che di sangue e paura. Due facchini di Ottavia stanno caricando in pace le ultime botti sulle chiatte e appena ti riconoscono si tolgono subito il berretto con un sorriso sollevato.\n\n«Senza i Mastini tra i piedi finalmente portiamo a casa la paga intera!» ti dice il più anziano porgendoti una borsa di tela cerata. «L'abbiamo trovata murata dietro una trave dove dormiva Rossa: **35 monete d'oro** e una **Fiala di Sangue Dolce** intatta. Sono roba tua, se li sei guadagnati tutti.»",
           "effetti": {
             "oro": 35,
             "item": "pozione_cura",
@@ -1802,7 +2041,7 @@
           "condizioni": {
             "richiede_flag": "bagni_ripuliti"
           },
-          "esito": "Ti immergi nell'acqua bollente delle vasche ormai tue. Sera si manifesta in carne e ossa sul bordo di pietra, lasciando scivolare i piedi nell'acqua calda mentre ti lava le spalle ridendo piano.",
+          "esito": "Nuvole dense di vapore sulfureo avvolgono le colonne di marmo nero ora silenziose. Ti sfili gli abiti lasciandoti scivolare lento nell'acqua bollente delle vasche dei Bagni di Cenere mentre la fatica degli scontri si scioglie dai muscoli uno dopo l'altro.\n\nPochi istanti dopo l'aria vibra di scintille viola: **Sera** compare seduta sul bordo di pietra in piena **forma umana**, i capelli scuri umidi di vapore e le gambe nude immerse fino alle ginocchia. Scivola alle tue spalle passandoti le mani calde e l'olio profumato sul collo e sulla schiena mentre ride piano contro il tuo orecchio: «Non abituarti troppo al lusso, mio {Signore/Signora}… lassù nella Corte di Velluto l'acqua brucia molto di più.»",
           "effetti": {
             "hp": 40,
             "igiene": 100,
@@ -1861,7 +2100,7 @@
           "condizioni": {
             "richiede_flag": "ponte_liberato"
           },
-          "esito": "Un convoglio di mercanti ti riconosce sul ponte e ti lascia una cassa di ringraziamento: +45 Oro e un Olio Afrodisiaco di Kharven.",
+          "esito": "La vecchia sbarra ferrata di Vance e Leda è stata divelta e gettata nel canale. Sul Ponte delle Chiuse i carri carichi di spezie, cuoio e seta passano finalmente senza essere perquisiti né spogliati dai doganieri corrotti.\n\nIl capo di una carovana ti riconosce dal ferro del Collare Spezzato e ferma i cavalli proprio davanti a te scendendo con una cassetta sigillata: «Hai ripulito il ponte migliore dei Bassifondi. I mercanti liberi non dimenticano i debiti: tieni **45 monete d'oro** e quest'**Olio Afrodisiaco** appena arrivato dal porto!»",
           "effetti": {
             "oro": 45,
             "item": "olio_caldo",
@@ -1894,15 +2133,15 @@
         },
         {
           "id": "covo_prig",
-          "titolo": "Prigioniere, Sottomesse & Modifica (13 Slot)",
+          "titolo": "Prigioniere, Sottomesse & Modifica (14 Slot)",
           "sottotitolo": "Equipaggia vestiti/vincoli/giochi, addestra o consacra a Sottomessa",
           "tipo": "png",
           "azione": "apri_prigioniere"
         },
         {
           "id": "covo_sala_clinica",
-          "titolo": "Sala Clinica Privata (Medical Play nel Covo)",
-          "sottotitolo": "Usa Speculum, Sounding, Enema, Apribocca ed E-Stim sulle Prigioniere o con Sera",
+          "titolo": "🩺 Sala Clinica del Covo (50 Procedure -35% & Visite Gratis)",
+          "sottotitolo": "Esegui potenziamenti clinici permanenti sulle tue Sub a prezzo scontato o visite libere",
           "tipo": "png",
           "azione": "medical_covo"
         },
@@ -1922,14 +2161,11 @@
         },
         {
           "id": "covo_riposo",
-          "titolo": "Riposa nel Covo (Gratis)",
-          "sottotitolo": "Full HP/MP, 0% Stanchezza, attiva ciclo passivo Obbedienza/Oro",
+          "titolo": "Dormi nel tuo Covo (Gratis · 7 Ore · Full ENE/HP/MP)",
+          "sottotitolo": "Recupera 100% Sonno/Energie, HP, MP e fa riposare le tue Sub",
           "tipo": "esamina",
           "esito": "Chiudi la porta ferrata del Sotterraneo e dormi al sicuro: le forze tornano al massimo mentre il tuo Covo lavora per te.",
-          "effetti": {
-            "riposo": true,
-            "avanza_tempo": 1
-          }
+          "azione": "dormi_covo"
         },
         {
           "id": "covo_esci",
@@ -1967,7 +2203,7 @@
           "condizioni": {
             "richiede_flag": "capitolo_1_completato"
           },
-          "esito": "Il cancello d'oro verso il secondo quartiere — **La Corte di Velluto** — si è aperto davanti al tuo Sigillo. Puoi restare nei Bassifondi quanto vuoi per comprare tutto il catalogo, consacrare le tue Sottomesse e completare i Collezionabili in attesa del Capitolo 2!"
+          "esito": "Oltre i bracieri spenti della Darsena di Marrok si innalza l'imponente scalinata di marmo venato che conduce fuori dai canali verso i palazzi sospesi del secondo quartiere: **La Corte di Velluto**. Le enormi ante dorate portano ancora il sigillo dei Quattro Vicari, ma davanti al **Primo Sigillo d'Ossidiana** che pulsa al tuo petto le serrature runiche fremono già pronte a cedere.\n\nIn lontananza, oltre la nebbia cremisi, brillano le finestre illuminate dei saloni d'asta, delle logge nobiliari e dei palazzi dove i Vicari hanno nascosto il secondo frammento del tuo antico potere. Puoi restare nei Bassifondi quanto vuoi per conquistare la Fossa Clandestina, completare le 5 Taglie, potenziare te e le tue Sub nei 6 Reparti Clinici e raccogliere tutti i Set prima di salire verso il **Capitolo 2**!"
         },
         {
           "id": "dars_torna",
@@ -1987,6 +2223,13 @@
       "descrizione": "Un salone di pietra levigata illuminato da lampade a olio bianco, dove odore di erbe antisettiche si mescola a olio caldo e cuoio sterile. Al centro domina un **lettino clinico in ferro battuto con staffe regolabili**, accanto a vetrine piene di **speculum a vite, sonde d'argento per sounding, sacche da enema e apribocca metallici**.\n\n**Dottoressa Vespera** si infila lentamente un paio di guanti chirurgici in lattice nero, osservandoti sopra gli occhiali d'ottone: «Qui non faccio chiacchiere. Che tu voglia acquistare strumenti seri, farmi visitare una tua prigioniera o salire personalmente sulle staffe come paziente, scegli la procedura.»",
       "punti": [
         {
+          "id": "amb_reparti",
+          "titolo": "🩺 I 6 Reparti Clinici di Vespera (50 Procedure & Bonus Permanenti)",
+          "sottotitolo": "Potenziamenti permanenti su Sub (Elasticità, -Dolore, Spezza Limiti, Metabolismo) e sul PG!",
+          "tipo": "png",
+          "azione": "clinic_catalog_amb"
+        },
+        {
           "id": "amb_shop",
           "titolo": "Catalogo Clinico (Speculum, Enema, Sounding, Apribocca)",
           "sottotitolo": "Acquista strumenti Medical Play per te, per le prigioniere e per il Covo",
@@ -1995,15 +2238,15 @@
         },
         {
           "id": "amb_visita_dom",
-          "titolo": "Visita Clinica Completa su una Prigioniera / Sottomessa (Dom)",
-          "sottotitolo": "Storia interattiva lunga (4 fasi, 600–900 parole) · Speculum, Enema, Sounding, E-Stim · 30 Oro",
+          "titolo": "Visita Clinica Libera su una Sub (4 Fasi · 30 Oro)",
+          "sottotitolo": "Sessione narrativa libera (Speculum, Enema, Sounding, E-Stim)",
           "tipo": "png",
           "azione": "medical_dom_ambulatorio"
         },
         {
           "id": "amb_visita_sub",
-          "titolo": "Sali sulle Staffe come Paziente di Vespera (Sub · Cure Gratis / +Oro)",
-          "sottotitolo": "Storia interattiva lunga (4 fasi, 600–900 parole) · Subisci ispezione, speculum, enema o sounding",
+          "titolo": "Sali sulle Staffe come Paziente Libero (Sub · +Oro/Cure)",
+          "sottotitolo": "Visita libera da paziente sulle staffe di Vespera (Cooldown 4h)",
           "tipo": "png",
           "azione": "medical_sub_ambulatorio"
         },
@@ -2014,7 +2257,9 @@
           "tipo": "uscita",
           "vai_a": "piazza_canali"
         }
-      ]
+      ],
+      "descrizione_giorno": "Nella luce pulita del giorno l'**Ambulatorio della Cerusica** risplende di acciaio sterile e boccette ordinate lungo le mensole. **Dottoressa Vespera** aggiorna i suoi referti clinici accanto al lettino in ferro battuto con le staffe pronte per visite, procedure permanenti e potenziamenti.",
+      "descrizione_notte": "Di notte le lampade a olio bianco dell'**Ambulatorio della Cerusica** proiettano ombre taglienti sul lettino con le staffe d'acciaio. È l'ora in cui Vespera accoglie i pazienti più discreti dei Bassifondi e della Corte di Velluto per esperimenti di dilatazione, elettrostimolazione e riprogrammazione nervosa."
     }
   },
   "covi_tiers": [

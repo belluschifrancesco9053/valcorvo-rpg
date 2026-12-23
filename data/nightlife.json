@@ -1,0 +1,669 @@
+{
+  "pit_champions": [
+    {
+      "rank": 1,
+      "id": "pit_champ_1",
+      "scontro_id": "fossa_champ_1",
+      "flag": "fossa_c1_done",
+      "nome": "Rask il Doganiere Scartato",
+      "titolo": "Rank 1 · Il Picchiatore dei Moli",
+      "lv": 2,
+      "entry_oro": 25,
+      "prize_oro": 85,
+      "xp": 75,
+      "capturable": null,
+      "desc": "Ex guardia cacciata per brutalità: picchia duro con le mani fasciate di corda e ama spogliare gli sfidanti sul tappeto di sabbia."
+    },
+    {
+      "rank": 2,
+      "id": "pit_champ_2",
+      "scontro_id": "fossa_champ_2",
+      "flag": "fossa_c2_done",
+      "nome": "Zara la Vipera Nuda",
+      "titolo": "Rank 2 · Regina della Lotta Svestita",
+      "lv": 3,
+      "entry_oro": 40,
+      "prize_oro": 140,
+      "xp": 115,
+      "capturable": {
+        "id": "prig_zara",
+        "nome": "Zara, la Vipera della Fossa",
+        "archetipo": "Lottatrice",
+        "genere": "donna",
+        "forza": 15,
+        "magia": 10,
+        "obbedienza": 50,
+        "stress": 6,
+        "rango": "prigioniera",
+        "ruolo": "Lotta Svestita / Fossa / Club",
+        "note": "Catturata sul tappeto della Fossa Clandestina dopo una sfida all'ultimo respiro."
+      },
+      "desc": "Combatte completamente unta d'olio e mezza nuda: agile, sfacciata, sfinisce i rivali tra prese erotiche e soffocamento tra le cosce. Catturabile se vinci!"
+    },
+    {
+      "rank": 3,
+      "id": "pit_champ_3",
+      "scontro_id": "fossa_champ_3",
+      "flag": "fossa_c3_done",
+      "nome": "Fratello Malakor delle Catene",
+      "titolo": "Rank 3 · Il Flagellante",
+      "lv": 4,
+      "entry_oro": 60,
+      "prize_oro": 210,
+      "xp": 160,
+      "capturable": null,
+      "desc": "Monaco rinnegato coperto di cicatrici: usa catene pesanti e incantesimi d'ombra bruciante per mettere in ginocchio chiunque osi sfidarlo."
+    },
+    {
+      "rank": 4,
+      "id": "pit_champ_4",
+      "scontro_id": "fossa_champ_4",
+      "flag": "fossa_c4_done",
+      "nome": "Astrid la Spezzacollo",
+      "titolo": "Rank 4 · Valchiria d'Ossidiana",
+      "lv": 5,
+      "entry_oro": 85,
+      "prize_oro": 300,
+      "xp": 210,
+      "capturable": {
+        "id": "prig_astrid",
+        "nome": "Astrid, Valchiria della Fossa",
+        "archetipo": "Campionessa",
+        "genere": "donna",
+        "forza": 19,
+        "magia": 11,
+        "obbedienza": 55,
+        "stress": 8,
+        "rango": "prigioniera",
+        "ruolo": "Scorta d'Élite / Disciplina / Fossa",
+        "note": "Ex Rank 4 della Fossa: una furia indomabile che obbedisce solo a chi l'ha piegata nella sabbia."
+      },
+      "desc": "Alta, muscolosa e spietata, in corazza di cuoio aperto e stivali ferrati. Spezza le guardie fisiche in due colpi. Catturabile se vinci!"
+    },
+    {
+      "rank": 5,
+      "id": "pit_champ_5",
+      "scontro_id": "fossa_champ_5",
+      "flag": "fossa_c5_done",
+      "nome": "Re Vargo, Signore della Fossa",
+      "titolo": "Rank 5 · CAMPIONE INDISCUSSO",
+      "lv": 6,
+      "entry_oro": 120,
+      "prize_oro": 480,
+      "xp": 300,
+      "capturable": null,
+      "trofeo": "tr_fossa_re",
+      "desc": "L'imbattuto sovrano dell'arena sotterranea. Batterlo ti consacra Campione della Fossa Clandestina (+15 Timore, Trofeo e rispetto assoluto in tutti i Bassifondi!)."
+    }
+  ],
+  "scontri": {
+    "fossa_quick_1": {
+      "id": "fossa_quick_1",
+      "nome": "Fossa Clandestina — Incontro a Scommessa",
+      "intro_lotta": "La folla urla sbattendo i boccali sulle assi mentre scendi nella sabbia rossa della **Fossa Clandestina**. Il tuo avversario — un **Gladiatore dei Vicoli** lucido di sudore — si batte i pugni sul petto ghignando feroce: «Vediamo se stasera incasso l'oro o mi prendo il tuo corpo davanti a tutti!»",
+      "descrizione": "Incontro rapido a scommessa nella Fossa Clandestina.",
+      "ricompense": {
+        "xp": 45,
+        "oro": 0
+      },
+      "nemici": [
+        {
+          "nome": "Bramon, Gladiatore dei Vicoli",
+          "livello": 2,
+          "genere": "uomo",
+          "ruolo": "Bloccante",
+          "abiti": "Scomposto",
+          "hp_max": 58,
+          "libido_max": 62,
+          "atk": 13,
+          "def": 8,
+          "erotic_pwr": 14,
+          "debolezze": [
+            "Piacere",
+            "Vincolo"
+          ],
+          "resistenze": [
+            "Fisico"
+          ],
+          "oggetti_nemico": [
+            "polsiere_cuoio",
+            "collare_ferro"
+          ],
+          "attacchi": [
+            {
+              "nome": "Gancio da Sabbia",
+              "tipo": "Fisico",
+              "hp": 12,
+              "lib": 4,
+              "desc": "Ti scarica un destro pesante al fianco tra il boato della folla."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Schiacciamento nella Sabbia",
+              "tipo": "Piacere",
+              "hp": 3,
+              "lib": 18,
+              "desc": "Ti ribalta sul tappeto strofinandosi pesantemente addosso mentre gli scommettitori fischiano."
+            }
+          ]
+        }
+      ]
+    },
+    "fossa_quick_naked": {
+      "id": "fossa_quick_naked",
+      "nome": "Fossa Clandestina — Lotta Svestita (No-Abiti!)",
+      "intro_lotta": "Secondo le regole della **Lotta Svestita**, entrambi lasciate gli abiti al bordo della sabbia prima che il gong risuoni. **Mila l'Oliata**, pelle lucida d'olio caldo e sorriso predatorio, ti gira attorno a mani nude: «Niente vestiti, niente armature — solo pelle contro pelle finché uno dei due non cede!»",
+      "descrizione": "Duello svestito e unto d'olio: Libido altissima, perfetto anche per il Percorso SUB.",
+      "ricompense": {
+        "xp": 55,
+        "oro": 0
+      },
+      "nemici": [
+        {
+          "nome": "Mila l'Oliata, Lottatrice Nuda",
+          "livello": 3,
+          "genere": "donna",
+          "ruolo": "Provocatore",
+          "abiti": "Esposto",
+          "hp_max": 64,
+          "libido_max": 66,
+          "atk": 12,
+          "def": 6,
+          "erotic_pwr": 19,
+          "debolezze": [
+            "Piacere",
+            "Vincolo"
+          ],
+          "resistenze": [
+            "Ombra"
+          ],
+          "oggetti_nemico": [
+            "plug_piccolo",
+            "morsetti_capezzoli"
+          ],
+          "attacchi": [
+            {
+              "nome": "Presa Scivolosa",
+              "tipo": "Fisico",
+              "hp": 10,
+              "lib": 11,
+              "desc": "Mila scivola col corpo unto d'olio chiudendoti le costole tra le cosce nude."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Forbice Bollente sul Viso",
+              "tipo": "Piacere",
+              "hp": 2,
+              "lib": 23,
+              "desc": "Ti blocca a terra serrandoti la bocca sulla sua figa lucida d'olio tra gli applausi della Fossa!"
+            }
+          ]
+        }
+      ]
+    },
+    "fossa_champ_1": {
+      "id": "fossa_champ_1",
+      "nome": "Fossa Rank 1 — Rask il Doganiere Scartato",
+      "intro_lotta": "Il banditore urla il tuo nome nella polvere rossa. **Rask**, enorme e pieno di cicatrici di frusta, sputa nella sabbia stringendo le fasce di corda attorno alle nocche: «Ti piego in tre minuti e mi bevo la tua posta!»",
+      "descrizione": "Sfida ufficiale Rank 1 della Fossa Clandestina.",
+      "ricompense": {
+        "xp": 75,
+        "oro": 0
+      },
+      "nemici": [
+        {
+          "nome": "Rask, Doganiere Scartato",
+          "livello": 2,
+          "genere": "uomo",
+          "ruolo": "Bloccante",
+          "abiti": "Scomposto",
+          "hp_max": 68,
+          "libido_max": 64,
+          "atk": 14,
+          "def": 9,
+          "erotic_pwr": 13,
+          "debolezze": [
+            "Piacere",
+            "Ombra"
+          ],
+          "resistenze": [
+            "Fisico"
+          ],
+          "oggetti_nemico": [
+            "polsiere_cuoio",
+            "bavaglio_sfera"
+          ],
+          "attacchi": [
+            {
+              "nome": "Montante Fasciato",
+              "tipo": "Fisico",
+              "hp": 14,
+              "lib": 5,
+              "desc": "Rask ti centra allo stomaco con un pugno fasciato di corda ruvida."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Presa da Sbarre",
+              "tipo": "Piacere",
+              "hp": 4,
+              "lib": 18,
+              "desc": "Ti inchioda al palo di bordo arena strappandoti gli abiti davanti agli scommettitori."
+            }
+          ]
+        }
+      ]
+    },
+    "fossa_champ_2": {
+      "id": "fossa_champ_2",
+      "nome": "Fossa Rank 2 — Zara la Vipera Nuda",
+      "intro_lotta": "Un boato osceno accoglie l'ingresso di **Zara la Vipera**: pelle olivastra lucida d'olio caldo, soli stivali stringati e cinghie di pelle sulle cosce. Ti fissa leccandosi le dita: «Se batti me ti puoi mettere anche il guinzaglio al mio collo — ma se vinciamo io e la sabbia, stasera ti uso come sgabello davanti a tutta la Fossa!»",
+      "descrizione": "Sfida ufficiale Rank 2 · Zara catturabile!",
+      "ricompense": {
+        "xp": 115,
+        "oro": 0
+      },
+      "nemici": [
+        {
+          "nome": "Zara, la Vipera Nuda",
+          "livello": 3,
+          "genere": "donna",
+          "ruolo": "Provocatore",
+          "abiti": "Esposto",
+          "hp_max": 78,
+          "libido_max": 76,
+          "atk": 15,
+          "def": 8,
+          "erotic_pwr": 22,
+          "debolezze": [
+            "Vincolo",
+            "Fisico"
+          ],
+          "resistenze": [
+            "Piacere"
+          ],
+          "oggetti_nemico": [
+            "bavaglio_sfera",
+            "plug_piccolo",
+            "morsetti_capezzoli"
+          ],
+          "attacchi": [
+            {
+              "nome": "Calcio Frustato",
+              "tipo": "Fisico",
+              "hp": 13,
+              "lib": 10,
+              "desc": "Zara scatta con una frustata di tacco che ti fa barcollare nella sabbia."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Morso della Vipera",
+              "tipo": "Piacere",
+              "hp": 3,
+              "lib": 25,
+              "desc": "Ti avvolge le gambe attorno alla vita schiacciandoti il bacino contro il suo inguine bollente."
+            }
+          ]
+        }
+      ]
+    },
+    "fossa_champ_3": {
+      "id": "fossa_champ_3",
+      "nome": "Fossa Rank 3 — Fratello Malakor delle Catene",
+      "intro_lotta": "Le torce tremano quando **Fratello Malakor** entra nella Fossa trascinando due metri di catene brunite. Gli occhi bianchi d'ombra bruciano sotto il cappuccio lacero: «La carne si tempra solo nel ferro e nel fuoco!»",
+      "descrizione": "Sfida ufficiale Rank 3 · Arcanista/Bloccante.",
+      "ricompense": {
+        "xp": 160,
+        "oro": 0
+      },
+      "nemici": [
+        {
+          "nome": "Fratello Malakor delle Catene",
+          "livello": 4,
+          "genere": "uomo",
+          "ruolo": "Arcanista",
+          "abiti": "Scomposto",
+          "hp_max": 94,
+          "libido_max": 86,
+          "atk": 16,
+          "def": 11,
+          "erotic_pwr": 20,
+          "debolezze": [
+            "Fisico",
+            "Piacere"
+          ],
+          "resistenze": [
+            "Ombra"
+          ],
+          "oggetti_nemico": [
+            "manette_acciaio",
+            "collare_ferro",
+            "cintura_castita"
+          ],
+          "attacchi": [
+            {
+              "nome": "Catena Ardente",
+              "tipo": "Ombra",
+              "hp": 16,
+              "lib": 13,
+              "desc": "Le maglie arroventate d'energia viola fischiano strappando stoffa e pelle."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Penitenza Pubblica",
+              "tipo": "Vincolo",
+              "hp": 5,
+              "lib": 24,
+              "desc": "Ti avvolge il collo di catene spingendoti sulle ginocchia davanti al suo inguine."
+            }
+          ]
+        }
+      ]
+    },
+    "fossa_champ_4": {
+      "id": "fossa_champ_4",
+      "nome": "Fossa Rank 4 — Astrid la Spezzacollo",
+      "intro_lotta": "**Astrid la Spezzacollo** balza nella sabbia dall'alto della balaustra facendo tremare le assi. Alta, spalle scolpite, corsetto di cuoio nero aperto e guanti borchiati: «Finalmente qualcuno con le palle di salire fino al quarto gradino! Fammi sudare sul serio o ti rompo le costole e ti uso come tappetino!»",
+      "descrizione": "Sfida ufficiale Rank 4 · Astrid catturabile!",
+      "ricompense": {
+        "xp": 210,
+        "oro": 0
+      },
+      "nemici": [
+        {
+          "nome": "Astrid, Valchiria della Fossa",
+          "livello": 5,
+          "genere": "donna",
+          "ruolo": "Boss",
+          "abiti": "Scomposto",
+          "hp_max": 116,
+          "libido_max": 96,
+          "atk": 19,
+          "def": 12,
+          "erotic_pwr": 22,
+          "debolezze": [
+            "Piacere",
+            "Ombra"
+          ],
+          "resistenze": [
+            "Fisico"
+          ],
+          "oggetti_nemico": [
+            "manette_acciaio",
+            "collare_estim",
+            "bavaglio_sfera"
+          ],
+          "attacchi": [
+            {
+              "nome": "Ginocchiata Valchiria",
+              "tipo": "Fisico",
+              "hp": 19,
+              "lib": 8,
+              "desc": "Astrid ti afferra la nuca scaricandoti una ginocchiata brutale allo sterno!"
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Schiacciamento della Valchiria",
+              "tipo": "Piacere",
+              "hp": 6,
+              "lib": 27,
+              "desc": "Ti sbatte di schiena nella sabbia e ti si siede sulla faccia ridendo feroce tra le urla dell'arena!"
+            }
+          ]
+        }
+      ]
+    },
+    "fossa_champ_5": {
+      "id": "fossa_champ_5",
+      "nome": "Fossa Rank 5 — Re Vargo, Signore della Fossa",
+      "intro_lotta": "La Fossa esplode in un ruggito assordante. **Re Vargo** — un colosso segnato da cento vittorie, mantello di pelliccia strappato e guanti di ferro — scende lentamente le scale fino al centro della sabbia fissando il tuo Collare Spezzato: «Ho sentito il tuo nome fino a qui giù. Questa notte la Fossa incorona un solo padrone!»",
+      "descrizione": "Finale Assoluto della Fossa Clandestina · Titolo di Campione!",
+      "ricompense": {
+        "xp": 300,
+        "oro": 0
+      },
+      "nemici": [
+        {
+          "nome": "Re Vargo, Signore della Fossa",
+          "livello": 6,
+          "genere": "uomo",
+          "ruolo": "Boss",
+          "abiti": "Scomposto",
+          "hp_max": 146,
+          "libido_max": 115,
+          "atk": 22,
+          "def": 14,
+          "erotic_pwr": 24,
+          "debolezze": [
+            "Piacere",
+            "Vincolo"
+          ],
+          "resistenze": [
+            "Fisico",
+            "Ombra"
+          ],
+          "oggetti_nemico": [
+            "collare_estim",
+            "manette_acciaio",
+            "gabbia_castita"
+          ],
+          "attacchi": [
+            {
+              "nome": "Maglio di Vargo",
+              "tipo": "Fisico",
+              "hp": 22,
+              "lib": 10,
+              "desc": "Un colpo devastante con il guanto ferrato che fa volare la sabbia tutt'intorno!"
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Tributo al Re della Fossa",
+              "tipo": "Piacere",
+              "hp": 8,
+              "lib": 29,
+              "desc": "Ti solleva di peso per la gola schiacciandoti nudo contro il palo centrale mentre l'arena impazzisce!"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "night_hunts": [
+    {
+      "id": "nh_nobile_ubriaco",
+      "titolo": "Il Nobile Ubriaco della Corte di Velluto",
+      "testo": "In una calle stretta che profuma di vino spezzato, un giovane aristocratico della **Corte di Velluto** in mantello cremisi barcolla da solo lontano dalla sua scorta, ridendo tra sé mentre si regge a un muro umido. Alla cintura gli penzola una borsa gonfia d'oro e una fiala lucente.\n\nAppena ti sente arrivare si volta con gli occhi lucidi e un sorriso viziato: «Ah… un abitante dei Bassifondi! Vieni qui: ti pago bene se mi tieni compagnia dieci minuti in questo vicolo… o vuoi solo provare a mettermi le mani addosso?»",
+      "scelte": [
+        {
+          "id": "nh1_dom",
+          "titolo": "Sbattilo contro il muro, fagli vuotare il borsello e mettilo in ginocchio! (Test ATK/Timore)",
+          "sub": "Successo: +55 Oro, +6 Timore, +25 XP · Fallimento: arrivano le sue guardie (-12 HP)",
+          "test": {
+            "stat": "timore_atk",
+            "dc": 15
+          },
+          "esito_ok": "Lo inchiodi al muro con una mano sulla gola spegnendogli subito la risata viziata: il nobile sbianca, si inginocchia tremante baciandoti lo stivale e ti consegna tutto il borsello (**+55 Oro**) pur di tornare intero alla carrozza!",
+          "eff_ok": {
+            "oro": 55,
+            "timore": 6,
+            "dom_sub": 5,
+            "xp": 25
+          },
+          "esito_fail": "Il nobile fischia acuto richiamando due guardie dall'angolo: riesci a sganciarti nel buio ma rimedi una bastonata secca alla spalla (-12 HP)!",
+          "eff_fail": {
+            "hp": -12
+          }
+        },
+        {
+          "id": "nh1_sed",
+          "titolo": "Stai al suo gioco sporco nel vicolo buio per spillargli l'intera borsa (+65 Oro, +30 Voglia, +7 Preda)",
+          "sub": "Scena spinta notturna con ricompensa alta",
+          "esito": "Gli scivoli contro appoggiandolo al muro umido e lavori di bocca e mani con maestria spietata finché il nobile ubriaco non esplode gemendo con le ginocchia molli, lasciandoti scivolare in tasca **65 Oro** senza nemmeno accorgersene!",
+          "eff": {
+            "oro": 65,
+            "libido": 30,
+            "preda": 7,
+            "dom_sub": -4,
+            "xp": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "nh_pet_fuggito",
+      "titolo": "Pet Fuggito nella Nebbia dei Moli",
+      "testo": "Sotto un ponte basso senti un tintinnio metallico rapido e un respiro affannoso: accovacciato tra due barche rovesciate c'è un giovane **pet umano** scappato a qualche mercante, con orecchie di cuoio, guanti a zampa e un guinzaglio rotto ancora appeso al collare.\n\nDietro l'angolo risuonano le voci stizzite del suo padrone che lo cerca con una lanterna offrendo una ricompensa a chi glielo riporta subito.",
+      "scelte": [
+        {
+          "id": "nh2_riporta",
+          "titolo": "Afferra il guinzaglio rotto e riconsegnalo al mercante (+45 Oro, +4 Timore, +20 XP)",
+          "sub": "Ricompensa immediata e pulita",
+          "esito": "Calmi il pet con una mano ferma sul collare e lo conduci fuori dall'ombra fino al mercante trafelato, che ti paga subito **45 Oro** ringraziandoti con un inchino!",
+          "eff": {
+            "oro": 45,
+            "timore": 4,
+            "dom_sub": 3,
+            "xp": 20
+          }
+        },
+        {
+          "id": "nh2_gioca",
+          "titolo": "Fai sparire il mercante indicando la strada sbagliata e divertiti col pet nascosto (+32 Voglia, +1 Olio Lubrificante)",
+          "sub": "Scena bollente sotto le barche + bottino",
+          "esito": "Depisti il mercante verso il molo opposto, poi scivoli tra le barche dove il pet — grato e già acceso di calore — ti serve avidamente in ginocchio prima di lasciarti una boccetta di **Olio Lubrificante Alchemico** presa dalla sua stalla e svanire nei vicoli!",
+          "eff": {
+            "libido": 32,
+            "item": "lubrificante_alchemico",
+            "xp": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "nh_tetto_sera",
+      "titolo": "✦ Appuntamento Segreto con Sera sui Tetti",
+      "testo": "Mentre scruti i vicoli dall'alto di una passerella deserta, un vortice di scintille scarlatte ti avvolge alle spalle: **Sera** atterra leggera sul parapetto in piena **forma umana**, i capelli scuri mossi dal vento freddo della notte e un sorriso incantevole e pericoloso.\n\n«Tutta Kharven dorme o si vende là sotto… e guarda noi due qui sopra,» sussurra sporgendosi verso il tuo collo sopra il Collare Spezzato. «Stasera niente liti: scegli tu se vuoi prendermi qui sui tetti davanti alla luna, o se vuoi che ti faccia venire io finché non cadi sulle ginocchia.»",
+      "scelte": [
+        {
+          "id": "nh3_dom",
+          "titolo": "Piega Sera sul parapetto di pietra sotto la luna (+8 Fiducia, +6 Dominio Sera, +20 MP, Libido 0)",
+          "sub": "Scena romantica/erotica Dom con Sera",
+          "esito": "La afferri per i fianchi piegandola sul bordo di pietra affacciato sui canali nebbiosi, stringendole le ali scure mentre la prendi con ritmo profondo e padrone fino a strapparle un urlo estatico contro il cielo notturno (+8 Fiducia, +6 Dominio su Sera, +20 MP)!",
+          "eff": {
+            "sera_fiducia": 8,
+            "sera_dom": 6,
+            "mp": 20,
+            "libido": -100,
+            "dom_sub": 5,
+            "xp": 25
+          }
+        },
+        {
+          "id": "nh3_sub",
+          "titolo": "Stenditi sulle tegole e lascia che Sera ti cavalchi fino a svuotarti (+8 Fiducia, -5 Dom, +25 HP, Libido 0)",
+          "sub": "Scena bollente Sub con Sera",
+          "esito": "Ti lasci spingere di schiena sul tetto caldo mentre **Sera** ti monta con una fame divina, alternando morsi sul collo e risate basse finché non esplodi dentro la sua magia calda recuperando energie (+25 HP, +8 Fiducia Sera)!",
+          "eff": {
+            "sera_fiducia": 8,
+            "hp": 25,
+            "libido": -100,
+            "dom_sub": -5,
+            "xp": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "nh_contrabbando_notte",
+      "titolo": "Scarico Clandestino sui Moli Bui",
+      "testo": "Sotto la nebbia fitta del canale morto due barche nere stanno scaricando casse prive di sigilli doganali. Sono solo tre uomini nervosi e mal armati: hanno casse di sete, vini e fiale alchemiche sparse sul pontile.",
+      "scelte": [
+        {
+          "id": "nh4_pizzo",
+          "titolo": "Esci dall'ombra e pretendi la tua «quota dei Bassifondi»! (Test Timore/ATK)",
+          "sub": "Successo: +60 Oro, +1 Fiala, +6 Timore · Fallimento: rissa lampo (-14 HP)",
+          "test": {
+            "stat": "timore_atk",
+            "dc": 16
+          },
+          "esito_ok": "Appena vedono il tuo volto e il Collare Spezzato sotto la lanterna, il capo barcaiolo non fiata: ti allunga subito **60 Oro** e una **Fiala di Sangue Dolce** pur di continuare a scaricare in pace!",
+          "eff_ok": {
+            "oro": 60,
+            "item": "pozione_cura",
+            "timore": 6,
+            "xp": 30
+          },
+          "esito_fail": "Uno dei contrabbandieri ti tira una remata a tradimento prima di tagliare le cime e spingere le barche al largo (-14 HP)!",
+          "eff_fail": {
+            "hp": -14
+          }
+        },
+        {
+          "id": "nh4_ruba",
+          "titolo": "Sfila in silenzio una cassa piccola dal bordo del pontile (Test SPD)",
+          "sub": "Successo: +38 Oro, +1 Olio Lubrificante · Fallimento: niente bottino",
+          "test": {
+            "stat": "spd",
+            "dc": 11
+          },
+          "esito_ok": "Strisci come un'ombra dietro le bitte, apri la cassa più vicina e sparisci nel buio con **38 Oro** e un **Olio Lubrificante Alchemico**!",
+          "eff_ok": {
+            "oro": 38,
+            "item": "lubrificante_alchemico",
+            "xp": 22
+          },
+          "esito_fail": "Un cane abbaia dalla barca costringendoti a dileguarti a mani vuote prima che ti vedano.",
+          "eff_fail": {}
+        }
+      ]
+    },
+    {
+      "id": "nh_agguato_vicolo",
+      "titolo": "Imboscata di Due Predoni della Notte",
+      "testo": "Due sagome incappucciate scivolano fuori da un arco buio alle tue spalle chiudendoti il vicolo stretto: «Fermo lì, nottambulo! Lascia qui oro e vestiti se non vuoi finire legato al palo fino all'alba!»",
+      "scelte": [
+        {
+          "id": "nh5_spacca",
+          "titolo": "Spezza subito il più vicino e metti in fuga l'altro! (Test ATK)",
+          "sub": "Successo: +42 Oro, +5 Timore, +25 XP · Fallimento: botte e palpate (-15 HP, -15 Oro)",
+          "test": {
+            "stat": "atk",
+            "dc": 12
+          },
+          "esito_ok": "Scatti per primo mandando il primo predone a sbattere contro i mattoni senza sensi: il compare sbianca e scappa via lasciandoti **42 Oro** sparsi nel fango!",
+          "eff_ok": {
+            "oro": 42,
+            "timore": 5,
+            "xp": 25
+          },
+          "esito_fail": "Ti chiudono in due sbattendoti contro il muro (-15 HP), ti palpano ridendo e ti sfilano 15 monete prima di sparire nella nebbia!",
+          "eff_fail": {
+            "hp": -15,
+            "oro": -15,
+            "libido": 22,
+            "preda": 5
+          }
+        },
+        {
+          "id": "nh5_negozia",
+          "titolo": "Paga 15 Oro di pedaggio notturno per evitare guai (-15 Oro)",
+          "sub": "Nessun danno",
+          "cond": {
+            "oro": 15
+          },
+          "esito": "Lanci 15 monete nel fango e i due si chinano a raccoglierle lasciandoti passare oltre l'arco.",
+          "eff": {
+            "oro": -15,
+            "preda": 2
+          }
+        }
+      ]
+    }
+  ]
+}

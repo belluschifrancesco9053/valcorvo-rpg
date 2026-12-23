@@ -2,17 +2,17 @@
   "return_vulnerable": [
     {
       "id": "rv_mercante_pietoso",
-      "titolo": "Il Mercante Pietoso del Molo",
-      "testo": "Mentre avanzi rasente i muri umidi cercando di coprirti come puoi nel tuo stato, un mercante di stoffe più anziano apre la porta del suo magazzino con una lanterna in mano e si blocca fissandoti. Scuote la testa con un sospiro amaro: «Un'altra vittima dei Mastini… se resti così nei vicoli non arrivi vivo in Piazza. Ti posso dare una vecchia tunica di lino e farti passare dal mio cortile fino all'incrocio, ma mi devi 15 monete — oppure, se non hai oro, mi bastano cinque minuti dietro le balle di lana.»",
+      "titolo": "Il Magazzino di Stoffe sul Molo Vecchio",
+      "testo": "L'aria umida dei canali ti morde la pelle esposta mentre strisci rasente i muri anneriti del Molo Vecchio, cercando l'ombra tra una lanterna e l'altra. A pochi passi, la porta laterale di un deposito di lane si socchiude cigolando: ne esce un vecchio mercante curvo, con una lanterna d'ottone in mano e l'odore forte di spezie e tabacco addosso.\n\nAppena la luce ti illumina in pieno, l'uomo resta fermo sulla soglia squadrandoti con un'espressione che mescola compassione stanca e calcolo da mercante dei Bassifondi. «Un altro conto saldato dai Mastini, eh?» mormora abbassando la fiamma per non attirare occhi dal ponte. «Se attraversi l'incrocio conciat{o/a} così non arrivi vivo fino alla Piazza: a quest'ora i ragazzi del molo fiutano la carne scoperta a mezzo miglio.»\n\nFa un cenno verso l'interno buio del magazzino, pieno di balle di tela grezza. «Ho una vecchia tunica da scaricatore e un cancelletto sul retro che sbuca a due passi dai portici. Mi dai 15 monete sull'unghia e ti faccio sparire in silenzio. Se invece hai le tasche vuote…» Ti lancia un'occhiata lenta che scende fino ai fianchi. «Beh, cinque minuti dietro quelle balle di lana valgono il passaggio e il taglio delle corde.»",
       "scelte": [
         {
           "id": "rv1_paga",
-          "titolo": "Paga 15 Oro per una Tunica Logora e passaggio sicuro (-15 Oro)",
-          "sub": "Ricevi una Tunica da Viaggio e salti un pericolo",
+          "titolo": "Paga 15 Oro per la Tunica e il passaggio sicuro dal cortile (-15 Oro)",
+          "sub": "Ricevi una Tunica Logora e superi il tratto senza guai",
           "cond": {
             "oro": 15
           },
-          "esito": "Il mercante prende le 15 monete, ti getta addosso una tunica di lino grezzo e ti apre il cancelletto sul retro facendoti guadagnare terreno verso la Piazza.",
+          "esito": "Fai scivolare le quindici monete nel palmo calloso del mercante. L'uomo le pesa un secondo senza aggiungere commenti inutili, poi stacca da un chiodo una tunica spessa di lino grezzo e te la lancia sulle spalle.\n\n«Tieni bassa la testa e cammina svelto,» sussurra aprendo il chiavistello arrugginito sul retro. Il cancelletto dà su una calle silenziosa che costeggia il canale secondario: riesci a lasciarti alle spalle gli occhi del Molo Vecchio respirando finalmente a pieni polmoni.",
           "eff": {
             "oro": -15,
             "equip_if_empty": {
@@ -24,12 +24,12 @@
         },
         {
           "id": "rv1_favore",
-          "titolo": "Accetta il «favore» dietro le balle di lana in cambio del passaggio",
-          "sub": "+28 Voglia · +6 Preda · Ti taglia le corde ai polsi se sei legato!",
-          "esito": "Ti pieghi dietro le balle di lana umide lasciando che le mani ruvide del mercante ti palpeggino e si sfoghino sul tuo corpo nudo per lunghi minuti umilianti. Quando ha finito mantiene la parola: ti recide eventuali corde ai polsi, ti lancia una vecchia camicia e ti fa uscire dal cortile.",
+          "titolo": "Accetta lo scambio dietro le balle di lana per il passaggio e la libertà delle mani",
+          "sub": "+30 Voglia · +7 Preda · Ti taglia eventuali corde ai polsi e ti dà una camicia",
+          "esito": "Annuisci a denti stretti seguendolo tra le pile alte di lana grezza, lontano dalla strada. Il vecchio chiude la porta, posa la lanterna su una cassa e ti fa piegare in avanti sopra una balla legata con lo spago: «Così, ferm{o/a} e senza fare storie.»\n\nLe sue mani ruvide corrono senza fretta sulla tua schiena nuda e tra le cosce, saggiando ogni centimetro con calma avida prima di prendersi lo sfogo che ha preteso tra ansimi rochi e pacche pesanti sulle natiche. Quando finisce, mantiene la parola da commerciante: estrae un coltellino ricurvo, recide di netto eventuali vincoli ai polsi, ti butta addosso una vecchia camicia di lino e ti spalanca il passaggio sul retro.",
           "eff": {
-            "libido": 28,
-            "preda": 6,
+            "libido": 30,
+            "preda": 7,
             "dom_sub": -5,
             "free_hands": true,
             "equip_if_empty": {
@@ -40,11 +40,11 @@
         },
         {
           "id": "rv1_rifiuta",
-          "titolo": "«Non ho bisogno della tua carità.» — Prosegui così come sei",
-          "sub": "+2 Timore · Continui allo scoperto",
-          "esito": "Gli volti le spalle a testa alta nonostante lo stato in cui sei e ti rituffi nella nebbia dei canali.",
+          "titolo": "«Tieniti la tua roba e il tuo vicolo.» — Prosegui a testa alta",
+          "sub": "+3 Timore · Continui allo scoperto",
+          "esito": "Sostieni il suo sguardo con una freddezza che fa irrigidire il mercante sulla soglia. «Come ti pare, testa calda,» borbotta richiudendo la porta in fretta. Ti rituffi nella nebbia dei canali fidandoti solo delle tue gambe.",
           "eff": {
-            "timore": 2,
+            "timore": 3,
             "dom_sub": 2
           }
         }
@@ -52,16 +52,16 @@
     },
     {
       "id": "rv_cliente_sporco",
-      "titolo": "Il Cliente Sporco nel Portone",
-      "testo": "Un uomo ben vestito che esce da una bisca ti blocca il passo sotto un arco stretto, i suoi occhi lucidi d'alcol che ti divorano dalla testa ai piedi: «Guarda cosa porta la marea stanotte… un giocattolo scappato! Se urlo arrivano le guardie del ponte in dieci secondi. Inginocchiati in questo portone e fammi passare la voglia con la bocca, così ti taglio io i vincoli e ti lascio passare.»",
+      "titolo": "Il Portone della Bisca Clandestina",
+      "testo": "Proprio mentre imbocchi una calle stretta per evitare la strada maestra, la porta ferrata di una bisca sotterranea si spalanca e ne esce un uomo alto, giubba di velluto stropicciata e alito pesante di liquore d'anice. Ti urta quasi la spalla prima di fermarsi di colpo, le pupille dilatate che scorrono lente sul tuo corpo vulnerabile.\n\n«Per la miseria… questa sì che è fortuna dopo aver perso al tavolo,» ridacchia sbarrandoti il passo con un braccio poggiato alla pietra umida. Dietro di lui il vicolo è un budello cieco; davanti ci sono le lanterne delle guardie sul ponte. «Se alzo appena la voce quelli sulla sbarra ti rimettono i ferri in dieci secondi netti.»\n\nSlaccia lentamente la fibbia della cintura senza staccarti gli occhi di dosso, spingendoti piano verso l'ombra profonda del portone. «Mettiti giù e usa quella bocca come si deve finché non mi passa il nervoso. Se fai un bel lavoro ti taglio via le corde e ti lascio pure dodici monete per il disturbo.»",
       "scelte": [
         {
           "id": "rv2_orale",
-          "titolo": "Inginocchiati nel portone e servilo con la bocca in silenzio",
-          "sub": "+30 Voglia · +8 Preda · Ti libera le mani e ti lascia 12 Oro",
-          "esito": "Ti inginocchi sulle pietre fredde del portone mentre l'uomo ti afferra i capelli guidandoti la bocca sul suo cazzo duro fino in fondo alla gola. Tra gemiti strozzati e saliva lo porti al culmine; quando si ricompone ridendo ti scioglie eventuali vincoli ai polsi e ti getta 12 monete ai piedi prima di sparire.",
+          "titolo": "Scendi in ginocchio nel portone e servilo con la bocca in silenzio",
+          "sub": "+32 Voglia · +8 Preda · +12 Oro · Ti libera le mani",
+          "esito": "Valuti la distanza dal ponte e scegli di non rischiare un'altra cella. Scivoli sulle ginocchia sul selciato freddo mentre l'uomo si sporge contro la pietra e ti spinge il cazzo già gonfio contro le labbra.\n\nTi afferra i capelli alla radice dettando un ritmo ruvido e impaziente che ti riempie la gola di calore e saliva: a ogni spinta senti il suo respiro farsi più rotto finché non ti blocca contro il bacino svuotandosi caldo in bocca con un gemito basso. Quando si ricompone si pulisce le dita sul velluto, recide con un coltellino eventuali legacci ai polsi e lascia cadere dodici monete vicino alle tue ginocchia prima di sparire nella nebbia.",
           "eff": {
-            "libido": 30,
+            "libido": 32,
             "preda": 8,
             "dom_sub": -7,
             "oro": 12,
@@ -70,22 +70,22 @@
         },
         {
           "id": "rv2_spallata",
-          "titolo": "Rifilagli una testata secca allo sterno e scappa nel vicolo! (Test Agilità)",
-          "sub": "Rischioso: se fallisci perdi HP e vieni palpeggiato",
+          "titolo": "Fingi di piegarti e sparagli una testata secca allo sterno! (Test Agilità)",
+          "sub": "Se riesci: scappi subito (+4 Timore). Se fallisci: botte e palpate (-12 HP)",
           "test": {
             "stat": "spd",
             "dc": 10
           },
-          "esito_ok": "Lo centri in pieno petto mandandolo a sbattere contro il portone senza fiato e ti infili di corsa nel vicolo laterale!",
+          "esito_ok": "Abbassi le spalle fingendo di inginocchiarti; appena l'uomo si rilassa slacciando i bottoni, scatti verso l'alto piantandogli la fronte dritta sullo sterno!\n\nL'impatto gli toglie il fiato mandandolo a sbattere contro il battente di ferro con un grugnito strozzato. Scavalchi le sue gambe in mezzo secondo e ti infili di corsa nel vicolo laterale prima che riesca a riprendere aria!",
           "eff_ok": {
             "timore": 4,
             "dom_sub": 3
           },
-          "esito_fail": "Ti schiva e ti sbatte contro la pietra, palpandoti e strusciandosi su di te con arroganza finché non si stanca e ti lascia rotolare nel fango (-12 HP, +22 Voglia).",
+          "esito_fail": "Il tuo scatto è troppo telefonato: l'uomo ti intercetta la spalla, ti sbatte con violenza contro la pietra fredda (-12 HP) e ti inchioda col peso del corpo ridendo feroce. «Vuoi fare il duro conciat{o/a} così?» Ti palpeggia e si strofina addosso con arroganza brutale per lunghi minuti umilianti finché un passo in lontananza non lo spinge a mollarti nel fango.",
           "eff_fail": {
             "hp": -12,
-            "libido": 22,
-            "preda": 5
+            "libido": 24,
+            "preda": 6
           }
         }
       ]
@@ -93,37 +93,37 @@
     {
       "id": "rv_ronda_mastini",
       "titolo": "Ronda dei Mastini sul Ponte Stretto",
-      "testo": "Due torce dondolano nella nebbia proprio davanti a te: è una **ronda dei Mastini del Canale** che pattuglia gli incroci! Uno dei due ti indica ridendo sguaiato: «Ehi! Guarda chi è scappato senza vestiti! Prendiamolo subito che ci divertiamo prima di riportarlo indietro!»",
+      "testo": "Il bagliore arancione di due torce buca la nebbia proprio mentre stai per scavalcare il ponte stretto sui canali interni. Sono due sgherri dei **Mastini del Canale** in turno notturno, manganelli alla cintura e bottiglie mezze vuote in mano. Prima che tu faccia in tempo a schiacciarti dietro il parapetto, la luce di una torcia ti prende in pieno.\n\n«Ehi, guarda chi c'è qui!» abbaia il più grosso fermandosi di colpo. «Quella preda sfacciata che gira mezza nuda per il quartiere! Scommetto che hai appena saltato una cella o una dogana.»\n\nI due si aprono a ventaglio chiudendoti il ponte davanti e ridendo sguaiati mentre avanzano passo dopo passo: «O paghi la tassa della ronda sul parapetto proprio adesso — senza fare rumore — o ti trasciniamo giù sul molo e vediamo quanto resisti in due contro uno!»",
       "scelte": [
         {
           "id": "rv3_scappa",
-          "titolo": "Tuffati nei vicoli laterali e corri a perdifiato! (Test Agilità / Fatica)",
-          "sub": "Rischio alto se sei ferito o con cavigliere!",
+          "titolo": "Scavalca il muretto basso del ponte e scatta giù tra i vicoli! (Test Agilità)",
+          "sub": "Molto più duro se hai le mani legate o sei ferito",
           "test": {
             "stat": "spd",
             "dc": 12
           },
-          "esito_ok": "Sfrutti le ombre strette tra i magazzini, salti una catasta di casse e semini la ronda col fiato rotto in gola!",
+          "esito_ok": "Senza dire una parola punti il bordo del parapetto, ti lasci cadere sul gradino della banchina inferiore e corri lungo il canale basso prima che le loro torce riescano a seguirti.\n\nLe loro bestemmie si perdono dietro la curva dei magazzini: hai il cuore in gola e i muscoli in fiamme (-4 HP), ma sei ancora libero e più vicino alla Piazza.",
           "eff_ok": {
             "hp": -4,
             "timore": 2
           },
-          "esito_fail": "Un piede ti scivola sul fango e la ronda ti raggiunge! Ti schiacciano al muro strappandoti gli ultimi stracci, ti umiliano a turni tra schiaffi e palpate sporche e ti rubano 15 Oro prima di mollarti lì ridendo.",
+          "esito_fail": "Un sasso viscido tradisce il tuo appoggio e rotoli sul selciato: in tre secondi entrambi i Mastini ti sono addosso! Ti inchiodano contro il parapetto strappandoti gli ultimi stracci rimasti, ti umiliano a turni tra schiaffi sonori sulle natiche e mani sporche infilate ovunque, e ti alleggeriscono di 15 monete prima di buttarti a terra ridendo.",
           "eff_fail": {
             "hp": -16,
             "oro": -15,
-            "libido": 32,
-            "preda": 8,
+            "libido": 34,
+            "preda": 9,
             "strip_clothes": true
           }
         },
         {
           "id": "rv3_cedi",
-          "titolo": "Abbassa la testa e subisci la loro «tassa» sul muro per evitare le botte",
-          "sub": "Niente danni fisici, ma +35 Voglia · +10 Preda · -6 Dom",
-          "esito": "Appoggi la fronte alla pietra fredda mentre i due Mastini ti perquisiscono, ti palpeggiano le natiche e si strusciano pesantemente su di te tra risate oscene finché non si annoiano e ti lasciano proseguire tremante.",
+          "titolo": "Appoggia le mani sul parapetto e subisci la loro «tassa» senza farti massacrare",
+          "sub": "Eviti le botte e non perdi oro, ma +36 Voglia · +10 Preda · -6 Dom",
+          "esito": "Valuti le tue forze e decidi di non finire pestat{o/a} a sangue sul ponte. Appoggi i palmi sulla pietra gelida mentre i due Mastini si avvicinano ridendo pesante: uno ti blocca la nuca tenendoti la guancia contro il muro, l'altro ti palpa, ti spreme i capezzoli e si struscia col pacco duro contro le tue chiappe esposte con commenti osceni.\n\nSolo quando entrambi si sono divertiti abbastanza ti mollano con una pacca umiliante sul sedere: «Vattene, cagnolino — alla prossima non te la cavi così a buon mercato!»",
           "eff": {
-            "libido": 35,
+            "libido": 36,
             "preda": 10,
             "dom_sub": -6
           }
@@ -132,26 +132,26 @@
     },
     {
       "id": "rv_nobile_velluto",
-      "titolo": "Nobile della Corte di Velluto in Passeggiata",
-      "testo": "Una carrozza nera si ferma accanto al marciapiede e una **nobildonna della Corte di Velluto**, scortata da due guardie in mantello cremisi, scende a osservarti attraverso l'occhialino d'oro: «Che delizia trovare un'anima così ben esposta nei Bassifondi… agganciategli una catena al collare spezzato. Lo voglio come poggiapiedi e trofeo per due isolati: pagherò bene per lo spettacolo.»",
+      "titolo": "La Carrozza Nera della Corte di Velluto",
+      "testo": "Il rumore ovattato di ruote cerchiate in gomma rompe il silenzio del lungocanale. Una carrozza nera laccata con lo stemma della **Corte di Velluto** rallenta fino a fermarsi esattamente al tuo fianco; lo sportello si apre e ne scende una nobildonna vestita di velluto cremisi e pizzo scuro, scortata da due guardie silenziose in maschera d'ottone.\n\nLa donna solleva l'occhialino d'oro osservando con evidente piacere il tuo stato esposto, fermandosi sul **Mezzo Collare Spezzato** attorno alla tua gola. «Che visione deliziosa nei quartieri bassi… un'anima tanto indomita ridotta a vagare così nella notte,» sussurra con una voce vellutata e gelida. «Guardie, porgetemi la catena da passeggio. Ti offro **40 monete d'oro** se mi accompagni al guinzaglio per due isolati fino all'imbocco della Piazza e mi baci lo stivale davanti ai mercanti. Un piccolo assaggio di come funzionano le cose lassù nella Corte.»",
       "scelte": [
         {
           "id": "rv4_sfila",
-          "titolo": "Accetta di farti guidare al guinzaglio per due isolati davanti ai passanti (+40 Oro)",
-          "sub": "+40 Oro · +12 Preda · +25 Voglia · Ti porta dritto fino ai margini della Piazza!",
-          "esito": "La nobildonna aggancia la sua catena d'argento al tuo collare e ti conduce lentamente tra le lanterne sotto gli occhi di decine di passanti che fischiano e ridono; all'incrocio ti fa baciare lo stivale, ti infila 40 monete in mano e libera la catena con un sorriso sazio.",
+          "titolo": "Accetta la catena d'argento e sfila al suo guinzaglio fino ai margini della Piazza (+40 Oro)",
+          "sub": "+40 Oro · +12 Preda · +26 Voglia · Passaggio protetto dalle sue guardie",
+          "esito": "Il moschettone d'argento scatta sul tuo collare spezzato con un suono nitido. La nobildonna avvolge la catena attorno al guanto di seta e riparte a passo lento lungo il canale illuminato mentre le sue guardie tengono lontani i curiosi.\n\nDecine di mercanti e passanti si voltano a guardarti sfilare seminudo dietro di lei tra sussurri e risate basse. All'imbocco della Piazza la donna si ferma, ti tira corto finché non le baci la punta lucida dello stivale davanti alla strada, poi sgancia la catena lasciandoti cadere **40 Oro** nel palmo: «Ci rivedremo molto presto nella Corte di Velluto.»",
           "eff": {
             "oro": 40,
             "preda": 12,
-            "libido": 25,
+            "libido": 26,
             "dom_sub": -8
           }
         },
         {
           "id": "rv4_sfida",
-          "titolo": "Sputa ai suoi piedi e ringhia: «Toccami e ti strappo quel mantello.»",
-          "sub": "+6 Timore · Le guardie ti respingono con una bastonata (-10 HP) ma ti lasciano passare",
-          "esito": "Lo sguardo glaciale che le lanci fa indietreggiare di mezzo passo la nobildonna. Una guardia ti molla un colpo secco al fianco per proteggerla (-10 HP), ma la carrozza riparte subito lasciandoti campo libero.",
+          "titolo": "Sputa sul selciato davanti ai suoi stivali: «Toccami e ti strappo quel mantello.»",
+          "sub": "+6 Timore · Una guardia ti respinge col calcio della lancia (-10 HP) ma ti lasciano andare",
+          "esito": "Per un secondo nei tuoi occhi arde la furia glaciale del vecchio Signore di Kharven. La nobildonna si blocca sorpresa — persino sotto il velo della maschera la guardia più vicina esita prima di farti indietreggiare con una botta secca al fianco (-10 HP).\n\n«Oh… un carattere davvero raro,» mormora la donna risalendo in carrozza con un sorriso affascinato. «Tanto meglio: piegarti lassù darà il doppio della soddisfazione.» La carrozza riparte nella nebbia lasciandoti strada libera.",
           "eff": {
             "hp": -10,
             "timore": 6,
@@ -162,23 +162,23 @@
     },
     {
       "id": "rv_scaricatori_molo",
-      "titolo": "Gruppo di Scaricatori Ubriachi sul Molo",
-      "testo": "Quattro scaricatori di porto mezzi ubriachi escono da una bettola con le bottiglie in mano e ti chiudono l'uscita del pontile formando un semicerchio di risa grasse: «Oh ragazzi, guardate che pezzo di carne senza guardia! Facciamo un giro di gruppo prima che torni a casa!»",
+      "titolo": "Gli Scaricatori della Bettola del Porto",
+      "testo": "Dalla porta bassa di una bettola di scaricatori escono quattro uomini enormi, camicie aperte sul petto sudato e boccali di acquavite ancora in mano. Stavano discutendo a voce alta finché il più giovane non ti nota passare sotto il lampione del molo e fa un fischio lungo.\n\nIn pochi secondi si dispongono a semicerchio chiudendoti l'uscita del pontile, bloccandoti tra le cataste di botti e l'acqua nera del canale. «Ragazzi, la serata si è appena raddrizzata!» ride il più grosso facendo schioccare le nocche. «Vieni un po' qua, bellezza… non puoi girare così sul nostro molo senza pagare pegno a tutta la squadra!»",
       "scelte": [
         {
           "id": "rv5_divincola",
-          "titolo": "Spacca la bottiglia del più vicino e apriti un varco a spallate! (Test Forza)",
-          "sub": "Duro se hai le mani legate!",
+          "titolo": "Carica a testa bassa sul più ubriaco e sfonda il cerchio! (Test Forza)",
+          "sub": "Molto più difficile se hai le mani legate!",
           "test": {
             "stat": "atk",
             "dc": 11
           },
-          "esito_ok": "Abbassi la spalla travolgendo il primo ubriaco dritto nelle casse di pesce e corri oltre il pontile mentre gli altri inciampano imprecando!",
+          "esito_ok": "Non gli lasci il tempo di chiuderti del tutto: abbassi la spalla e travolgi con tutta la forza il più brillo dritto contro la catasta di casse di legno!\n\nLe botti rotolano sul selciato creando il caos esatto che ti serve per scattare oltre il varco e sparire nel vicolo adiacente tra le loro urla infuriate!",
           "eff_ok": {
             "timore": 5,
             "dom_sub": 4
           },
-          "esito_fail": "Ti afferrano in quattro inchiodandoti contro una catasta di botti: mani ruvide ovunque, schiaffi sulle natiche, sesso esposto e risate sporche finché una guardia in lontananza non fischia facendoli scappare (-14 HP, +38 Voglia).",
+          "esito_fail": "Sono troppi e troppo pesanti: ti afferrano per le braccia sbattendoti di petto sopra una fila di botti (-14 HP). Quattro paia di mani ruvide ti tengono fermo, ti schiaffeggiano le natiche nude e ti palpeggiano senza pudore tra risate grasse e spinte sporche finché il fischio di una ronda lontana non li costringe a mollarti e dileguarsi nella bettola!",
           "eff_fail": {
             "hp": -14,
             "libido": 38,
@@ -188,11 +188,11 @@
         },
         {
           "id": "rv5_subisci_gruppo",
-          "titolo": "Non hai forze per reggerne quattro: subisci le loro mani finché non si stancano",
-          "sub": "Eviti le botte ma +45 Voglia · +12 Preda · -8 Dom",
-          "esito": "Ti piegano sopra una botte umida tra fischi e palpate di gruppo, strofinandosi contro di te e stuzzicandoti senza pietà finché il più grosso non ti lascia andare con una pacca sonora sul culo: «Alla prossima, bellezza!»",
+          "titolo": "Senza forze per reggerne quattro, subisci le loro mani sopra le botti finché non si stancano",
+          "sub": "Eviti un pestaggio ma +44 Voglia · +12 Preda · -8 Dom",
+          "esito": "Sai che affrontarne quattro da solo in questo stato significa finire spezzato in ospedale. Stringi i denti appoggiando gli avambracci sulle botti umide mentre gli scaricatori ti circondano tra risate oscene.\n\nMani pesanti ti scorrono su petto, fianchi e tra le cosce, alternando pizzicotti, schiaffi sonori e strofinamenti sporchi che ti mandano il sangue alla testa di vergogna e calore. Dopo lunghi minuti il caposquadra ti molla una pacca ruvida sul culo e ti lascia passare: «Brav{o/a} — torna quando vuoi sul molo!»",
           "eff": {
-            "libido": 45,
+            "libido": 44,
             "preda": 12,
             "dom_sub": -8
           }
@@ -200,28 +200,42 @@
       ]
     },
     {
-      "id": "rv_apprendista_cerusica",
-      "titolo": "L'Apprendista della Cerusica",
-      "testo": "Una giovane apprendista di Dottoressa Vespera in grembiule di cuoio nero incrocia il tuo passo con una valigetta d'acciaio lucido. Vedendoti così esposto si ferma subito accendendo la lanterna fredda: «Perfetto! La Dottoressa mi ha chiesto una rilevazione clinica sul campo. Appoggiati al muro per una visita veloce con lo speculum o la sonda — in cambio ti disinfetto le ferite (+35 HP) e ti do una Fiala!»",
+      "id": "rv_rigattiere_vicolo",
+      "titolo": "Il Retrobottega del Rigattiere Notturno",
+      "testo": "Una tenda pesante di velluto stinto nasconde l'ingresso di un vecchio rigattiere dei Bassifondi che commercia di notte in chiavi, attrezzi di ferro e abiti usati. Vedendoti zoppicare vicino all'insegna, la proprietaria — una donna matura dallo sguardo tagliente, grembiule di cuoio e mazzo di chiavi appeso alla vita — ti fa segno di entrare in fretta prima che passi la pattuglia.\n\n«Sei messo male, tesoro,» commenta chiudendo la tenda e accendendo una candela sul banco pieno di lucchetti e vestiti appesi. «Ho unguenti che rimettono in piedi anche un mezzo morto (+35 HP) e una Fiala di Sangue Dolce sul ripiano. Non lavoro per beneficenza, ma mi piacciono i tipi tosti ridotti all'impotenza: o mi lasci 25 monete, oppure resti fermo dieci minuti legato alla mia sedia mentre provo su di te un paio dei miei giocattoli appena ritirati.»",
       "scelte": [
         {
-          "id": "rv6_visita",
-          "titolo": "Appoggiati al muro e subisci la «visita volante» (+35 HP, +1 Fiala di Sangue Dolce)",
-          "sub": "Medical play rapido nel vicolo · +30 Voglia · +7 Preda",
-          "esito": "L'apprendista si infila i guanti in lattice nero, ti divarica le gambe contro la pietra fredda e ti esplora senza riguardi con dita fredde e la punta lubrificata dello speculum/sonda, annotando la tua risposta mentre tremi di imbarazzo e calore. Finita la rilevazione ti applica un unguento rigenerante (+35 HP) e ti lascia una Fiala!",
+          "id": "rv6_paga_cura",
+          "titolo": "Paga 25 Oro per farti medicare e comprare la Fiala (-25 Oro, +35 HP, +1 Fiala)",
+          "sub": "Cura pulita e sicura nel retrobottega",
+          "cond": {
+            "oro": 25
+          },
+          "esito": "Le porgi 25 monete senza battere ciglio. La rigattiera annuisce soddisfatta, ti applica un balsamo amaro ma efficacissimo sulle contusioni (+35 HP) e ti mette in tasca una Fiala di Sangue Dolce prima di aprirti la porta sul vicolo pulito.",
+          "eff": {
+            "oro": -25,
+            "hp": 35,
+            "item": "pozione_cura"
+          }
+        },
+        {
+          "id": "rv6_gioco_sedia",
+          "titolo": "Accetta la prova sulla sedia nel retrobottega (+35 HP, +1 Fiala, +32 Voglia, +7 Preda)",
+          "sub": "Gratis ma ti fai legare e stuzzicare fino al limite dalla rigattiera",
+          "esito": "Ti siedi sulla vecchia poltrona di legno con cinghie mentre la rigattiera sorride con gusto freddo, ti blocca polsi e caviglie e tira fuori un set di morsetti freddi e un vibratore a molla alchemica.\n\nPer dieci minuti lunghissimi ti tormenta con calma esperta alternando dolore secco e vibrazioni profonde che ti fanno tremare le ginocchia e gemere a denti stretti fino a un passo dal culmine. Finita la sua «prova», tiene fede al patto: ti fascia le ferite (+35 HP), ti consegna una Fiala di Sangue Dolce e ti scioglie ridendo bassa.",
           "eff": {
             "hp": 35,
             "item": "pozione_cura",
-            "libido": 30,
+            "libido": 32,
             "preda": 7,
             "dom_sub": -5
           }
         },
         {
-          "id": "rv6_no",
-          "titolo": "«Fai i tuoi esperimenti su qualcun altro.» — Continua a camminare",
-          "sub": "Nessuna visita",
-          "esito": "L'apprendista schiocca la lingua delusa chiudendo la valigetta mentre prosegui lungo il canale.",
+          "id": "rv6_via",
+          "titolo": "«Me la cavo da solo.» — Esci subito nel vicolo",
+          "sub": "Nessun effetto",
+          "esito": "La rigattiera scrolla le spalle spegnendo la candela mentre torni nella nebbia dei canali.",
           "eff": {
             "timore": 2
           }
@@ -231,13 +245,13 @@
     {
       "id": "rv_carro_pony",
       "titolo": "Il Conduttore di Carri Ponyplay",
-      "testo": "Un grosso conduttore di carri con la frusta da parata ti blocca vicino a un ponte vedendoti seminudo e col collare al collo: «Ehi! Ti sei staccato dal tiro? Qui i pet senza padrone non girano sciolti: mettiti a quattro zampe fino alla prossima piazza o ti lego alla stanga del mio carro insieme alle mie ponygirl!»",
+      "testo": "Lungo il lastricato del ponte inferiore avanza un carro basso da trasporto trainato da due ponygirl lucide di sudore, imbracate in finimenti neri con paraocchi e code equine. Il conduttore — un omone in stivali ferrati con la frusta lunga avvolta al braccio — tira le redini fermando il tiro appena ti vede passare seminudo col collare spezzato al collo.\n\n«Alt là! Da quale stalla ti sei staccato?» abbaia facendo schioccare la frusta a due palmi dai tuoi piedi. «Qui i pet senza padrone non girano sciolti a rovinare la piazza. O ti abbassi subito a quattro zampe e segui il passo del mio carro fino all'incrocio — e ti tiro pure 20 monete per lo spettacolo — oppure ti lego io alla stanga finché non arriva chi ti reclama!»",
       "scelte": [
         {
           "id": "rv7_gattona",
-          "titolo": "Obbedisci per evitare guai peggiori: gattona al passo del carro fino all'incrocio (+20 Oro di mancia)",
-          "sub": "+20 Oro · +10 Preda · +24 Voglia · Passaggio rapido",
-          "esito": "Ti abbassi sulle mani e sulle ginocchia accanto alle ponygirl in finimenti tra le risate dei passanti sul ponte: il conduttore ti guida col fischio fino all'imbocco della Piazza e ti lancia 20 monete divertito.",
+          "titolo": "Abbassati a quattro zampe accanto alle ponygirl fino all'incrocio (+20 Oro)",
+          "sub": "+20 Oro · +10 Preda · +24 Voglia · Arrivi vicino alla Piazza senza botte",
+          "esito": "Ingoi l'orgoglio e scendi sulle mani e sulle ginocchia accanto alle ruote del carro. Il conduttore ride di gusto dando il fischio di partenza: per duecento metri avanzi a quattro zampe al passo delle ponygirl tra i fischi e gli applausi divertiti dei passanti sui balconi.\n\nAll'imbocco della Piazza l'uomo ferma il tiro e ti fa cadere **20 Oro** davanti alle mani: «Buon passo, bestiola — fatti rivedere se cerchi padrone!»",
           "eff": {
             "oro": 20,
             "preda": 10,
@@ -247,9 +261,9 @@
         },
         {
           "id": "rv7_minaccia",
-          "titolo": "Alza la testa con lo sguardo del Trono d'Ossidiana: «Prova a toccarmi e ti stacco un braccio.»",
+          "titolo": "Alza la testa con lo sguardo del Trono d'Ossidiana: «Abbassa quella frusta prima che te la spezzi.»",
           "sub": "+6 Timore · Intimidisce il conduttore",
-          "esito": "Il conduttore incrocia la tua espressione glaciale e fa subito un passo indietro tirando le redini: «Calma, calma! Ti avevo scambiato per uno dei miei!»",
+          "esito": "Il tono glaciale e la sicurezza assoluta del tuo sguardo fanno sparire il sorriso dalla faccia del conduttore. L'uomo arretra d'istinto di un passo sul carro abbassando la frusta: «Calma, calma! Con quel ferro al collo ti avevo preso per un pet scappato… strada libera!»",
           "eff": {
             "timore": 6,
             "dom_sub": 4
@@ -259,14 +273,14 @@
     },
     {
       "id": "rv_sera_pubblico",
-      "titolo": "✦ Dispetto di Sera davanti ai Passanti",
-      "testo": "Proprio mentre attraversi un tratto illuminato pieno di gente, **Sera** scende invisibile vicino al tuo orecchio ridendo maliziosa: «Non vorrai mica tornare a casa senza darmi un piccolo spettacolo? O ubbidisci al mio ordine proprio qui davanti a tutti, o ti sigillo i vestiti e ti blocco la pelle fino a notte fonda!»",
+      "titolo": "✦ L'Ordine di Sera sotto le Lanterne",
+      "testo": "Proprio mentre attraversi un tratto illuminato dove un paio di mercanti e una guardia stanno caricando casse sul molo, una folata gelida ti sfiora il collo. **Sera** scende invisibile vicino al tuo orecchio, le unghie che ti graffiano piano la pelle scoperta mentre ride bassa.\n\n«Guarda che palcoscenico perfetto,» ti soffia calda facendo salire una scarica cremisi dal Collare Spezzato fino all'inguine. «Non vorrai mica rientrare senza darmi il mio spettacolo? Fermati cinque secondi proprio qui davanti a loro, toccati e fatti scappare un bel gemito — oppure provaci pure a disubbidirmi e guarda cosa succede ai tuoi vestiti.»",
       "scelte": [
         {
           "id": "rv8_ubbidisci",
-          "titolo": "Ubbidisci all'ordine sporco di Sera davanti ai passanti (+5 Fiducia, +30 Voglia)",
-          "sub": "Sera soddisfatta ti aiuta poi a passare l'ultimo tratto (+15 MP)",
-          "esito": "Obbedisci al sussurro della Fata Oscura toccandoti e gemendo a mezza voce mentre due passanti si voltano di colpo fissandoti increduli: Sera ride estasiata ricaricandoti di magia (+15 MP) e coprendoti poi con un velo d'ombra fino al tratto successivo.",
+          "titolo": "Ubbidisci al sussurro sporco di Sera davanti ai passanti (+5 Fiducia Sera, +15 MP)",
+          "sub": "+30 Voglia · +7 Preda · Sera soddisfatta ti ricarica di energia",
+          "esito": "Ti blocchi a mezzo passo dalla luce della lanterna obbedendo all'ordine malizioso della Fata Oscura: fai scorrere le dita sull'inguine bollente lasciandoti sfuggire un gemito roco proprio mentre i mercanti si voltano di colpo fissandoti sbalorditi.\n\nSera esplode in una risata estasiata al tuo orecchio, riversandoti nelle vene una carica di magia calda (+15 MP) e avvolgendoti poi in un velo d'ombra fino alla svolta successiva.",
           "eff": {
             "sera_fiducia": 5,
             "libido": 30,
@@ -277,9 +291,9 @@
         },
         {
           "id": "rv8_ribella",
-          "titolo": "«Chiudi il becco, fata!» — Rifiuta l'ordine e prosegui a testa alta",
-          "sub": "+4 Timore · Ma Sera potrebbe lanciarti il Sigillo della Nudità!",
-          "esito": "Sera sgrana gli occhi d'ambra stizzita e schiocca le dita sul tuo collare spezzato: «Ah sì? Allora divertiti a restare senza vestiti finché non mi passa la voglia!»",
+          "titolo": "«Chiudi il becco, fata!» — Rifiuta l'ordine e tira dritto",
+          "sub": "+4 Timore · Sera si vendica col Sigillo di Nudità a tempo!",
+          "esito": "Stringi i denti ricacciando indietro l'onda di calore senza fermarti di un solo passo. Sera sibila stizzita sul tuo orecchio e schiocca le dita sul Collare Spezzato: «Ah sì? Allora divertiti a restare senza vestiti finché non mi passa la voglia!»",
           "eff": {
             "timore": 4,
             "dom_sub": 4,
@@ -292,24 +306,24 @@
   "escort_prisoner": [
     {
       "id": "ep_fuga_prig",
-      "titolo": "Tentativo di Fuga al Guinzaglio!",
-      "testo": "Mentre trascini **{P}** lungo i vicoli umidi verso la Piazza, approfitta di un gradino scivoloso per dare uno strattone furioso al guinzaglio cercando di strapparti la corda di mano e correre verso il canale: «Lasciami andare, bastardo!»",
+      "titolo": "Strattone disperato al Guinzaglio!",
+      "testo": "I vicoli del ritorno sono scivolosi di brina e condensa. Mentre scendi tre gradini di pietra davanti a un vicolo trasversale, **{P}** finge di inciampare per poi piantare gli stivali e dare uno strattone furioso alla corda, cercando di strappartela di mano e tuffarsi verso il ponte secondario!\n\n«Lasciami andare, bastardo — non mi chiudi in nessuna cantina!» urla con il fiato rotto e gli occhi spiritati mentre la corda ti brucia sul palmo.",
       "scelte": [
         {
           "id": "ep1_strattone",
-          "titolo": "Pianta gli stivali, strattona la corda e sbatti {P} contro il muro! (Test Forza/Dom)",
-          "sub": "Se riesci: +8% Obbedienza, +4 Timore · Se fallisci: perdi 10 HP nella colluttazione",
+          "titolo": "Avvolgi la corda sul polso, pianta i piedi e sbatti {P} contro il muro! (Test Forza)",
+          "sub": "Successo: +9% Obbedienza, +4 Timore · Fallimento: colluttazione (-10 HP)",
           "test": {
             "stat": "atk",
             "dc": 9
           },
-          "esito_ok": "Dai uno strattone secco che fa crollare **{P}** sulle ginocchia ai tuoi piedi, poi le schiaffeggi la guancia ricordandole chi tiene il guinzaglio: china la testa ansimando e riprende a camminare docile!",
+          "esito_ok": "Dai un giro secco alla corda attorno all'avambraccio e tiri con tutta la schiena: **{P}** viene strappata indietro di peso finendo con le spalle inchiodate al muro umido! Le afferri il mento guardandola dritta negli occhi mentre ansima sconfitta: la sua foga si spegne di colpo e riprende a camminare al tuo passo col capo basso.",
           "eff_ok": {
-            "prig_ob": 8,
+            "prig_ob": 9,
             "timore": 4,
             "dom_sub": 4
           },
-          "esito_fail": "{P} riesce a rifilarti una gomitata secca al fianco (-10 HP) prima che tu riesca a bloccarla di nuovo contro il muro e rimetterla in riga!",
+          "esito_fail": "Il gradino viscido ti fa scivolare mezzo passo: **{P}** ne approfitta per rifilarti una gomitata secca alle costole (-10 HP) prima che tu riesca a placcarla contro la parete e riprendere saldamente in mano il guinzaglio!",
           "eff_fail": {
             "hp": -10,
             "prig_ob": 2
@@ -317,28 +331,28 @@
         },
         {
           "id": "ep1_umilia",
-          "titolo": "Piega {P} sulle casse davanti ai passanti per una lezione rapida (+12% Obbedienza, +20 Voglia)",
-          "sub": "Aumenta il tuo Timore nei Bassifondi (+5 Timore)",
-          "esito": "Senza perdere tempo la pieghi su una cassa a bordo canale, le sollevi i panni e le molli cinque schiaffi sonori sulle natiche davanti a due passanti ammutoliti: l'orgoglio di **{P}** si spezza e torna al tuo passo col viso in fiamme.",
+          "titolo": "Piegala subito sulle casse del molo per una lezione davanti ai passanti (+12% Obb.)",
+          "sub": "+12% Obbedienza · +5 Timore · +16 Voglia",
+          "esito": "Tiri corta la corda costringendo **{P}** prona sopra una catasta di casse di legno proprio sotto la lanterna del canale. Le sollevi gli abiti e fai schioccare cinque colpi secchi e sonori del palmo sulle natiche nude mentre due passanti si fermano ammutoliti a guardare la scena.\n\nCon la pelle che brucia e la faccia in fiamme per l'umiliazione pubblica, **{P}** smette di ribellarsi e torna al tuo passo col respiro spezzato.",
           "eff": {
             "prig_ob": 12,
             "timore": 5,
             "dom_sub": 5,
-            "libido": 15
+            "libido": 16
           }
         }
       ]
     },
     {
       "id": "ep_nobile_offerta",
-      "titolo": "Offerta Sporca di un Mercante",
-      "testo": "Un ricco mercante di spezie si ferma di colpo vedendoti passare con **{P}** legata al guinzaglio. Ti blocca con un sorriso untuoso tintinnando un borsello pieno: «Che preda magnifica! Ti do **35 Oro** subito solo per lasciarmela palpare e usare cinque minuti in quel vicolo coperto… che ne dici?»",
+      "titolo": "L'Offerta del Mercante di Spezie",
+      "testo": "Sotto un arco illuminato da bracieri rossi, un mercante ben pasciuto avvolto in pelliccia di volpe si ferma di colpo vedendoti passare con **{P}** legata e ansante al tuo guinzaglio. Si avvicina sorridendo untuoso mentre fa tintinnare un borsello pesante nella mano ingioiellata.\n\n«Complimenti per la cattura — roba di qualità rara nei Bassifondi,» mormora squadrando **{P}** dalla testa ai piedi senza alcun ritegno. «Ti offro **35 monete d'oro** sull'unghia solo per lasciarmela tastare e usare cinque minuti in quel rientro buio mentre tu tieni la corda. Che ne dici, affare fatto?»",
       "scelte": [
         {
           "id": "ep2_accetta",
-          "titolo": "Accetta i 35 Oro e tieni tu il guinzaglio mentre il mercante si diverte (+35 Oro)",
+          "titolo": "Incassa i 35 Oro e tieni ben salda la corda mentre il mercante si diverte (+35 Oro)",
           "sub": "+35 Oro · +10% Obbedienza (umiliazione) · +3 Timore",
-          "esito": "Tieni ben salda la corda di **{P}** nel vicolo mentre il mercante paga le 35 monete e si prende cinque minuti bollenti tra palpate e baci forzati. Quando riprendete la marcia, {P} è rossa di vergogna e molto più docile.",
+          "esito": "Pesi le 35 monete nel palmo e fai un cenno freddo spingendo **{P}** contro il muro del vicolo. Mentre tieni corta la corda impedendole di voltarsi, il mercante le slaccia gli abiti ridendo basso e si prende cinque minuti bollenti tra palpate spudorate, baci forzati e mani infilate tra le cosce.\n\nQuando l'uomo si allontana sazio, **{P}** ha gli occhi lucidi di vergogna e la schiena curva: ora sa fin troppo bene che il suo corpo appartiene interamente alle tue decisioni.",
           "eff": {
             "oro": 35,
             "prig_ob": 10,
@@ -348,9 +362,9 @@
         },
         {
           "id": "ep2_rifiuta",
-          "titolo": "«Giù le mani: questa è roba mia.» — Prosegui dritto",
-          "sub": "+5 Timore · Rispetto nei Bassifondi",
-          "esito": "Il mercante ritira subito le mani intimorito dal tuo tono freddo e ti lascia passare tra gli sguardi ammirati della strada.",
+          "titolo": "«Giù le mani: questa è roba mia.» — Scostalo e prosegui dritto",
+          "sub": "+5 Timore · Rispetto immediato in strada",
+          "esito": "Gli pianti lo sguardo addosso senza dire altro. Il mercante ritira subito le dita impallidendo sotto la pelliccia: «Scusa, scusa… non volevo mancare di rispetto!» Ti lascia strada libera mentre persino **{P}** ti lancia un'occhiata diversa, mista a sollievo e timore.",
           "eff": {
             "timore": 5,
             "dom_sub": 3
@@ -360,24 +374,24 @@
     },
     {
       "id": "ep_imboscata_alleati",
-      "titolo": "Sgherri dei Mastini tentano il Salvataggio!",
-      "testo": "Due piccoli sgherri sbucano da dietro un carro riconoscendo **{P}** al tuo guinzaglio: «Ehi! Lascia subito la nostra compagna o ti tagliamo la gola qui sul molo!»",
+      "titolo": "Tentativo di Salvataggio sul Pontile",
+      "testo": "Due sgherri armati di coltelli lunghi sbucano all'improvviso da dietro un carro di sale riconoscendo **{P}** legata al tuo guinzaglio: «Ehi! Lascia subito la nostra compagna prima che ti apriamo la pancia e ti buttiamo nel canale!»\n\nAlle loro parole **{P}** si irrigidisce sperando di essere liberata, ma i due sembrano nervosi e incerti sul da farsi vedendo come tieni la presa.",
       "scelte": [
         {
           "id": "ep3_intimidisci",
-          "titolo": "Tira su {P} per i capelli e mostra il tuo sguardo da padrone (Test Timore/ATK)",
+          "titolo": "Tira {P} contro di te per i capelli e sfida i due a fare un passo (Test Timore/ATK)",
           "sub": "Più Timore hai, più scappano a gambe levate!",
           "test": {
             "stat": "timore_atk",
             "dc": 16
           },
-          "esito_ok": "Appena vedono chi sei e la freddezza con cui tieni **{P}** alla gola, i due sgherri sbiancano e arretrano nel buio senza osare muovere un dito!",
+          "esito_ok": "Afferri **{P}** per i capelli scoprendole la gola e avanzi di un passo fissando i due sgherri con una calma assassina: «Chi viene per primo? Ho ancora una corda libera in Borsa.»\n\nI due si scambiano un'occhiata pallida, riconoscono finalmente con chi hanno a che fare e indietreggiano nel buio mollando la loro compagna al suo destino!",
           "eff_ok": {
             "timore": 6,
             "prig_ob": 8,
-            "xp": 20
+            "xp": 22
           },
-          "esito_fail": "Uno dei due ti graffia la spalla con un coltello prima che Sera lo accechi con una scarica cremisi facendoli scappare entrambi (-12 HP).",
+          "esito_fail": "Il più sfrontato non abbocca e ti si getta addosso graffiandoti la spalla col coltello (-12 HP) prima che una fiammata d'ombra di Sera lo accechi facendoli scappare entrambi nel vicolo!",
           "eff_fail": {
             "hp": -12,
             "xp": 15
@@ -385,9 +399,9 @@
         },
         {
           "id": "ep3_sera_scorta",
-          "titolo": "Fai intervenire Sera in forma umana per spazzarli via!",
-          "sub": "Richiede Sera sveglia · -8 MP · Salva te e {P} senza graffi",
-          "esito": "**Sera** esplode dalle ombre spiegando le sue ali scure davanti agli sgherri terrorizzati: bastano due frustate d'energia cremisi per mandarli a tuffarsi nel canale!",
+          "titolo": "Fai scendere Sera in forma umana per spazzarli via (-8 MP)",
+          "sub": "Salva te e {P} senza un graffio (+4 Timore, +3 Fiducia Sera)",
+          "esito": "Basta un pensiero sul Collare Spezzato: **Sera** esplode fuori dall'ombra spiegando le sue ali scure con una risata gelida davanti ai due sgherri terrorizzati.\n\nDue frustate di energia cremisi spaccano il selciato davanti ai loro stivali mandandoli a tuffarsi di testa nel canale tra le urla di panico!",
           "eff": {
             "mp": -8,
             "sera_fiducia": 3,
@@ -398,25 +412,25 @@
     },
     {
       "id": "ep_folla_ammirata",
-      "titolo": "Passanti & Sguardi lungo i Canali",
-      "testo": "Attraversando il ponte principale con **{P}** legata e sottomessa al tuo passo, metà della strada si ferma a guardare. Due bottegai sussurrano il tuo nome con rispetto evidente: la voce che nei Bassifondi c'è un nuovo padrone gira veloce.",
+      "titolo": "Il Peso della Fama lungo i Canali",
+      "testo": "Attraversi il tratto più frequentato prima della Piazza trascinando **{P}** al passo con il guinzaglio ben teso. Le chiacchiere lungo le bancarelle si smorzano una dopo l'altra: bottegai, scaricatori e un paio di vecchi mercenari si fermano a osservare la preda che hai appena piegato nei quartieri esterni.\n\n«È davvero lui/lei…» sussurra un fabbro indicando il tuo Collare Spezzato. La voce che i Bassifondi hanno un nuovo padrone corre più veloce della nebbia.",
       "scelte": [
         {
           "id": "ep4_sfila",
-          "titolo": "Fai camminare {P} fiera davanti a te a testa alta (+6 Timore, +15 XP)",
-          "sub": "Aumenta il tuo Timore e abbassa i prezzi in Bottega!",
-          "esito": "Avanzi lento senza nasconderti mentre i mercanti ti fanno spazio togliendosi il cappello. Il tuo Timore nei Bassifondi cresce nettamente!",
+          "titolo": "Fai camminare {P} davanti a te a passo fiero senza fermarti (+6 Timore, +18 XP)",
+          "sub": "Aumenta il Timore e gli sconti nei negozi",
+          "esito": "Procedi a testa alta senza voltarti mentre i passanti si scostano spontaneamente lungo i muri per farti passare: il tuo nome nei Bassifondi pesa ogni ora di più.",
           "eff": {
             "timore": 6,
-            "xp": 15,
+            "xp": 18,
             "prig_ob": 5
           }
         },
         {
           "id": "ep4_bacio_guinzaglio",
-          "titolo": "Fermati al centro del ponte e costringi {P} a baciarti in ginocchio davanti a tutti",
+          "titolo": "Fermati al centro del ponte e ordina a {P} di baciarti in ginocchio davanti a tutti",
           "sub": "+8% Obbedienza · +18 Voglia · +4 Timore",
-          "esito": "Tiri secco il guinzaglio: **{P}** scende sulle ginocchia sul selciato baciandoti e leccandoti le dita tra i fischi dei passanti prima di riprendere la marcia verso il Covo.",
+          "esito": "Dai un colpetto secco alla corda proprio al centro dell'arcata: **{P}** scende sulle ginocchia sul selciato davanti agli occhi di mezza strada, leccandoti le dita e baciandoti la mano tremante prima di rialzarsi al tuo cenno per l'ultimo tratto verso il Covo.",
           "eff": {
             "prig_ob": 8,
             "libido": 18,
@@ -430,33 +444,33 @@
   "general_travel": [
     {
       "id": "gt_borseggiatore",
-      "titolo": "Mani Leste tra la Nebbia",
-      "testo": "Un ragazzaccio dei vicoli ti urta apposta la spalla all'angolo di un ponte cercando di sfilarti il borsello dalla cintura.",
+      "titolo": "Mani Leste all'Angolo del Ponte",
+      "testo": "Nel punto più stretto del ponte pedonale, dove la folla si schiaccia per far passare un carretto di pesce, un ragazzaccio magro con il cappuccio calato sugli occhi ti urta forte il fianco sinistro. Mentre borbotta una scusa frettolosa, senti chiaramente due dita agili sfiorare i lacci del tuo borsello.\n\nIl ladruncolo sta già per infilarsi nella scaletta laterale che scende verso l'acqua scura: hai solo un battito per reagire prima che sparisca tra i panni stesi.",
       "scelte": [
         {
           "id": "gt1_blocca",
-          "titolo": "Afferragli il polso al volo e fagli vuotare le tasche! (Test Agilità)",
-          "sub": "Se riesci: +22 Oro, +4 Timore",
+          "titolo": "Afferragli il polso al volo e sbattilo contro il muro! (Test Agilità)",
+          "sub": "Successo: +22 Oro, +4 Timore · Fallimento: ti ruba 10 Oro",
           "test": {
             "stat": "spd",
             "dc": 10
           },
-          "esito_ok": "Lo inchiodi al muro per il polso prima che faccia un passo: il ladruncolo sbianca e ti svuota in mano 22 monete d'oro implorando pietà!",
+          "esito_ok": "Scatti di lato bloccandogli il polso prima ancora che estragga la mano: gli torci il braccio dietro la schiena schiacciandogli la faccia sui mattoni umidi. Il ladruncolo sbianca balbettando scuse e ti svuota in mano tutto il bottino della serata (**+22 Oro**) pur di farsi mollare!",
           "eff_ok": {
             "oro": 22,
             "timore": 4,
-            "xp": 15
+            "xp": 18
           },
-          "esito_fail": "Scivola via come un'anguilla nel vicolo portandosi via 10 monete!",
+          "esito_fail": "Il ragazzo si sfila la giacca lasciandotela in mano e scivola via come un'anguilla giù per le scale del canale: controlli la cintura e scopri che ti ha alleggerito di **10 Oro**!",
           "eff_fail": {
             "oro": -10
           }
         },
         {
           "id": "gt1_ignora",
-          "titolo": "Tieniti stretta la borsa e tira dritto",
-          "sub": "Nessun rischio",
-          "esito": "Gli lanci un'occhiata fredda tenendo la mano sull'elsa e il ladro cambia bersaglio in fretta.",
+          "titolo": "Copri subito la borsa con l'avambraccio e fulminalo con lo sguardo",
+          "sub": "Nessun rischio (+1 Timore)",
+          "esito": "La tua mano scatta sull'elsa mentre gli blocchi il polso col gomito: il ragazzaccio capisce l'antifona, ritira subito le dita e sparisce tra la folla senza prendere nulla.",
           "eff": {
             "timore": 1
           }
@@ -465,17 +479,17 @@
     },
     {
       "id": "gt_informatore",
-      "titolo": "Il Mendicante Cieco dei Vicari",
-      "testo": "Sotto un arco di pietra un vecchio mendicante con un occhio bendato ti chiama per nome senza nemmeno vederti: «Sento il tintinnio del tuo **Collare Spezzato**, ex Signore… dammi 10 monete e ti racconto un segreto sulla notte dell'Eclissi e su come colpire i Mastini.»",
+      "titolo": "Il Vecchio Cieco dei Quattro Vicari",
+      "testo": "Sotto un arco di pietra annerito dal fumo delle fornaci siede un vecchio mendicante con una benda sporca sull'occhio sinistro e una ciotola di stagno vuota tra le ginocchia. Appena passi a due metri si volta dritto verso di te come se ti vedesse perfettamente.\n\n«Sento il tintinnio di quel ferro spezzato al tuo collo da metà ponte,» gracchia con una risata secca. «E sento anche la piccola ombra che dorme sulla tua spalla. Lascia 10 monete a un vecchio che ha servito nella Guglia prima della notte dell'Eclissi, e ti ricorderò una verità che i Quattro Vicari vorrebbero sepolta per sempre.»",
       "scelte": [
         {
           "id": "gt2_paga",
-          "titolo": "Lascia 10 Oro nella ciotola (-10 Oro · +35 XP · +15 MP)",
-          "sub": "Scopri un pezzo di lore sui Quattro Vicari",
+          "titolo": "Lascia 10 Oro nella ciotola e ascolta il vecchio (-10 Oro · +35 XP · +15 MP)",
+          "sub": "Scopri un pezzo di storia della Guglia e ricarichi il Marchio",
           "cond": {
             "oro": 10
           },
-          "esito": "Il vecchio sorride senza denti: «I Quattro Vicari hanno diviso il tuo potere in quattro Sigilli: Marrok tiene quello di Ferro qui giù, ma la vera mente del tradimento siede lassù nella **Corte di Velluto**. Ricorda: la loro arroganza è la loro debolezza.» Il Marchio sul tuo collo pulsa di nuova chiarezza (+35 XP, +15 MP)!",
+          "esito": "Le monete tintinnano nello stagno. Il vecchio si china in avanti abbassando la voce: «I Quattro Vicari non hanno avuto il coraggio di ucciderti la notte dell'Eclissi perché il Trono d'Ossidiana si lega al sangue: hanno dovuto spezzare il tuo potere in quattro Sigilli. Marrok tiene quello di Ferro qui nei canali, ma lassù nella **Corte di Velluto** ti aspettano veleni, contratti e giochi molto più sottili.»\n\nMentre pronunci quei nomi, un lampo freddo ti percorre la nuca risvegliando antichi riflessi del Marchio (+35 XP, +15 MP).",
           "eff": {
             "oro": -10,
             "xp": 35,
@@ -484,63 +498,63 @@
         },
         {
           "id": "gt2_via",
-          "titolo": "Prosegui lungo il canale",
-          "sub": "Ignora il mendicante",
-          "esito": "Lasci il vecchio a borbottare nella nebbia e continui il tuo cammino.",
+          "titolo": "Non hai tempo per i deliri dei vicoli: prosegui",
+          "sub": "Nessun costo",
+          "esito": "Lasci il vecchio a ridacchiare nell'ombra dell'arco e riprendi il cammino lungo il canale.",
           "eff": {}
         }
       ]
     },
     {
       "id": "gt_tributo_timore",
-      "titolo": "Rispetto nei Bassifondi",
-      "testo": "Un mercante ambulante riconosce subito il tuo passo e si ferma inchinandosi appena: «La voce delle tue imprese gira già per tutto il quartiere! Tieni questo piccolo omaggio per la strada, e ricorda che la mia bottega è sempre dalla tua parte.»",
+      "titolo": "Omaggio di un Bottegaio dei Canali",
+      "testo": "Mentre attraversi il crocevia delle concerie, un mercante di pellami con il grembiule macchiato di tintura ti riconosce da lontano e corre fuori dalla porta asciugandosi le mani su uno straccio.\n\n«Ehi, aspetta un secondo!» ti chiama con un sorriso sincero pieno di deferenza. «Da quando hai cominciato a rompere le corna ai Mastini da queste parti, finalmente riusciamo a scaricare i carri senza pagare il doppio pizzo a ogni angolo. Non è molto, ma tieni questo piccolo omaggio per la strada — e sappi che la mia bottega ricorda chi le ha pulito i vicoli.»",
       "scelte": [
         {
           "id": "gt3_accetta",
-          "titolo": "Accetta l'omaggio (+25 Oro o +1 Fiala di Sangue Dolce)",
-          "sub": "Ricompensa del tuo Timore",
-          "esito": "Il mercante ti lascia 25 monete e una stretta di mano carica di rispetto.",
+          "titolo": "Accetta il tributo con un cenno del capo (+26 Oro, +3 Timore)",
+          "sub": "Ricompensa del tuo Timore nei Bassifondi",
+          "esito": "Stringi la mano callosa del mercante e intaschi le **26 monete d'oro** con la calma di chi riscuote ciò che gli spetta di diritto. L'uomo si inchina appena prima di tornare al lavoro.",
           "eff": {
-            "oro": 25,
-            "timore": 2
+            "oro": 26,
+            "timore": 3
           }
         }
       ]
     },
     {
       "id": "gt_bullo_preda",
-      "titolo": "Sgherro Sfrontato (Fama da Preda!)",
-      "testo": "Un grosso tagliagole ti blocca il ponte ghignando sporco: «Ehi, ma non sei tu quello che si fa mettere sotto da mezza Kharven? Fammi un po' vedere se sei davvero così facile da piegare, o sgancia 20 monete per passare!»",
+      "titolo": "Il Tagliagole Sfrontato (Fama da Preda)",
+      "testo": "Un grosso tagliagole con una cicatrice sul mento si stacca dal muro del ponte piantandosi proprio in mezzo al tuo passaggio. Ti squadra con un ghigno largo e schifoso che non lascia dubbi su quali voci girino sul tuo conto.\n\n«Ma guarda chi si vede!» ride sputando vicino ai tuoi stivali. «Mezza taverna racconta che ti piace farti mettere sotto e girare al guinzaglio per i canali. Facciamo così: o sganci 20 monete per passare sul mio ponte, o vieni due minuti dietro quel magazzino a farmi vedere se le voci sono vere!»",
       "scelte": [
         {
           "id": "gt4_spacca",
-          "titolo": "Spaccagli il naso con un colpo secco e ricordagli chi sei! (Test ATK)",
-          "sub": "Abbassa la Fama da Preda (-8) e alza il Timore (+6)!",
+          "titolo": "Spaccagli il naso con un diretto secco davanti a tutti! (Test ATK)",
+          "sub": "Ripulisce la tua reputazione: -8 Preda, +6 Timore, +22 Oro!",
           "test": {
             "stat": "atk",
             "dc": 10
           },
-          "esito_ok": "Lo stendi con un diretto secco in piena faccia davanti ai passanti, ripulendoti il nome e sfilandogli 20 monete!",
+          "esito_ok": "Non gli lasci nemmeno finire la risata: fai mezzo passo avanti e gli pianti un diretto pulito dritto sul naso! Lo schiocco fa zittire il ponte mentre il bullo crolla lungo disteso nel fango tenendosi la faccia insanguinata.\n\nGli sfili **22 Oro** dalla cintura davanti ai passanti ammutoliti: la tua fama da preda crolla di colpo (-8 Preda, +6 Timore)!",
           "eff_ok": {
-            "oro": 20,
+            "oro": 22,
             "timore": 6,
             "preda": -8,
             "xp": 25
           },
-          "esito_fail": "Ti para il colpo e ti spinge contro il parapetto ridendo, palpandoti davanti a tutti prima di prenderti 15 Oro (-10 HP, +20 Voglia).",
+          "esito_fail": "Il tagliagole incassa il colpo ghignando e ti ribalta contro il parapetto con una spallata pesante (-10 HP): ti palpa sfacciatamente davanti a tutti i passanti per umiliarti e ti sfila 15 monete prima di lasciarti lì furioso.",
           "eff_fail": {
             "hp": -10,
             "oro": -15,
-            "libido": 20,
+            "libido": 22,
             "preda": 6
           }
         },
         {
           "id": "gt4_subisci",
-          "titolo": "Cedi alla provocazione nel vicolo laterale (+28 Voglia, +6 Preda)",
-          "sub": "Eviti la rissa ma la tua fama da preda cresce",
-          "esito": "Ti lasci spingere nell'ombra del vicolo subendo le sue mani ruvide e le sue risate sporche finché non si soddisfa e ti lascia passare.",
+          "titolo": "Abbassa gli occhi e seguilo dietro il magazzino per evitare botte (+28 Voglia, +6 Preda)",
+          "sub": "Eviti lo scontro fisico ma alimenti la tua Fama da Preda",
+          "esito": "Ti lasci guidare nell'ombra umida dietro il magazzino dove il tagliagole ti inchioda contro il legno, slacciandoti gli abiti e prendendosi tutto il piacere ruvido che vuole tra risa sporche e schiaffi finché non si stanca e ti lascia proseguire tremante.",
           "eff": {
             "libido": 28,
             "preda": 6,
@@ -551,43 +565,43 @@
     },
     {
       "id": "gt_venditore_notturno",
-      "titolo": "Contrabbandiere di Oli & Vincoli",
-      "testo": "Un venditore incappucciato apre il mantello in un portone mostrandoti boccette ambrate e corde intrecciate a metà prezzo: «Merce caduta da un carro della Corte di Velluto! 20 monete per una **Corda da Cattura** e un **Olio Afrodisiaco** insieme — affare d'oro!»",
+      "titolo": "Il Contrabbandiere di Oli & Corde",
+      "testo": "Sotto le volte umide vicino ai moli di carico, un uomo basso avvolto in un mantello cerato ti fa un fischio breve da un portone socchiuso. Appena ti avvicini apre appena un lembo del mantello mostrando una cintura piena di corde intrecciate e fiale ambrate.\n\n«Roba caduta stanotte da un carro diretto alla Corte di Velluto,» bisbiglia guardandosi intorno nervoso. «Una **Corda da Cattura** nuova di zecca più una boccetta di **Olio Lubrificante Alchemico** (6 turni): 22 monete per entrambe, metà prezzo rispetto alla Bottega. Prendere o lasciare prima che arrivi la ronda!»",
       "scelte": [
         {
           "id": "gt5_compra",
-          "titolo": "Compra il pacchetto (-20 Oro → +1 Corda da Cattura + 1 Olio Afrodisiaco)",
-          "sub": "Prezzo stracciato!",
+          "titolo": "Compra subito Corda + Olio Lubrificante (-22 Oro)",
+          "sub": "Affare d'oro: ottieni Corda da Cattura + 1 Olio Lubrificante!",
           "cond": {
-            "oro": 20
+            "oro": 22
           },
-          "esito": "Scambi 20 monete con la merce calda e la infili subito in Borsa prima che il contrabbandiere sparisca nei vicoli.",
+          "esito": "Fai passare 22 monete sotto il mantello e intaschi al volo sia la **Corda da Cattura con Guinzaglio** sia la boccetta di **Olio Lubrificante Alchemico**. Un secondo dopo il contrabbandiere è già sparito nel buio.",
           "eff": {
-            "oro": -20,
+            "oro": -22,
             "items": [
               "corda_guinzaglio",
-              "olio_caldo"
+              "lubrificante_alchemico"
             ]
           }
         },
         {
           "id": "gt5_no",
-          "titolo": "«Non mi serve nulla adesso.»",
-          "sub": "Continua",
-          "esito": "Il contrabbandiere richiude il mantello e scivola nell'ombra.",
+          "titolo": "«Non mi serve niente stanotte.» — Prosegui",
+          "sub": "Nessun costo",
+          "esito": "L'uomo richiude il mantello borbottando e si ritira dentro il portone.",
           "eff": {}
         }
       ]
     },
     {
       "id": "gt_parata_pony",
-      "titolo": "Scommessa sulla Corsa dei Pony Umani",
-      "testo": "Lungo il canale largo due mercanti hanno organizzato una gara improvvisata tra **ponygirl e ponyboy in finimenti completi e stivali a zoccolo** che trainano carrettini leggeri tra gli applausi della folla. Un allibratore ti strizza l'occhio: «Scommetti 20 monete sulla pony nera con i paraocchi cremisi?»",
+      "titolo": "La Corsa Clandestina dei Pony sul Canale",
+      "testo": "Sul lastricato largo che costeggia il bacino vecchio si è radunata una piccola folla rumorosa attorno a due mercanti che fanno gareggiare le proprie **ponygirl** in finimenti completi, paraocchi, morso lucido e stivali a zoccolo, ciascuna impegnata a trainare un calessino leggero da ponte a ponte.\n\nTra fischi, schiocchi di frusta a vuoto e incitamenti, un allibratore con un taccuino unto ti affianca strizzando l'occhio: «Stanno per dare il via! La pony nera con i finimenti cremisi è data sfavorita ma ha gambe d'acciaio: punti 20 monete su di lei? Se taglia il ponte per prima ti pago **50 Oro** sull'unghia!»",
       "scelte": [
         {
           "id": "gt6_scommetti",
-          "titolo": "Punta 20 Oro sulla pony nera (-20 Oro · vinci 50 Oro se arriva prima!)",
-          "sub": "55% probabilità di vincere +50 Oro!",
+          "titolo": "Punta 20 Oro sulla pony nera (-20 Oro · Vinci 50 Oro se arriva prima!)",
+          "sub": "55% probabilità di incassare +30 Oro netti",
           "cond": {
             "oro": 20
           },
@@ -595,23 +609,23 @@
             "stat": "luck",
             "dc": 45
           },
-          "esito_ok": "La pony nera scatta al fischio della frusta superando tutti sul ponte! L'allibratore impreca e ti paga **50 Oro** sull'unghia (+30 Oro netti)!",
+          "esito_ok": "Appena schiocca il fischio di partenza, la pony nera abbassa le spalle e parte con uno scatto potente: gli stivali a zoccolo picchiano ritmici sul selciato, la schiena lucida di sudore supera la rivale all'ultima arcata tra il boato della folla!\n\nL'allibratore fischia a denti stretti ma mantiene la parola, contandoti **50 Oro** nel palmo (+30 Oro netti)!",
           "eff_ok": {
             "oro": 30,
             "xp": 15
           },
-          "esito_fail": "La pony nera inciampa sullo zoccolo a due passi dal traguardo: perdi i tuoi 20 Oro tra le risate della folla!",
+          "esito_fail": "La pony nera parte fortissimo, ma uno zoccolo scivola su una lastra bagnata proprio a dieci passi dal traguardo lasciando passare la rivale: l'allibratore ghigna intascando le tue **20 monete**!",
           "eff_fail": {
             "oro": -20
           }
         },
         {
           "id": "gt6_guarda",
-          "titolo": "Goditi lo spettacolo senza scommettere (+10 Voglia)",
-          "sub": "Nessun costo",
-          "esito": "Osservi le schiene lucide di sudore e i finimenti in cuoio tendersi nello scatto, poi riprendi il cammino.",
+          "titolo": "Goditi la corsa appoggiato al parapetto senza scommettere (+12 Voglia)",
+          "sub": "Nessun rischio",
+          "esito": "Osservi le schiene sudate, i finimenti tesi e i morsi lucidi correre sotto le lanterne fino al traguardo, poi ti stacchi dalla folla riprendendo il tuo cammino.",
           "eff": {
-            "libido": 10
+            "libido": 12
           }
         }
       ]

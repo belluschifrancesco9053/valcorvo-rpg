@@ -784,11 +784,12 @@
     "prezzo": 110,
     "buff": {},
     "debuff": {},
-    "buff_txt": "Sblocca l'Accampamento (Riposo + Scene Tenda)",
+    "buff_txt": "Permanente · Accampamento in viaggio (+65% Sonno/ENE, +HP/MP)",
     "debuff_txt": "Nessuno",
-    "desc": "Tela cerata scura: permette di accamparti nei quartieri esterni, dormire e fare scene in singolo o gruppo.",
+    "desc": "Una volta acquistata è tua per sempre! Ti permette di accamparti e dormire fuori città insieme alle tue compagne.",
     "slots": 3,
-    "shop_cat": "Borse & Cons."
+    "shop_cat": "Borse & Cons.",
+    "tent_tier": 1
   },
   {
     "id": "pozione_cura",
@@ -6102,5 +6103,1658 @@
     "buff_txt": "Attrezzo per Addestramento Bondage & Sospensione (+15% Controllo)",
     "debuff_txt": "Nessuno",
     "desc": "Matasse di canapa morbida oliata per legature strette, sospensioni e privazione sensoriale nel Covo."
+  },
+  {
+    "id": "tenda_rinforzata",
+    "nome": "Tenda Rinforzata da Spedizione (Tier 2)",
+    "tab": "consumabili",
+    "slot": "attrezzo",
+    "shop": "bottega",
+    "shop_cat": "Borse & Cons.",
+    "prezzo": 145,
+    "slots": 0,
+    "tent_tier": 2,
+    "buff": {},
+    "debuff": {},
+    "buff_txt": "Permanente · +80% Sonno/ENE in viaggio, riduce rischio imboscate",
+    "debuff_txt": "Nessuno (non occupa slot Borsa)",
+    "desc": "Tenda doppia foderata in cuoio cerato con anelli interni di sicurezza per legare la scorta durante la notte: sbloccata definitivamente."
+  },
+  {
+    "id": "padiglione_velluto",
+    "nome": "Padiglione da Campo della Corte (Tier 3)",
+    "tab": "consumabili",
+    "slot": "attrezzo",
+    "shop": "clandestino",
+    "shop_cat": "Borse & Cons.",
+    "prezzo": 310,
+    "slots": 0,
+    "tent_tier": 3,
+    "buff": {
+      "ep": 2
+    },
+    "debuff": {},
+    "buff_txt": "Permanente · +95% Sonno/ENE, Full HP/MP, zero imboscate e scene di lusso",
+    "debuff_txt": "Nessuno (non occupa slot Borsa)",
+    "desc": "Padiglione pieghevole con tappeti, braciere e cinghie da alcova portatile: il massimo del lusso durante le spedizioni."
+  },
+  {
+    "id": "bunny_orecchie",
+    "nome": "Cerchietto Orecchie da Coniglietta",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "clandestino",
+    "shop_cat": "Set & BDSM",
+    "prezzo": 42,
+    "slots": 1,
+    "buff": {
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Orecchie alte in raso nero e pizzo: parte del Set Bunny.",
+    "set": "bunny"
+  },
+  {
+    "id": "bunny_body",
+    "nome": "Body Lucido da Coniglietta Scollatissimo",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 118,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "lib_gen": 10
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+6 EP, +10% Sensibilità",
+    "debuff_txt": "-2 DEF",
+    "desc": "Body in vernice nera aderentissima con colletto bianco e papillon: parte del Set Bunny.",
+    "set": "bunny"
+  },
+  {
+    "id": "bunny_intimo",
+    "nome": "Perizoma Bunny con Fiocchi di Raso",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 58,
+    "slots": 1,
+    "buff": {
+      "ep": 3
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+3 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Sottile raso lucido aperto sui fianchi: parte del Set Bunny.",
+    "set": "bunny"
+  },
+  {
+    "id": "bunny_calze",
+    "nome": "Calze Velate Lucide da Coniglietta",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 64,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "spd": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +1 SPD",
+    "debuff_txt": "-1 DEF",
+    "desc": "Calze velate nero fumo fino alla coscia con banda di raso: parte del Set Bunny.",
+    "set": "bunny"
+  },
+  {
+    "id": "bunny_tacchi",
+    "nome": "Tacchi a Spillo in Vernice da Bunny",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 92,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+4 EP, +1 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Tacchi altissimi lucidi con cinturino alla caviglia: parte del Set Bunny.",
+    "set": "bunny"
+  },
+  {
+    "id": "bunny_coda_plug",
+    "nome": "Plug Anale con Coda da Coniglietta",
+    "tab": "giochi",
+    "slot": "posteriore",
+    "shop": "clandestino",
+    "shop_cat": "Giochi & Castità",
+    "prezzo": 76,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "lib_gen": 18
+    },
+    "debuff": {
+      "stress": 4
+    },
+    "buff_txt": "+4 EP, +18% Sensibilità",
+    "debuff_txt": "+4% Stress",
+    "desc": "Plug d'acciaio lucido con morbida coda bianca a batuffolo: tocco finale del Set Bunny.",
+    "set": "bunny"
+  },
+  {
+    "id": "rigger_kimono",
+    "nome": "Kimono Corto Aperto da Rigger",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 96,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 3,
+      "atk": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +3 Dom, +1 ATK",
+    "debuff_txt": "-1 DEF",
+    "desc": "Stoffa scura foderata in seta rossa, maniche legate ai polsi per lavorare con le corde: parte del Set Rigger.",
+    "set": "rigger"
+  },
+  {
+    "id": "rigger_intimo",
+    "nome": "Fascia Intima Shibari in Seta Cremisi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 52,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "dom": 2
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Semplice e precisa, lascia massima libertà ai movimenti: parte del Set Rigger.",
+    "set": "rigger"
+  },
+  {
+    "id": "rigger_cosce",
+    "nome": "Fasce Karada in Corda Rossa sulle Cosce",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 78,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 12
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +12% Controllo",
+    "debuff_txt": "-1 DEF",
+    "desc": "Nodi ornamentali e funzionali intrecciati sulle gambe: parte del Set Rigger.",
+    "set": "rigger"
+  },
+  {
+    "id": "rigger_sandali",
+    "nome": "Sandali Legati alla Caviglia da Rigger",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 68,
+    "slots": 1,
+    "buff": {
+      "spd": 2,
+      "dom": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 SPD, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Suola piatta silenziosa e cinghie incrociate fino al polpaccio: parte del Set Rigger.",
+    "set": "rigger"
+  },
+  {
+    "id": "rigger_collo",
+    "nome": "Imbracatura Karada Toracica in Corda Rossa",
+    "tab": "accessori",
+    "slot": "collo",
+    "shop": "bottega",
+    "shop_cat": "Vincoli",
+    "prezzo": 65,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 14,
+      "dom": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +14% Controllo, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Intreccio shibari stretto sul petto e attorno al collo: parte del Set Rigger.",
+    "set": "rigger"
+  },
+  {
+    "id": "mistress_corsetto",
+    "nome": "Corsetto Steccato da Mistress in Pelle",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 158,
+    "slots": 1,
+    "buff": {
+      "def": 4,
+      "ep": 6,
+      "dom": 5
+    },
+    "debuff": {},
+    "buff_txt": "+4 DEF, +6 EP, +5 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Pelle nera lucidissima con fibbie d'acciaio e spalline rigide: parte del Set Dom/Mistress.",
+    "set": "mistress"
+  },
+  {
+    "id": "mistress_intimo",
+    "nome": "Perizoma Borchiato da Padrona",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 74,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 3
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +3 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Cuoio morbido e piccole borchie d'argento: parte del Set Dom/Mistress.",
+    "set": "mistress"
+  },
+  {
+    "id": "mistress_pantaloni",
+    "nome": "Pantaloni Aderenti da Mistress con Lacci",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 128,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "ep": 4,
+      "dom": 4
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +4 EP, +4 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Pelle elasticizzata con lacci lungo tutta la coscia: parte del Set Dom/Mistress.",
+    "set": "mistress"
+  },
+  {
+    "id": "mistress_stivali",
+    "nome": "Stivali Cuissardes alla Coscia da Mistress",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 148,
+    "slots": 1,
+    "buff": {
+      "atk": 2,
+      "ep": 5,
+      "dom": 5
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+2 ATK, +5 EP, +5 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Stivali altissimi in vernice nera con tacco metallico: parte del Set Dom/Mistress.",
+    "set": "mistress"
+  },
+  {
+    "id": "mistress_guanti",
+    "nome": "Guanti Lunghi in Pelle fino al Gomito",
+    "tab": "accessori",
+    "slot": "polsi",
+    "shop": "clandestino",
+    "shop_cat": "Vincoli",
+    "prezzo": 68,
+    "slots": 1,
+    "buff": {
+      "atk": 1,
+      "ep": 3,
+      "dom": 3
+    },
+    "debuff": {},
+    "buff_txt": "+1 ATK, +3 EP, +3 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Guanti eleganti da comando (non bloccano le mani!): completano il Set Dom/Mistress.",
+    "set": "mistress"
+  },
+  {
+    "id": "maid_abito",
+    "nome": "Abito Maid Gotico Scollato con Grembiule",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 104,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 8
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP, +8% Sensibilità",
+    "debuff_txt": "-1 DEF",
+    "desc": "Raso nero cortissimo con grembiule di pizzo bianco e scollatura a cuore: parte del Set Maid.",
+    "set": "maid"
+  },
+  {
+    "id": "maid_intimo",
+    "nome": "Mutandine in Pizzo con Fiocchi da Maid",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 48,
+    "slots": 1,
+    "buff": {
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Pizzo bianco e nero trasparente con fiocchi sui fianchi: parte del Set Maid.",
+    "set": "maid"
+  },
+  {
+    "id": "maid_calze",
+    "nome": "Calze Autoreggenti con Giarrettiere da Maid",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 58,
+    "slots": 1,
+    "buff": {
+      "ep": 4
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "-1 DEF",
+    "desc": "Calze alte con balze in merletto bianco e fiocchetti neri: parte del Set Maid.",
+    "set": "maid"
+  },
+  {
+    "id": "maid_scarpe",
+    "nome": "Scarpe Verniciate con Fibbia da Maid",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 72,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Tacco medio lucido con cinturino sul collo del piede: parte del Set Maid.",
+    "set": "maid"
+  },
+  {
+    "id": "maid_cerchietto",
+    "nome": "Cerchietto in Merletto da Maid Gotica",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "bottega",
+    "shop_cat": "Vincoli",
+    "prezzo": 36,
+    "slots": 1,
+    "buff": {
+      "ep": 2,
+      "ctrl": 6
+    },
+    "debuff": {},
+    "buff_txt": "+2 EP, +6% Controllo",
+    "debuff_txt": "Nessuno",
+    "desc": "Merletto bianco stirato che incornicia il viso: completa il Set Maid.",
+    "set": "maid"
+  },
+  {
+    "id": "suora_tunica",
+    "nome": "Tunica da Suora Oscura Spaccata sul Petto",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 126,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "mag": 3
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+6 EP, +3 MAG",
+    "debuff_txt": "-2 DEF",
+    "desc": "Abito blasfemo in velluto nero aperto sul seno e lungo i fianchi: parte del Set Suora Oscura.",
+    "set": "suora"
+  },
+  {
+    "id": "suora_intimo",
+    "nome": "Perizoma di Pizzo Sacro dell'Eclissi",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 62,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "mag": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +1 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Ricamato con croci rovesciate d'argento: parte del Set Suora Oscura.",
+    "set": "suora"
+  },
+  {
+    "id": "suora_calze",
+    "nome": "Calze Lunghe Ricamate dell'Eclissi",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 68,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "res": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +2 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Trama scura fino all'inguine con sigilli cremisi: parte del Set Suora Oscura.",
+    "set": "suora"
+  },
+  {
+    "id": "suora_stivaletti",
+    "nome": "Stivaletti Gotici Stringati da Novizia",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 84,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "mag": 2
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +2 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Stringati fino al polpaccio con fibbie argentate: parte del Set Suora Oscura.",
+    "set": "suora"
+  },
+  {
+    "id": "suora_velo",
+    "nome": "Velo Trasparente da Suora Oscura",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "clandestino",
+    "shop_cat": "Vincoli",
+    "prezzo": 54,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "mag": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +2 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Velo nero bordato d'oro che lascia lo sguardo scoperto e provocante: parte del Set Suora Oscura.",
+    "set": "suora"
+  },
+  {
+    "id": "bd_catsuit_zip",
+    "nome": "Tutina Catsuit in Lattice con Zip Integrale",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 195,
+    "slots": 1,
+    "buff": {
+      "ep": 7,
+      "spd": 2,
+      "lib_gen": 15
+    },
+    "debuff": {
+      "def": -1,
+      "stress": 5
+    },
+    "buff_txt": "+7 EP, +2 SPD, +15% Sensibilità",
+    "debuff_txt": "-1 DEF, +5% Stress",
+    "desc": "Lattice nero lucido dalla gola alle caviglie con doppia zip apribile sul cavallo e sul retro."
+  },
+  {
+    "id": "bd_catsuit_seno",
+    "nome": "Tutina in Vinile Aperta sul Seno",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 168,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "lib_gen": 14
+    },
+    "debuff": {
+      "def": -2,
+      "stress": 4
+    },
+    "buff_txt": "+6 EP, +14% Sensibilità",
+    "debuff_txt": "-2 DEF, +4% Stress",
+    "desc": "Vinile rosso scuro aderentissimo con taglio circolare che espone i seni nudi."
+  },
+  {
+    "id": "bd_catsuit_rete",
+    "nome": "Tutina Bodystocking a Rete Totale",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 82,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 18
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+5 EP, +18% Sensibilità",
+    "debuff_txt": "-2 DEF",
+    "desc": "Rete elasticizzata nera dalla testa ai piedi completamente aperta sull'inguine."
+  },
+  {
+    "id": "bd_body_crotchless",
+    "nome": "Body Crotchless in Pizzo Cremisi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 94,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 14
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+5 EP, +14% Sensibilità",
+    "debuff_txt": "-2 DEF",
+    "desc": "Pizzo gotico a trama morbida, completamente aperto tra le cosce."
+  },
+  {
+    "id": "bd_body_cuoio",
+    "nome": "Body in Pelle con Cinghie Incrociate",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 138,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "ep": 5,
+      "dom": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +5 EP, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Cuoio morbido con fibbie lucide sul petto e apertura posteriore a bottoni."
+  },
+  {
+    "id": "bd_body_lattice_rosso",
+    "nome": "Body in Lattice Rosso Sangue Lucido",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 154,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "dom": 2,
+      "lib_gen": 12
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+6 EP, +2 Dom, +12% Sensibilità",
+    "debuff_txt": "-1 DEF",
+    "desc": "Brilla sotto le lanterne come una seconda pelle."
+  },
+  {
+    "id": "bd_harness_petto",
+    "nome": "Imbracatura Toracica a Cinque Fibbie",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 88,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 12,
+      "dom": 2
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +12% Controllo, +2 Dom",
+    "debuff_txt": "-1 DEF",
+    "desc": "Cinghie nere che incorniciano il petto nudo con anelli d'acciaio sul davanti."
+  },
+  {
+    "id": "bd_corsetto_acciaio",
+    "nome": "Corsetto Rigido da Disciplina con Catene",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 174,
+    "slots": 1,
+    "buff": {
+      "def": 4,
+      "ep": 5,
+      "ctrl": 16
+    },
+    "debuff": {
+      "spd": -1,
+      "stress": 6
+    },
+    "buff_txt": "+4 DEF, +5 EP, +16% Controllo",
+    "debuff_txt": "-1 SPD, +6% Stress",
+    "desc": "Stecche rigide in acciaio brunito che impongono una postura eretta."
+  },
+  {
+    "id": "bd_top_catene",
+    "nome": "Top a Maglia di Catene d'Argento",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 132,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "dom": 3
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+6 EP, +3 Dom",
+    "debuff_txt": "-2 DEF",
+    "desc": "Maglie leggere fredde sulla pelle nuda, trasparente alla vista."
+  },
+  {
+    "id": "bd_giacca_bolero",
+    "nome": "Bolero Corto in Vernice a Petto Nudo",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 118,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "dom": 3,
+      "spd": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP, +3 Dom, +1 SPD",
+    "debuff_txt": "-1 DEF",
+    "desc": "Copre solo spalle e braccia lasciando completamente scoperto il busto."
+  },
+  {
+    "id": "bd_grembiule_pelle",
+    "nome": "Grembiule da Macellaio Erotico in Pelle",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 108,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "dom": 4,
+      "atk": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +4 Dom, +1 ATK",
+    "debuff_txt": "Nessuno",
+    "desc": "Pelle spessa nera aperta sulla schiena, molto usato nelle sale BDSM di Kharven."
+  },
+  {
+    "id": "bd_camicia_trasp_lacci",
+    "nome": "Camicia Trasparente con Lacci Frontali",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 72,
+    "slots": 1,
+    "buff": {
+      "ep": 4
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+4 EP",
+    "debuff_txt": "-2 DEF",
+    "desc": "Seta fumosa che si scioglie con un solo strattone."
+  },
+  {
+    "id": "bd_slip_crotchless_pelle",
+    "nome": "Perizoma Aperto in Pelle con Anelli",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 78,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 10,
+      "lib_gen": 14
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +10% Controllo, +14% Sensibilità",
+    "debuff_txt": "-1 DEF",
+    "desc": "Lascia libero accesso davanti e dietro con anelli per agganciare catene."
+  },
+  {
+    "id": "bd_intimo_catena_p",
+    "nome": "Perizoma a Catena con Pendente Intimo",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 106,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 20
+    },
+    "debuff": {
+      "stress": 6
+    },
+    "buff_txt": "+5 EP, +20% Sensibilità",
+    "debuff_txt": "+6% Stress",
+    "desc": "Catena sottile d'argento che sfrega sul punto più sensibile a ogni passo."
+  },
+  {
+    "id": "bd_jock_lattice",
+    "nome": "Jockstrap in Lattice Lucido Nero",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 92,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "spd": 1
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP, +1 SPD",
+    "debuff_txt": "-1 DEF",
+    "desc": "Sostiene il davanti lasciando le natiche del tutto nude."
+  },
+  {
+    "id": "bd_reggicalze_pelle",
+    "nome": "Cintura Reggicalze in Pelle Borchiata",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 84,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Cuoio morbido con sei clip metalliche robuste."
+  },
+  {
+    "id": "bd_slip_zip_retro",
+    "nome": "Slip in Vinile con Cerniera Anale",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 98,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 10
+    },
+    "debuff": {
+      "stress": 4
+    },
+    "buff_txt": "+5 EP, +10% Controllo",
+    "debuff_txt": "+4% Stress",
+    "desc": "Zip metallica scorrevole esattamente lungo il solco posteriore."
+  },
+  {
+    "id": "bd_pantaloni_chaps",
+    "nome": "Chaps in Pelle Nera a Culo Scoperto",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 136,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "ep": 6,
+      "dom": 2
+    },
+    "debuff": {
+      "stress": 4
+    },
+    "buff_txt": "+2 DEF, +6 EP, +2 Dom",
+    "debuff_txt": "+4% Stress",
+    "desc": "Coprono le gambe lasciando completamente esposti natiche e inguine."
+  },
+  {
+    "id": "bd_gonna_vinile_micro",
+    "nome": "Microgonna in Vinile Rosso Lucido",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 88,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 10
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+5 EP, +10% Sensibilità",
+    "debuff_txt": "-2 DEF",
+    "desc": "Copre a malapena il bordo delle chiappe."
+  },
+  {
+    "id": "bd_pantaloni_lacci_c",
+    "nome": "Pantaloni di Cuoio Aperti sul Cavallo",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 142,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "ep": 6,
+      "lib_gen": 14
+    },
+    "debuff": {
+      "stress": 5
+    },
+    "buff_txt": "+2 DEF, +6 EP, +14% Sensibilità",
+    "debuff_txt": "+5% Stress",
+    "desc": "Aderentissimi, con apertura integrale allacciata tra le cosce."
+  },
+  {
+    "id": "bd_calze_lattice",
+    "nome": "Calze Lunghe in Lattice con Cinghie",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 112,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 8
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+5 EP, +8% Controllo",
+    "debuff_txt": "-1 DEF",
+    "desc": "Aderiscono alla coscia con fibbie regolabili."
+  },
+  {
+    "id": "bd_gonna_gabbia",
+    "nome": "Gonna a Gabbia di Cinghie di Cuoio",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 94,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "dom": 3
+    },
+    "debuff": {
+      "def": -2
+    },
+    "buff_txt": "+5 EP, +3 Dom",
+    "debuff_txt": "-2 DEF",
+    "desc": "Struttura aperta di sole cinghie nere attorno ai fianchi e alle cosce."
+  },
+  {
+    "id": "bd_calze_catene",
+    "nome": "Calze a Rete con Catene alle Caviglie",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 68,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 8
+    },
+    "debuff": {
+      "def": -1
+    },
+    "buff_txt": "+4 EP, +8% Controllo",
+    "debuff_txt": "-1 DEF",
+    "desc": "Tintinnano piano a ogni passo nei vicoli."
+  },
+  {
+    "id": "bd_stivali_ballet",
+    "nome": "Stivali Ballet-Heel Estremi (Punta Tesa)",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 164,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "ctrl": 18
+    },
+    "debuff": {
+      "spd": -3,
+      "stress": 8
+    },
+    "buff_txt": "+6 EP, +18% Controllo",
+    "debuff_txt": "-3 SPD, +8% Stress",
+    "desc": "Costringono a camminare sulle punte: postura forzata e resa totale."
+  },
+  {
+    "id": "bd_stivali_rossi_v",
+    "nome": "Cuissardes in Vinile Rosso Sangue",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 156,
+    "slots": 1,
+    "buff": {
+      "ep": 6,
+      "dom": 3
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+6 EP, +3 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Lucidi fino a metà coscia, impossibili da ignorare."
+  },
+  {
+    "id": "bd_stivali_fibbie8",
+    "nome": "Stivali Alti da Dominazione a 8 Fibbie",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 132,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "atk": 2,
+      "dom": 4
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+3 DEF, +2 ATK, +4 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Suola alta e otto fibbie d'acciaio brunito."
+  },
+  {
+    "id": "bd_tacchi_catena",
+    "nome": "Sandali con Tacco Alto e Catena alla Caviglia",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 104,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "dom": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+5 EP, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Eleganti e spietati, brillano sotto le lanterne."
+  },
+  {
+    "id": "bd_stivali_lattice_b",
+    "nome": "Stivaletti in Lattice Nero con Tacco Acciaio",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 122,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "atk": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+5 EP, +1 ATK",
+    "debuff_txt": "-1 SPD",
+    "desc": "Tacco sottile interamente in acciaio tornito."
+  },
+  {
+    "id": "nm_camicia_bianca",
+    "nome": "Camicia Pulita di Cotone Bianco",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 24,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "res": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Taglio pulito da borghese dei canali, comoda per lavorare in sala."
+  },
+  {
+    "id": "nm_maglia_lana",
+    "nome": "Maglione Leggero di Lana Grigia",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 28,
+    "slots": 1,
+    "buff": {
+      "def": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Caldo contro l'umidità serale di Kharven."
+  },
+  {
+    "id": "nm_giubbotto_panno",
+    "nome": "Giubbotto di Panno Blu Scuro",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 44,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "res": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +1 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Sobrio e resistente, passa inosservato tra i mercanti."
+  },
+  {
+    "id": "nm_cappotto_pioggia",
+    "nome": "Cappotto Cerato da Pioggia",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 58,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "res": 2
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +2 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Impermeabile lungo fino al ginocchio per le notti di nebbia."
+  },
+  {
+    "id": "nm_tunica_mercante",
+    "nome": "Tunica Ricamata da Mercante",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 52,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "mag": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +1 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Stoffa pregiata ma rispettabile, ispira fiducia in Piazza."
+  },
+  {
+    "id": "nm_gilet_velluto",
+    "nome": "Gilet da Locanda in Velluto Scuro",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 36,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Comodo sopra la camicia, pieno di taschini."
+  },
+  {
+    "id": "nm_giacca_viaggio",
+    "nome": "Giacca da Viaggio Foderata",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 62,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Taglio robusto da esploratore, perfetta per le spedizioni."
+  },
+  {
+    "id": "nm_camicetta_lino",
+    "nome": "Camicetta di Lino Chiaro",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 26,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Fresca e semplice per le giornate calde in Piazza."
+  },
+  {
+    "id": "nm_casacca_moli",
+    "nome": "Casacca Pesante da Scaricatore",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 32,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "atk": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +1 ATK",
+    "debuff_txt": "Nessuno",
+    "desc": "Tela doppia cucita a mano, regge bene le risse."
+  },
+  {
+    "id": "nm_mantello_lana",
+    "nome": "Mantello Sobrio di Lana Nera",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Torace",
+    "prezzo": 48,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "res": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +2 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Copre bene corpo e vincoli discreti sotto gli abiti."
+  },
+  {
+    "id": "nm_slip_cotone_b",
+    "nome": "Slip Semplici di Cotone Bianco",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 12,
+    "slots": 1,
+    "buff": {
+      "res": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Intimo pulito di ricambio, economico e comodo."
+  },
+  {
+    "id": "nm_boxer_cotone",
+    "nome": "Boxer Morbidi di Cotone Grigio",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 16,
+    "slots": 1,
+    "buff": {
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Taglio quotidiano, perfetti sotto pantaloni da viaggio."
+  },
+  {
+    "id": "nm_culotte_lino",
+    "nome": "Culotte Comode di Lino Naturale",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 18,
+    "slots": 1,
+    "buff": {
+      "res": 1,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 RES, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Leggere e traspiranti."
+  },
+  {
+    "id": "nm_canotta_intima",
+    "nome": "Completino Intimo Quotidiano Nero",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 26,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "res": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Sobrio ma curato, ottimo ricambio in Borsa."
+  },
+  {
+    "id": "nm_braghe_lana",
+    "nome": "Mutande Lunghe di Lana Calda",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Intimo",
+    "prezzo": 20,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "res": 2
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +2 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Proteggono dal gelo umido dei canali notturni."
+  },
+  {
+    "id": "nm_pantaloni_panno",
+    "nome": "Pantaloni Comodi di Panno Grigio",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 30,
+    "slots": 1,
+    "buff": {
+      "def": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Resistenti e discreti per girare i quartieri."
+  },
+  {
+    "id": "nm_pantaloni_tela_m",
+    "nome": "Pantaloni di Tela Marrone da Lavoro",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 26,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "atk": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +1 ATK",
+    "debuff_txt": "Nessuno",
+    "desc": "Rinorzati sulle ginocchia per lavorare e correre."
+  },
+  {
+    "id": "nm_pantaloni_nobili",
+    "nome": "Pantaloni Sartoriali Neri",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 54,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "ep": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +2 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Taglio elegante da salotto cittadino."
+  },
+  {
+    "id": "nm_gonna_lunga",
+    "nome": "Gonna Lunga di Panno Scuro",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 32,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "res": 2
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +2 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Semplice e sobria fino alle caviglie."
+  },
+  {
+    "id": "nm_gonna_pieghe",
+    "nome": "Gonna a Pieghe di Cotone",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 34,
+    "slots": 1,
+    "buff": {
+      "spd": 2,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 SPD, +1 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Leggera e pratica per muoversi velocemente."
+  },
+  {
+    "id": "nm_calzoni_corsa",
+    "nome": "Calzoni Flessibili da Corriere",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 42,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "spd": 3
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +3 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Cuciti per scattare tra i ponti di Kharven."
+  },
+  {
+    "id": "nm_calze_lana",
+    "nome": "Calzettoni Spessi di Lana Scura",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 18,
+    "slots": 1,
+    "buff": {
+      "def": 1,
+      "res": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 DEF, +1 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Semplici e caldi sotto gli stivali."
+  },
+  {
+    "id": "nm_pantaloni_vel",
+    "nome": "Pantaloni Morbidi in Velluto Blu",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Gambe",
+    "prezzo": 48,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "mag": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +1 MAG",
+    "debuff_txt": "Nessuno",
+    "desc": "Comodi e curati senza dare nell'occhio."
+  },
+  {
+    "id": "nm_scarpe_tela",
+    "nome": "Scarpe Leggere di Tela Scura",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 16,
+    "slots": 1,
+    "buff": {
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Ricambio super economico per non restare scalzi."
+  },
+  {
+    "id": "nm_scarponi_cammino",
+    "nome": "Scarponi Robusti da Cammino",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 44,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Suola spessa antiscivolo sul selciato bagnato."
+  },
+  {
+    "id": "nm_stivaletti_marroni",
+    "nome": "Stivaletti di Cuoio Marrone",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 38,
+    "slots": 1,
+    "buff": {
+      "def": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Classici stivaletti da cittadino di Kharven."
+  },
+  {
+    "id": "nm_mocassini_citta",
+    "nome": "Mocassini Puliti da Mercante",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 36,
+    "slots": 1,
+    "buff": {
+      "spd": 1,
+      "res": 1
+    },
+    "debuff": {},
+    "buff_txt": "+1 SPD, +1 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Sobri e comodi per la Piazza e la Taverna."
+  },
+  {
+    "id": "nm_stivali_pioggia",
+    "nome": "Stivali Cerati da Canale",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 46,
+    "slots": 1,
+    "buff": {
+      "def": 2,
+      "res": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 DEF, +2 RES",
+    "debuff_txt": "Nessuno",
+    "desc": "Tengono i piedi asciutti nel fango dei moli."
+  },
+  {
+    "id": "nm_sandali_viaggio",
+    "nome": "Sandali Robosti in Cuoio Semplice",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 22,
+    "slots": 1,
+    "buff": {
+      "spd": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Leggeri per le giornate asciutte."
+  },
+  {
+    "id": "nm_stivali_caccia",
+    "nome": "Stivali Alti da Viandante Foderati",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Vestiario: Calzature",
+    "prezzo": 56,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Resistenti e affidabili per lunghe spedizioni."
   }
 ]

@@ -1,0 +1,1896 @@
+{
+  "list": [
+    {
+      "id": "bounty_1",
+      "lv": 1,
+      "flag_done": "taglia_1_done",
+      "start_node": "b1_t1",
+      "titolo": "Taglia Lv.1 — Vex & il Covile dei Ratti",
+      "luogo": "Vicoli Ciechi · Magazzino Abbandonato",
+      "ricompensa_txt": "+65 Oro · +70 XP · Catturabile: Vex",
+      "desc": "Una predona agile dei Bassifondi sta svuotando i carri dei mercanti. Segui le tracce nei vicoli nebbiosi fino al suo covile — poi riporta indietro prove e preda a piedi."
+    },
+    {
+      "id": "bounty_2",
+      "lv": 2,
+      "flag_done": "taglia_2_done",
+      "start_node": "b2_t1",
+      "titolo": "Taglia Lv.2 — Tark, Lyssa & la Dogana Clandestina",
+      "luogo": "Arcate Allagate · Sala del Pizzo",
+      "ricompensa_txt": "+110 Oro · +105 XP · Catturabile: Lyssa",
+      "desc": "Due esattori spietati hanno aperto una dogana abusiva sotto i ponti, legando chi non paga nella loro sala privata. Infiltrati tra le arcate allagate e smantella la loro base."
+    },
+    {
+      "id": "bounty_3",
+      "lv": 3,
+      "flag_done": "taglia_3_done",
+      "start_node": "b3_t1",
+      "titolo": "Taglia Lv.3 — Sorella Mirella & la Cappella Sconsacrata",
+      "luogo": "Cripta dei Canali · Altare dell'Eclissi",
+      "ricompensa_txt": "+165 Oro · +145 XP · Catturabile: Sorella Mirella",
+      "desc": "Una ex-novizia arcanista rapisce viandanti per riti di sangue e piacere nella cripta sotto i canali. Discesa sotterranea tra trappole di corda e magie d'ombra."
+    },
+    {
+      "id": "bounty_4",
+      "lv": 4,
+      "flag_done": "taglia_4_done",
+      "start_node": "b4_t1",
+      "titolo": "Taglia Lv.4 — Il Macellaio delle Chiatte & Sable",
+      "luogo": "Cantieri Navali · Chiatta Nera",
+      "ricompensa_txt": "+230 Oro · +190 XP · Catturabile: Sable la Cagna",
+      "desc": "Nel labirinto di scafi marci dei Cantieri Navali, un macellaio enorme addestra predoni e cani umani in gabbia sul ponte della sua chiatta blindata."
+    },
+    {
+      "id": "bounty_5",
+      "lv": 5,
+      "flag_done": "taglia_5_done",
+      "start_node": "b5_t1",
+      "titolo": "Taglia Lv.5 — Ser Corvus, il Raccoglitore della Corte",
+      "luogo": "Torre di Guardia Nord · Ponte verso la Corte di Velluto",
+      "ricompensa_txt": "+340 Oro · +260 XP · Reliquia Cap.2 · Catturabile: Yvette",
+      "desc": "L'avamposto d'élite che smista i convogli di schiavi verso la Corte di Velluto. Abbatti Ser Corvus, strappa la Lettera di Convoglio e apri la strada verso il Capitolo 2!"
+    }
+  ],
+  "road_events": [
+    {
+      "id": "br_cacciatore_rivale",
+      "titolo": "Il Cacciatore di Taglie Rivale",
+      "testo": "Sotto un arco sgocciolante un mercenario snello in cappotto cerato ti taglia la strada tenendo una pergamena strappata dalla stessa Bacheca della Piazza. Ti squadra col mento alto facendo roteare un pugnale lungo.\n\n«Sei arrivato tardi, novizio: questa taglia me la sto già lavorando io. O mi sganci 18 monete per spartirci le informazioni sulle loro trappole, oppure ti tolgo di mezzo qui prima che mi rovini il colpo!»",
+      "scelte": [
+        {
+          "id": "br1_paga",
+          "titolo": "Paga 18 Oro e fatti svelare le trappole del covo (-18 Oro, +20 XP, +10 MP)",
+          "sub": "Alleato temporaneo lungo la spedizione",
+          "cond": {
+            "oro": 18
+          },
+          "esito": "Il cacciatore intasca le monete con un ghigno secco e ti traccia sulla pietra umida l'ingresso secondario e i punti ciechi delle sentinelle prima di sparire verso un altro contratto.",
+          "eff": {
+            "oro": -18,
+            "xp": 20,
+            "mp": 10
+          }
+        },
+        {
+          "id": "br1_sfida",
+          "titolo": "Sbattilo contro il muro e prendigli le sue provviste! (Test ATK)",
+          "sub": "Successo: +1 Fiala, +18 Oro, +4 Timore · Fallimento: -12 HP",
+          "test": {
+            "stat": "atk",
+            "dc": 11
+          },
+          "esito_ok": "Con una finta secca gli blocchi il polso contro il mattone facendogli cadere il pugnale nel fango: il rivale sbianca e ti lascia 18 monete e una Fiala di Sangue Dolce pur di scappare intero!",
+          "eff_ok": {
+            "oro": 18,
+            "item": "pozione_cura",
+            "timore": 4,
+            "xp": 20
+          },
+          "esito_fail": "Il mercenario para lo scatto e ti apre un taglio bruciante al fianco (-12 HP) prima di saltare oltre il muretto ridendo!",
+          "eff_fail": {
+            "hp": -12
+          }
+        }
+      ]
+    },
+    {
+      "id": "br_prig_scappata",
+      "titolo": "Prigioniera Fuggita nella Nebbia",
+      "testo": "Mentre costeggi i muri umidi, senti un respiro rotto dietro una catasta di botti: una ragazza seminuda con un pezzo di corda spezzata ai polsi e i segni freschi di frusta sulla schiena ti fissa terrorizzata.\n\n«Non riportarmi indietro, ti prego!» bisbiglia tremando. «Sono appena scappata dal loro covo qui avanti… se mi lasci il tuo mantello o mi indichi la via verso la Piazza, ti dico dove nascondono la cassa delle chiavi e l'olio!»",
+      "scelte": [
+        {
+          "id": "br2_aiuta",
+          "titolo": "Indicale la strada sicura verso la Piazza di Ottavia (+25 XP, +1 Olio Lubrificante, +3 Timore)",
+          "sub": "Ottieni un alleato riconoscente e scorte utili",
+          "esito": "Le sciogli l'ultimo nodo stretto sui polsi e le mostri il ponte sicuro verso la Lanterna Spenta. Prima di correre via, ti infila in mano una boccetta d'**Olio Lubrificante Alchemico** sottratta al covo e ti rivela i turni delle guardie!",
+          "eff": {
+            "xp": 25,
+            "item": "lubrificante_alchemico",
+            "timore": 3
+          }
+        },
+        {
+          "id": "br2_approfitta",
+          "titolo": "«Prima di andare via, paga il passaggio qui dietro le botti.» (+26 Voglia, +4 Dom, +15 Oro)",
+          "sub": "Sfrutti la sua fuga in cambio del silenzio",
+          "esito": "La ragazza china la testa rassegnata lasciandoti prendere cinque minuti rapidi e bollenti dietro le botti prima di lasciarti 15 monete rubate al suo ex carceriere e correre verso la Piazza.",
+          "eff": {
+            "libido": 26,
+            "dom_sub": 4,
+            "oro": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "br_trappola_filo",
+      "titolo": "Filo d'Allarme & Rete a Scatto",
+      "testo": "Proprio all'imbocco del vicolo stretto, i tuoi stivali sfiorano un filo sottile teso a due dita da terra collegato a una rete appesantita sopra l'arco: una vecchia trappola da cacciatori di schiavi!\n\nHai mezzo secondo di riflesso per scattare indietro o tagliare il cavo prima che la rete ti piombi addosso.",
+      "scelte": [
+        {
+          "id": "br3_schiva",
+          "titolo": "Taglia il filo al volo e recupera la corda! (Test Agilità)",
+          "sub": "Successo: +1 Corda da Cattura gratis! · Fallimento: -10 HP, +18 Voglia",
+          "test": {
+            "stat": "spd",
+            "dc": 10
+          },
+          "esito_ok": "Scatti indietro con una capriola pulita, disinneschi il peso e recuperi una **Corda da Cattura con Guinzaglio** intatta dalla trappola!",
+          "eff_ok": {
+            "item": "corda_guinzaglio",
+            "xp": 20
+          },
+          "esito_fail": "La rete ti avvolge di colpo strappandoti un graffio lungo le spalle (-10 HP) e bloccandoti un minuto intero finché non riesci a strappare le maglie col fiato caldo!",
+          "eff_fail": {
+            "hp": -10,
+            "libido": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "br_ricettatore_amico",
+      "titolo": "Il Ricettatore dei Canali Bassi",
+      "testo": "Una lanterna blu tremola dietro una grata a livello del canale. Un ricettatore dal sorriso sdentato ti riconosce subito e fischia piano: «Vai a riscuotere una taglia da queste parti? Se vuoi una **Fiala di Sangue Dolce** prima di entrare te la lascio a soli 15 Oro — e se torni vivo col bottino ti do pure una pacca sulla spalla!»",
+      "scelte": [
+        {
+          "id": "br4_compra",
+          "titolo": "Compra la Fiala scontata (-15 Oro → +1 Fiala di Sangue Dolce)",
+          "sub": "Prezzo stracciato da campo",
+          "cond": {
+            "oro": 15
+          },
+          "esito": "Passi 15 monete attraverso la grata e intaschi la fiala tiepida: una sicurezza preziosa prima del covo.",
+          "eff": {
+            "oro": -15,
+            "item": "pozione_cura"
+          }
+        },
+        {
+          "id": "br4_chiacchiera",
+          "titolo": "Rifiuta ma fatti offrire un sorso di grappa calda (+12 HP, +8% ENE)",
+          "sub": "Piccolo ristoro gratuito",
+          "esito": "Il ricettatore ridacchia passandoti la borraccia: il liquore brucia in gola ma ti rimette in circolo il sangue (+12 HP).",
+          "eff": {
+            "hp": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "br_imboscata_vedette",
+      "titolo": "Vedetta Solitaria sul Ballatoio",
+      "testo": "Sopra la passerella di legno che attraversa il vicolo scorgi una vedetta nemica intenta ad arrotolare una corda e fumare: non ti ha ancora visto arrivare nella nebbia fitta.",
+      "scelte": [
+        {
+          "id": "br5_metti_ko",
+          "titolo": "Salile alle spalle e mettila fuori gioco in silenzio! (Test SPD)",
+          "sub": "Successo: +24 Oro, +20 XP, +3 Timore · Fallimento: allarme (-10 HP)",
+          "test": {
+            "stat": "spd",
+            "dc": 10
+          },
+          "esito_ok": "Le copri la bocca da dietro stringendola al collo finché non cede sulle ginocchia senza un suono: le sfili **24 Oro** dalla cintura lasciandola legata al palo!",
+          "eff_ok": {
+            "oro": 24,
+            "xp": 20,
+            "timore": 3
+          },
+          "esito_fail": "Un'asse scricchiola tradendoti: la vedetta ti rifila una coltellata di striscio (-10 HP) prima di scappare urlando lungo il canale!",
+          "eff_fail": {
+            "hp": -10
+          }
+        },
+        {
+          "id": "br5_aggira",
+          "titolo": "Passa sotto il pontile nell'acqua bassa senza rischiare",
+          "sub": "Sicuro ma ti bagni e perdi tempo",
+          "esito": "Scivoli nell'ombra sotto le travi restando invisibile fino all'uscita del vicolo.",
+          "eff": {
+            "xp": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "br_mercante_riconoscente",
+      "titolo": "Carrettiere Liberato dal Pizzo",
+      "testo": "Lungo il ritorno incontri un carrettiere che sta riparando una ruota vicino al molo. Vedendo i segni freschi della battaglia sui tuoi vestiti ti sorride largo: «Hai sistemato quei bastardi laggiù? Tieni 20 monete per una birra da Ottavia — ce le hai fatte risparmiare tutte!»",
+      "scelte": [
+        {
+          "id": "br6_prendi",
+          "titolo": "Accetta il ringraziamento (+20 Oro, +3 Timore)",
+          "sub": "La tua fama cresce nei Bassifondi",
+          "esito": "Intaschi le 20 monete con un cenno del capo mentre il carrettiere ti saluta con profondo rispetto.",
+          "eff": {
+            "oro": 20,
+            "timore": 3
+          }
+        }
+      ]
+    }
+  ],
+  "scontri": {
+    "taglia_vicoli_lv1": {
+      "id": "taglia_vicoli_lv1",
+      "nome": "Taglia Lv.1 — Vex & il Covile dei Ratti",
+      "intro_lotta": "Dentro il magazzino marcio del **Covile dei Ratti**, **Vex la Tagliagole** scatta giù dal soppalco di legno con due lame corte e un corpetto slacciato, affiancata dal suo **Palo dei Vicoli**: «Un cacciatore di taglie venuto a incassare la mia testa? Prima ti spogliamo tra le casse rubate e vediamo quanto vali senza armatura!»",
+      "descrizione": "Vex la Tagliagole e il suo palo difendono la refurtiva nel Covile dei Ratti.",
+      "ricompense": {
+        "xp": 70,
+        "oro": 65
+      },
+      "nodo_vittoria": "b1_vittoria",
+      "nodo_sconfitta": "b1_sconfitta",
+      "nemici": [
+        {
+          "nome": "Vex, Tagliagole dei Vicoli",
+          "livello": 1,
+          "genere": "donna",
+          "ruolo": "Provocatore",
+          "abiti": "Scomposto",
+          "hp_max": 46,
+          "libido_max": 50,
+          "atk": 10,
+          "def": 6,
+          "erotic_pwr": 13,
+          "debolezze": [
+            "Vincolo",
+            "Piacere"
+          ],
+          "resistenze": [
+            "Ombra"
+          ],
+          "oggetti_nemico": [
+            "benda_stoffa",
+            "polsiere_cuoio"
+          ],
+          "attacchi": [
+            {
+              "nome": "Graffio sui Fianchi",
+              "tipo": "Fisico",
+              "hp": 9,
+              "lib": 6,
+              "desc": "Vex scatta veloce aprendoti uno strappo negli abiti ridendo sfrontata."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Mano nei Pantaloni",
+              "tipo": "Piacere",
+              "hp": 2,
+              "lib": 17,
+              "desc": "Ti chiude contro le casse afferrandoti l'inguine con presa bollente e sfacciata."
+            }
+          ]
+        },
+        {
+          "nome": "Ratto, Palo dei Vicoli",
+          "livello": 1,
+          "genere": "uomo",
+          "ruolo": "Bloccante",
+          "abiti": "Coperto",
+          "hp_max": 32,
+          "libido_max": 42,
+          "atk": 8,
+          "def": 5,
+          "erotic_pwr": 9,
+          "debolezze": [
+            "Fisico",
+            "Piacere"
+          ],
+          "resistenze": [
+            "Vincolo"
+          ],
+          "oggetti_nemico": [
+            "polsiere_cuoio"
+          ],
+          "attacchi": [
+            {
+              "nome": "Colpo di Bastone",
+              "tipo": "Fisico",
+              "hp": 8,
+              "lib": 3,
+              "desc": "Ti molla una bastonata bassa agli stinchi per farti piegare."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Stretta da Dietro",
+              "tipo": "Piacere",
+              "hp": 2,
+              "lib": 13,
+              "desc": "Ti blocca le spalle strusciandosi pesantemente contro le tue chiappe."
+            }
+          ]
+        }
+      ]
+    },
+    "taglia_pattuglia_lv2": {
+      "id": "taglia_pattuglia_lv2",
+      "nome": "Taglia Lv.2 — Tark, Lyssa & la Dogana Clandestina",
+      "intro_lotta": "Nella sala sotterranea della **Dogana Clandestina** sotto i ponti, **Tark l'Esattore** fa tintinnare le catene pesanti mentre **Lyssa la Frustatrice** srotola il suo frustino di cuoio lucido tra le torce rosse: «Un volontario che viene a trovarci fino alla nostra sala privata! Legatelo subito che lo mettiamo in conto insieme ai mercanti!»",
+      "descrizione": "Tark e Lyssa difendono la loro sala del pizzo sotto le arcate allagate.",
+      "ricompense": {
+        "xp": 105,
+        "oro": 110
+      },
+      "nodo_vittoria": "b2_vittoria",
+      "nodo_sconfitta": "b2_sconfitta",
+      "nemici": [
+        {
+          "nome": "Tark, Esattore del Ponte",
+          "livello": 2,
+          "genere": "uomo",
+          "ruolo": "Bloccante",
+          "abiti": "Coperto",
+          "hp_max": 58,
+          "libido_max": 60,
+          "atk": 13,
+          "def": 8,
+          "erotic_pwr": 12,
+          "debolezze": [
+            "Piacere",
+            "Vincolo"
+          ],
+          "resistenze": [
+            "Fisico"
+          ],
+          "oggetti_nemico": [
+            "polsiere_cuoio",
+            "manette_acciaio"
+          ],
+          "attacchi": [
+            {
+              "nome": "Colpo di Catena",
+              "tipo": "Fisico",
+              "hp": 12,
+              "lib": 5,
+              "desc": "Tark mena una frustata di catena pesante alle gambe."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Stretta al Muro",
+              "tipo": "Piacere",
+              "hp": 4,
+              "lib": 17,
+              "desc": "Ti inchioda al muro premendoti il pacco duro contro il culo."
+            }
+          ]
+        },
+        {
+          "nome": "Lyssa, Frustatrice del Pizzo",
+          "livello": 2,
+          "genere": "donna",
+          "ruolo": "Provocatore",
+          "abiti": "Scomposto",
+          "hp_max": 52,
+          "libido_max": 58,
+          "atk": 11,
+          "def": 7,
+          "erotic_pwr": 16,
+          "debolezze": [
+            "Fisico",
+            "Vincolo"
+          ],
+          "resistenze": [
+            "Ombra"
+          ],
+          "oggetti_nemico": [
+            "bavaglio_sfera",
+            "plug_piccolo"
+          ],
+          "attacchi": [
+            {
+              "nome": "Schiocco sulle Cosce",
+              "tipo": "Fisico",
+              "hp": 10,
+              "lib": 9,
+              "desc": "Lyssa fa schioccare il cuoio sull'interno coscia."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Sputo e Bocca Sporca",
+              "tipo": "Piacere",
+              "hp": 3,
+              "lib": 21,
+              "desc": "Ti afferra la nuca spingendoti la faccia tra le sue tette sudate ridendo."
+            }
+          ]
+        }
+      ]
+    },
+    "taglia_cappella_lv3": {
+      "id": "taglia_cappella_lv3",
+      "nome": "Taglia Lv.3 — Sorella Mirella & la Cappella Sconsacrata",
+      "intro_lotta": "Davanti all'**Altare dell'Eclissi**, **Sorella Mirella** lascia cadere la tonaca nera mostrando la sua tunica da suora oscura spaccata sul seno, mentre il suo **Accolito delle Catene** solleva un incensiere carico di vapori viola afrodisiaci: «Il Coro ci manda un peccatore con un Collare Spezzato! Inginocchiati davanti all'altare e lascia che purifichiamo la tua carne con l'ombra e le corde!»",
+      "descrizione": "Sorella Mirella (Arcanista) e il suo Accolito (Bloccante) nella Cappella Sconsacrata.",
+      "ricompense": {
+        "xp": 145,
+        "oro": 165
+      },
+      "nodo_vittoria": "b3_vittoria",
+      "nodo_sconfitta": "b3_sconfitta",
+      "nemici": [
+        {
+          "nome": "Sorella Mirella, Eretica dell'Eclissi",
+          "livello": 3,
+          "genere": "donna",
+          "ruolo": "Arcanista",
+          "abiti": "Scomposto",
+          "hp_max": 74,
+          "libido_max": 76,
+          "atk": 13,
+          "def": 9,
+          "erotic_pwr": 20,
+          "debolezze": [
+            "Fisico",
+            "Vincolo"
+          ],
+          "resistenze": [
+            "Ombra"
+          ],
+          "oggetti_nemico": [
+            "bavaglio_sfera",
+            "morsetti_capezzoli",
+            "cintura_castita"
+          ],
+          "attacchi": [
+            {
+              "nome": "Frusta d'Ombra Sacra",
+              "tipo": "Ombra",
+              "hp": 13,
+              "lib": 14,
+              "desc": "Mirella evoca un lampo cremisi che fende gli abiti lasciando brividi brucianti."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Penitenza sull'Altare",
+              "tipo": "Piacere",
+              "hp": 4,
+              "lib": 24,
+              "desc": "Ti soffia incenso afrodisiaco in faccia premendoti la sua figa bollente contro le cosce mentre recita litanie oscene."
+            }
+          ]
+        },
+        {
+          "nome": "Accolito delle Catene",
+          "livello": 3,
+          "genere": "uomo",
+          "ruolo": "Bloccante",
+          "abiti": "Coperto",
+          "hp_max": 66,
+          "libido_max": 66,
+          "atk": 14,
+          "def": 10,
+          "erotic_pwr": 13,
+          "debolezze": [
+            "Piacere",
+            "Sacro"
+          ],
+          "resistenze": [
+            "Fisico"
+          ],
+          "oggetti_nemico": [
+            "manette_acciaio",
+            "collare_ferro"
+          ],
+          "attacchi": [
+            {
+              "nome": "Turibolo di Ferro",
+              "tipo": "Fisico",
+              "hp": 13,
+              "lib": 6,
+              "desc": "L'accolito fa roteare il pesante incensiere d'acciaio sulle tue costole."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Stretta del Penitente",
+              "tipo": "Vincolo",
+              "hp": 4,
+              "lib": 18,
+              "desc": "Ti serra contro la colonna di pietra palpandoti il sesso mentre ti tiene per il collo."
+            }
+          ]
+        }
+      ]
+    },
+    "taglia_chiatte_lv4": {
+      "id": "taglia_chiatte_lv4",
+      "nome": "Taglia Lv.4 — Il Macellaio delle Chiatte & Sable",
+      "intro_lotta": "Sul ponte fangoso della **Chiatta Nera**, il **Macellaio** — torso enorme, grembiule di cuoio lucido e mannaia smussata da percosse — sgancia il guinzaglio alla sua feroce compagna **Sable la Cagna** in maschera e collare borchiato: «Carne viva a bordo! Sable, sbranagli i vestiti e mettilo a quattro zampe prima che lo appenda al gancio!»",
+      "descrizione": "Il Macellaio delle Chiatte (Boss/Bloccante) e Sable la Cagna (Provocatore feroce) nei Cantieri Navali.",
+      "ricompense": {
+        "xp": 190,
+        "oro": 230
+      },
+      "nodo_vittoria": "b4_vittoria",
+      "nodo_sconfitta": "b4_sconfitta",
+      "nemici": [
+        {
+          "nome": "Grom, Macellaio delle Chiatte",
+          "livello": 4,
+          "genere": "uomo",
+          "ruolo": "Bloccante",
+          "abiti": "Scomposto",
+          "hp_max": 96,
+          "libido_max": 86,
+          "atk": 17,
+          "def": 11,
+          "erotic_pwr": 16,
+          "debolezze": [
+            "Piacere",
+            "Ombra"
+          ],
+          "resistenze": [
+            "Fisico"
+          ],
+          "oggetti_nemico": [
+            "manette_acciaio",
+            "cavigliere_catena",
+            "collare_ferro"
+          ],
+          "attacchi": [
+            {
+              "nome": "Spallata da Mattatoio",
+              "tipo": "Fisico",
+              "hp": 16,
+              "lib": 5,
+              "desc": "Grom ti carica come un toro sbattendoti contro il parapetto marcio della chiatta."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Appeso al Gancio",
+              "tipo": "Vincolo",
+              "hp": 6,
+              "lib": 22,
+              "desc": "Ti solleva per la vita strappandoti gli abiti e premendoti il suo enorme pacco duro sulle natiche."
+            }
+          ]
+        },
+        {
+          "nome": "Sable, la Cagna del Cantiere",
+          "livello": 4,
+          "genere": "donna",
+          "ruolo": "Provocatore",
+          "abiti": "Esposto",
+          "hp_max": 78,
+          "libido_max": 84,
+          "atk": 15,
+          "def": 9,
+          "erotic_pwr": 22,
+          "debolezze": [
+            "Vincolo",
+            "Fisico"
+          ],
+          "resistenze": [
+            "Piacere"
+          ],
+          "oggetti_nemico": [
+            "guinzaglio_corto_pet",
+            "plug_coda_volpe",
+            "guanti_zampa"
+          ],
+          "attacchi": [
+            {
+              "nome": "Morso Selvaggio",
+              "tipo": "Fisico",
+              "hp": 14,
+              "lib": 12,
+              "desc": "Sable ti balza addosso azzannandoti la spalla e graffiandoti il petto con furia animale."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Calore Animale sulla Faccia",
+              "tipo": "Piacere",
+              "hp": 3,
+              "lib": 26,
+              "desc": "Ti monta addosso a quattro zampe strofinandoti la sua figa fradicia e bollente sulla bocca ringhiando di voglia."
+            }
+          ]
+        }
+      ]
+    },
+    "taglia_corvus_lv5": {
+      "id": "taglia_corvus_lv5",
+      "nome": "Taglia Lv.5 — Ser Corvus & Yvette (Torre della Corte)",
+      "intro_lotta": "In cima alla **Torre di Guardia Nord**, tra stendardi cremisi della **Corte di Velluto**, **Ser Corvus** estrae la frusta d'acciaio snodata e **Yvette la Cerimoniera** fa brillare una collana di anelli runici d'ossidiana: «Sei davvero riuscito a risalire tutti i Bassifondi fino al nostro avamposto? Perfetto: ti incateniamo qui e ti portiamo direttamente in dono alla Corte di Velluto!»",
+      "descrizione": "Avamposto d'élite della Corte di Velluto: Ser Corvus (Boss) & Yvette (Arcanista/Provocatore).",
+      "ricompense": {
+        "xp": 260,
+        "oro": 340
+      },
+      "nodo_vittoria": "b5_vittoria",
+      "nodo_sconfitta": "b5_sconfitta",
+      "nemici": [
+        {
+          "nome": "Ser Corvus, Raccoglitore della Corte",
+          "livello": 5,
+          "genere": "uomo",
+          "ruolo": "Boss",
+          "abiti": "Coperto",
+          "hp_max": 118,
+          "libido_max": 100,
+          "atk": 19,
+          "def": 13,
+          "erotic_pwr": 20,
+          "debolezze": [
+            "Piacere",
+            "Vincolo"
+          ],
+          "resistenze": [
+            "Fisico"
+          ],
+          "oggetti_nemico": [
+            "collare_estim",
+            "manette_acciaio",
+            "gabbia_castita"
+          ],
+          "attacchi": [
+            {
+              "nome": "Frusta d'Acciaio della Corte",
+              "tipo": "Fisico",
+              "hp": 18,
+              "lib": 10,
+              "desc": "La lama snodata di Corvus sibila strappando stoffa e pelle con eleganza spietata."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Marchio del Raccoglitore",
+              "tipo": "Piacere",
+              "hp": 6,
+              "lib": 26,
+              "desc": "Ti blocca la gola con una mano guantata in velluto nero costringendoti sulle ginocchia davanti al suo inguine."
+            }
+          ]
+        },
+        {
+          "nome": "Yvette, Cerimoniera di Velluto",
+          "livello": 5,
+          "genere": "donna",
+          "ruolo": "Arcanista",
+          "abiti": "Scomposto",
+          "hp_max": 92,
+          "libido_max": 94,
+          "atk": 15,
+          "def": 11,
+          "erotic_pwr": 24,
+          "debolezze": [
+            "Fisico",
+            "Vincolo"
+          ],
+          "resistenze": [
+            "Ombra"
+          ],
+          "oggetti_nemico": [
+            "bavaglio_sfera",
+            "sonda_estim_bipolare",
+            "cintura_castita"
+          ],
+          "attacchi": [
+            {
+              "nome": "Carezza Runica di Velluto",
+              "tipo": "Ombra",
+              "hp": 14,
+              "lib": 18,
+              "desc": "Yvette libera una spirale di scintille scarlatte che ti accende ogni nervo sotto i vestiti."
+            }
+          ],
+          "mosse_erotiche": [
+            {
+              "nome": "Esame della Cerimoniera",
+              "tipo": "Piacere",
+              "hp": 4,
+              "lib": 28,
+              "desc": "Ti si stringe addosso con mani gelide e labbra bollenti, sussurrandoti comandi che fanno vibrare il tuo Collare Spezzato."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "nodes": {
+    "b1_t1": {
+      "id": "b1_t1",
+      "luogo": "Vicoli Ciechi dei Bassifondi",
+      "tratto": "Taglia Lv.1 (1/3) — Sulle Tracce di Vex",
+      "bg": "assets/intro_bg.jpg",
+      "testo": "Strappi dalla Bacheca il manifesto macchiato d'olio con il volto sfrontato di **Vex, Tagliagole dei Vicoli** e imbocchi i budelli più stretti dietro le concerie. Qui l'acqua dei canali ristagna tra assi marce e finestre inchiodate: i mercanti giurano che la sua banda si rintani in un vecchio deposito chiamato il **Covile dei Ratti**.\n\nA metà del vicolo scorgi le impronte fresche di un carretto rubato che spariscono sotto due passaggi diversi: un vicolo illuminato dove un ricettatore osserva i passanti da una finestra, oppure una stretta passerella sui tetti bassi dei magazzini.",
+      "scelte": [
+        {
+          "id": "b1_1a",
+          "titolo": "Segui le tracce lungo il vicolo basso chiedendo notizie lungo la strada",
+          "sub": "Possibile incontro casuale (alleato o trappola!) prima del Covile",
+          "esito": "Avanzi nel fango tra le porte sprangate seguendo la scia di grano e tela caduta dal carretto rubato.",
+          "effetti": {
+            "bounty_road_roll": true
+          },
+          "next_node": "b1_t2"
+        },
+        {
+          "id": "b1_1b",
+          "titolo": "Arrampicati sulla passerella bassa dei tetti per avvicinarti dall'alto (Test SPD)",
+          "sub": "Più silenzioso · Se riesci arrivi già in posizione di vantaggio!",
+          "esito": "Sali sulle travi umide scivolando in silenzio sopra le lanterne fino al lucernario del Covile dei Ratti, senza che nessuna vedetta ti senta arrivare!",
+          "effetti": {
+            "xp": 15,
+            "flag": "b1_tetti"
+          },
+          "next_node": "b1_t2"
+        },
+        {
+          "id": "b1_1r",
+          "titolo": "Rientra alla Piazza dei Canali (Rimanda la Taglia)",
+          "sub": "Spedizione reversibile",
+          "esito": "Ripieghi il manifesto in tasca e torni nella Piazza dei Canali.",
+          "return_hub": "piazza_canali"
+        }
+      ]
+    },
+    "b1_t2": {
+      "id": "b1_t2",
+      "luogo": "Covile dei Ratti — Ingresso",
+      "tratto": "Taglia Lv.1 (2/3) — Il Deposito della Refurtiva",
+      "bg": "assets/relics_table.jpg",
+      "testo": "Davanti a te si apre l'ingresso sbilenco del **Covile dei Ratti**, un vecchio magazzino di granaglie pieno di casse rubate e tappeti lerci. Oltre la tramezza di assi senti **Vex** ridere mentre conta monete con il suo palo **Ratto**.\n\nProprio accanto all'ingresso c'è una catasta di sacchi di farina tenuta in bilico sopra la porta interna e un bauletto chiuso malamente con un lucchetto arrugginito.",
+      "scelte": [
+        {
+          "id": "b1_2a",
+          "titolo": "Sabota i sacchi sopra la porta per accecare Vex e Ratto all'ingresso!",
+          "sub": "Vantaggio Tattico: entrambi partono con -12 HP e Sbilanciati!",
+          "condizioni": {
+            "vieta_flag": "b1_trappola"
+          },
+          "esito": "Allenti la corda del palo di sostegno finché basta una spinta del piede per far crollare la farina dritta sui due predoni!",
+          "effetti": {
+            "xp": 15,
+            "flag": "b1_trappola"
+          },
+          "next_node": "b1_t3"
+        },
+        {
+          "id": "b1_2b",
+          "titolo": "Forza il bauletto laterale prima di entrare (+22 Oro, +1 Olio Afrodisiaco)",
+          "sub": "Bottino extra dal mini-dungeon (fa un po' di rumore)",
+          "condizioni": {
+            "vieta_flag": "b1_baule"
+          },
+          "esito": "Spacchi il lucchetto arrugginito con un colpo secco: dentro trovi **22 Oro** e una boccetta di **Olio Afrodisiaco** appena rubata a un mercante!",
+          "effetti": {
+            "oro": 22,
+            "item": "olio_caldo",
+            "flag": "b1_baule"
+          },
+          "next_node": "b1_t3"
+        },
+        {
+          "id": "b1_2c",
+          "titolo": "Avanza direttamente nella sala centrale del Covile dei Ratti",
+          "sub": "Tratto 3/3 — Scontro con Vex & Ratto",
+          "esito": "Scosti le assi scricchiolanti e irrompi nel cuore del Covile.",
+          "next_node": "b1_t3"
+        },
+        {
+          "id": "b1_2r",
+          "titolo": "Arretra nei Vicoli Ciechi (Tratto 1/3)",
+          "sub": "Percorso reversibile",
+          "esito": "Torni indietro nell'ombra dei vicoli.",
+          "next_node": "b1_t1"
+        }
+      ]
+    },
+    "b1_t3": {
+      "id": "b1_t3",
+      "luogo": "Covile dei Ratti — Sala Centrale",
+      "tratto": "Taglia Lv.1 (3/3) — Vex la Tagliagole",
+      "bg": "assets/relics_table.jpg",
+      "testo": "Al centro del magazzino, illuminata da due lanterne appese, **Vex** sta affilando i suoi coltelli seduta su una cassa di sete rubate, gambe accavallate e corpetto slacciato. Appena sente il tuo passo si gira con un ghigno tagliente mentre **Ratto** impugna il bastone ferrato: «Un altro cane della Bacheca! Vediamo se torni in Piazza con la mia taglia o senza pantaloni!»",
+      "scelte": [
+        {
+          "id": "b1_3t",
+          "titolo": "Fai crollare la farina dall'alto e attacca nel caos! (Vantaggio Tattico)",
+          "sub": "Vex e Ratto partono con -12 HP e +12 Libido!",
+          "condizioni": {
+            "richiede_flag": "b1_trappola"
+          },
+          "esito": "Una nuvola bianca acceca entrambi sul colpo: ti lanci subito dentro approfittando del panico!",
+          "effetti": {
+            "avvia_scontro": "taglia_vicoli_lv1",
+            "bonus_scontro": {
+              "hp_delta": -12,
+              "lib_delta": 12
+            }
+          }
+        },
+        {
+          "id": "b1_3go",
+          "titolo": "«La tua caccia finisce stanotte, Vex.» — Inizia lo Scontro (1 vs 2)!",
+          "sub": "Scontro Taglia Lv.1 · Vex catturabile con Corda/Collare",
+          "esito": "Pianti gli stivali sulle assi polverose mentre Vex balza giù dalla cassa con le lame alte!",
+          "effetti": {
+            "avvia_scontro": "taglia_vicoli_lv1"
+          }
+        },
+        {
+          "id": "b1_3r",
+          "titolo": "Indietreggia verso l'ingresso del Covile",
+          "sub": "Ritirati prima dello scontro",
+          "esito": "Richiudi la porta prima che ti chiudano la strada.",
+          "next_node": "b1_t2"
+        }
+      ]
+    },
+    "b1_vittoria": {
+      "id": "b1_vittoria",
+      "luogo": "Covile dei Ratti — Sala Centrale",
+      "tratto": "Taglia Lv.1 Completata — Vex ai Tuoi Piedi!",
+      "bg": "assets/relics_table.jpg",
+      "testo": "Ratto giace steso tra le casse spaccate e le lame di **Vex** scivolano lontano sul legno. La ladra resta in ginocchio sul pavimento con il corpetto strappato, il seno sudato che trema a ogni respiro e la mano alzata in resa: «Basta… hai vinto tu, cazzo! La cassa dei mercanti è qui dietro con **65 monete** e il mio medaglione per la Bacheca. Adesso decidi cosa vuoi fare di me — e buona fortuna a tornare in Piazza coi vicoli pieni di occhi!»",
+      "scelte": [
+        {
+          "id": "b1_v_cat",
+          "titolo": "Piega Vex sulle casse rubate, incassa la Taglia (+65 Oro) e portala al guinzaglio! (Cattura Vex)",
+          "sub": "+65 Oro · +70 XP · Porti Vex a piedi fino in Piazza!",
+          "condizioni": {
+            "richiede_cattura_tool": true,
+            "vieta_flag": "ha_prig_vex"
+          },
+          "esito": "La sbatti prona sulle casse di seta prendendoti una lezione calda e spietata finché la ladra sfrontata non trema docile sotto le tue mani. Poi le chiudi il guinzaglio al collo, recuperi i **65 Oro** e il medaglione della Taglia e imbocchi i vicoli del ritorno!",
+          "effetti": {
+            "oro": 65,
+            "xp": 70,
+            "libido": -100,
+            "dom_sub": 6,
+            "timore": 6,
+            "flag": [
+              "taglia_1_done",
+              "ha_prig_vex"
+            ],
+            "cattura": {
+              "id": "prig_vex",
+              "nome": "Vex, Tagliagole dei Vicoli",
+              "archetipo": "Ladra",
+              "genere": "donna",
+              "forza": 12,
+              "magia": 6,
+              "obbedienza": 48,
+              "stress": 8,
+              "rango": "prigioniera",
+              "ruolo": "Ricognizione / Taverna / Furti",
+              "note": "Presa nel suo Covile dei Ratti durante la Taglia Lv.1."
+            },
+            "escort_return": {
+              "from": "Covile dei Ratti",
+              "steps": 2,
+              "dest": "piazza_canali"
+            }
+          }
+        },
+        {
+          "id": "b1_v_oro",
+          "titolo": "Prendi il medaglione della Taglia (+80 Oro totali, +70 XP), legala lì e rientra a piedi",
+          "sub": "Taglia completata · Viaggio di ritorno a piedi verso la Piazza",
+          "esito": "Raccogli il medaglione della Bacheca e svuoti fino all'ultima moneta il nascondiglio di Vex (**+80 Oro**), poi ti rimetti in marcia verso la Piazza dei Canali!",
+          "effetti": {
+            "oro": 80,
+            "xp": 70,
+            "timore": 5,
+            "flag": "taglia_1_done",
+            "walk_return": {
+              "from": "Covile dei Ratti",
+              "steps": 2,
+              "dest": "piazza_canali"
+            }
+          }
+        }
+      ]
+    },
+    "b1_sconfitta": {
+      "id": "b1_sconfitta",
+      "luogo": "Covile dei Ratti — Cantina",
+      "tratto": "CATTURAT{O/A} — Legat{o/a} nel Covile di Vex",
+      "bg": "assets/relics_table.jpg",
+      "testo": "Una bastonata di Ratto ti piega le ginocchia e in un secondo **Vex** ti è addosso, ti lega i polsi al pilastro della cantina e ti stringe una **Benda Scura** sugli occhi ridendo cattiva: «Volevi la mia taglia? Prima ci divertiamo noi con te al buio!» Ti spoglia mezzo corpo e ti stuzzica con mani veloci e bocca spudorata finché non ti strappa un orgasmo umiliante, poi ti sfila 15 monete e ti lascia chiuso in cantina con la benda ancora stretta!",
+      "scelte": [
+        {
+          "id": "b1_s_f",
+          "titolo": "Tenta di forzare la corda e scappare dalla finestrella! (Rischio Fallimento)",
+          "sub": "Dovrai fare il percorso di ritorno a piedi così come sei!",
+          "effetti": {
+            "hard_escape": {
+              "kind": "force",
+              "dc": 10,
+              "from": "Covile dei Ratti",
+              "steps": 2,
+              "dest": "piazza_canali",
+              "force_equip": "benda_stoffa"
+            }
+          }
+        },
+        {
+          "id": "b1_s_s",
+          "titolo": "Implora Sera di liberarti dalla cantina di Vex!",
+          "sub": "Sera può pretendere un prezzo o rifiutare se Sadica!",
+          "effetti": {
+            "hard_escape": {
+              "kind": "sera",
+              "from": "Covile dei Ratti",
+              "steps": 2,
+              "dest": "piazza_canali",
+              "force_equip": "benda_stoffa"
+            }
+          }
+        }
+      ]
+    },
+    "b2_t1": {
+      "id": "b2_t1",
+      "luogo": "Arcate Allagate dei Ponti",
+      "tratto": "Taglia Lv.2 (1/3) — Sotto i Ponti Neri",
+      "bg": "assets/intro_bg.jpg",
+      "testo": "La seconda taglia della Bacheca ti conduce giù per le scale viscide che scendono sotto le grandi **Arcate Allagate** dei ponti di Kharven. Qui **Tark l'Esattore** e **Lyssa la Frustatrice** riscuotono un pizzo brutale dai barcaioli, trascinando chi non paga nella loro **Dogana Clandestina** scavata nella pietra.\n\nL'acqua nera lambisce due passerelle: una stretta ma frequentata dai contrabbandieri di notte, l'altra semi-sommersa dietro le chiuse.",
+      "scelte": [
+        {
+          "id": "b2_1a",
+          "titolo": "Percorri la passerella dei contrabbandieri (Possibile incontro lungo la via)",
+          "sub": "Rischio/opportunità di incontrare alleati o vedette",
+          "esito": "Cammini lungo i pontili cigolanti ascoltando l'eco delle catene provenire dalle arcate interne.",
+          "effetti": {
+            "bounty_road_roll": true
+          },
+          "next_node": "b2_t2"
+        },
+        {
+          "id": "b2_1b",
+          "titolo": "Guada il passaggio basso dietro le chiuse per aggirare le vedette",
+          "sub": "Arrivi silenzioso all'ingresso della Dogana (+15 XP)",
+          "esito": "Con l'acqua fredda alle caviglie scivoli dietro i piloni fino alla porta posteriore della sala del pizzo.",
+          "effetti": {
+            "xp": 15
+          },
+          "next_node": "b2_t2"
+        },
+        {
+          "id": "b2_1r",
+          "titolo": "Risali alla Piazza dei Canali",
+          "sub": "Spedizione reversibile",
+          "esito": "Risali i gradini umidi tornando in Piazza.",
+          "return_hub": "piazza_canali"
+        }
+      ]
+    },
+    "b2_t2": {
+      "id": "b2_t2",
+      "luogo": "Dogana Clandestina — Anticamera",
+      "tratto": "Taglia Lv.2 (2/3) — La Cella dei Debitori",
+      "bg": "assets/relics_table.jpg",
+      "testo": "L'anticamera della **Dogana Clandestina** puzza di ferro, birra stantia e olio caldo. In un angolo c'è una gabbia bassa dove un giovane barcaiolo imbavagliato scuote le sbarre guardandoti con occhi supplichevoli: oltre l'arco successivo si sente lo schiocco ritmico del frustino di **Lyssa** e la risata pesante di **Tark**.",
+      "scelte": [
+        {
+          "id": "b2_2a",
+          "titolo": "Apri la gabbia e libera il barcaiolo prima dell'assalto!",
+          "sub": "Il barcaiolo distrae Tark (-16 HP e Sbilanciato nello scontro!) · +4 Timore",
+          "condizioni": {
+            "vieta_flag": "b2_barcaiolo"
+          },
+          "esito": "Spacchi il lucchetto e togli il bavaglio al ragazzo: riconoscente, raccoglie un remo pesante per creare un diversivo dall'altro ingresso proprio mentre attacchi!",
+          "effetti": {
+            "xp": 20,
+            "timore": 4,
+            "flag": "b2_barcaiolo"
+          },
+          "next_node": "b2_t3"
+        },
+        {
+          "id": "b2_2b",
+          "titolo": "Fruga la cassapanca delle guardie (+30 Oro, +1 Fiala di Sangue Dolce)",
+          "sub": "Rifornimenti preziosi prima dello scontro",
+          "condizioni": {
+            "vieta_flag": "b2_cassa"
+          },
+          "esito": "Rovisti nel baule degli esattori recuperando **30 Oro** estorti e una **Fiala di Sangue Dolce**!",
+          "effetti": {
+            "oro": 30,
+            "item": "pozione_cura",
+            "flag": "b2_cassa"
+          },
+          "next_node": "b2_t3"
+        },
+        {
+          "id": "b2_2c",
+          "titolo": "Entra subito nella Sala del Pizzo",
+          "sub": "Tratto 3/3 — Tark & Lyssa",
+          "esito": "Oltrepassi l'arco di pietra entrando sotto le torce della Sala del Pizzo.",
+          "next_node": "b2_t3"
+        },
+        {
+          "id": "b2_2r",
+          "titolo": "Torna indietro alle Arcate Allagate (Tratto 1/3)",
+          "sub": "Percorso reversibile",
+          "esito": "Arretri lungo la passerella.",
+          "next_node": "b2_t1"
+        }
+      ]
+    },
+    "b2_t3": {
+      "id": "b2_t3",
+      "luogo": "Dogana Clandestina — Sala del Pizzo",
+      "tratto": "Taglia Lv.2 (3/3) — Tark & Lyssa",
+      "bg": "assets/relics_table.jpg",
+      "testo": "La sala sotterranea è arredata con una panca da frustate, catene murate e un tavolo coperto di registri estorti. **Lyssa** — corsetto aperto di cuoio lucido e frustino corto in pugno — si volta leccandosi le labbra mentre **Tark** srotola la catena di ferro: «Guarda un po', un cacciatore di taglie che entra dritto nella tana del lupo! Adesso vediamo chi finisce piegato sulla panca!»",
+      "scelte": [
+        {
+          "id": "b2_3d",
+          "titolo": "Sfrutta il diversivo del barcaiolo e sfonda la loro guardia! (Vantaggio Tattico)",
+          "sub": "Tark e Lyssa partono con -16 HP e +14 Libido!",
+          "condizioni": {
+            "richiede_flag": "b2_barcaiolo"
+          },
+          "esito": "Il barcaiolo rovescia un braciere dall'ingresso laterale seminando il panico: ti getti addosso a Tark e Lyssa mentre sono scoperti!",
+          "effetti": {
+            "avvia_scontro": "taglia_pattuglia_lv2",
+            "bonus_scontro": {
+              "hp_delta": -16,
+              "lib_delta": 14
+            }
+          }
+        },
+        {
+          "id": "b2_3go",
+          "titolo": "Affronta Tark l'Esattore & Lyssa la Frustatrice (1 vs 2)!",
+          "sub": "Scontro Taglia Lv.2 · Lyssa catturabile!",
+          "esito": "Carichi dritto nella sala mentre Tark fa fischiare la catena e Lyssa scatta sul fianco!",
+          "effetti": {
+            "avvia_scontro": "taglia_pattuglia_lv2"
+          }
+        },
+        {
+          "id": "b2_3r",
+          "titolo": "Indietreggia nell'anticamera",
+          "sub": "Ritirati prima dello scontro",
+          "esito": "Torni dietro l'arco di pietra.",
+          "next_node": "b2_t2"
+        }
+      ]
+    },
+    "b2_vittoria": {
+      "id": "b2_vittoria",
+      "luogo": "Dogana Clandestina — Sala del Pizzo",
+      "tratto": "Taglia Lv.2 Completata — Lyssa sulla Sua Panca!",
+      "bg": "assets/relics_table.jpg",
+      "testo": "Tark giace privo di sensi contro la parete tra i registri bruciati, mentre **Lyssa la Frustatrice** è crollata appoggiata alla sua stessa panca di cuoio, ansimante e col corsetto strappato. I suoi occhi scuri bruciano di orgoglio ferito e desiderio mentre la guardi dall'alto: «Maledizione… mi hai smontato tutta la dogana. La cassa del pizzo ha **110 monete d'oro**… adesso dimmi se vuoi solo l'oro o anche me al guinzaglio.»",
+      "scelte": [
+        {
+          "id": "b2_v_cat",
+          "titolo": "Piega Lyssa sulla sua panca di cuoio, incassa i 110 Oro e mettila al guinzaglio! (Cattura Lyssa)",
+          "sub": "+110 Oro · +105 XP · Scorta a piedi fino in Piazza!",
+          "condizioni": {
+            "richiede_cattura_tool": true,
+            "vieta_flag": "ha_prig_lyssa"
+          },
+          "esito": "La stendi prona sulla panca che usava per i debitori, le fai sentire il peso del suo stesso frustino sulle natiche scoperte e la prendi a fondo finché non cede tremante sotto di te. Le serri il guinzaglio al collo, intaschi i **110 Oro** della taglia e risali verso la Piazza!",
+          "effetti": {
+            "oro": 110,
+            "xp": 105,
+            "libido": -100,
+            "dom_sub": 8,
+            "timore": 8,
+            "flag": [
+              "taglia_2_done",
+              "ha_prig_lyssa"
+            ],
+            "cattura": {
+              "id": "prig_lyssa",
+              "nome": "Lyssa, Frustatrice del Pizzo",
+              "archetipo": "Esattrice",
+              "genere": "donna",
+              "forza": 14,
+              "magia": 9,
+              "obbedienza": 52,
+              "stress": 10,
+              "rango": "prigioniera",
+              "ruolo": "Disciplina / Taverna / Impatto",
+              "note": "Ex frustatrice della Dogana Clandestina, piegata sulla sua stessa panca."
+            },
+            "escort_return": {
+              "from": "Dogana Clandestina",
+              "steps": 2,
+              "dest": "piazza_canali"
+            }
+          }
+        },
+        {
+          "id": "b2_v_oro",
+          "titolo": "Svuota l'intera cassa (+130 Oro totali, +105 XP), brucia i registri e rientra a piedi",
+          "sub": "Taglia completata · Viaggio di ritorno a piedi verso la Piazza",
+          "esito": "Dai fuoco ai registri del pizzo liberando i barcaioli, intaschi **130 Oro** e il sigillo della taglia e imbocchi le arcate del ritorno!",
+          "effetti": {
+            "oro": 130,
+            "xp": 105,
+            "timore": 7,
+            "flag": "taglia_2_done",
+            "walk_return": {
+              "from": "Dogana Clandestina",
+              "steps": 2,
+              "dest": "piazza_canali"
+            }
+          }
+        }
+      ]
+    },
+    "b2_sconfitta": {
+      "id": "b2_sconfitta",
+      "luogo": "Dogana Clandestina — Sala del Pizzo",
+      "tratto": "CATTURAT{O/A} — Sulla Panca di Lyssa",
+      "bg": "assets/relics_table.jpg",
+      "testo": "La catena di Tark ti inchioda pancia in giù sulla panca di cuoio della Dogana mentre **Lyssa** ti serra un **Bavaglio a Sfera** tra i denti e ti frusta e stimola spietatamente davanti al suo complice fino a strapparti un orgasmo umiliante. Alla fine ti chiudono nella gabbia dei debitori alleggerito di 20 monete!",
+      "scelte": [
+        {
+          "id": "b2_s_f",
+          "titolo": "Forza le sbarre arrugginite della gabbia! (Rischio Fallimento)",
+          "sub": "Fuga dura + viaggio di ritorno a piedi!",
+          "effetti": {
+            "hard_escape": {
+              "kind": "force",
+              "dc": 11,
+              "from": "Dogana Clandestina",
+              "steps": 2,
+              "dest": "piazza_canali",
+              "force_equip": "bavaglio_sfera"
+            }
+          }
+        },
+        {
+          "id": "b2_s_s",
+          "titolo": "Implora Sera di far saltare il lucchetto della gabbia!",
+          "sub": "Sera può chiedere un prezzo o rifiutare se Sadica!",
+          "effetti": {
+            "hard_escape": {
+              "kind": "sera",
+              "from": "Dogana Clandestina",
+              "steps": 2,
+              "dest": "piazza_canali",
+              "force_equip": "bavaglio_sfera"
+            }
+          }
+        }
+      ]
+    },
+    "b3_t1": {
+      "id": "b3_t1",
+      "luogo": "Discesa della Cripta dei Canali",
+      "tratto": "Taglia Lv.3 (1/3) — Le Catacombe dell'Eclissi",
+      "bg": "assets/relics_table.jpg",
+      "testo": "Sotto un vecchio ossario crollato vicino al canale morto scende una scalinata di pietra nera illuminata da candele viola: l'accesso alla **Cappella Sconsacrata** dove **Sorella Mirella**, ex-novizia cacciata dal Coro, celebra riti osceni e incatena viandanti all'altare.\n\nGià dai primi gradini l'aria è densa di incenso dolce e afrodisiaco che fa scaldare il sangue sotto la pelle. Davanti a te il corridoio si divide tra la navata principale piena di corde pendenti e la sacrestia buia.",
+      "scelte": [
+        {
+          "id": "b3_1a",
+          "titolo": "Scendi dalla navata principale schivando le corde pendenti (Possibile incontro!)",
+          "sub": "Via diretta tra i fedeli deviati",
+          "esito": "Avanzi nel fumo viola tenendo d'occhio ogni nicchia scavata nella pietra.",
+          "effetti": {
+            "bounty_road_roll": true
+          },
+          "next_node": "b3_t2"
+        },
+        {
+          "id": "b3_1b",
+          "titolo": "Passa dalla sacrestia crollata per evitare gli incensieri (+15 XP, -10 Voglia)",
+          "sub": "Evita i fumi afrodisiaci e scopri l'altare di fianco",
+          "esito": "Attraversi gli armadi vuoti della sacrestia respirando aria più pulita fino alla grata che dà sull'altare.",
+          "effetti": {
+            "xp": 15,
+            "libido": -10
+          },
+          "next_node": "b3_t2"
+        },
+        {
+          "id": "b3_1r",
+          "titolo": "Risali alla Piazza dei Canali",
+          "sub": "Spedizione reversibile",
+          "esito": "Torni alla luce dei canali abbandonando per ora la cripta.",
+          "return_hub": "piazza_canali"
+        }
+      ]
+    },
+    "b3_t2": {
+      "id": "b3_t2",
+      "luogo": "Cappella Sconsacrata — Navata",
+      "tratto": "Taglia Lv.3 (2/3) — I Turiboli dell'Eclissi",
+      "bg": "assets/relics_table.jpg",
+      "testo": "Dalla galleria laterale osservi la **Cappella Sconsacrata**: decine di candele scarlatte circondano un altare di pietra nera coperto di cinghie di cuoio. Due grandi **bracieri d'incenso afrodisiaco** pompano nuvole dense nella sala potenziando le magie di **Sorella Mirella**.\n\nUn reliquiario socchiuso brilla di luce pallida proprio accanto al tuo pilastro.",
+      "scelte": [
+        {
+          "id": "b3_2a",
+          "titolo": "Spezza i due bracieri d'incenso con acqua benedetta prima dell'assalto!",
+          "sub": "Indebolisce la magia di Mirella (-18 HP, +16 Libido e Legato 1t allo scontro!)",
+          "condizioni": {
+            "vieta_flag": "b3_bracieri"
+          },
+          "esito": "Rovesci l'acquasantiera sui bracieri sollevando una nuvola di vapore che spezza subito il rituale di Sorella Mirella!",
+          "effetti": {
+            "xp": 25,
+            "flag": "b3_bracieri"
+          },
+          "next_node": "b3_t3"
+        },
+        {
+          "id": "b3_2b",
+          "titolo": "Apri il reliquiario profano (+45 Oro, +1 Olio Lubrificante Alchemico)",
+          "sub": "Bottino sacro-profano della cripta",
+          "condizioni": {
+            "vieta_flag": "b3_rel"
+          },
+          "esito": "Dentro il cofano trovi **45 Oro** di offerte e un'ampolla di **Olio Lubrificante Alchemico** purissimo!",
+          "effetti": {
+            "oro": 45,
+            "item": "lubrificante_alchemico",
+            "flag": "b3_rel"
+          },
+          "next_node": "b3_t3"
+        },
+        {
+          "id": "b3_2c",
+          "titolo": "Avanza fino all'Altare dell'Eclissi",
+          "sub": "Tratto 3/3 — Sorella Mirella & Accolito",
+          "esito": "Scendi i tre gradini verso l'altare illuminato dal rosso delle candele.",
+          "next_node": "b3_t3"
+        },
+        {
+          "id": "b3_2r",
+          "titolo": "Risali alla Discesa della Cripta (Tratto 1/3)",
+          "sub": "Percorso reversibile",
+          "esito": "Arretri nell'ombra delle catacombe.",
+          "next_node": "b3_t1"
+        }
+      ]
+    },
+    "b3_t3": {
+      "id": "b3_t3",
+      "luogo": "Cappella Sconsacrata — Altare",
+      "tratto": "Taglia Lv.3 (3/3) — Sorella Mirella, l'Eretica",
+      "bg": "assets/relics_table.jpg",
+      "testo": "**Sorella Mirella** si volta lenta dall'altare facendo scivolare il velo trasparente sul seno nudo esposto dalla tunica spaccata. Al suo fianco il grosso **Accolito delle Catene** solleva il turibolo ferrato. «Ecco la nostra nuova offerta per la notte!» sorride estatica Mirella. «Vediamo se la tua volontà regge le mie catene sacre o se ti inginocchi a confessare ogni peccato!»",
+      "scelte": [
+        {
+          "id": "b3_3t",
+          "titolo": "Colpisci mentre il rituale è spezzato dal vapore! (Vantaggio Tattico)",
+          "sub": "Mirella e l'Accolito partono con -18 HP, +16 Libido e Legato 1t!",
+          "condizioni": {
+            "richiede_flag": "b3_bracieri"
+          },
+          "esito": "Sfrutti lo shock del rituale interrotto per piombare sull'altare prima che Mirella finisca l'incantesimo!",
+          "effetti": {
+            "avvia_scontro": "taglia_cappella_lv3",
+            "bonus_scontro": {
+              "hp_delta": -18,
+              "lib_delta": 16,
+              "legato": 1
+            }
+          }
+        },
+        {
+          "id": "b3_3go",
+          "titolo": "Affronta Sorella Mirella & l'Accolito delle Catene (1 vs 2)!",
+          "sub": "Scontro Taglia Lv.3 (Arcanista + Bloccante) · Mirella catturabile!",
+          "esito": "Il Collare Spezzato risuona contro le candele scarlatte mentre parte lo scontro!",
+          "effetti": {
+            "avvia_scontro": "taglia_cappella_lv3"
+          }
+        },
+        {
+          "id": "b3_3r",
+          "titolo": "Arretra nella navata",
+          "sub": "Ritirati prima dello scontro",
+          "esito": "Ti sganci nell'ombra prima che chiudano le porte.",
+          "next_node": "b3_t2"
+        }
+      ]
+    },
+    "b3_vittoria": {
+      "id": "b3_vittoria",
+      "luogo": "Cappella Sconsacrata — Altare",
+      "tratto": "Taglia Lv.3 Completata — Mirella sull'Altare!",
+      "bg": "assets/relics_table.jpg",
+      "testo": "L'incensiere dell'Accolito rotola spento tra le candele e **Sorella Mirella** crolla in ginocchio sui gradini dell'altare, il velo nero scomposto e il respiro caldo che tradisce una devozione improvvisa davanti alla potenza del tuo Marchio Spezzato: «Oh dèi… quel ferro al tuo collo non è eresia… è potere vero! Prendi le **165 monete** dell'altare, oppure legami e fammi tua novizia per sempre!»",
+      "scelte": [
+        {
+          "id": "b3_v_cat",
+          "titolo": "Consacra Mirella sul suo stesso altare, incassa i 165 Oro e mettila al guinzaglio! (Cattura Mirella)",
+          "sub": "+165 Oro · +145 XP · Scorta a piedi fino in Piazza!",
+          "condizioni": {
+            "richiede_cattura_tool": true,
+            "vieta_flag": "ha_prig_mirella"
+          },
+          "esito": "La pieghi direttamente sopra l'altare di pietra tra le candele rosse, le strappi via la tunica profana e la pieghi con un ritmo feroce finché l'eretica non viene urlando il tuo nome come una preghiera. Le agganci il guinzaglio al collo, prendi i **165 Oro** e risali verso la Piazza!",
+          "effetti": {
+            "oro": 165,
+            "xp": 145,
+            "libido": -100,
+            "dom_sub": 10,
+            "timore": 10,
+            "flag": [
+              "taglia_3_done",
+              "ha_prig_mirella"
+            ],
+            "cattura": {
+              "id": "prig_mirella",
+              "nome": "Sorella Mirella, Eretica",
+              "archetipo": "Arcanista",
+              "genere": "donna",
+              "forza": 11,
+              "magia": 17,
+              "obbedienza": 58,
+              "stress": 8,
+              "rango": "prigioniera",
+              "ruolo": "Magia / Rituali / Club",
+              "note": "Ex-novizia dell'Eclissi domata sul proprio altare nella Cappella Sconsacrata."
+            },
+            "escort_return": {
+              "from": "Cappella Sconsacrata",
+              "steps": 2,
+              "dest": "piazza_canali"
+            }
+          }
+        },
+        {
+          "id": "b3_v_oro",
+          "titolo": "Svuota l'altare (+195 Oro totali, +145 XP), spegni le candele e rientra a piedi",
+          "sub": "Taglia completata · Viaggio di ritorno a piedi verso la Piazza",
+          "esito": "Recuperi il sigillo della taglia e tutto l'oro delle offerte (**+195 Oro**), lasciando Mirella legata al suo altare mentre risali verso i canali!",
+          "effetti": {
+            "oro": 195,
+            "xp": 145,
+            "timore": 9,
+            "flag": "taglia_3_done",
+            "walk_return": {
+              "from": "Cappella Sconsacrata",
+              "steps": 2,
+              "dest": "piazza_canali"
+            }
+          }
+        }
+      ]
+    },
+    "b3_sconfitta": {
+      "id": "b3_sconfitta",
+      "luogo": "Cappella Sconsacrata — Altare",
+      "tratto": "CATTURAT{O/A} — Sacrifici sull'Altare di Mirella",
+      "bg": "assets/relics_table.jpg",
+      "testo": "I fumi afrodisiaci e le catene dell'Accolito ti piegano sull'altare di pietra nera. **Sorella Mirella** ti spoglia con calma rituale, ti stringe i **Morsetti ai Capezzoli** e ti cavalca recitando litanie sporche finché non vieni tremando sotto la luce delle candele. Poi ti incatenano nella sacrestia prendendoti 25 monete!",
+      "scelte": [
+        {
+          "id": "b3_s_f",
+          "titolo": "Spezza la catena arrugginita della sacrestia! (Rischio Fallimento)",
+          "sub": "Fuga dura + viaggio di ritorno a piedi!",
+          "effetti": {
+            "hard_escape": {
+              "kind": "force",
+              "dc": 12,
+              "from": "Cappella Sconsacrata",
+              "steps": 2,
+              "dest": "piazza_canali",
+              "force_equip": "morsetti_capezzoli"
+            }
+          }
+        },
+        {
+          "id": "b3_s_s",
+          "titolo": "Implora Sera di rompere il sigillo della sacrestia!",
+          "sub": "Sera può chiedere un prezzo o rifiutare se Sadica!",
+          "effetti": {
+            "hard_escape": {
+              "kind": "sera",
+              "from": "Cappella Sconsacrata",
+              "steps": 2,
+              "dest": "piazza_canali",
+              "force_equip": "morsetti_capezzoli"
+            }
+          }
+        }
+      ]
+    },
+    "b4_t1": {
+      "id": "b4_t1",
+      "luogo": "Cantieri Navali Abbandonati",
+      "tratto": "Taglia Lv.4 (1/3) — Il Labirinto degli Scafi",
+      "bg": "assets/intro_bg.jpg",
+      "testo": "Oltre gli ultimi magazzini dei Bassifondi si stendono i **Cantieri Navali**, un cimitero di scheletri di barche marce e gru arrugginite avvolti dalla nebbia densa. Qui **Grom, il Macellaio delle Chiatte**, e la sua feroce compagna **Sable** rapiscono marinai e viandanti per addestrarli in gabbia sul ponte della loro **Chiatta Nera**.\n\nTra gli scafi sventrati risuona il latrato gutturale di prigionieri tenuti come cani da guardia e il cigolio delle catene d'ormeggio.",
+      "scelte": [
+        {
+          "id": "b4_1a",
+          "titolo": "Attraversa la passerella centrale tra gli scafi (Possibile incontro lungo la strada!)",
+          "sub": "Via diretta verso il bacino della Chiatta Nera",
+          "esito": "Cammini sul legno fradicio ascoltando l'acqua sbattere contro le carene marce.",
+          "effetti": {
+            "bounty_road_roll": true
+          },
+          "next_node": "b4_t2"
+        },
+        {
+          "id": "b4_1b",
+          "titolo": "Costeggia le gru di ferro dall'alto osservando il ponte della Chiatta (+20 XP)",
+          "sub": "Ricognizione sicura dei punti deboli",
+          "esito": "Dall'alto delle travi vedi esattamente dove Grom tiene le gabbie e i barili d'olio da pece!",
+          "effetti": {
+            "xp": 20
+          },
+          "next_node": "b4_t2"
+        },
+        {
+          "id": "b4_1r",
+          "titolo": "Torna alla Piazza dei Canali",
+          "sub": "Spedizione reversibile",
+          "esito": "Ripercorri i moli rientrando in Piazza.",
+          "return_hub": "piazza_canali"
+        }
+      ]
+    },
+    "b4_t2": {
+      "id": "b4_t2",
+      "luogo": "Chiatta Nera — Ponte Inferiore",
+      "tratto": "Taglia Lv.4 (2/3) — Le Gabbie dei Cani Umani",
+      "bg": "assets/relics_table.jpg",
+      "testo": "Sali a bordo della **Chiatta Nera** lungo la cima d'ormeggio. Sotto coperta trovi tre gabbie di ferro strette dove alcuni prigionieri in collare e guanti a zampa ringhiano e guaiscono nel buio, tenuti a pane e acqua dal Macellaio.\n\nAppeso a un palo vicino alle scale del ponte superiore c'è un grosso secchio di olio bollente da pece e una cassetta degli attrezzi del cantiere.",
+      "scelte": [
+        {
+          "id": "b4_2a",
+          "titolo": "Spalanca tutte le gabbie scatenando la rivolta dei prigionieri sul ponte!",
+          "sub": "Vantaggio Tattico enorme: Grom & Sable partono con -24 HP e Sbilanciati!",
+          "condizioni": {
+            "vieta_flag": "b4_gabbie"
+          },
+          "esito": "Spezzi i catenacci delle tre gabbie: i prigionieri furiosi si riversano urlando sul ponte superiore creando un inferno di caos tra le gambe del Macellaio!",
+          "effetti": {
+            "xp": 30,
+            "timore": 5,
+            "flag": "b4_gabbie"
+          },
+          "next_node": "b4_t3"
+        },
+        {
+          "id": "b4_2b",
+          "titolo": "Saccheggia la cabina del Macellaio (+60 Oro, +1 Fiala di Sangue Dolce)",
+          "sub": "Bottino extra prima dello scontro",
+          "condizioni": {
+            "vieta_flag": "b4_cabina"
+          },
+          "esito": "Forzi il cassetto di Grom trovando **60 Oro** insanguinati e una **Fiala di Sangue Dolce**!",
+          "effetti": {
+            "oro": 60,
+            "item": "pozione_cura",
+            "flag": "b4_cabina"
+          },
+          "next_node": "b4_t3"
+        },
+        {
+          "id": "b4_2c",
+          "titolo": "Sali subito la scaletta verso il ponte superiore",
+          "sub": "Tratto 3/3 — Grom il Macellaio & Sable",
+          "esito": "Apri il boccaporto salendo sul ponte principale sotto i bracieri accesi.",
+          "next_node": "b4_t3"
+        },
+        {
+          "id": "b4_2r",
+          "titolo": "Scendi di nuovo nei Cantieri Navali (Tratto 1/3)",
+          "sub": "Percorso reversibile",
+          "esito": "Ti cali lungo la cima tornando sul molo.",
+          "next_node": "b4_t1"
+        }
+      ]
+    },
+    "b4_t3": {
+      "id": "b4_t3",
+      "luogo": "Chiatta Nera — Ponte Superiore",
+      "tratto": "Taglia Lv.4 (3/3) — Il Macellaio & Sable la Cagna",
+      "bg": "assets/intro_bg.jpg",
+      "testo": "Il ponte della Chiatta oscilla pesantemente sotto i passi di **Grom, il Macellaio delle Chiatte**, una montagna di muscoli in grembiule di pelle lucida. Al suo fianco **Sable la Cagna** — nuda tranne i finimenti neri, le orecchie da lupo e una coda folta ben infilata — ringhia bassa col respiro bollente, pronta a balzarti alla gola appena Grom molla il guinzaglio!",
+      "scelte": [
+        {
+          "id": "b4_3t",
+          "titolo": "Attacca nel caos della rivolta dei prigionieri! (Vantaggio Tattico)",
+          "sub": "Grom e Sable partono con -24 HP, +16 Libido e Legato 1t!",
+          "condizioni": {
+            "richiede_flag": "b4_gabbie"
+          },
+          "esito": "Mentre Grom impreca cercando di respingere i prigionieri liberati, piombi sul ponte colpendo entrambi a guardia aperta!",
+          "effetti": {
+            "avvia_scontro": "taglia_chiatte_lv4",
+            "bonus_scontro": {
+              "hp_delta": -24,
+              "lib_delta": 16,
+              "legato": 1
+            }
+          }
+        },
+        {
+          "id": "b4_3go",
+          "titolo": "Sfida Grom il Macellaio & Sable la Cagna sul ponte (1 vs 2)!",
+          "sub": "Scontro Taglia Lv.4 · Sable catturabile!",
+          "esito": "Grom sgancia il moschettone ridendo feroce: Sable scatta verso di te come una belva in calore!",
+          "effetti": {
+            "avvia_scontro": "taglia_chiatte_lv4"
+          }
+        },
+        {
+          "id": "b4_3r",
+          "titolo": "Ritirati nel ponte inferiore",
+          "sub": "Evita lo scontro per ora",
+          "esito": "Riscendi velocemente dal boccaporto.",
+          "next_node": "b4_t2"
+        }
+      ]
+    },
+    "b4_vittoria": {
+      "id": "b4_vittoria",
+      "luogo": "Chiatta Nera — Ponte Superiore",
+      "tratto": "Taglia Lv.4 Completata — Sable Senza Padrone!",
+      "bg": "assets/intro_bg.jpg",
+      "testo": "Il gigante **Grom** crolla finalmente con uno schianto che fa tremare l'intera chiatta, spezzando due assi del ponte. Rimasta senza padrone, **Sable la Cagna** si ferma a quattro zampe davanti ai tuoi stivali, il petto nudo lucido di sudore e il fiato rotto: annusa l'aria carica della tua aura, poi china lentamente la fronte fino a toccare il legno davanti ai tuoi piedi in segno di resa animale.\n\nDal gancio della cabina recuperi il sacco della taglia (**+230 Oro**) e la targa di ferro della Chiatta Nera.",
+      "scelte": [
+        {
+          "id": "b4_v_cat",
+          "titolo": "Domina Sable sul ponte della chiatta, incassa i 230 Oro e agganciala al guinzaglio! (Cattura Sable)",
+          "sub": "+230 Oro · +190 XP · Scorta a piedi fino in Piazza!",
+          "condizioni": {
+            "richiede_cattura_tool": true,
+            "vieta_flag": "ha_prig_sable"
+          },
+          "esito": "La prendi da dietro proprio lì sul ponte a quattro zampe come una vera bestia in calore finché i suoi ringhi selvaggi non si sciolgono in guaiti d'estasi e devozione assoluta. Poi agganci il guinzaglio al suo collare, intaschi **230 Oro** e torni a piedi verso la Piazza con Sable al tuo fianco!",
+          "effetti": {
+            "oro": 230,
+            "xp": 190,
+            "libido": -100,
+            "dom_sub": 10,
+            "timore": 12,
+            "flag": [
+              "taglia_4_done",
+              "ha_prig_sable"
+            ],
+            "cattura": {
+              "id": "prig_sable",
+              "nome": "Sable, la Cagna del Cantiere",
+              "archetipo": "Pet Selvaggia",
+              "genere": "donna",
+              "forza": 17,
+              "magia": 8,
+              "obbedienza": 60,
+              "stress": 8,
+              "rango": "prigioniera",
+              "ruolo": "Petplay Estremo / Scorta da Lotta / Covo",
+              "note": "Ex belva della Chiatta Nera: feroce coi nemici, devota a chi la sa piegare."
+            },
+            "escort_return": {
+              "from": "Cantieri Navali",
+              "steps": 3,
+              "dest": "piazza_canali"
+            }
+          }
+        },
+        {
+          "id": "b4_v_oro",
+          "titolo": "Incassa la taglia e il bottino della chiatta (+270 Oro totali, +190 XP) e rientra a piedi",
+          "sub": "Taglia completata · Viaggio di ritorno a piedi verso la Piazza",
+          "esito": "Svuoti completamente la cassa della Chiatta Nera (**+270 Oro**) lasciando i prigionieri liberi di fare i conti col Macellaio e ti rimetti in cammino verso la Piazza!",
+          "effetti": {
+            "oro": 270,
+            "xp": 190,
+            "timore": 11,
+            "flag": "taglia_4_done",
+            "walk_return": {
+              "from": "Cantieri Navali",
+              "steps": 3,
+              "dest": "piazza_canali"
+            }
+          }
+        }
+      ]
+    },
+    "b4_sconfitta": {
+      "id": "b4_sconfitta",
+      "luogo": "Chiatta Nera — Gabbia di Ferro",
+      "tratto": "CATTURAT{O/A} — Nella Gabbia del Macellaio",
+      "bg": "assets/relics_table.jpg",
+      "testo": "Grom ti schiaccia sul ponte con un colpo enorme, ti stringe un **Collare di Ferro** al collo e ti scaraventa dentro una gabbia stretta mentre **Sable** si infila tra le sbarre per usarti con ferocia animale davanti alle risate del Macellaio! Alla fine chiudono la gabbia a lucchetto lasciandoti nudo e indolenzito (-30 Oro).",
+      "scelte": [
+        {
+          "id": "b4_s_f",
+          "titolo": "Forza il perno marcio della gabbia e tuffati sul molo! (Rischio Fallimento)",
+          "sub": "Fuga dura + 3 tratti di rientro a piedi!",
+          "effetti": {
+            "hard_escape": {
+              "kind": "force",
+              "dc": 13,
+              "from": "Cantieri Navali",
+              "steps": 3,
+              "dest": "piazza_canali",
+              "force_equip": "collare_ferro"
+            }
+          }
+        },
+        {
+          "id": "b4_s_s",
+          "titolo": "Implora Sera di liberarti dalla gabbia del Macellaio!",
+          "sub": "Sera può chiedere un prezzo o rifiutare se Sadica!",
+          "effetti": {
+            "hard_escape": {
+              "kind": "sera",
+              "from": "Cantieri Navali",
+              "steps": 3,
+              "dest": "piazza_canali",
+              "force_equip": "collare_ferro"
+            }
+          }
+        }
+      ]
+    },
+    "b5_t1": {
+      "id": "b5_t1",
+      "luogo": "Salita della Torre Nord",
+      "tratto": "Taglia Lv.5 (1/3) — Il Confine della Corte di Velluto",
+      "bg": "assets/intro_bg.jpg",
+      "testo": "L'ultima e più pesante taglia della Bacheca porta il timbro anonimo di una fazione ribelle dei Bassifondi: **Ser Corvus, il Raccoglitore della Corte di Velluto**, ha trasformato la **Torre di Guardia Nord** nel punto di raccolta da cui partono le carrozze di schiavi verso i quartieri alti.\n\nSalendo la rampa lastricata la nebbia dei canali si dirada lasciando intravedere in lontananza le guglie cremisi della **Corte di Velluto**. Le torce d'ottone illuminano le pattuglie lungo il bastione.",
+      "scelte": [
+        {
+          "id": "b5_1a",
+          "titolo": "Avanza lungo la strada delle carrozze (Possibile incontro lungo la salita!)",
+          "sub": "Via diretta verso il portone della Torre Nord",
+          "esito": "Sali la rampa di pietra scura tra le tracce fresche delle ruote dirette ai quartieri alti.",
+          "effetti": {
+            "bounty_road_roll": true
+          },
+          "next_node": "b5_t2"
+        },
+        {
+          "id": "b5_1b",
+          "titolo": "Scala il vecchio acquedotto laterale aggirando i bastioni (+25 XP)",
+          "sub": "Avvicinamento d'élite senza farti avvistare",
+          "esito": "Ti issi lungo gli archi di pietra fredda fino alla finestra di servizio del primo piano della Torre.",
+          "effetti": {
+            "xp": 25
+          },
+          "next_node": "b5_t2"
+        },
+        {
+          "id": "b5_1r",
+          "titolo": "Torna indietro alla Piazza dei Canali",
+          "sub": "Spedizione reversibile",
+          "esito": "Ridiscendi nei Bassifondi per prepararti meglio.",
+          "return_hub": "piazza_canali"
+        }
+      ]
+    },
+    "b5_t2": {
+      "id": "b5_t2",
+      "luogo": "Torre Nord — Sala di Smistamento",
+      "tratto": "Taglia Lv.5 (2/3) — I Registri della Corte di Velluto",
+      "bg": "assets/relics_table.jpg",
+      "testo": "All'interno della **Torre di Guardia Nord** l'atmosfera cambia completamente rispetto al fango dei canali: tappeti scuri, gabbie d'argento, collari runici appesi in ordine perfetto e una scrivania piena di ordini sigillati con ceralacca cremisi della **Corte di Velluto**.\n\nSu un braciere runico brucia un cristallo che alimenta gli incantesimi difensivi di **Yvette** al piano superiore, mentre una cassa da viaggio è pronta per la partenza del convoglio.",
+      "scelte": [
+        {
+          "id": "b5_2a",
+          "titolo": "Frantuma il cristallo runico sul braciere prima di salire in cima!",
+          "sub": "Spezza gli scudi di Ser Corvus & Yvette (-26 HP, +18 Libido e Legato 1t!)",
+          "condizioni": {
+            "vieta_flag": "b5_cristallo"
+          },
+          "esito": "Un colpo secco manda in mille pezzi il cristallo scarlatto: un'onda di ritorno sale fino alla sala superiore strappando un grido furioso a Yvette!",
+          "effetti": {
+            "xp": 35,
+            "flag": "b5_cristallo"
+          },
+          "next_node": "b5_t3"
+        },
+        {
+          "id": "b5_2b",
+          "titolo": "Svuota la cassa da viaggio della Corte (+85 Oro, +1 Fiala, +1 Olio Lubrificante)",
+          "sub": "Scorte d'élite della Corte di Velluto!",
+          "condizioni": {
+            "vieta_flag": "b5_cassa"
+          },
+          "esito": "Forzi il bauletto laccato recuperando **85 Oro**, una **Fiala di Sangue Dolce** e un **Olio Lubrificante Alchemico**!",
+          "effetti": {
+            "oro": 85,
+            "item": "pozione_cura",
+            "flag": "b5_cassa"
+          },
+          "next_node": "b5_t3"
+        },
+        {
+          "id": "b5_2c",
+          "titolo": "Sali la scala a chiocciola verso la Sala del Raccoglitore",
+          "sub": "Tratto 3/3 — BOSS Taglia Lv.5: Ser Corvus & Yvette",
+          "esito": "Impugni l'arma salendo fino al terrazzo coperto in cima alla Torre Nord.",
+          "next_node": "b5_t3"
+        },
+        {
+          "id": "b5_2r",
+          "titolo": "Scendi alla Salita della Torre Nord (Tratto 1/3)",
+          "sub": "Percorso reversibile",
+          "esito": "Ridiscesi lungo la rampa.",
+          "next_node": "b5_t1"
+        }
+      ]
+    },
+    "b5_t3": {
+      "id": "b5_t3",
+      "luogo": "Torre Nord — Terrazza della Corte",
+      "tratto": "Taglia Lv.5 (3/3) — Ser Corvus & Yvette",
+      "bg": "assets/intro_bg.jpg",
+      "testo": "Sotto un cielo livido da cui si vedono le luci scarlatte della **Corte di Velluto**, **Ser Corvus** si volta lentamente con il mantello cremisi e la frusta d'acciaio snodata, affiancato dalla sensuale **Yvette, Cerimoniera di Velluto**. «Così sei tu il disturbatore dei Bassifondi…» sorride gelido Corvus. «Ottimo: non dovrò nemmeno cercarti per consegnarti in catene ai Vicari!»",
+      "scelte": [
+        {
+          "id": "b5_3t",
+          "titolo": "Carica approfittando del crollo del cristallo runico! (Vantaggio Tattico)",
+          "sub": "Ser Corvus & Yvette partono con -26 HP, +18 Libido e Legato 1t!",
+          "condizioni": {
+            "richiede_flag": "b5_cristallo"
+          },
+          "esito": "Irrompi sul terrazzo mentre Yvette barcolla ancora per il contraccolpo magico: lo scontro parte col massimo vantaggio!",
+          "effetti": {
+            "avvia_scontro": "taglia_corvus_lv5",
+            "bonus_scontro": {
+              "hp_delta": -26,
+              "lib_delta": 18,
+              "legato": 1
+            }
+          }
+        },
+        {
+          "id": "b5_3go",
+          "titolo": "Affronta Ser Corvus & Yvette (Taglia Lv.5 d'Élite — 1 vs 2)!",
+          "sub": "BOSS Taglia Finale · Reliquia Capitolo 2 + Yvette catturabile!",
+          "esito": "Fai un passo avanti sul lastricato della torre mentre il Marchio Spezzato divampa!",
+          "effetti": {
+            "avvia_scontro": "taglia_corvus_lv5"
+          }
+        },
+        {
+          "id": "b5_3r",
+          "titolo": "Arretra nella Sala di Smistamento",
+          "sub": "Preparati meglio prima del Boss Lv.5",
+          "esito": "Riscendi velocemente la scala a chiocciola.",
+          "next_node": "b5_t2"
+        }
+      ]
+    },
+    "b5_vittoria": {
+      "id": "b5_vittoria",
+      "luogo": "Torre Nord — Terrazza della Corte",
+      "tratto": "TRIONFO TAGLIA LV.5 — Avamposto della Corte Conquistato!",
+      "bg": "assets/intro_bg.jpg",
+      "testo": "La frusta d'acciaio di **Ser Corvus** si spezza sul parapetto mentre il Raccoglitore crolla steso e sconfitto ai tuoi piedi! Al suo fianco **Yvette, la Cerimoniera di Velluto**, lascia cadere i suoi anelli runici scivolando lentamente sulle ginocchia col corsetto cremisi slacciato e lo sguardo acceso di un'ammirazione perversa.\n\nDalla giubba di Corvus strappi la **Lettera di Convoglio della Corte di Velluto** (*Reliquia Chiave verso il Capitolo 2!*) e **340 monete d'oro** destinate ai Vicari. Yvette alza il mento sussurrando: «Hai distrutto l'avamposto della Corte… se mi porti con te al guinzaglio, sarò la tua guida segreta quando saliremo nei palazzi di velluto!»",
+      "scelte": [
+        {
+          "id": "b5_v_cat",
+          "titolo": "Piega Yvette sotto gli stendardi della Corte, prendi i 340 Oro e la Lettera, e mettila al guinzaglio! (Cattura Yvette)",
+          "sub": "+340 Oro · +260 XP · Reliquia Cap.2 · Scorta a piedi fino in Piazza!",
+          "condizioni": {
+            "richiede_cattura_tool": true,
+            "vieta_flag": "ha_prig_yvette"
+          },
+          "esito": "La pieghi sul tavolo dei registri sotto gli occhi impotenti di Ser Corvus, strappandole gli abiti di velluto e facendola venire tremante finché la fiera Cerimoniera non giura fedeltà assoluta a te. Le serri il guinzaglio al collo, intaschi **340 Oro** e la **Lettera di Convoglio della Corte di Velluto**, e inizi la discesa trionfale verso la Piazza!",
+          "effetti": {
+            "oro": 340,
+            "xp": 260,
+            "libido": -100,
+            "dom_sub": 12,
+            "timore": 16,
+            "reliquia": "rel_lettera_convoglio",
+            "trofeo": "tr_corvus",
+            "flag": [
+              "taglia_5_done",
+              "ha_prig_yvette",
+              "ponte_cap2_aperto"
+            ],
+            "cattura": {
+              "id": "prig_yvette",
+              "nome": "Yvette, Cerimoniera di Velluto",
+              "archetipo": "Cerimoniera",
+              "genere": "donna",
+              "forza": 14,
+              "magia": 19,
+              "obbedienza": 65,
+              "stress": 6,
+              "rango": "prigioniera",
+              "ruolo": "Corte di Velluto / Magia / Alta Disciplina",
+              "note": "Ex Cerimoniera di Ser Corvus: conosce tutti i segreti della Corte di Velluto (Cap. 2)."
+            },
+            "escort_return": {
+              "from": "Torre di Guardia Nord",
+              "steps": 3,
+              "dest": "piazza_canali"
+            }
+          }
+        },
+        {
+          "id": "b5_v_oro",
+          "titolo": "Prendi la Lettera di Convoglio e tutto il tesoro della Torre (+400 Oro totali, +260 XP) e rientra a piedi",
+          "sub": "Taglia Lv.5 completata · Reliquia Cap.2 · Rientro a piedi",
+          "esito": "Intaschi la **Lettera di Convoglio della Corte di Velluto**, **400 Oro** e il trofeo della Torre Nord, poi inizi la discesa trionfale verso i Bassifondi!",
+          "effetti": {
+            "oro": 400,
+            "xp": 260,
+            "timore": 15,
+            "reliquia": "rel_lettera_convoglio",
+            "trofeo": "tr_corvus",
+            "flag": [
+              "taglia_5_done",
+              "ponte_cap2_aperto"
+            ],
+            "walk_return": {
+              "from": "Torre di Guardia Nord",
+              "steps": 3,
+              "dest": "piazza_canali"
+            }
+          }
+        }
+      ]
+    },
+    "b5_sconfitta": {
+      "id": "b5_sconfitta",
+      "luogo": "Torre Nord — Gabbia d'Argento",
+      "tratto": "CATTURAT{O/A} — Prigioniero della Corte di Velluto",
+      "bg": "assets/relics_table.jpg",
+      "testo": "Ser Corvus ti mette in ginocchio con la frusta d'acciaio mentre **Yvette** ti blocca le mani, ti chiude addosso una **Castità** (tenendosi la chiave!) e ti sottopone a un'umiliante «ispezione di qualità» prima di chiuderti nella gabbia d'argento pronta per il convoglio verso la Corte (-35 Oro)!",
+      "scelte": [
+        {
+          "id": "b5_s_f",
+          "titolo": "Forza la serratura della gabbia d'argento prima che parta il convoglio! (Rischio Fallimento)",
+          "sub": "Fuga dura + 3 tratti di rientro a piedi!",
+          "effetti": {
+            "hard_escape": {
+              "kind": "force",
+              "dc": 14,
+              "from": "Torre di Guardia Nord",
+              "steps": 3,
+              "dest": "piazza_canali",
+              "force_castita_enemy": "taglia_corvus_lv5"
+            }
+          }
+        },
+        {
+          "id": "b5_s_s",
+          "titolo": "Implora Sera di liberarti prima che ti portino alla Corte!",
+          "sub": "Sera può chiedere un prezzo o rifiutare se Sadica!",
+          "effetti": {
+            "hard_escape": {
+              "kind": "sera",
+              "from": "Torre di Guardia Nord",
+              "steps": 3,
+              "dest": "piazza_canali",
+              "force_castita_enemy": "taglia_corvus_lv5"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
