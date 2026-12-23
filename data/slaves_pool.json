@@ -1,0 +1,540 @@
+[
+  {
+    "id": "sch_loren",
+    "nome": "Loren, Femboy in Gabbia",
+    "archetipo": "Femboy",
+    "genere": "uomo",
+    "prezzo": 190,
+    "forza": 9,
+    "magia": 14,
+    "obbedienza": 72,
+    "stress": 8,
+    "rango": "prigioniera",
+    "ruolo": "Taverna / Club / Piacere",
+    "note": "Snello, parigine a rete e gabbia di castità in acciaio chiusa a chiave: pronto a servire in ginocchio.",
+    "equip_init": {
+      "gambe": "calze_rete",
+      "castita": "gabbia_castita"
+    }
+  },
+  {
+    "id": "sch_kuro",
+    "nome": "Kuro, Pet Umano Addestrato",
+    "archetipo": "Pet Umano",
+    "genere": "uomo",
+    "prezzo": 230,
+    "forza": 13,
+    "magia": 7,
+    "obbedienza": 78,
+    "stress": 10,
+    "rango": "prigioniera",
+    "ruolo": "Servitù Taverna (+Bonus Petplay) / Covo",
+    "note": "Addestrato a quattro zampe con maschera, guanti a zampa e plug con coda di volpe.",
+    "equip_init": {
+      "viso": "maschera_pet",
+      "polsi": "guanti_zampa",
+      "posteriore": "plug_coda_volpe"
+    }
+  },
+  {
+    "id": "sch_elena",
+    "nome": "Elena, Ponygirl da Soma",
+    "archetipo": "Ponygirl",
+    "genere": "donna",
+    "prezzo": 280,
+    "forza": 17,
+    "magia": 6,
+    "obbedienza": 75,
+    "stress": 12,
+    "rango": "prigioniera",
+    "ruolo": "Trasporto Ponyplay (+Storage) / Bottega",
+    "note": "Gambe scolpite, finimenti completi da ponyplay, morso e coda equina: abilita subito le Bisacce da Soma!",
+    "equip_init": {
+      "torace": "finimenti_pony",
+      "bocca": "briglia_morso_pony",
+      "posteriore": "plug_coda_equina"
+    }
+  },
+  {
+    "id": "sch_mira",
+    "nome": "Mira, Paziente Ribelle",
+    "archetipo": "Cortigiana",
+    "genere": "donna",
+    "prezzo": 210,
+    "forza": 11,
+    "magia": 12,
+    "obbedienza": 55,
+    "stress": 14,
+    "rango": "prigioniera",
+    "ruolo": "Ambulatorio / Club / Sottomissione",
+    "note": "Orgogliosa e provocante: cede in fretta sul lettino della Sala Clinica.",
+    "equip_init": {
+      "torace": "camice_aperto",
+      "collo": "collare_ferro"
+    }
+  },
+  {
+    "id": "sch_selene",
+    "nome": "Selene, Novizia Sconsacrata",
+    "archetipo": "Novizia",
+    "genere": "donna",
+    "prezzo": 240,
+    "forza": 10,
+    "magia": 16,
+    "obbedienza": 68,
+    "stress": 10,
+    "rango": "prigioniera",
+    "ruolo": "Club / Rituali / Magia",
+    "note": "Velo nero semi-trasparente e rosario di catene fredde: arrossisce a ogni comando sporco.",
+    "equip_init": {
+      "torace": "suora_tunica",
+      "viso": "suora_velo"
+    }
+  },
+  {
+    "id": "sch_dante",
+    "nome": "Dante, Ex-Mercenario Spezzato",
+    "archetipo": "Gladiatore",
+    "genere": "uomo",
+    "prezzo": 270,
+    "forza": 18,
+    "magia": 5,
+    "obbedienza": 52,
+    "stress": 18,
+    "rango": "prigioniera",
+    "ruolo": "Scorta / Fossa / Disciplina",
+    "note": "Spalle larghe e collare di ferro pesante: duro da piegare ma letale sul ring e in difesa.",
+    "equip_init": {
+      "collo": "collare_ferro",
+      "polsi": "manette_acciaio"
+    }
+  },
+  {
+    "id": "sch_kiara",
+    "nome": "Kiara, Coniglietta del Debito",
+    "archetipo": "Coniglietta",
+    "genere": "donna",
+    "prezzo": 260,
+    "forza": 11,
+    "magia": 11,
+    "obbedienza": 80,
+    "stress": 6,
+    "rango": "prigioniera",
+    "ruolo": "Club (+Mance Alte) / Taverna",
+    "note": "Body lucido, orecchie alte e codino plug: fa impazzire i clienti del Palco del Vizio.",
+    "equip_init": {
+      "torace": "bunny_body",
+      "viso": "bunny_orecchie",
+      "posteriore": "bunny_coda_plug"
+    }
+  },
+  {
+    "id": "sch_milo",
+    "nome": "Milo, Paggio della Corte Caduto",
+    "archetipo": "Femboy",
+    "genere": "uomo",
+    "prezzo": 220,
+    "forza": 8,
+    "magia": 15,
+    "obbedienza": 76,
+    "stress": 9,
+    "rango": "prigioniera",
+    "ruolo": "Servizio / Taverna / Alcova",
+    "note": "Maniere nobili e bocca vellutata: abituato a servire in ginocchio senza mai alzare gli occhi.",
+    "equip_init": {
+      "gambe": "calze_rete",
+      "collo": "collare_ferro"
+    }
+  },
+  {
+    "id": "sch_iris",
+    "nome": "Iris, Cameriera Gotica",
+    "archetipo": "Maid",
+    "genere": "donna",
+    "prezzo": 250,
+    "forza": 12,
+    "magia": 10,
+    "obbedienza": 84,
+    "stress": 5,
+    "rango": "prigioniera",
+    "ruolo": "Taverna (+Rendita Extra) / Covo",
+    "note": "Grembiule corto e merletto nero: tiene in ordine il Covo e porta mance ricche ai tavoli.",
+    "equip_init": {
+      "torace": "maid_abito",
+      "viso": "maid_cerchietto"
+    }
+  },
+  {
+    "id": "sch_branko",
+    "nome": "Branko, Ponyboy da Tiro",
+    "archetipo": "Ponyboy",
+    "genere": "uomo",
+    "prezzo": 295,
+    "forza": 19,
+    "magia": 4,
+    "obbedienza": 70,
+    "stress": 12,
+    "rango": "prigioniera",
+    "ruolo": "Trasporto Ponyplay (+Storage) / Fossa",
+    "note": "Muscoli tesi nei finimenti di cuoio: regge bisacce pesanti per ore senza rallentare il trotto.",
+    "equip_init": {
+      "torace": "finimenti_pony",
+      "bocca": "briglia_morso_pony"
+    }
+  },
+  {
+    "id": "sch_nina",
+    "nome": "Nina, Gattina Silenziosa",
+    "archetipo": "Pet Umano",
+    "genere": "donna",
+    "prezzo": 235,
+    "forza": 11,
+    "magia": 9,
+    "obbedienza": 82,
+    "stress": 7,
+    "rango": "prigioniera",
+    "ruolo": "Petplay / Club / Covo",
+    "note": "Si muove sinuosa sulle ginocchiere imbottite con un campanello che tintinna a ogni respiro.",
+    "equip_init": {
+      "viso": "maschera_pet",
+      "collo": "guinzaglio_corto_pet",
+      "gambe": "ginocchiere_pet"
+    }
+  },
+  {
+    "id": "sch_valerio",
+    "nome": "Valerio, Contabile Indebitato",
+    "archetipo": "Servo",
+    "genere": "uomo",
+    "prezzo": 175,
+    "forza": 8,
+    "magia": 13,
+    "obbedienza": 65,
+    "stress": 15,
+    "rango": "prigioniera",
+    "ruolo": "Gestione Rendite / Taverna",
+    "note": "Fino a ieri prestava denaro ai mercanti; oggi è venduto col collare e sa far fruttare ogni moneta.",
+    "equip_init": {
+      "collo": "collare_ferro"
+    }
+  },
+  {
+    "id": "sch_vera",
+    "nome": "Vera, Ex-Mistress Decaduta",
+    "archetipo": "Ribelle",
+    "genere": "donna",
+    "prezzo": 340,
+    "forza": 15,
+    "magia": 14,
+    "obbedienza": 40,
+    "stress": 22,
+    "rango": "prigioniera",
+    "ruolo": "Club VIP / Addestramento Alto Valore",
+    "note": "Sguardo feroce e corsetto di pelle: spezzare il suo orgoglio fa salire il suo valore alle stelle!",
+    "equip_init": {
+      "torace": "mistress_corsetto",
+      "polsi": "manette_acciaio"
+    }
+  },
+  {
+    "id": "sch_tobia",
+    "nome": "Tobia, Cagnolino da Guinzaglio",
+    "archetipo": "Pet Umano",
+    "genere": "uomo",
+    "prezzo": 195,
+    "forza": 12,
+    "magia": 7,
+    "obbedienza": 85,
+    "stress": 6,
+    "rango": "prigioniera",
+    "ruolo": "Petplay / Scorta / Covo",
+    "note": "Obbedisce allo schiocco delle dita e adora strisciare vicino agli stivali del padrone.",
+    "equip_init": {
+      "collo": "guinzaglio_corto_pet",
+      "posteriore": "plug_coda_volpe"
+    }
+  },
+  {
+    "id": "sch_clelia",
+    "nome": "Clelia, Danzatrice del Velo",
+    "archetipo": "Cortigiana",
+    "genere": "donna",
+    "prezzo": 265,
+    "forza": 10,
+    "magia": 15,
+    "obbedienza": 77,
+    "stress": 8,
+    "rango": "prigioniera",
+    "ruolo": "Palco del Vizio / Spettacoli",
+    "note": "Fianchi ipnotici e catenelle d'argento sulla pelle ambrata: incanta tutta la sala in tre minuti.",
+    "equip_init": {
+      "intimo": "perizoma_catene"
+    }
+  },
+  {
+    "id": "sch_soren",
+    "nome": "Soren, Apprendista Alchimista",
+    "archetipo": "Arcanista",
+    "genere": "uomo",
+    "prezzo": 255,
+    "forza": 9,
+    "magia": 18,
+    "obbedienza": 66,
+    "stress": 11,
+    "rango": "prigioniera",
+    "ruolo": "Clinica / Supporto Magico",
+    "note": "Conosce unguenti afrodisiaci e tonici da banco: utilissimo nella Sala Clinica del Covo.",
+    "equip_init": {
+      "torace": "camice_aperto"
+    }
+  },
+  {
+    "id": "sch_gaia",
+    "nome": "Gaia, Lottatrice della Darsena",
+    "archetipo": "Gladiatrice",
+    "genere": "donna",
+    "prezzo": 310,
+    "forza": 18,
+    "magia": 8,
+    "obbedienza": 48,
+    "stress": 16,
+    "rango": "prigioniera",
+    "ruolo": "Fossa delle Lotte / Scorta Armata",
+    "note": "Cicatrici sottili sulle cosce e cuore da leonessa: imbattibile nelle sfide della Fossa.",
+    "equip_init": {
+      "torace": "imbracatura_cuoio"
+    }
+  },
+  {
+    "id": "sch_nico",
+    "nome": "Nico, Modello in Latex",
+    "archetipo": "Femboy",
+    "genere": "uomo",
+    "prezzo": 290,
+    "forza": 10,
+    "magia": 13,
+    "obbedienza": 79,
+    "stress": 8,
+    "rango": "prigioniera",
+    "ruolo": "Palco del Vizio / Club VIP",
+    "note": "Guaina nera lucida a cerniere strategiche e gabbia chiusa: un trofeo vivente da esposizione.",
+    "equip_init": {
+      "torace": "catsuit_latex",
+      "castita": "gabbia_castita"
+    }
+  },
+  {
+    "id": "sch_greta",
+    "nome": "Greta, Sarta dei Bassifondi",
+    "archetipo": "Artigiana",
+    "genere": "donna",
+    "prezzo": 225,
+    "forza": 11,
+    "magia": 11,
+    "obbedienza": 74,
+    "stress": 9,
+    "rango": "prigioniera",
+    "ruolo": "Covo / Taverna / Ricami",
+    "note": "Mani d'oro sul cuoio e sulla seta, ma trema tutta appena le stringi un corsetto stretto.",
+    "equip_init": {
+      "torace": "corsetto_cuoio"
+    }
+  },
+  {
+    "id": "sch_alessio",
+    "nome": "Alessio, Doganiere Corrotto",
+    "archetipo": "Ribelle",
+    "genere": "uomo",
+    "prezzo": 245,
+    "forza": 15,
+    "magia": 8,
+    "obbedienza": 50,
+    "stress": 18,
+    "rango": "prigioniera",
+    "ruolo": "Fossa / Addestramento Valore",
+    "note": "Arrogante fino a ieri al ponte delle chiuse: ora ha le caviglie legate e un prezzo alto se domato.",
+    "equip_init": {
+      "polsi": "manette_acciaio",
+      "bocca": "bavaglio_sfera"
+    }
+  },
+  {
+    "id": "sch_noemi",
+    "nome": "Noemi, Ponygirl da Parata",
+    "archetipo": "Ponygirl",
+    "genere": "donna",
+    "prezzo": 330,
+    "forza": 16,
+    "magia": 10,
+    "obbedienza": 81,
+    "stress": 8,
+    "rango": "prigioniera",
+    "ruolo": "Gare Pony / Trasporto (+Storage)",
+    "note": "Portamento fiero, passo alto e coda equina lucida: vince corse e trasporta carichi pesanti.",
+    "equip_init": {
+      "torace": "finimenti_pony",
+      "posteriore": "plug_coda_equina"
+    }
+  },
+  {
+    "id": "sch_yuri",
+    "nome": "Yuri, Acrobata di Shibari",
+    "archetipo": "Rigger Sub",
+    "genere": "uomo",
+    "prezzo": 275,
+    "forza": 13,
+    "magia": 13,
+    "obbedienza": 78,
+    "stress": 7,
+    "rango": "prigioniera",
+    "ruolo": "Palco del Vizio / Sospensioni",
+    "note": "Corpo elastico abituato a restare sospeso nelle corde per ore gemendo sotto gli occhi del club.",
+    "equip_init": {
+      "torace": "rigger_kimono",
+      "collo": "rigger_collo"
+    }
+  },
+  {
+    "id": "sch_amara",
+    "nome": "Amara, Sacerdotessa dell'Ombra",
+    "archetipo": "Arcanista",
+    "genere": "donna",
+    "prezzo": 360,
+    "forza": 11,
+    "magia": 20,
+    "obbedienza": 58,
+    "stress": 14,
+    "rango": "prigioniera",
+    "ruolo": "Rituali / Scorta Magica / Club",
+    "note": "Occhi dorati e voce che ipnotizza: potente in scorta e preziosissima sul mercato se addestrata.",
+    "equip_init": {
+      "torace": "suora_tunica",
+      "collo": "collare_ferro"
+    }
+  },
+  {
+    "id": "sch_rocco",
+    "nome": "Rocco, Fabbro Incatenato",
+    "archetipo": "Bruto",
+    "genere": "uomo",
+    "prezzo": 305,
+    "forza": 20,
+    "magia": 5,
+    "obbedienza": 54,
+    "stress": 15,
+    "rango": "prigioniera",
+    "ruolo": "Fossa / Trasporto / Scorta",
+    "note": "Braccia d'acciaio e collare pesante: incassa colpi spaventosi senza battere ciglio.",
+    "equip_init": {
+      "collo": "collare_ferro"
+    }
+  },
+  {
+    "id": "sch_bianca",
+    "nome": "Bianca, Infermiera della Clinica",
+    "archetipo": "Clinica",
+    "genere": "donna",
+    "prezzo": 270,
+    "forza": 10,
+    "magia": 15,
+    "obbedienza": 79,
+    "stress": 7,
+    "rango": "prigioniera",
+    "ruolo": "Sala Clinica (+Rendita) / Servizio",
+    "note": "Camice trasparente e mani ferme: perfetta sia come assistente che come paziente sul lettino.",
+    "equip_init": {
+      "torace": "camice_aperto",
+      "intimo": "perizoma_pizzo"
+    }
+  },
+  {
+    "id": "sch_liam",
+    "nome": "Liam, Coniglietto del Privé",
+    "archetipo": "Femboy",
+    "genere": "uomo",
+    "prezzo": 250,
+    "forza": 9,
+    "magia": 12,
+    "obbedienza": 83,
+    "stress": 6,
+    "rango": "prigioniera",
+    "ruolo": "Club (+Mance Alte) / Servizio",
+    "note": "Orecchie lunghe, tacchi lucidi e sorriso timido: i clienti pagano il doppio per averlo al tavolo.",
+    "equip_init": {
+      "viso": "bunny_orecchie",
+      "posteriore": "bunny_coda_plug"
+    }
+  },
+  {
+    "id": "sch_sasha",
+    "nome": "Sasha, Cacciatrice di Taglie Catturata",
+    "archetipo": "Gladiatrice",
+    "genere": "donna",
+    "prezzo": 350,
+    "forza": 17,
+    "magia": 11,
+    "obbedienza": 44,
+    "stress": 20,
+    "rango": "prigioniera",
+    "ruolo": "Scorta / Fossa / Alto Valore",
+    "note": "Catturata dai Mastini durante una ronda finita male: fiera, bollente e redditizia da domare.",
+    "equip_init": {
+      "torace": "corazza_canale",
+      "polsi": "manette_acciaio"
+    }
+  },
+  {
+    "id": "sch_matteo",
+    "nome": "Matteo, Cavaliere Caduto",
+    "archetipo": "Gladiatore",
+    "genere": "uomo",
+    "prezzo": 380,
+    "forza": 19,
+    "magia": 12,
+    "obbedienza": 42,
+    "stress": 20,
+    "rango": "prigioniera",
+    "ruolo": "Scorta Elite / Fossa / Alto Valore",
+    "note": "Ex-guardia della Corte venduta per tradimento: vederlo piegarsi in ginocchio vale una fortuna.",
+    "equip_init": {
+      "collo": "collare_ferro",
+      "castita": "gabbia_castita"
+    }
+  },
+  {
+    "id": "sch_morgana",
+    "nome": "Morgana, Regina del Latex",
+    "archetipo": "Cortigiana",
+    "genere": "donna",
+    "prezzo": 410,
+    "forza": 13,
+    "magia": 17,
+    "obbedienza": 60,
+    "stress": 12,
+    "rango": "prigioniera",
+    "ruolo": "Club VIP (+Rendita Massima) / Scorta",
+    "note": "Avvolta in latex nero lucido dalla gola alle caviglie: la star indiscussa delle notti di Kharven.",
+    "equip_init": {
+      "torace": "catsuit_latex",
+      "intimo": "perizoma_catene"
+    }
+  },
+  {
+    "id": "sch_elias",
+    "nome": "Elias, Schiavo d'Oro della Corte",
+    "archetipo": "Cortigiano",
+    "genere": "uomo",
+    "prezzo": 430,
+    "forza": 14,
+    "magia": 18,
+    "obbedienza": 70,
+    "stress": 10,
+    "rango": "prigioniera",
+    "ruolo": "Club VIP (+Rendita Massima) / Clinica",
+    "note": "Addestrato nei salotti privati dell'alta nobiltà: porta introiti enormi al Covo ogni singolo giorno.",
+    "equip_init": {
+      "intimo": "perizoma_catene",
+      "collo": "collare_ferro"
+    }
+  }
+]

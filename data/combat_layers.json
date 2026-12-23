@@ -1,0 +1,174 @@
+{
+  "weapon_player": {
+    "lame": [
+      "Il filo freddo di **{W}** scivola a un soffio dalla pelle calda di **{N}**, lasciando brividi e stoffa tagliata di netto.",
+      "Fai danzare **{W}** tra le dita con precisione chirurgica, premendone il piatto gelido contro il collo sudato di **{N}** prima di colpire.",
+      "Uno scatto di polso con **{W}** recide cuciture e sicurezza nello stesso istante, facendo sussultare **{N}**.",
+      "L'acciaio sottile di **{W}** brilla nella penombra mentre traccia una linea bruciante sulla guardia di **{N}**."
+    ],
+    "spade": [
+      "L'arco teso di **{W}** taglia l'aria con un sibilo netto, costringendo **{N}** ad aprire le spalle sotto la tua pressione.",
+      "Con la punta di **{W}** sollevi il mento di **{N}** per un battito, poi affondi controllando ogni centimetro di distanza.",
+      "Il peso bilanciato di **{W}** spazza via la parata di **{N}** lasciandogli il petto completamente esposto.",
+      "Fai scorrere il piatto freddo di **{W}** lungo il fianco di **{N}**, ricordandogli chi detta il ritmo del duello."
+    ],
+    "mazze": [
+      "L'impatto sordo di **{W}** risuona nelle costole di **{N}** strappandogli un rantolo pesante e piegandogli le ginocchia.",
+      "Il peso brutale di **{W}** sfonda ogni guardia improvvisata, lasciando **{N}** senza fiato e col petto che brucia.",
+      "Abbatti **{W}** con forza inesorabile costringendo **{N}** a cedere terreno sotto la tua mole.",
+      "Un colpo pieno di **{W}** scuote tutto il corpo di **{N}**, spezzandogli il fiato in gola."
+    ],
+    "fruste": [
+      "Lo schiocco secco di **{W}** rimbomba nella sala lasciando una striscia rovente che accende dolore e voglia sulla pelle di **{N}**.",
+      "Le code di **{W}** mordono la carne calda di **{N}**, facendogli inarcare la schiena con un gemito involontario.",
+      "Fai fischiare **{W}** a un palmo dal viso di **{N}** prima di farlo schioccare esattamente dove la pelle è più sensibile.",
+      "Il cuoio teso di **{W}** avvolge e punisce **{N}** lasciandogli la pelle in fiamme e lo sguardo sempre più lucido."
+    ],
+    "guanti": [
+      "La presa feroce di **{W}** affonda nella carne e nei vestiti di **{N}**, tirandolo nel corpo a corpo stretto senza via di fuga.",
+      "Senti ogni sussulto di **{N}** direttamente attraverso **{W}** mentre chiudi la distanza fino a sfiorargli il respiro.",
+      "Un colpo ravvicinato con **{W}** lascia il segno vivido sulla pelle calda di **{N}** e gli spezza subito il ritmo.",
+      "Con **{W}** serri polsi e fianchi di **{N}** impedendogli di arretrare di un solo passo."
+    ],
+    "nude": [
+      "A mani nude senti direttamente il calore sudato della pelle di **{N}** sotto i palmi mentre affondi la presa senza esitazioni.",
+      "Senza alcuna arma tra voi, ogni contatto delle tue dita sulla carne calda di **{N}** è diretto, ruvido e intimo.",
+      "Le tue mani lavorano rapide e spietate addosso a **{N}**, strappando respiro e compostezza a contatto vivo."
+    ]
+  },
+  "weapon_enemy": {
+    "lame": [
+      "**{N}** fa brillare **{EW}** a un dito dalla tua gola, tagliando aria e lacci con un ghigno feroce.",
+      "Il filo gelido di **{EW}** ti sfiora la pelle accaldata mentre **{N}** ne usa il piatto per guidarti dove vuole.",
+      "**{N}** ruota **{EW}** tra le dita con arroganza crudele, facendoti sentire la punta fredda premuta sul petto."
+    ],
+    "spade": [
+      "**{N}** fa fischiare **{EW}** davanti al tuo viso, inchiodandoti la guardia col peso dell'acciaio.",
+      "Con un gesto secco di **{EW}**, **{N}** ti sbilancia e approfitta subito dello spazio aperto.",
+      "Il piatto freddo di **{EW}** ti scivola lungo il fianco mentre **{N}** avanza con un sorriso predatorio."
+    ],
+    "mazze": [
+      "**{N}** cala il peso brutale di **{EW}**, facendoti rimbombare il colpo fino allo stomaco.",
+      "La massa scura di **{EW}** taglia l'aria con un tonfo pesante che ti piega le ginocchia.",
+      "**{N}** usa **{EW}** senza alcuna grazia, schiacciando la tua difesa con pura forza bruta."
+    ],
+    "fruste": [
+      "**{N}** fa schioccare **{EW}** con crudeltà calibrata: la pelle ti avvampa all'istante tra dolore e brivido caldo.",
+      "Lo schiocco di **{EW}** rimbomba secco contro la tua carne, accendendo un calore improvviso fino all'inguine.",
+      "**{N}** lascia scivolare **{EW}** sul tuo collo sudato prima di far partire un altro colpo preciso."
+    ],
+    "guanti": [
+      "**{N}** ti chiude lo spazio addosso con **{EW}**, stringendoti con una presa ruvida che ti toglie l'aria.",
+      "La durezza di **{EW}** morde i tuoi fianchi mentre **{N}** ti trascina contro il proprio corpo caldo.",
+      "**{N}** sbatte **{EW}** sulla tua guardia e ti aggancia prima che tu possa scivolare via."
+    ],
+    "nude": [
+      "**{N}** ti piomba addosso a mani nude col peso pieno del corpo caldo e sudato.",
+      "Le mani ruvide di **{N}** ti afferrano senza riguardo lasciando impronte rosse sulla pelle."
+    ]
+  },
+  "target_state": {
+    "Esposto": [
+      "Completamente nud{o/a} davanti a te, ogni brivido sulla pelle lucida di sudore di **{N}** tradisce quanto il suo corpo stia ormai cedendo.",
+      "Senza più un filo di stoffa a proteggerl{o/a}, i capezzoli induriti e il respiro scoperto di **{N}** rendono ogni tuo tocco dieci volte più devastante.",
+      "La nudità totale di **{N}** amplifica ogni schiocco e ogni carezza: il rossore gli corre dal collo fino all'interno cosce.",
+      "Espost{o/a} fino all'ultimo centimetro, **{N}** prova inutilmente a nascondere i segni evidenti della propria eccitazione."
+    ],
+    "Scomposto": [
+      "Attraverso gli abiti ormai strappati e slacciati di **{N}**, la pelle bollente pulsa scoperta sotto le tue dita.",
+      "I panni scomposti di **{N}** scivolano lungo le spalle ad ogni movimento, scoprendo sempre più carne al tuo passaggio.",
+      "Con i vestiti aperti e i lacci penzoloni, **{N}** fatica a coprirsi mentre il calore gli sale in faccia."
+    ],
+    "Legato": [
+      "Intrappolat{o/a} nei vincoli, **{N}** può solo inarcare la schiena e subire ogni centimetro del tuo passaggio con gemiti strozzati.",
+      "I nodi serrati tolgono a **{N}** ogni difesa: più tira contro i legacci, più il suo corpo si offre inerme al tuo controllo.",
+      "Immobile e senza mani libere, **{N}** ti fissa con occhi spalancati mentre ne disponi come preferisci."
+    ],
+    "Sbilanciato": [
+      "Fuori equilibrio e col fiato corto, **{N}** non riesce nemmeno ad alzare le braccia per fermarti.",
+      "Sbilanciat{o/a} sui talloni, **{N}** incassa il tuo assalto in pieno senza poter abbozzare una parata."
+    ],
+    "Culmine": [
+      "Ormai **al culmine**, le cosce di **{N}** tremano a vista d'occhio e un gemito umido gli vibra già in fondo alla gola.",
+      "Sul filo estremo dell'orgasmo, gli occhi di **{N}** sono lucidi e persi: basterà ancora un tocco per farlo esplodere.",
+      "Il respiro di **{N}** è ridotto a singhiozzi bollenti: il suo corpo è una corda tesa a un soffio dallo svuotamento."
+    ]
+  },
+  "player_state": {
+    "Esposto": [
+      "L'aria fredda sulla tua pelle completamente nuda ti rende ogni nervo elettrico, e lo sguardo famelico di **{N}** non ti lascia un attimo.",
+      "Senza vestiti addosso senti il sudore scivolare lungo i fianchi e ogni sfioramento di **{N}** ti colpisce direttamente sulla carne viva.",
+      "La tua nudità esposta davanti a **{N}** ti accende le guance di un calore sporco che scende dritto tra le gambe."
+    ],
+    "In ginocchio": [
+      "Dalla tua posizione **in ginocchio** davanti a **{N}**, senti il suo sguardo incombere dall'alto mentre il tuo respiro caldo sale lungo le sue cosce.",
+      "Con le ginocchia premute sul pavimento duro, guardi **{N}** dal basso sentendo la tensione di dominio riempire lo spazio tra voi."
+    ],
+    "Bloccato": [
+      "Inchiodat{o/a} nella sua presa stretta, ogni tuo sforzo per divincolarti non fa che sfregare ancora di più il tuo corpo contro quello bollente di **{N}**.",
+      "Bloccato senza spazio per arretrare, senti il peso e il fiato di **{N}** premuti addosso a ogni battito."
+    ],
+    "Subspace": [
+      "Immers{o/a} nella febbre dolce del **Subspace**, il mondo attorno sfuma e restano solo il battito caldo tra le cosce e il desiderio di sentire ancora di più.",
+      "Le endorfine del **Subspace** ti scorrono nelle vene come miele bollente: ogni brivido ti accende anziché indebolirti.",
+      "La testa ti gira leggera nel **Subspace**, le labbra socchiuse e la pelle ipersensibile a ogni singolo respiro."
+    ],
+    "Gagged": [
+      "Col bavaglio stretto tra i denti, ogni tua risposta esce come un mugolio umido e soffocato mentre un filo di saliva ti lucida il mento.",
+      "Imbavagliat{o/a} e ridott{o/a} al silenzio, puoi comunicare solo attraverso gli occhi lucidi e il respiro caldo dal naso."
+    ],
+    "Castita": [
+      "La gabbia di castità ti stringe spietatamente a ogni scatto del bacino, trasformando l'eccitazione compressa in una tortura dolcissima.",
+      "Il metallo chiuso tra le gambe non lascia spazio al tuo gonfiore, facendoti fremere di frustrazione bollente."
+    ]
+  },
+  "enemy_bound_skip": [
+    "**{N}** si contorce furiosamente contro i vincoli con la faccia paonazza, ma i nodi tengono stretti e gli strappano soltanto un ringhio impotente: resta completamente espost{o/a} alla tua prossima mossa!",
+    "Le braccia di **{N}** tremano nello sforzo di liberarsi dallo **Shock**, il petto che si gonfia affannoso mentre i muscoli cedono per un turno intero senza riuscire a colpirti.",
+    "**{N}** tira contro la presa fino a farsi arrossare i polsi, ma resta inchiodat{o/a} sul posto col respiro corto e gli occhi pieni di rabbia e frustrazione: salta il turno!",
+    "Bloccato e fuori tempo, **{N}** barcolla perdendo l'attimo per attaccare; il sudore gli scivola sul collo mentre resta scoperto davanti a te.",
+    "**{N}** impreca a denti stretti cercando invano di sciogliere l'intralcio che lo frena, regalandoti un turno intero di vantaggio assoluto.",
+    "Uno spasmo di stordimento inchioda **{N}** a metà gesto: l'arma gli pende in mano mentre il fiato corto gli impedisce di colpirti."
+  ],
+  "clothes_ripped": [
+    "Con uno strappo feroce e deliberato **{N}** aggancia **{ITEM}** e lo **lacera a pezzi**, lasciando i brandelli a terra e la tua pelle bollente esposta all'aria fredda! *(Distrutto: dovrai ricomprarlo!)*",
+    "Un guizzo spietato delle mani di **{N}** squarcia via **{ITEM}** di netto: la stoffa cede con un rumore secco e ti ritrovi scopert{o/a} sotto il suo sguardo affamato! *(Distrutto!)*",
+    "«Questi ti danno solo fastidio.» **{N}** afferra **{ITEM}** con entrambe le mani e lo strappa via fino a ridurlo in stracci inutilizzabili! *(Distrutto!)*",
+    "**{N}** fa saltare cuciture e lacci di **{ITEM}** in un solo strattone brutale, godendosi il rossore improvviso che ti sale sul petto scoperto! *(Distrutto!)*",
+    "La stoffa di **{ITEM}** non regge alla furia di **{N}**: vola via strappata a brandelli lasciandoti senza riparo davanti ai suoi occhi! *(Distrutto!)*"
+  ],
+  "clothes_stripped": [
+    "Con mani abili e sfacciate **{N}** ti slaccia **{ITEM}** e te lo sfila via di dosso gettandolo alle sue spalle con un sorriso sporco! *(Se vinci lo recuperi, se perdi resta suo!)*",
+    "**{N}** ti blocca un fianco quel tanto che basta per tirarti giù **{ITEM}** e scagliarlo lontano dalla tua portata, lasciandoti a bruciare di vergogna! *(Recuperabile solo vincendo!)*",
+    "«Vediamo cosa c'è sotto...» **{N}** apre fibbie e bottoni di **{ITEM}** sfilandotelo con lentezza umiliante davanti a tutta la sala! *(Recuperabile se vinci!)*",
+    "In un gesto fluido e arrogante **{N}** ti priva di **{ITEM}**, scoprendo la tua pelle calda e lasciando il capo ai suoi piedi come un trofeo! *(Recuperabile se vinci!)*",
+    "**{N}** approfitta del contatto stretto per sfilarti via **{ITEM}** lasciandoti espost{o/a} all'aria umida e alle sue mani! *(Recuperabile se vinci!)*"
+  ],
+  "subspace_regen": [
+    "L'onda calda del **Subspace** ti avvolge come velluto liquido: il dolore brucia via in endorfine pure, rigenerandoti il respiro e i nervi.",
+    "Un brivido profondo di piacere masochista ti corre lungo la spina dorsale: nel **Subspace** ogni colpo subito diventa energia vitale.",
+    "La febbre dolce del **Subspace** ti riempie le vene di calore rigenerante, restituendoti forza e lucidità sensuale.",
+    "Socchiudi gli occhi un istante abbandonandoti al ronzio elettrico del **Subspace**: il corpo si ricarica attraverso il puro piacere.",
+    "Ogni battito accelerato del tuo cuore nel **Subspace** trasforma la fatica in linfa calda che ti tiene in piedi."
+  ],
+  "sera_support": {
+    "free": [
+      "**Sera** esplode dalla tua ombra in un lampo cremisi, fa scattare le dita affilate sulle corde e sulle braccia che ti trattenevano e ti rimette **In piedi** con una risata complice: «Nessuno ti tiene legat{o/a} senza il mio permesso!»",
+      "Un turbine di petali scuri e magia calda ti avvolge: **Sera** schiaffeggia via le mani del nemico e scioglie di colpo i vincoli attorno a te, restituendoti piena libertà di movimento!",
+      "**Sera** scivola tra te e il tuo aggressore con un sibilo feroce, spezzando la presa che ti teneva giù e sussurrandoti all'orecchio: «Alzati. Fagliela pagare adesso.»",
+      "Con un guizzo cremisi **Sera** recide lacci e prese attorno ai tuoi fianchi: torni **In piedi** con il sangue carico d'adrenalina!"
+    ],
+    "distract": [
+      "**Sera** si materializza a un palmo dal volto di **{N}** in piena forma umana, gli soffia un bacio rovente sulle labbra e gli schiocca le dita davanti agli occhi: **{N}** resta in **Shock (1t)** con la guardia spalancata!",
+      "Ridendo con malizia nera, **Sera** gira attorno al collo di **{N}** tirandogli i capelli indietro e sussurrandogli un'oscenità all'orecchio: il bersaglio vacilla **Sbilanciato** e in **Shock (1t)**!",
+      "Un lampo d'ombra di **Sera** abbaglia **{N}** proprio mentre caricava la combo, facendolo inciampare all'indietro completamente scoperto (**Shock 1t**)!",
+      "**Sera** affonda le unghie illusorie lungo la schiena di **{N}** facendolo sussultare fuori tempo: combo spezzata e **Shock (1t)** applicato!"
+    ],
+    "flame": [
+      "**Sera** posa le labbra sul tuo Marchio Spezzato accendendolo di fuoco scarlatto (**+40% alla prossima mossa**), poi sfreccia su **{N}** e con uno strappo magico gli lacera i lacci degli abiti (**Abiti → {CL}**)!",
+      "Una frusta di fiamma viola evocata da **Sera** ti carica le mani di potere (**+40%**) mentre recide di netto fibbie e spalline di **{N}**, scoprendone la pelle calda (**Abiti → {CL}**)!",
+      "«Te lo preparo io, tesoro!» **Sera** soffia scintille cremisi sulla tua arma (**+40%**) e spalanca con un gesto malizioso i vestiti di **{N}** (**Abiti → {CL}**)!",
+      "Il potere oscuro di **Sera** ti scorre nelle braccia (**+40% prossima mossa**) nello stesso battito in cui le sue dita d'ombra strappano via un altro strato a **{N}** (**Abiti → {CL}**)!"
+    ]
+  }
+}

@@ -282,7 +282,8 @@
               "lib": 17,
               "desc": "Ti chiude contro le casse afferrandoti l'inguine con presa bollente e sfacciata."
             }
-          ]
+          ],
+          "arma": "arma_coltello_vicolo"
         },
         {
           "nome": "Ratto, Palo dei Vicoli",
@@ -322,7 +323,8 @@
               "lib": 13,
               "desc": "Ti blocca le spalle strusciandosi pesantemente contro le tue chiappe."
             }
-          ]
+          ],
+          "arma": "arma_fasce_lotta"
         }
       ]
     },
@@ -377,7 +379,8 @@
               "lib": 17,
               "desc": "Ti inchioda al muro premendoti il pacco duro contro il culo."
             }
-          ]
+          ],
+          "arma": "arma_manganello_cuoio"
         },
         {
           "nome": "Lyssa, Frustatrice del Pizzo",
@@ -418,7 +421,8 @@
               "lib": 21,
               "desc": "Ti afferra la nuca spingendoti la faccia tra le sue tette sudate ridendo."
             }
-          ]
+          ],
+          "arma": "arma_flogger_code"
         }
       ]
     },
@@ -474,7 +478,8 @@
               "lib": 24,
               "desc": "Ti soffia incenso afrodisiaco in faccia premendoti la sua figa bollente contro le cosce mentre recita litanie oscene."
             }
-          ]
+          ],
+          "arma": "arma_gatto_nove_code"
         },
         {
           "nome": "Accolito delle Catene",
@@ -515,7 +520,8 @@
               "lib": 18,
               "desc": "Ti serra contro la colonna di pietra palpandoti il sesso mentre ti tiene per il collo."
             }
-          ]
+          ],
+          "arma": "arma_catena_addestratore"
         }
       ]
     },
@@ -571,7 +577,8 @@
               "lib": 22,
               "desc": "Ti solleva per la vita strappandoti gli abiti e premendoti il suo enorme pacco duro sulle natiche."
             }
-          ]
+          ],
+          "arma": "arma_martello_incudine"
         },
         {
           "nome": "Sable, la Cagna del Cantiere",
@@ -613,7 +620,8 @@
               "lib": 26,
               "desc": "Ti monta addosso a quattro zampe strofinandoti la sua figa fradicia e bollente sulla bocca ringhiando di voglia."
             }
-          ]
+          ],
+          "arma": "arma_artigli_ombra"
         }
       ]
     },
@@ -669,7 +677,8 @@
               "lib": 26,
               "desc": "Ti blocca la gola con una mano guantata in velluto nero costringendoti sulle ginocchia davanti al suo inguine."
             }
-          ]
+          ],
+          "arma": "arma_stocco_velluto"
         },
         {
           "nome": "Yvette, Cerimoniera di Velluto",
@@ -711,7 +720,8 @@
               "lib": 28,
               "desc": "Ti si stringe addosso con mani gelide e labbra bollenti, sussurrandoti comandi che fanno vibrare il tuo Collare Spezzato."
             }
-          ]
+          ],
+          "arma": "arma_frusta_scarlatta"
         }
       ]
     }

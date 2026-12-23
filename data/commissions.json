@@ -1,0 +1,379 @@
+[
+  {
+    "id": "com_dom_frusta",
+    "mode": "dom",
+    "area": "frusta",
+    "titolo": "Mercante in Cerca di Disciplina",
+    "cliente": "Lorenzo, Mercante di Seta",
+    "oro": 120,
+    "xp": 75,
+    "mastery_xp": 48,
+    "set_bonus": [
+      "mistress",
+      "rigger",
+      "corsara",
+      "reggente"
+    ],
+    "intro": "Nel privé caldo illuminato da candele rosse, **Lorenzo** si slaccia già la camicia con le mani che tremano dall'attesa: «Tutta la settimana comando decine di facchini... stasera voglio solo piegarmi sul divano e sentire il bruciore della tua frusta finché non perdo il conto.»",
+    "scelte": [
+      {
+        "label": "🔥 Sessione di Spanking & Frusta Ritmata (+Oro Max, +Frusta)",
+        "oro_m": 1.25,
+        "ds": 4,
+        "prose": "Lo pieghi di traverso sul velluto scuro, gli abbassi i pantaloni lasciando le natiche esposte e scandisci ogni schiocco con calma spietata. Al quinto colpo Lorenzo geme forte mordendo il cuscino, la pelle scarlatta e le gambe tremanti di estasi pura; a fine sessione ti lascia un sacchetto pesante d'oro con le mani ancora scosse."
+      },
+      {
+        "label": "👑 Disciplina Severa con Conto ad Alta Voce (+Dom, +Timore)",
+        "oro_m": 1.1,
+        "ds": 6,
+        "prose": "Gli imponi di contare ogni colpo ringraziandoti con voce ferma, ricominciando da capo ogni volta che balbetta. Quando finalmente gli concedi di rialzarsi ha gli occhi lucidi di devozione assoluta e ti bacia la mano prima di pagare."
+      }
+    ]
+  },
+  {
+    "id": "com_dom_vincoli",
+    "mode": "dom",
+    "area": "vincoli",
+    "titolo": "La Nobildonna che Vuole Sparire nelle Corde",
+    "cliente": "Contessa Beatrice",
+    "oro": 145,
+    "xp": 85,
+    "mastery_xp": 48,
+    "set_bonus": [
+      "rigger",
+      "mistress",
+      "assassina",
+      "reggente"
+    ],
+    "intro": "**Beatrice** lascia cadere il mantello di pelliccia rivelando solo un corsetto stretto e calze di seta: «Legami finché non posso muovere nemmeno un dito. Voglio sentire la canapa mordere il petto e restare completamente alla tua mercé.»",
+    "scelte": [
+      {
+        "label": "⛓ Intreccio Shibari Completo & Nodo Inguinale (+Oro Max)",
+        "oro_m": 1.3,
+        "ds": 5,
+        "prose": "Avvolgi polsi, torace e cosce di Beatrice in un capolavoro serrato di corde di canapa, facendo passare un nodo teso proprio tra le sue gambe. Ogni suo respiro affannoso sfrega il nodo contro il suo sesso umido strappandole gemiti lunghi e tremanti: ti paga una cifra principesca per quella mezz'ora fuori dal mondo."
+      },
+      {
+        "label": "🔒 Legatura Stretta, Benda & Silenzio (+Vincoli XP extra)",
+        "oro_m": 1.15,
+        "ds": 6,
+        "prose": "Le bendi gli occhi, le chiudi la bocca con un bavaglio lucido e la lasci immobile e fremente sotto le tue carezze imprevedibili finché non si scioglie in un brivido continuo."
+      }
+    ]
+  },
+  {
+    "id": "com_dom_comando",
+    "mode": "dom",
+    "area": "comando",
+    "titolo": "Adorazione agli Stivali del Giudice",
+    "cliente": "Magistrato Corrado",
+    "oro": 135,
+    "xp": 80,
+    "mastery_xp": 48,
+    "set_bonus": [
+      "mistress",
+      "suora",
+      "sacerdotessa",
+      "reggente"
+    ],
+    "intro": "Dietro la porta sprangata del privé, il temuto **Magistrato Corrado** si toglie la toga pesante e ti guarda con una fame umiliata: «Di giorno emetto condanne... stanotte voglio stare ai tuoi piedi, baciarti gli stivali e ubbidire a ogni tua parola oscena.»",
+    "scelte": [
+      {
+        "label": "👢 Bacio agli Stivali, Guinzaglio & Ordini Sporchi (+Oro Max)",
+        "oro_m": 1.25,
+        "ds": 5,
+        "prose": "Gli appoggi la punta dello stivale sulle labbra costringendolo a pulire ogni centimetro di cuoio con la lingua, poi lo trascini a quattro zampe per la stanza al guinzaglio mentre ti supplica di continuare. Alla fine lascia sul tavolo molto più del pattuito pur di rivederti presto."
+      },
+      {
+        "label": "👄 Comando Orale dal Trono (+Dom & +EP)",
+        "oro_m": 1.15,
+        "ds": 6,
+        "prose": "Ti accomodi sulla poltrona alta tenendogli la testa tra le cosce e dettando ogni movimento della sua lingua finché non geme di sola sottomissione."
+      }
+    ]
+  },
+  {
+    "id": "com_dom_negazione",
+    "mode": "dom",
+    "area": "negazione",
+    "titolo": "Sfida di Negazione della Cortigiana",
+    "cliente": "Camilla, Ballerina del Club",
+    "oro": 150,
+    "xp": 90,
+    "mastery_xp": 50,
+    "set_bonus": [
+      "mistress",
+      "bunny",
+      "latex",
+      "harem"
+    ],
+    "intro": "**Camilla** è già stesa nuda sul divano di velluto con gli occhi lucidi: «Nessuno riesce a tenermi sul filo per più di cinque minuti. Pagherò oro sonante se sai portarmi tre volte sull'orlo senza lasciarmi venire...»",
+    "scelte": [
+      {
+        "label": "⏳ Tre Edging Implacabili & Supplica Finale (+Oro Max)",
+        "oro_m": 1.3,
+        "ds": 5,
+        "prose": "Con dita chirurgiche e bocca bollente la porti sull'orlo una volta — stop; due volte — stop mentre le sue unghie affondano nel velluto; alla terza Camilla piange quasi di desiderio implorandoti il permesso. Le concedi il culmine solo quando te lo chiede chiamandoti Padrone: la sua mancia è regale."
+      },
+      {
+        "label": "🔥 Orgasmo Rovinato & Chiusura Crudele (+Negazione)",
+        "oro_m": 1.2,
+        "ds": 6,
+        "prose": "La spingi un millimetro oltre il punto di non ritorno e ritrai subito le mani guardandola contrarsi in spasmi vuoti e bollenti, lasciandola innamorata della tua crudeltà."
+      }
+    ]
+  },
+  {
+    "id": "com_dom_strappo",
+    "mode": "dom",
+    "area": "strappo",
+    "titolo": "Spogliarello Forzato nel Privé",
+    "cliente": "Soren & Giulia, Coppia Curiosa",
+    "oro": 165,
+    "xp": 95,
+    "mastery_xp": 50,
+    "set_bonus": [
+      "mistress",
+      "rigger",
+      "corsara",
+      "latex"
+    ],
+    "intro": "Una coppia benestante dei canali ha prenotato la sala a specchi: «Vogliamo che ci spogli davanti agli specchi, ci ispezioni senza pudore e ci dica esattamente quanto siamo indecenti...»",
+    "scelte": [
+      {
+        "label": "✂ Denudamento Teatrale & Ispezione Intima (+Oro Max)",
+        "oro_m": 1.3,
+        "ds": 5,
+        "prose": "Li costringi a spogliarsi l'uno davanti all'altra sotto i tuoi ordini secchi, li metti di fronte allo specchio grande e passi le dita esperte sulle loro zone più calde commentando ogni brivido finché entrambi non tremano di vergogna ed eccitazione pura."
+      },
+      {
+        "label": "👑 Esposizione & Pose Umilianti allo Specchio (+Timore)",
+        "oro_m": 1.15,
+        "ds": 6,
+        "prose": "Li disponi in ginocchio uno accanto all'altra nudi davanti al vetro, godendoti lo spettacolo mentre ubbidiscono a ogni tuo gesto."
+      }
+    ]
+  },
+  {
+    "id": "com_dom_possesso",
+    "mode": "dom",
+    "area": "possesso",
+    "titolo": "Notte di Possesso Assoluto",
+    "cliente": "Valeria, Capitana Fuori Servizio",
+    "oro": 180,
+    "xp": 105,
+    "mastery_xp": 55,
+    "set_bonus": [
+      "mistress",
+      "pony",
+      "assassina",
+      "reggente"
+    ],
+    "intro": "**Valeria**, abituata a guidare squadre di mercenari, chiude a chiave la porta e ti guarda sfidante: «Ho bisogno di qualcuno abbastanza forte da buttarmi sul letto, bloccarmi i polsi sopra la testa e prendermi finché non dimentico il mio grado.»",
+    "scelte": [
+      {
+        "label": "👑 Dominio Fisico Totale & Cavalcata Profonda (+Oro Max)",
+        "oro_m": 1.3,
+        "ds": 6,
+        "prose": "La sollevi e la inchiodi sul letto bloccandole entrambi i polsi con una mano sola, affondando con spinte profonde, lente e poi furiose mentre le mordi il collo sudato. Valeria urla di godimento stringendoti le gambe attorno ai fianchi e ti riempie la borsa d'oro prima di crollare soddisfatta."
+      },
+      {
+        "label": "⛓ Presa da Dietro & Marchio sul Collo (+Possesso)",
+        "oro_m": 1.2,
+        "ds": 7,
+        "prose": "La pieghi sul bordo del letto tenendola per la nuca e imponendo il tuo ritmo implacabile fino a lasciarle le gambe molli e il tuo segno rosso sulla spalla."
+      }
+    ]
+  },
+  {
+    "id": "com_sub_gola",
+    "mode": "sub",
+    "area": "gola",
+    "titolo": "Servizio Orale nel Privé delle Lanterne",
+    "cliente": "Capitano Drako, Ospite VIP",
+    "oro": 125,
+    "xp": 75,
+    "mastery_xp": 48,
+    "set_bonus": [
+      "bunny",
+      "maid",
+      "suora",
+      "collegiale",
+      "schiava"
+    ],
+    "intro": "**Capitano Drako** siede sulla poltrona di pelle scura con un bicchiere di rum in mano e le gambe larghe: «Niente chiacchiere stasera. Inginocchiati qui in mezzo, apri bene quella bocca e fammi vedere perché parlano tutti di te.»",
+    "scelte": [
+      {
+        "label": "👄 Gola Profonda & Risucchio Umido (+Oro Max, +Gola)",
+        "oro_m": 1.25,
+        "ds": -4,
+        "prose": "Scivoli tra le sue ginocchia, gli slacci i pantaloni con calma provocante e lo accogli fino in fondo alla gola guardandolo dal basso con gli occhi lucidi. Tra risucchi sonori e saliva calda, Drako geme affondando le dita nei tuoi capelli e ti raddoppia la mancia prima ancora di riprendere fiato."
+      },
+      {
+        "label": "🔥 Servizio Lento & Sguardi Arresi (+Subspace)",
+        "oro_m": 1.15,
+        "ds": -6,
+        "prose": "Lavori con la lingua lenta e generosa di saliva godendoti ogni suo tremito fino allo svuotamento totale, guadagnando oro e una reputazione bollente nel locale."
+      }
+    ]
+  },
+  {
+    "id": "com_sub_servizio",
+    "mode": "sub",
+    "area": "servizio",
+    "titolo": "Servizio al Tavolo in Tenuta Provocante",
+    "cliente": "Tavolata di Mercanti Ricchi",
+    "oro": 140,
+    "xp": 80,
+    "mastery_xp": 48,
+    "set_bonus": [
+      "bunny",
+      "maid",
+      "harem",
+      "collegiale"
+    ],
+    "intro": "Quattro mercanti ubriachi di vino speziato hanno prenotato la saletta riservata: vogliono qualcuno che versi da bere in ginocchio, si lasci palpare senza protestare e offra carezze sotto il tavolo.",
+    "scelte": [
+      {
+        "label": "🍸 Servizio Completo & Carezze Sotto il Tavolo (+Oro Max)",
+        "oro_m": 1.3,
+        "ds": -5,
+        "prose": "Passi da un cliente all'altro chinandoti apposta per mostrare ogni curva, lasciando che le loro mani scivolino sulle tue cosce mentre lavori abilmente sotto la tovaglia con bocca e dita. Piovono monete d'oro nel tuo scollo a ogni giro!"
+      },
+      {
+        "label": "💋 Spettacolo Esplicito al Centro del Tavolo (+Preda & XP)",
+        "oro_m": 1.2,
+        "ds": -6,
+        "prose": "Sali direttamente sul tavolo tra i calici inarcando la schiena e offrendoti al loro tocco: la sala esplode in applausi sporchi e mance pesanti."
+      }
+    ]
+  },
+  {
+    "id": "com_sub_dolore",
+    "mode": "sub",
+    "area": "dolore",
+    "titolo": "La Sessione della Mistress Ospite",
+    "cliente": "Mistress Morgana del Club",
+    "oro": 155,
+    "xp": 90,
+    "mastery_xp": 50,
+    "set_bonus": [
+      "pet",
+      "bunny",
+      "suora",
+      "schiava",
+      "latex"
+    ],
+    "intro": "**Mistress Morgana** fa schioccare una canna sottile contro il proprio stivale lucido: «Il mio sub abituale è svenuto dopo dieci minuti. Se reggi la mia sessione di frusta e spanking senza chiedere pietà, ti pago come una star del palco.»",
+    "scelte": [
+      {
+        "label": "🔥 Incassa Tutto col Sorriso Masochista (+Oro Max, +Dolore)",
+        "oro_m": 1.3,
+        "ds": -5,
+        "prose": "Ti pieghi sulla panca imbottita offrendo le natiche nude e accogli ogni sferzata con gemiti caldi di puro piacere masochista. Quando Morgana vede la tua pelle in fiamme e i tuoi occhi persi nel Subspace, ride estasiata e ti mette in mano una borsa d'oro generosissima."
+      },
+      {
+        "label": "💦 Chiedi Ancora Più Forte (+Dolore XP extra)",
+        "oro_m": 1.2,
+        "ds": -7,
+        "prose": "«Tutto qui, Mistress?» La tua provocazione le accende una furia deliziosa che ti trascina in un Subspace profondo e rigenerante."
+      }
+    ]
+  },
+  {
+    "id": "com_sub_bondage",
+    "mode": "sub",
+    "area": "bondage",
+    "titolo": "Modello Vivente di Shibari sul Palco",
+    "cliente": "Maestro Kuroda, Rigger",
+    "oro": 160,
+    "xp": 95,
+    "mastery_xp": 50,
+    "set_bonus": [
+      "pet",
+      "pony",
+      "rigger",
+      "schiava",
+      "latex"
+    ],
+    "intro": "**Maestro Kuroda** cerca un corpo elastico e coraggioso da sospendere in mezzo alla sala privata davanti a una dozzina di mecenati mascherati: «Niente vestiti, solo corde di canapa rossa e il tuo respiro sospeso a mezz'aria.»",
+    "scelte": [
+      {
+        "label": "⛓ Sospensione Integrale & Dimenamento Erotico (+Oro Max)",
+        "oro_m": 1.3,
+        "ds": -5,
+        "prose": "Ti abbandoni completamente alle mani esperte del Rigger finché non dondoli sollevat{o/a} nelle corde rosse, col corpo esposto e fremente mentre i mecenati ti sfiorano e lasciano monete d'oro sul vassoio ai tuoi piedi."
+      },
+      {
+        "label": "🐕 Posa Pet & Guinzaglio tra il Pubblico (+Bondage)",
+        "oro_m": 1.2,
+        "ds": -6,
+        "prose": "Dopo la legatura strisci al guinzaglio tra le poltrone raccogliendo applausi, carezze audaci e un compenso ricco."
+      }
+    ]
+  },
+  {
+    "id": "com_sub_anale",
+    "mode": "sub",
+    "area": "anale",
+    "titolo": "Appuntamento Privato dell'Alchimista",
+    "cliente": "Dottor Malrik, Cliente Ricco",
+    "oro": 170,
+    "xp": 100,
+    "mastery_xp": 52,
+    "set_bonus": [
+      "bunny",
+      "maid",
+      "pet",
+      "infermiera",
+      "harem"
+    ],
+    "intro": "Un cliente facoltoso ha preparato olio caldo profumato, cuscini bassi e una generosa somma d'oro: cerca qualcuno capace di accoglierlo profondamente da dietro con fame e controllo impeccabile.",
+    "scelte": [
+      {
+        "label": "🍑 Cavalcata Posteriore & Mungitura Profonda (+Oro Max)",
+        "oro_m": 1.3,
+        "ds": -5,
+        "prose": "Ti ungi lentamente davanti ai suoi occhi, ti posizioni a quattro zampe inarcando bene la schiena e guidi ogni sua spinta fino in fondo mungendolo con contrazioni calde e sapienti. Malrik crolla esausto e ti consegna il doppio del pattuito."
+      },
+      {
+        "label": "🔥 Offerta Totale sul Letto (+Anale & Subspace)",
+        "oro_m": 1.2,
+        "ds": -6,
+        "prose": "Ti abbandoni completamente al suo ritmo pesante gemendo sul cuscino finché entrambi non restate fradici di sudore e soddisfatti."
+      }
+    ]
+  },
+  {
+    "id": "com_sub_edging",
+    "mode": "sub",
+    "area": "edging",
+    "titolo": "Spettacolo Privato sul Filo del Culmine",
+    "cliente": "Signora Evelina & Ospiti",
+    "oro": 185,
+    "xp": 110,
+    "mastery_xp": 55,
+    "set_bonus": [
+      "bunny",
+      "suora",
+      "maid",
+      "infermiera",
+      "sacerdotessa"
+    ],
+    "intro": "Tre nobili mascherati siedono a semicerchio attorno a un divano rosso: vogliono guardarti portare te stess{o/a} sull'orlo dell'orgasmo sotto i loro ordini, fermandoti ogni volta che schioccano le dita.",
+    "scelte": [
+      {
+        "label": "💦 Resisti al 99% & Implora il Permesso (+Oro Max)",
+        "oro_m": 1.35,
+        "ds": -5,
+        "prose": "Nud{o/a} sotto gli sguardi affamati, lavori su te stess{o/a} con gesti osceni e gemiti rochi fermandoti a ogni schiocco di dita mentre le tue cosce tremano visibilmente. Quando ti concedono finalmente di esplodere davanti a loro, le monete d'oro volano sul divano come pioggia."
+      },
+      {
+        "label": "🔥 Onda di Subspace & Contagio Erotico (+Edging XP)",
+        "oro_m": 1.2,
+        "ds": -7,
+        "prose": "Ti perdi così profondamente nel gioco dell'edging che due degli ospiti non resistono e salgono sul divano a toccarti direttamente, lasciandoti una paga principesca."
+      }
+    ]
+  }
+]

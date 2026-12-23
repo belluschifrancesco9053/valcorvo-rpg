@@ -146,7 +146,8 @@
               "lib": 18,
               "desc": "Ti ribalta sul tappeto strofinandosi pesantemente addosso mentre gli scommettitori fischiano."
             }
-          ]
+          ],
+          "arma": "arma_cestus_arena"
         }
       ]
     },
@@ -199,7 +200,8 @@
               "lib": 23,
               "desc": "Ti blocca a terra serrandoti la bocca sulla sua figa lucida d'olio tra gli applausi della Fossa!"
             }
-          ]
+          ],
+          "arma": "arma_fasce_lotta"
         }
       ]
     },
@@ -252,7 +254,8 @@
               "lib": 18,
               "desc": "Ti inchioda al palo di bordo arena strappandoti gli abiti davanti agli scommettitori."
             }
-          ]
+          ],
+          "arma": "arma_sciabola_dogana"
         }
       ]
     },
@@ -306,7 +309,8 @@
               "lib": 25,
               "desc": "Ti avvolge le gambe attorno alla vita schiacciandoti il bacino contro il suo inguine bollente."
             }
-          ]
+          ],
+          "arma": "arma_artigli_cremisi"
         }
       ]
     },
@@ -360,7 +364,8 @@
               "lib": 24,
               "desc": "Ti avvolge il collo di catene spingendoti sulle ginocchia davanti al suo inguine."
             }
-          ]
+          ],
+          "arma": "arma_catena_addestratore"
         }
       ]
     },
@@ -414,7 +419,8 @@
               "lib": 27,
               "desc": "Ti sbatte di schiena nella sabbia e ti si siede sulla faccia ridendo feroce tra le urla dell'arena!"
             }
-          ]
+          ],
+          "arma": "arma_spada_trono"
         }
       ]
     },
@@ -469,7 +475,8 @@
               "lib": 29,
               "desc": "Ti solleva di peso per la gola schiacciandoti nudo contro il palo centrale mentre l'arena impazzisce!"
             }
-          ]
+          ],
+          "arma": "arma_martello_tiranno"
         }
       ]
     }

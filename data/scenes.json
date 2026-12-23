@@ -1,235 +1,384 @@
 {
   "combat_moves": {
     "colpo_lama": [
-      "Scatti di lato sul selciato umido e sferri un affondo secco al costato di {N}: il colpo passa sotto la sua guardia strappando un fiato spezzato e facendol{o/a} barcollare di un passo.",
-      "Fingi un arretramento, poi entri corto nella sua guardia e colpisci duro sulla spalla di {N}: la forza dell'impatto l{o/a} sbilancia contro la parete più vicina.",
-      "Un colpo asciutto, senza fronzoli, guidato dal vecchio istinto che ti brucia nei muscoli: centri {N} al fianco e l{o/a} senti imprecare a denti stretti."
+      "Scatti dentro lo spazio di **{N}** prima che possa alzare la guardia e sferri un colpo secco e spietato con **{W}** dritto lungo il suo fianco. L'impatto gli svuota i polmoni in un gemito strozzato, lasciando un segno caldo sulla pelle mentre **{N}** arretra con gli occhi accesi di rabbia.",
+      "Fai una finta breve sulla spalla, poi ruoti il bacino e abbatti **{W}** contro la guardia aperta di **{N}**. Il colpo passa netto, fa vacillare le sue ginocchia e riempie la sala del rumore sordo dell'impatto e del suo respiro rotto.",
+      "Avanzi con freddezza predatoria tenendo **{N}** sotto il peso del tuo sguardo e scarichi una stoccata ravvicinata con **{W}** proprio sotto le costole. **{N}** si piega in avanti ansimando, col sudore che gli brilla sul collo e la difesa aperta.",
+      "Non concedi un respiro a **{N}**: chiudi la distanza in un battito e colpisci duro con **{W}**, strappandogli un verso roco mentre il tuo corpo gli arriva a un palmo dal viso carico d'adrenalina."
     ],
     "strappa_abiti": {
       "Coperto": [
-        "Ti getti addosso a {N}, afferri lo scollo degli abiti con entrambe le mani e tiri di netto: le cuciture cedono con uno strappo secco, lasciandole il petto scoperto all'aria fredda e i lacci penzolanti.",
-        "Sfrutti l'apertura della sua guardia per tagliare di netto i legacci principali di {N}: gli abiti le scivolano scomposti dalle spalle, esponendo la pelle sudata e accesa."
+        "Ti lanci addosso a **{N}**, agganci lo scollo degli abiti con la mano libera e con **{W}** recidi lacci e bottoni in un solo strappo feroce. La stoffa si apre di colpo scoprendo il petto bollente e il collo sudato di **{N}**, che avvampa di vergogna cercando invano di ricomporsi.",
+        "Senza mirare al viso, infili **{W}** sotto la cintura e le stringhe di **{N}** dando uno strattone crudele verso il basso. I suoi vestiti cedono con un rumore lacerante scivolando dalle spalle e lasciando intravedere l'intimo e la pelle calda.",
+        "«Troppi panni addosso per una lotta vera.» Afferri **{N}** per il bavero e glielo squarci sul davanti con una calma arrogante, esponendo clavicole e torace all'aria fredda e al tuo sguardo famelico.",
+        "Fai scivolare **{W}** lungo le allacciature di **{N}** facendole saltare una dopo l'altra: in un attimo gli abiti pendono aperti e scomposti, tradendo ogni brivido che gli corre sulla pelle."
       ],
       "Scomposto": [
-        "Non le lasci il tempo di ricomporsi: afferri ciò che resta dei vestiti di {N} e glieli strappi via fino a metà coscia, lasciando seni, ventre e sesso completamente nudi ed esposti davanti a te.",
-        "Con uno strattone brutale strappi l'ultimo strato che copriva {N}: ora resta completamente espost{o/a}, la pelle arrossata dal calore della lotta e ogni punto sensibile alla tua mercé."
+        "Non lasci a **{N}** il tempo di tenere insieme gli stracci rimasti: afferri l'ultimo lembo che copre fianchi e inguine e lo strappi via di netto con **{W}**, gettandolo a terra. **{N}** resta completamente nud{o/a} davanti a te, tremante tra imbarazzo feroce e calore improvviso.",
+        "Afferri **{N}** per la vita, fai scivolare le mani sotto i suoi abiti ormai aperti e glieli tiri via fino alle caviglie con un sorriso predatorio. La pelle nuda brilla di sudore sotto le lanterne mentre **{N}** cerca istintivamente di coprirsi il sesso.",
+        "Un ultimo guizzo chirurgico di **{W}** fa cadere anche l'intimo di **{N}** ai suoi piedi: ogni curva, ogni brivido e ogni segno evidente di eccitazione ora sono interamente esposti al tuo sguardo.",
+        "«Basta nascondersi, **{N}**.» Con due strattoni secchi spogli il tuo avversario fino all'ultimo filo di tessuto, lasciandol{o/a} completamente espost{o/a} e vulnerabile."
       ],
       "Esposto": [
-        "{N} non ha più nulla addosso da strappare: le passi comunque le mani ruvide sulla pelle nuda afferrandole i fianchi scoperti e stringendo fino a lasciarle il segno delle dita.",
-        "Sfrutti la sua nudità totale per strattonarl{o/a} per i fianchi scoperti, esponendol{o/a} ancora di più sotto la luce delle lanterne mentre le strappi un gemito di rabbia."
+        "**{N}** non ha più un solo brandello addosso da strappare: approfitti della sua nudità totale per passare le mani ruvide e il piatto freddo di **{W}** dritto sul petto nudo, sui capezzoli tesi e giù lungo i fianchi bollenti, strappandogli un sussulto di vergogna e desiderio.",
+        "Con **{N}** già completamente nud{o/a} davanti a te, gli blocchi le braccia che tentano di coprirsi e lo giri lentamente sotto la luce cruda, sfiorandogli l'inguine esposto con arroganza crudele finché non geme a denti stretti.",
+        "Senza più vestiti a fare da scudo, fai scorrere le nocche e **{W}** direttamente sulla carne viva e sudata di **{N}**, umiliandone la nudità con commenti sporchi che gli mandano il sangue alla testa.",
+        "Afferri **{N}** nudo per i fianchi tirandolo contro di te: pelle sudata contro pelle calda, lasciandogli sentire il tuo dominio su ogni centimetro esposto del suo corpo."
       ]
     },
     "spazzata_tattica": [
-      "Ti abbassi di scatto e fai partire una spazzata secca dietro le caviglie di {N}: perde l'appoggio con un tonfo pesante, spezzando sul nascere qualsiasi attacco coordinato.",
-      "Blocchi il suo slancio con una spallata bassa e le tagli le gambe da sotto: {N} crolla su un ginocchio, sbilanciat{o/a} e fuori ritmo."
+      "Ti abbassi di scatto schivando il suo slancio e fai partire una spazzata fulminea dietro le caviglie di **{N}**, accompagnata da una spinta secca con **{W}**. **{N}** perde l'appoggio con un tonfo pesante, restando sbilanciat{o/a} e con le gambe aperte alla tua mercé.",
+      "Fai perno sullo stivale e falci via il piede d'appoggio di **{N}** mentre gli agganci la spalla: il suo baricentro salta di colpo, spezzandogli sul nascere la combinazione e lasciandol{o/a} ansimante e scoperto.",
+      "Entri basso sotto la guardia di **{N}** e gli spazzi via le ginocchia con una mossa sporca da vicolo: **{N}** barcolla indietro agitando le braccia a vuoto, completamente fuori tempo.",
+      "Con una torsione rapida incastri la gamba dietro i polpacci di **{N}** e lo spingi di petto finché non vacilla sui talloni col fiato rotto."
     ],
     "carezza_calda": {
       "Coperto": [
-        "Le scivoli addosso a un respiro dal collo e fai correre la mano sotto il bordo degli abiti di {N}, pizzicando la pelle calda finché non sussulta contro di te.",
-        "Sfrutti il corpo a corpo per premere il palmo tra le cosce di {N} sopra la stoffa, strusciando con calma insolente mentre le soffi sull'orecchio."
+        "Gli scivoli addosso a un respiro dal collo e fai correre la mano calda lungo i fianchi fino a premere con arroganza proprio contro il suo inguine attraverso la stoffa. Il tuo respiro bollente sul suo orecchio — «Sento già come batti forte...» — fa sussultare **{N}** di un calore improvviso.",
+        "Invece di colpire, premi il corpo contro quello di **{N}** intrappolando la sua coscia tra le tue e accarezzandogli lentamente petto e basso ventre. **{N}** si irrigidisce sorpreso, tradito dal respiro che si fa subito più corto e umido.",
+        "Gli afferri il mento con due dita mentre l'altra mano scende provocante lungo il fianco fin sul bordo dell'inguine: un tocco lento e spudorato che accende la pelle di **{N}** sotto i vestiti."
       ],
       "Scomposto": [
-        "Infili subito la mano attraverso gli abiti strappati di {N}: le tue dita trovano la carne nuda e già calda, stuzzicando capezzoli e inguine con una sicurezza sporca che le fa perdere il fiato.",
-        "Le afferri la nuca costringendol{o/a} a guardarti negli occhi mentre l'altra mano scivola dritta sotto i panni slacciati, accendendo brividi immediati lungo tutta la schiena di {N}."
+        "Infili subito le dita calde attraverso gli abiti strappati di **{N}**, sfiorando direttamente la pelle nuda e sudata del petto prima di scendere con lentezza crudele fin dentro l'intimo. Un gemito involontario sfugge dalle labbra di **{N}** mentre le sue cosce si tendono.",
+        "Scosti con calma i panni aperti di **{N}** e fai scivolare il palmo sulla carne scoperta, pizzicando piano un capezzolo e premendo le dita sull'inguine caldo. **{N}** trasale con gli occhi lucidi, la guardia già mezza sciolta.",
+        "Approfitti degli squarci nei vestiti di **{N}** per palpare senza pudore fianchi, seno e sesso bollente, godendoti il tremito caldo che gli attraversa subito il ventre."
       ],
       "Esposto": [
-        "Con {N} ormai completamente nud{o/a} davanti a te, non hai più ostacoli: le affondi le dita tra le cosce bollenti e le strizzi il seno nudo senza pietà, strappandole un gemito roco che le fa tremare le ginocchia.",
-        "Le chiudi la strada premendoti contro il suo corpo esposto: la tua mano scivola decisa dritto sul sesso scoperto di {N}, lavorandol{o/a} con ritmo sporco finché le gambe non iniziano a cederle."
+        "Con **{N}** ormai completamente nud{o/a} davanti a te, non hai più ostacoli: gli avvolgi la vita con un braccio e con l'altra mano accarezzi con perizia spietata l'inguine scoperto e bollente, stuzzicandolo finché le ginocchia di **{N}** non cedono in un gemito roco.",
+        "Fai scorrere entrambe le mani sulla carne nuda e sudata di **{N}**, dai capezzoli induriti giù fino tra le gambe spalancate, lavorando lento sui punti più sensibili finché il suo respiro non diventa un ansito continuo.",
+        "Premi il viso sul collo nudo di **{N}** mentre le tue dita affondano senza vergogna tra le sue cosce scoperte: ogni tocco diretto sulla carne viva gli manda scariche di puro piacere fino al cervello."
       ]
     },
     "presa_polsi": [
-      "Afferri entrambi i polsi di {N} al volo e glieli torci dietro la schiena in un nodo rapido: l'acciaio e la corda le mordono la pelle, togliendole spazio per colpire.",
-      "Con una torsione secca intrappoli le braccia di {N} contro il busto e serri il vincolo finché non resta bloccat{o/a} e ansimante davanti a te."
+      "Intercetti entrambi i polsi di **{N}** a mezz'aria, glieli torci dietro i reni e chiudi la presa con una fune stretta che affonda nella pelle calda. Bloccato col petto spinto in fuori e il tuo fiato sulla nuca, **{N}** si dimena invano mentre il battito gli esplode in gola.",
+      "Con una leva fulminea inchiodi le braccia di **{N}** e fai scattare un vincolo serrato attorno ai suoi polsi: la sensazione improvvisa di impotenza lo fa irrigidire tra rabbia e un brivido caldo inconfessabile.",
+      "Chiudi la distanza, incroci i polsi di **{N}** sopra la sua testa e li serri con la freddezza di un carceriere esperto, togliendogli ogni libertà di movimento.",
+      "Blocchi il braccio armato di **{N}** e avvolgi entrambi i polsi in un nodo stretto da cui non può sfilarsi: ora il suo corpo è esposto e immobile davanti a te."
     ],
     "catene_ombra": [
-      "Il Marchio Spezzato sul tuo collo brucia di luce cremisi: anelli d'ombra solida sbocciano dal nulla attorno a {N}, avvolgendole polsi, vita e cosce con uno schianto metallico.",
-      "Tracci un segno nell'aria e catene nere d'ossidiana scattano dal pavimento stringendosi sulla carne di {N}, piegandole le ginocchia sotto il peso del tuo comando."
+      "Il Marchio Spezzato sul tuo collo avvampa di luce cremisi: maglie d'ombra solida sbocciano dall'aria e si avvolgono sibilando attorno a torace, fianchi e cosce di **{N}**. Le catene oscure bruciano di un freddo afrodisiaco che stringe la carne e fa gemere il bersaglio.",
+      "Tendi la mano evocando dal nulla catene spesse di pura ossidiana liquida che inchiodano **{N}** sul posto, premendo contro i punti più sensibili del suo corpo mentre il metallo d'ombra vibra di potere proibito.",
+      "Un'eco antica del Trono risponde al tuo comando: anelli scuri serrano polsi e fianchi di **{N}**, schiacciandone la resistenza con un brivido insieme doloroso ed estatico.",
+      "Dalla tua ombra si levano catene incandescenti di magia nera che avvinghiano **{N}** strappandogli fiato, forza e lucidità."
     ],
     "sguardo_trono": [
-      "Per un istante nei tuoi occhi torna lo sguardo freddo del vecchio Signore di Kharven: pronunci un ordine secco che pesa sulle spalle di {N} come piombo, aprendole di colpo la guardia.",
-      "Un'eco del Trono d'Ossidiana vibra nella tua voce: {N} indietreggia istintivamente abbassando la difesa, scoss{o/a} da un'autorità che non riesce a spiegarsi."
+      "Per un battito nei tuoi occhi si accende la luce gelida e antica del Trono d'Ossidiana. Pronunci una sola parola di comando che rimbomba nella carne di **{N}**, spezzando la sua difesa e piegandogli le spalle sotto un'autorità schiacciante.",
+      "Alzi il mento fissando **{N}** come un sovrano guarda un servo insolente: l'onda psichica del Marchio gli entra nelle ossa, facendogli tremare le mani e crollare la guardia di colpo.",
+      "La tua voce scende di un'ottava carica di potere oscuro: **{N}** trasale col sangue gelato e bollente allo stesso tempo, sentendo la propria resistenza aprirsi davanti a te.",
+      "Un solo decreto secco emanato dal tuo Marchio travolge la mente di **{N}**, lasciandolo stordito, esposto e privo di difese."
     ],
     "schiaffo_dominio": [
-      "Il tuo palmo aperto schiocca secco sulla guancia di {N}, voltandole la testa di lato: il rumore rimbomba nella stanza, lasciandole la pelle rossa fuoco e gli occhi subito lucidi di rabbia e calore.",
-      "Le afferri il mento e le molli due schiaffi asciutti, uno sulla guancia e uno sul petto scoperto: «Tieni bassa quella cresta e impara il tuo posto.» {N} trema senza riuscire a rispondere."
+      "Il tuo palmo aperto schiocca brutale e sonoro sulla guancia di **{N}**, girandogli la testa di lato e lasciando l'impronta rossa delle dita. Prima che possa ribattere gli afferri il mento fissandolo negli occhi lucidi: «Guarda bene chi ti sta piegando.»",
+      "Con un movimento secco e arrogante lasci partire uno schiaffo che rimbomba nella sala: le labbra di **{N}** si schiudono umide per lo shock mentre una vampa improvvisa di umiliazione e voglia gli corre giù per la schiena.",
+      "Abbassi la sua guardia e colpisci il viso di **{N}** prima di dritto e poi di rovescio con calma crudele: la sua arroganza si sgretola lasciando spazio a un respiro rotto e caldo.",
+      "Uno schiaffo perfetto, secco e umiliante spazza via il ghigno di **{N}**, facendolo vacillare con le guance infiammate e lo sguardo pieno di rabbia eccitata."
     ],
     "bavaglio_silenzio": [
-      "Le blocchi la mascella con due dita, le forzi il bavaglio tra i denti e tiri stretta la fibbia dietro la nuca: da {N} esce solo un mugolio strozzato e umido di saliva.",
-      "In un gesto fulmineo tappi la bocca arrogante di {N}: le sue imprecazioni e ogni comando vocale muoiono dietro il cuoio teso."
+      "Stringi le guance di **{N}** forzandogli la mascella aperta, premi il bavaglio in profondità tra i suoi denti e tiri stretta la cinghia dietro la nuca. Le sue imprecazioni si trasformano all'istante in mugolii umidi mentre la saliva gli scivola sul mento.",
+      "«Zitt{o/a}. Non voglio più sentirti parlare.» Chiudi la bocca di **{N}** con una cinghia serrata che gli lascia liberi solo gli occhi sbarrati e il respiro affannoso dal naso.",
+      "Con gesto esperto blocchi la testa di **{N}** e gli fissi il bavaglio in bocca: ridotto al silenzio assoluto, ogni suo gemito soffocato suona ancora più arrendevole.",
+      "Un giro rapido di cuoio chiude le labbra di **{N}** soffocando ogni incantesimo e insulto in un mugolio caldo e impotente."
     ],
     "frustata_canale": [
-      "Due colpi incrociati a X fendono l'aria e mordono i fianchi di {N} con una precisione brutale: la pelle si segna di rosso vivo mentre l'avversario si piega in avanti urlando.",
-      "Fai sibilare la frustata bassa sulle cosce e poi alta sul petto di {N}, spezzandole il fiato e il ritmo in una sola raffica."
+      "Fai schioccare due colpi incrociati a X con **{W}** che fendono l'aria umida e mordono fianchi e cosce di **{N}**. La pelle si arrossa all'istante di due righe bollenti che strappano a **{N}** un sussulto carico di dolore e brivido caldo.",
+      "Un doppio sibilo rapido di **{W}** scava prima sul petto e poi sulle natiche di **{N}**: lo schiocco secco gli spezza il fiato e gli accende un calore feroce tra le gambe.",
+      "Disciplini **{N}** con due frustate calibrate alla perfezione usando **{W}**: i vestiti si aprono e la carne viva pulsa sotto il bruciore elettrico.",
+      "Con polso implacabile cali una doppia sferzata di **{W}** che fa inarcare la schiena di **{N}** in un gemito strozzato."
     ],
     "morso_collo": [
-      "Ti chiudi addosso a {N}, le afferri i capelli alla radice e affondi i denti sul lato caldo del collo, poi lecchi lento il segno rosso mentre le tieni il bacino premuto contro il tuo.",
-      "Un morso secco sotto l'orecchio seguito dal tuo fiato bollente sulla pelle sudata: {N} inarca la schiena con un gemito incontrollabile che le taglia le gambe."
+      "Ti stringi addosso a **{N}**, gli affondi una mano tra i capelli tirandogli indietro la testa e affondi i denti sul lato sudato e pulsante del collo. Quando allenti il morso passi la lingua calda sul segno rosso: **{N}** trema tra le tue braccia con le ginocchia molli.",
+      "Blocchi le spalle di **{N}** contro di te e mordi con lentezza predatoria la curva tra collo e clavicola, succhiando la pelle finché non lasci il tuo marchio violaceo e senti il suo battito impazzire.",
+      "Affondi i denti nella gola calda di **{N}** strappandogli un gemito roco, poi gli sussurri all'orecchio mentre il suo respiro ti scalda la guancia: «Senti come tremi già?»",
+      "Un morso feroce e sensuale sul collo sudato di **{N}** seguito da una leccata umida gli manda una scossa elettrica dritta lungo tutta la spina dorsale."
     ],
     "onda_eclissi": [
-      "Spalanchi la mano lasciando esplodere tutta l'energia nera del Marchio: un'onda viola e rovente investe l'intera stanza, travolgendo ogni nemico ancora in piedi con un calore che brucia sotto i vestiti!",
-      "L'aria si fa densa di profumo d'ambra e zolfo: l'Onda dell'Eclissi si abbatte su tutto il campo, piegando le ginocchia a chiunque osi ancora sfidarti."
+      "Spalanchi il palmo liberando la marea cremisi del Marchio: un'onda calda e densa d'ombra investe l'intera sala, avvolgendo **{N}** come decine di mani invisibili che accarezzano e bruciano ogni centimetro di pelle.",
+      "L'aria vibra di magia oscura e profumo di spezie proibite mentre scateni l'Onda dell'Eclissi: il calore travolge **{N}** facendogli annebbiare lo sguardo e bollire il sangue all'inguine.",
+      "Dal tuo petto esplode un anello di energia violacea che attraversa vestiti e armature, lasciando **{N}** ansante, stordit{o/a} e scoss{o/a} da brividi afrodisiaci.",
+      "Un'ondata rovente di potere dell'Eclissi sommerge il campo di lotta, sciogliendo la lucidità di **{N}** in una vampa improvvisa di desiderio."
     ],
     "spinta_sottomissione": [
-      "Sfrutti la sua guardia rotta per afferrare {N} per la gola e sbatterl{o/a} giù in ginocchio davanti a te: ogni resistenza si incrina sotto il peso feroce della tua presa.",
-      "Le blocchi le spalle con tutto il tuo peso, forzandol{o/a} a inarcarsi sotto le tue mani mentre le imponi un dominio crudo che le manda il sangue alla testa."
+      "Sfrutti la sua guardia aperta per chiudere la mano sulla gola calda di **{N}** e schiacciarl{o/a} giù sulle ginocchia davanti al tuo bacino. Costrett{o/a} a guardarti dal basso col fiato corto, **{N}** sente la propria fierezza spezzarsi di colpo.",
+      "Gli agganci la nuca con presa ferrea e gli pieghi le ginocchia sul pavimento duro: da quassù domini completamente il suo sguardo lucido mentre il tuo peso gli impedisce di rialzarsi.",
+      "«Giù, ai miei piedi.» Una spinta implacabile sulla spalla manda **{N}** in ginocchio davanti a te con le guance rosse e il respiro caldo che ti sfiora le cosce.",
+      "Spezzi la postura di **{N}** inchiodandol{o/a} in basso con una sola mano sul collo: umiliat{o/a} e senza fiato, la sua difesa crolla."
     ],
     "guard": [
-      "Arretri di mezzo passo piantando bene gli stivali, chiudi la guardia e inspiri a fondo: il calore disordinato della Voglia si placa mentre il Marchio ti ricarica le vene.",
-      "Alzi le braccia a difesa e lasci scorrere il respiro lungo la schiena: osservi freddamente ogni movimento dei nemici pronto ad assorbire l'urto."
+      "Arretri di mezzo passo piantando saldamente gli stivali, alzi **{W}** a protezione e inspiri a fondo dal naso: la nebbia calda della voglia si ritira di un palmo mentre i muscoli si tendono pronti a incassare.",
+      "Chiudi la guardia e regoli il battito del cuore con un respiro lungo e freddo, recuperando lucidità e concentrazione prima del prossimo affondo.",
+      "Ti raccogli dietro la tua difesa lasciando scivolare via la febbre dal basso ventre: mente fredda, fiato saldo e occhi fissi sulle mosse del nemico.",
+      "Serrando i denti riprendi fiato e spazio, abbassando la tua eccitazione e preparandoti a smorzare l'impatto imminente."
     ],
     "break_free_ok": [
-      "Pianti i piedi a terra, tendi ogni muscolo delle spalle e dai uno strattone violento che spezza la presa: ti liberi d'un colpo e torni in piedi pronto a contrattaccare!",
-      "Con una torsione secca del bacino fai saltare il blocco nemico e ti rimetti in guardia col fiato caldo e lo sguardo feroce."
+      "Pianti i piedi a terra, tendi ogni muscolo delle spalle e dai uno strattone esplosivo che strappa via le mani del nemico: scivoli fuori dalla presa e torni **In piedi** con il fiato caldo e gli occhi feroci!",
+      "Con una torsione violenta dei fianchi fai saltare il blocco che ti teneva giù, spingi indietro il tuo aggressore e ti rialzi di scatto riprendendo il controllo dello spazio!",
+      "Sfrutti il sudore sulla pelle per sfilarti dalla morsa con una spallata secca: la presa si spezza e torni **In piedi** pronto a ribaltare lo scontro!",
+      "Un colpo di reni improvviso libera braccia e gambe: spezzi l'immobilizzazione e ti rimetti subito in guardia!"
     ],
     "break_free_fail": [
-      "Tiri con tutte le forze contro la presa, ma il blocco regge ancora e i muscoli ti bruciano: devi riprovare o chiamare **Sera** per spezzare i vincoli!",
-      "Provi a divincolarti, ma l'avversario ti schiaccia di nuovo giù ridendo sporco: sei ancora immobilizzato!"
+      "Tiri con tutte le forze contro la morsa che ti schiaccia, ma la presa regge ancora e il tuo dimenarti non fa che sfregare ancora di più il tuo corpo contro quello bollente dell'avversario!",
+      "I muscoli ti bruciano mentre cerchi di divincolarti, ma il peso del nemico ti inchioda ancora giù strappandoti un gemito frustrato.",
+      "Provi a sfilare i polsi con uno strattone disperato, ma i vincoli e la pressione ti tengono bloccato a terra senza cederti un centimetro.",
+      "Scivoli sul pavimento umido fallendo la liberazione: resti ancora incastrat{o/a} sotto la presa del nemico col cuore in gola."
     ],
     "flee_ok": [
-      "Cogli un attimo di confusione tra gli avversari, rovesci ciò che hai davanti e scatti via nell'ombra prima che possano chiuderti la strada!",
-      "Sfrutti il momento esatto in cui si scoprono per sgusciare oltre la loro guardia e sparire nel vicolo, portando a casa la pelle."
+      "Cogli un attimo di esitazione tra gli avversari, rovesci una cassa sulla loro traiettoria e scivoli via nell'ombra dei vicoli prima che possano afferrarti per i capelli!",
+      "Con una finta secca spezzi il contatto e ti lanci verso l'uscita, lasciandoti alle spalle le loro imprecazioni e il calore dello scontro!",
+      "Approfitti dello spazio aperto per sgusciare via di corsa nell'oscurità dei Bassifondi, mettendoti al sicuro col respiro ancora corto."
     ],
     "flee_fail": [
-      "Scatti verso l'uscita, ma un avversario ti taglia la strada con una spallata violenta che ti manda a inciampare all'indietro: via di fuga chiusa!",
-      "Provi a sganciarti dallo scontro, ma ti afferrano per il bavero strattonandoti di nuovo al centro della sala, sbilanciato!"
+      "Scatti verso l'uscita, ma una mano pesante ti aggancia per la spalla e ti strattona indietro nel mezzo della sala facendoti inciampare!",
+      "Provi a sganciarti, ma ti tagliano subito la strada con una spallata brutale che ti toglie il fiato e ti lascia sbilanciat{o/a}!",
+      "Un passo falso ti tradisce: il nemico chiude il varco con un ghigno predatorio — «Dove credi di scappare, tesoro?»"
     ],
     "sub_facefuck": [
-      "Afferri **{N}** per i capelli tirandol{o/a} giù davanti al tuo bacino e gli/le sfondi la gola a ritmo spietato (Deep Throat): tra conati umidi e saliva che gli cola sul mento, **{N}** resta senza fiato e incapace di parlare!"
+      "Afferri **{N}** per i capelli tirandol{o/a} giù davanti al tuo bacino e gli/le sfondi la gola a ritmo spietato (Deep Throat): tra conati umidi e saliva che gli cola sul mento, **{N}** resta senza fiato e incapace di parlare! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: afferri **{N}** per i capelli tirandol{o/a} giù davanti al tuo bacino e gli/le sfondi la gola a ritmo spietato (Deep Throat): tra conati umidi e saliva che gli cola sul mento, **{N}** resta senza fiato e incapace di parlare! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: afferri **{N}** per i capelli tirandol{o/a} giù davanti al tuo bacino e gli/le sfondi la gola a ritmo spietato (Deep Throat): tra conati umidi e saliva che gli cola sul mento, **{N}** resta senza fiato e incapace di parlare! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_facesit_suffocate": [
-      "Sbatti **{N}** di schiena sul pavimento e gli/le monti sulla faccia serrandogli la testa tra le cosce bollenti: schiacciat{o/a} sotto il tuo sesso, **{N}** perde equilibrio, aria e autocontrollo!"
+      "Sbatti **{N}** di schiena sul pavimento e gli/le monti sulla faccia serrandogli la testa tra le cosce bollenti: schiacciat{o/a} sotto il tuo sesso, **{N}** perde equilibrio, aria e autocontrollo! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: sbatti **{N}** di schiena sul pavimento e gli/le monti sulla faccia serrandogli la testa tra le cosce bollenti: schiacciat{o/a} sotto il tuo sesso, **{N}** perde equilibrio, aria e autocontrollo! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: sbatti **{N}** di schiena sul pavimento e gli/le monti sulla faccia serrandogli la testa tra le cosce bollenti: schiacciat{o/a} sotto il tuo sesso, **{N}** perde equilibrio, aria e autocontrollo! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_mano_lesta": [
-      "Con la destrezza appresa da Vex infili la mano fulminea sotto gli abiti di **{N}**, tagliando i lacci e afferrandogli il sesso nudo con presa bollente prima che possa parare!"
+      "Con la destrezza appresa da Vex infili la mano fulminea sotto gli abiti di **{N}**, tagliando i lacci e afferrandogli il sesso nudo con presa bollente prima che possa parare! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: con la destrezza appresa da Vex infili la mano fulminea sotto gli abiti di **{N}**, tagliando i lacci e afferrandogli il sesso nudo con presa bollente prima che possa parare! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: con la destrezza appresa da Vex infili la mano fulminea sotto gli abiti di **{N}**, tagliando i lacci e afferrandogli il sesso nudo con presa bollente prima che possa parare! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_spanking_raffica": [
-      "Pieghi **{N}** di traverso e scateni una raffica sonora di colpi secchi sulle natiche scoperte: la pelle va a fuoco in due secondi mandando **{N}** in stato di Shock e piena eccitazione!"
+      "Pieghi **{N}** di traverso e scateni una raffica sonora di colpi secchi sulle natiche scoperte: la pelle va a fuoco in due secondi mandando **{N}** in stato di Shock e piena eccitazione! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: pieghi **{N}** di traverso e scateni una raffica sonora di colpi secchi sulle natiche scoperte: la pelle va a fuoco in due secondi mandando **{N}** in stato di Shock e piena eccitazione! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: pieghi **{N}** di traverso e scateni una raffica sonora di colpi secchi sulle natiche scoperte: la pelle va a fuoco in due secondi mandando **{N}** in stato di Shock e piena eccitazione! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_doggy_brutal": [
-      "Rovesci **{N}** a pancia in giù con una spinta pesante e lo/la travolgi da dietro con colpi profondi e brutali che gli/le piegano le ginocchia!"
+      "Rovesci **{N}** a pancia in giù con una spinta pesante e lo/la travolgi da dietro con colpi profondi e brutali che gli/le piegano le ginocchia! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: rovesci **{N}** a pancia in giù con una spinta pesante e lo/la travolgi da dietro con colpi profondi e brutali che gli/le piegano le ginocchia! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: rovesci **{N}** a pancia in giù con una spinta pesante e lo/la travolgi da dietro con colpi profondi e brutali che gli/le piegano le ginocchia! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_fisting_anale": [
-      "Usando la tecnica estrema perfezionata con Rossa, ungi la mano al volo e affondi nel **Fisting Anale Forzato** su **{N}**: un urlo strozzato squarcia la stanza mentre la sua difesa fisica e mentale crolla in briciole!"
+      "Usando la tecnica estrema perfezionata con Rossa, ungi la mano al volo e affondi nel **Fisting Anale Forzato** su **{N}**: un urlo strozzato squarcia la stanza mentre la sua difesa fisica e mentale crolla in briciole! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: usando la tecnica estrema perfezionata con Rossa, ungi la mano al volo e affondi nel **Fisting Anale Forzato** su **{N}**: un urlo strozzato squarcia la stanza mentre la sua difesa fisica e mentale crolla in briciole! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: usando la tecnica estrema perfezionata con Rossa, ungi la mano al volo e affondi nel **Fisting Anale Forzato** su **{N}**: un urlo strozzato squarcia la stanza mentre la sua difesa fisica e mentale crolla in briciole! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_fruste_umide": [
-      "Fai schioccare tre frustate calibrate su petto, cosce e glutei di **{N}**, strappando stoffa e lasciando tre scie bollenti sulla pelle nuda!"
+      "Fai schioccare tre frustate calibrate su petto, cosce e glutei di **{N}**, strappando stoffa e lasciando tre scie bollenti sulla pelle nuda! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: fai schioccare tre frustate calibrate su petto, cosce e glutei di **{N}**, strappando stoffa e lasciando tre scie bollenti sulla pelle nuda! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: fai schioccare tre frustate calibrate su petto, cosce e glutei di **{N}**, strappando stoffa e lasciando tre scie bollenti sulla pelle nuda! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_doppia_pen": [
-      "Con un cenno evochi **Sera** in forma umana al tuo fianco e chiudete **{N}** in una **Doppia Penetrazione** coordinata e spietata: sopraffatt{o/a} su entrambi i fronti, **{N}** trema violentemente sul bordo del collasso!"
+      "Con un cenno evochi **Sera** in forma umana al tuo fianco e chiudete **{N}** in una **Doppia Penetrazione** coordinata e spietata: sopraffatt{o/a} su entrambi i fronti, **{N}** trema violentemente sul bordo del collasso! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: con un cenno evochi **Sera** in forma umana al tuo fianco e chiudete **{N}** in una **Doppia Penetrazione** coordinata e spietata: sopraffatt{o/a} su entrambi i fronti, **{N}** trema violentemente sul bordo del collasso! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: con un cenno evochi **Sera** in forma umana al tuo fianco e chiudete **{N}** in una **Doppia Penetrazione** coordinata e spietata: sopraffatt{o/a} su entrambi i fronti, **{N}** trema violentemente sul bordo del collasso! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_perq_invasiva": [
-      "Inchiodi **{N}** come faceva Leda sul ponte, gli/le slacci gli abiti e lo/la perquisisci a fondo tra le gambe immobilizzandol{o/a} sul posto!"
+      "Inchiodi **{N}** come faceva Leda sul ponte, gli/le slacci gli abiti e lo/la perquisisci a fondo tra le gambe immobilizzandol{o/a} sul posto! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: inchiodi **{N}** come faceva Leda sul ponte, gli/le slacci gli abiti e lo/la perquisisci a fondo tra le gambe immobilizzandol{o/a} sul posto! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: inchiodi **{N}** come faceva Leda sul ponte, gli/le slacci gli abiti e lo/la perquisisci a fondo tra le gambe immobilizzandol{o/a} sul posto! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_inquisizione_lock": [
-      "Fai scattare una serrata da Inquisizione che blocca polsi e cosce di **{N}** per due turni pieni lasciandol{o/a} completamente espost{o/a} alla tua mercé!"
+      "Fai scattare una serrata da Inquisizione che blocca polsi e cosce di **{N}** per due turni pieni lasciandol{o/a} completamente espost{o/a} alla tua mercé! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: fai scattare una serrata da Inquisizione che blocca polsi e cosce di **{N}** per due turni pieni lasciandol{o/a} completamente espost{o/a} alla tua mercé! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: fai scattare una serrata da Inquisizione che blocca polsi e cosce di **{N}** per due turni pieni lasciandol{o/a} completamente espost{o/a} alla tua mercé! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_mungitura_pro": [
-      "Fai scivolare due dita precise in profondità trovando subito il punto più sensibile di **{N}** (prostata/punto G): una scarica elettrica di puro piacere gli/le spezza il fiato!"
+      "Fai scivolare due dita precise in profondità trovando subito il punto più sensibile di **{N}** (prostata/punto G): una scarica elettrica di puro piacere gli/le spezza il fiato! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: fai scivolare due dita precise in profondità trovando subito il punto più sensibile di **{N}** (prostata/punto G): una scarica elettrica di puro piacere gli/le spezza il fiato! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: fai scivolare due dita precise in profondità trovando subito il punto più sensibile di **{N}** (prostata/punto G): una scarica elettrica di puro piacere gli/le spezza il fiato! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_edging_implacabile": [
-      "Porti **{N}** sul bordo esatto dell'orgasmo e ti fermi di colpo tre volte in pochi secondi: la frustrazione gli/le sbriciola la guardia lasciandol{o/a} tremante!"
+      "Porti **{N}** sul bordo esatto dell'orgasmo e ti fermi di colpo tre volte in pochi secondi: la frustrazione gli/le sbriciola la guardia lasciandol{o/a} tremante! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: porti **{N}** sul bordo esatto dell'orgasmo e ti fermi di colpo tre volte in pochi secondi: la frustrazione gli/le sbriciola la guardia lasciandol{o/a} tremante! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: porti **{N}** sul bordo esatto dell'orgasmo e ti fermi di colpo tre volte in pochi secondi: la frustrazione gli/le sbriciola la guardia lasciandol{o/a} tremante! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_ginocchio_sub": [
-      "Con uno strattone preciso costringi **{N}** sulle ginocchia ai tuoi piedi, umiliandol{o/a} e spezzandone la postura!"
+      "Con uno strattone preciso costringi **{N}** sulle ginocchia ai tuoi piedi, umiliandol{o/a} e spezzandone la postura! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: con uno strattone preciso costringi **{N}** sulle ginocchia ai tuoi piedi, umiliandol{o/a} e spezzandone la postura! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: con uno strattone preciso costringi **{N}** sulle ginocchia ai tuoi piedi, umiliandol{o/a} e spezzandone la postura! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_gola_profonda_max": [
-      "Affondi fino alla radice nella gola di **{N}** con la maestria appresa da Loren: il nemico resta imbavagliato dal tuo stesso ritmo, con gli occhi lucidi e la Voglia alle stelle!"
+      "Affondi fino alla radice nella gola di **{N}** con la maestria appresa da Loren: il nemico resta imbavagliato dal tuo stesso ritmo, con gli occhi lucidi e la Voglia alle stelle! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: affondi fino alla radice nella gola di **{N}** con la maestria appresa da Loren: il nemico resta imbavagliato dal tuo stesso ritmo, con gli occhi lucidi e la Voglia alle stelle! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: affondi fino alla radice nella gola di **{N}** con la maestria appresa da Loren: il nemico resta imbavagliato dal tuo stesso ritmo, con gli occhi lucidi e la Voglia alle stelle! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_guinzaglio_t": [
-      "Agganci il collo di **{N}** strattonandol{o/a} corto verso terra: il bersaglio perde l'equilibrio finendo legato davanti a te!"
+      "Agganci il collo di **{N}** strattonandol{o/a} corto verso terra: il bersaglio perde l'equilibrio finendo legato davanti a te! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: agganci il collo di **{N}** strattonandol{o/a} corto verso terra: il bersaglio perde l'equilibrio finendo legato davanti a te! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: agganci il collo di **{N}** strattonandol{o/a} corto verso terra: il bersaglio perde l'equilibrio finendo legato davanti a te! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_pet_quattro_zampe": [
-      "Pieghi **{N}** a quattro zampe trattandol{o/a} come un pet in calore davanti alla sala: l'umiliazione gli/le fa crollare le difese e impennare la Libido!"
+      "Pieghi **{N}** a quattro zampe trattandol{o/a} come un pet in calore davanti alla sala: l'umiliazione gli/le fa crollare le difese e impennare la Libido! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: pieghi **{N}** a quattro zampe trattandol{o/a} come un pet in calore davanti alla sala: l'umiliazione gli/le fa crollare le difese e impennare la Libido! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: pieghi **{N}** a quattro zampe trattandol{o/a} come un pet in calore davanti alla sala: l'umiliazione gli/le fa crollare le difese e impennare la Libido! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_morso_redini": [
-      "Infili il morso tra i denti di **{N}** tirando le redini indietro: ogni incantesimo e insulto muore in un mugolio soffocato!"
+      "Infili il morso tra i denti di **{N}** tirando le redini indietro: ogni incantesimo e insulto muore in un mugolio soffocato! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: infili il morso tra i denti di **{N}** tirando le redini indietro: ogni incantesimo e insulto muore in un mugolio soffocato! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: infili il morso tra i denti di **{N}** tirando le redini indietro: ogni incantesimo e insulto muore in un mugolio soffocato! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_cavalcata_soma": [
-      "Monti **{N}** con la durezza di un addestratore di ponyplay, sfinendol{o/a} con colpi pesanti e spinte continue finché le gambe non gli/le cedono!"
+      "Monti **{N}** con la durezza di un addestratore di ponyplay, sfinendol{o/a} con colpi pesanti e spinte continue finché le gambe non gli/le cedono! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: monti **{N}** con la durezza di un addestratore di ponyplay, sfinendol{o/a} con colpi pesanti e spinte continue finché le gambe non gli/le cedono! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: monti **{N}** con la durezza di un addestratore di ponyplay, sfinendol{o/a} con colpi pesanti e spinte continue finché le gambe non gli/le cedono! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_speculum_open": [
-      "Spalanchi le gambe di **{N}** con la fredda precisione clinica di Mira, lasciandol{o/a} completamente espost{o/a} e senza difese!"
+      "Spalanchi le gambe di **{N}** con la fredda precisione clinica di Mira, lasciandol{o/a} completamente espost{o/a} e senza difese! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: spalanchi le gambe di **{N}** con la fredda precisione clinica di Mira, lasciandol{o/a} completamente espost{o/a} e senza difese! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: spalanchi le gambe di **{N}** con la fredda precisione clinica di Mira, lasciandol{o/a} completamente espost{o/a} e senza difese! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_estim_scarica": [
-      "Incanali una scarica elettrica clinica dritta sui nervi pelvici di **{N}**: i muscoli vanno in spasmo violento applicando Shock e un picco brutale di Libido!"
+      "Incanali una scarica elettrica clinica dritta sui nervi pelvici di **{N}**: i muscoli vanno in spasmo violento applicando Shock e un picco brutale di Libido! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: incanali una scarica elettrica clinica dritta sui nervi pelvici di **{N}**: i muscoli vanno in spasmo violento applicando Shock e un picco brutale di Libido! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: incanali una scarica elettrica clinica dritta sui nervi pelvici di **{N}**: i muscoli vanno in spasmo violento applicando Shock e un picco brutale di Libido! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_double_anal": [
-      "Con la tecnica estrema perfezionata nel tuo Covo pieghi **{N}** bloccandol{o/a} a terra e scateni il **Doppio Anale Estremo** usando fallo alchemico XL e il tuo corpo (o Sera al tuo fianco): un grido rotto squarcia la stanza mentre ogni difesa di **{N}** crolla in briciole tra spasmi incontrollabili!"
+      "Con la tecnica estrema perfezionata nel tuo Covo pieghi **{N}** bloccandol{o/a} a terra e scateni il **Doppio Anale Estremo** usando fallo alchemico XL e il tuo corpo (o Sera al tuo fianco): un grido rotto squarcia la stanza mentre ogni difesa di **{N}** crolla in briciole tra spasmi incontrollabili! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: con la tecnica estrema perfezionata nel tuo Covo pieghi **{N}** bloccandol{o/a} a terra e scateni il **Doppio Anale Estremo** usando fallo alchemico XL e il tuo corpo (o Sera al tuo fianco): un grido rotto squarcia la stanza mentre ogni difesa di **{N}** crolla in briciole tra spasmi incontrollabili! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: con la tecnica estrema perfezionata nel tuo Covo pieghi **{N}** bloccandol{o/a} a terra e scateni il **Doppio Anale Estremo** usando fallo alchemico XL e il tuo corpo (o Sera al tuo fianco): un grido rotto squarcia la stanza mentre ogni difesa di **{N}** crolla in briciole tra spasmi incontrollabili! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_lyssa_frusta": [
-      "Fai fischiare il cuoio con il taglio secco appreso da Lyssa, aprendo gli abiti di **{N}** e lasciandogli due scie roventi sulle cosce!"
+      "Fai fischiare il cuoio con il taglio secco appreso da Lyssa, aprendo gli abiti di **{N}** e lasciandogli due scie roventi sulle cosce! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: fai fischiare il cuoio con il taglio secco appreso da Lyssa, aprendo gli abiti di **{N}** e lasciandogli due scie roventi sulle cosce! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: fai fischiare il cuoio con il taglio secco appreso da Lyssa, aprendo gli abiti di **{N}** e lasciandogli due scie roventi sulle cosce! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_lyssa_panca": [
-      "Pieghi **{N}** di traverso immobilizzandol{o/a} con la tecnica della Dogana Clandestina e scaricando una serie brutale di schiocchi sulle natiche scoperte!"
+      "Pieghi **{N}** di traverso immobilizzandol{o/a} con la tecnica della Dogana Clandestina e scaricando una serie brutale di schiocchi sulle natiche scoperte! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: pieghi **{N}** di traverso immobilizzandol{o/a} con la tecnica della Dogana Clandestina e scaricando una serie brutale di schiocchi sulle natiche scoperte! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: pieghi **{N}** di traverso immobilizzandol{o/a} con la tecnica della Dogana Clandestina e scaricando una serie brutale di schiocchi sulle natiche scoperte! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_mirella_inc": [
-      "Spezzi un'ampolla di **Incenso dell'Eclissi** ai piedi dei nemici: una nube viola dolcissima avvolge l'intera sala infiammando la Libido di tutti gli avversari!"
+      "Spezzi un'ampolla di **Incenso dell'Eclissi** ai piedi dei nemici: una nube viola dolcissima avvolge l'intera sala infiammando la Libido di tutti gli avversari! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: spezzi un'ampolla di **Incenso dell'Eclissi** ai piedi dei nemici: una nube viola dolcissima avvolge l'intera sala infiammando la Libido di tutti gli avversari! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: spezzi un'ampolla di **Incenso dell'Eclissi** ai piedi dei nemici: una nube viola dolcissima avvolge l'intera sala infiammando la Libido di tutti gli avversari! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_mirella_altare": [
-      "Tracci nell'aria il sigillo profano di Sorella Mirella: fili d'ombra calda stringono **{N}** spogliandone la volontà e le difese!"
+      "Tracci nell'aria il sigillo profano di Sorella Mirella: fili d'ombra calda stringono **{N}** spogliandone la volontà e le difese! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: tracci nell'aria il sigillo profano di Sorella Mirella: fili d'ombra calda stringono **{N}** spogliandone la volontà e le difese! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: tracci nell'aria il sigillo profano di Sorella Mirella: fili d'ombra calda stringono **{N}** spogliandone la volontà e le difese! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_sable_morso": [
-      "Ti lanci addosso a **{N}** con la furia selvaggia di Sable, azzannandogli il collo sudato e sbattendol{o/a} fuori equilibrio!"
+      "Ti lanci addosso a **{N}** con la furia selvaggia di Sable, azzannandogli il collo sudato e sbattendol{o/a} fuori equilibrio! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: ti lanci addosso a **{N}** con la furia selvaggia di Sable, azzannandogli il collo sudato e sbattendol{o/a} fuori equilibrio! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: ti lanci addosso a **{N}** con la furia selvaggia di Sable, azzannandogli il collo sudato e sbattendol{o/a} fuori equilibrio! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_sable_calore": [
-      "Travolgi **{N}** a terra con un assalto carnale spietato e animale, senza lasciargli respiro finché la sua Libido non esplode!"
+      "Travolgi **{N}** a terra con un assalto carnale spietato e animale, senza lasciargli respiro finché la sua Libido non esplode! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: travolgi **{N}** a terra con un assalto carnale spietato e animale, senza lasciargli respiro finché la sua Libido non esplode! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: travolgi **{N}** a terra con un assalto carnale spietato e animale, senza lasciargli respiro finché la sua Libido non esplode! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_yvette_sigillo": [
-      "Fai brillare l'**Anello Runico di Velluto** contro il fianco di **{N}**: una scarica scarlatta manda subito in spasmo tutti i nervi del bersaglio!"
+      "Fai brillare l'**Anello Runico di Velluto** contro il fianco di **{N}**: una scarica scarlatta manda subito in spasmo tutti i nervi del bersaglio! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: fai brillare l'**Anello Runico di Velluto** contro il fianco di **{N}**: una scarica scarlatta manda subito in spasmo tutti i nervi del bersaglio! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: fai brillare l'**Anello Runico di Velluto** contro il fianco di **{N}**: una scarica scarlatta manda subito in spasmo tutti i nervi del bersaglio! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_yvette_velluto": [
-      "Con l'arte raffinata e spietata della **Corte di Velluto** avvolgi **{N}** in una combinazione di tocchi chirurgici e aura d'ombra che gli svuota ogni resistenza!"
+      "Con l'arte raffinata e spietata della **Corte di Velluto** avvolgi **{N}** in una combinazione di tocchi chirurgici e aura d'ombra che gli svuota ogni resistenza! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: con l'arte raffinata e spietata della **Corte di Velluto** avvolgi **{N}** in una combinazione di tocchi chirurgici e aura d'ombra che gli svuota ogni resistenza! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: con l'arte raffinata e spietata della **Corte di Velluto** avvolgi **{N}** in una combinazione di tocchi chirurgici e aura d'ombra che gli svuota ogni resistenza! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_zara_forbice": [
-      "Scivoli addosso a **{N}** con la tecnica fluida della Fossa, chiudendol{o/a} in una forbice stretta e bollente che gli toglie respiro ed equilibrio!"
+      "Scivoli addosso a **{N}** con la tecnica fluida della Fossa, chiudendol{o/a} in una forbice stretta e bollente che gli toglie respiro ed equilibrio! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: scivoli addosso a **{N}** con la tecnica fluida della Fossa, chiudendol{o/a} in una forbice stretta e bollente che gli toglie respiro ed equilibrio! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: scivoli addosso a **{N}** con la tecnica fluida della Fossa, chiudendol{o/a} in una forbice stretta e bollente che gli toglie respiro ed equilibrio! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_zara_veleno": [
-      "Usando l'arte nuda di Zara ti avvolgi completamente attorno a **{N}** travolgendol{o/a} di carezze spietate e pressione continua finché la sua difesa non si scioglie!"
+      "Usando l'arte nuda di Zara ti avvolgi completamente attorno a **{N}** travolgendol{o/a} di carezze spietate e pressione continua finché la sua difesa non si scioglie! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: usando l'arte nuda di Zara ti avvolgi completamente attorno a **{N}** travolgendol{o/a} di carezze spietate e pressione continua finché la sua difesa non si scioglie! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: usando l'arte nuda di Zara ti avvolgi completamente attorno a **{N}** travolgendol{o/a} di carezze spietate e pressione continua finché la sua difesa non si scioglie! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_astrid_presa": [
-      "Piombi su **{N}** con la potenza brutale appresa da Astrid, strappandogli di dosso i vestiti con una scarica devastante di colpi!"
+      "Piombi su **{N}** con la potenza brutale appresa da Astrid, strappandogli di dosso i vestiti con una scarica devastante di colpi! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: piombi su **{N}** con la potenza brutale appresa da Astrid, strappandogli di dosso i vestiti con una scarica devastante di colpi! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: piombi su **{N}** con la potenza brutale appresa da Astrid, strappandogli di dosso i vestiti con una scarica devastante di colpi! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ],
     "sub_astrid_trono": [
-      "Schiacci **{N}** faccia a terra con lo stivale sulla schiena come nella sabbia rossa della Fossa, bloccandol{o/a} impotente e acceso per due turni pieni!"
+      "Schiacci **{N}** faccia a terra con lo stivale sulla schiena come nella sabbia rossa della Fossa, bloccandol{o/a} impotente e acceso per due turni pieni! Il respiro di **{N}** si spezza in un gemito caldo e involontario mentre il suo corpo freme sotto la tua tecnica spietata.",
+      "Senza concedere tregua a **{N}**, replichi la tecnica con ancora più precisione e fame carnale: schiacci **{N}** faccia a terra con lo stivale sulla schiena come nella sabbia rossa della Fossa, bloccandol{o/a} impotente e acceso per due turni pieni! La pelle lucida di sudore e gli occhi sbarrati di **{N}** dicono chiaramente quanto la sua resistenza stia crollando.",
+      "Con un sorriso crudele porti **{N}** esattamente dove vuoi: schiacci **{N}** faccia a terra con lo stivale sulla schiena come nella sabbia rossa della Fossa, bloccandol{o/a} impotente e acceso per due turni pieni! Ogni muscolo del tuo avversario si tende in un misto bruciante di umiliazione e piacere incontrollabile."
     ]
   },
   "combat_reactions": {
     "normal": [
-      "«Tutto qui?» ringhia {N}, ma si asciuga il sudore dal mento con la mano che trema appena.",
-      "{N} si rimette in guardia sputando di lato: «Non male… vediamo quanto reggi il prossimo giro!»",
-      "«Me la paghi cara, bastardo,» sibila {N}, gli occhi accesi di rabbia."
+      "**{N}** serra i denti col petto che si alza e si abbassa veloce, gli occhi che bruciano di rabbia mentre cerca di riprendere misura.",
+      "Un rivolo di sudore scende sul collo di **{N}**: il respiro si fa più corto mentre ti fissa con nuova cautela.",
+      "**{N}** incassa il colpo con un ringhio basso, i muscoli tesi e la guardia leggermente aperta.",
+      "Il volto di **{N}** si arrossa di fatica e tensione mentre arretra di mezzo passo per riorganizzarsi.",
+      "**{N}** deglutisce a vuoto stringendo la presa, sentendo il ritmo dello scontro scivolargli di mano."
     ],
     "exposed": [
-      "Completamente nud{o/a} davanti a te, {N} ha il petto in fiamme e i capezzoli tesi: «Smettila di guardarmi così o ti cavo gli occhi!»",
-      "Senza più abiti a proteggerl{o/a}, {N} sussulta a ogni soffio d'aria sulla pelle calda e stringe le cosce d'istinto."
+      "Completamente nud{o/a} e lucido di sudore, **{N}** avvampa fin sulle orecchie tentando invano di coprirsi con un braccio mentre il suo corpo tradisce tutta la sua eccitazione.",
+      "Senza più abiti a proteggerl{o/a}, ogni tuo sguardo e ogni spiffero d'aria fanno tremare i capezzoli induriti di **{N}**.",
+      "La pelle nuda di **{N}** pulsa calda e arrossata: l'imbarazzo bruciante gli scioglie la concentrazione turno dopo turno.",
+      "Espost{o/a} in piena luce, **{N}** morde il labbro inferiore con occhi lucidi e gambe sempre più pesanti.",
+      "**{N}** sussulta sentendosi interamente scopert{o/a} davanti a te, incapace di nascondere quanto il suo inguine stia già reagendo."
     ],
     "bound": [
-      "{N} strattona inutilmente i vincoli finché i polsi non diventano rossi: «Scioglimi subito, vigliacco!»",
-      "Immobilizzat{o/a} nelle tue corde, {N} può solo ansimare forte e fulminarti con lo sguardo."
+      "**{N}** tira inutilmente contro i vincoli facendo scricchiolare corde e polsi: ogni strattone non fa che stringere ancora di più i nodi.",
+      "Intrappolat{o/a} e senza mani libere, **{N}** ansima con il petto spinto in fuori e gli occhi sbarrati sul tuo prossimo gesto.",
+      "Le braccia bloccate tolgono ogni scudo a **{N}**, che si contorce impotente tra rabbia e brividi caldi.",
+      "Serrat{o/a} nei legacci, **{N}** può solo fremere e lanciarti sguardi di sfida sempre più incerti.",
+      "Ogni tentativo di **{N}** di sfilarsi dai vincoli si trasforma in un dimenarsi affannoso che lo lascia ancora più esposto."
     ],
     "gagged": [
-      "«Mmmph! Nghh—!» mugola {N} dietro il bavaglio teso, gli occhi furiosi e la saliva che le bagna il mento.",
-      "Con la bocca tappata, {N} prova a imprecare ma dalla gola esce solo un lamento soffocato."
+      "Da dietro il bavaglio teso escono solo mugolii umidi e rabbiosi mentre un filo di saliva lucida il mento di **{N}**.",
+      "Ridott{o/a} al silenzio, **{N}** respira forte dal naso con gli occhi pieni di umiliazione e fuoco.",
+      "Ogni imprecazione di **{N}** muore soffocata contro il bavaglio, trasformandosi in un verso basso e arrendevole.",
+      "**{N}** morde il bavaglio con le guance infiammate, incapace di articolare una sola parola di comando.",
+      "I gemiti chiusi dietro il bavaglio tradiscono quanto il corpo di **{N}** stia rispondendo al calore dello scontro."
     ],
     "culmine": [
-      "{N} si ferma di colpo con le ginocchia che cedono, il respiro spezzato e la pelle fradicia di sudore: **è Al Culmine**, sul bordo esatto del crollo. Un'altra mossa erotica e verrà davanti a te!",
-      "Un gemito lungo sfugge a {N}, che si regge in piedi solo per puro orgoglio: basta una sola spinta erotica per farl{o/a} esplodere!"
+      "**{N} È AL CULMINE!** Le sue cosce tremano visibilmente, le labbra restano socchiuse in un ansito bagnato e gli occhi si velano di bianco: ancora una mossa erotica o di dominio e verrà travolto davanti a te!",
+      "**{N} È SUL FILO DELL'ORGASMO!** Il sudore gli cola sul petto ansante, il bacino sussulta da solo e l'ultima barriera sta per cedere: il prossimo tocco lo svuoterà completamente!",
+      "**{N} NON REGGE PIÙ — AL CULMINE!** Un gemito lungo e spezzato gli vibra in gola mentre le ginocchia si piegano di colpo: basta un soffio ancora per farlo esplodere!",
+      "**{N} BRUCIA AL 100% DI LIBIDO!** Lo sguardo è perso, le mani tremano a vuoto e il corpo è una corda tesa a un millimetro dallo svuotamento totale!",
+      "**{N} È PRONT{O/A} A CEDERE AL CULMINE!** Ogni fibra del suo corpo freme di desiderio insopportabile: un'ultima carezza o spinta e sarà completamente tu{o/a}!"
     ],
     "ko": [
-      "L'ultimo colpo spezza le ultime forze di {N}, che crolla pesantemente a terra lasciando cadere l'arma: «Basta… hai vinto…»",
-      "{N} scivola sulle ginocchia col fiato a pezzi e resta a terra senza più riuscire a rialzarsi."
+      "**{N}** crolla pesantemente a terra senza più fiato, lo sguardo annebbiato e le braccia abbandonate lungo i fianchi: è completamente **fuori combattimento**!",
+      "Le ginocchia di **{N}** cedono di schianto: cade in avanti ansimando con la faccia schiacciata sul pavimento, incapace di rialzarsi (**KO**)!",
+      "**{N}** lascia scivolare l'arma dalle dita intorpidite e si accascia sconfitto sotto il tuo sguardo impietoso (**KO**)!",
+      "Un ultimo rantolo e **{N}** finisce lungo disteso ai tuoi stivali, piegato e privo di forze (**KO**)!",
+      "Ogni difesa di **{N}** si spegne di colpo: crolla sulle ginocchia e poi di fianco, battut{o/a} in pieno (**KO**)!"
     ],
     "climax_win": [
-      "È la spinta decisiva: {N} si inarca di colpo con un grido roco e viene con uno spasmo violento che le svuota le gambe, crollando tremante e arres{o/a} ai tuoi piedi!",
-      "{N} non regge più: un orgasmo travolgente l{o/a} spezza davanti a te, lasciandol{o/a} a terra ansimante e completamente alla tua mercé!"
+      "**{N}** inarca la schiena con un grido roco e disperato mentre l'orgasmo esplode travolgendolo da capo a piedi! Le cosce gli si chiudono in uno spasmo violento, gli occhi si rovesciano indietro e crolla ai tuoi piedi **completamente svuotat{o/a} e arres{o/a}**!",
+      "Il limite di **{N}** salta in mille pezzi: un'ondata devastante di piacere gli svuota le gambe facendolo cadere in ginocchio tra singhiozzi umidi e tremori continui — **sconfitto dal proprio stesso godimento**!",
+      "«Ah— no, basta...!» Le parole di **{N}** si spezzano in un gemito lungo e bagnato mentre viene con forza incontrollabile, abbandonandosi a terra fradicio di sudore e del tutto inerme (**SVUOTATO**)!",
+      "Sotto la tua ultima spinta **{N}** esplode in una raffica di spasmi profondi che gli prosciugano fino all'ultima goccia di energia: resta stes{o/a} a ansimare ai tuoi piedi, **vinto dal piacere**!",
+      "Un brivido violento attraversa tutta la spina dorsale di **{N}** strappandogli un lamento osceno e definitivo: crolla sulle braccia molli, completamente **svuotat{o/a} e alla tua mercé**!"
     ]
   },
   "combat_worn_prose": {
-    "plug": "Ogni passo rapido in combattimento spinge il **plug** più a fondo contro i tuoi nervi interni, strappandoti un brivido caldo che ti accende la Voglia.",
-    "castita": "Il metallo freddo della **castità** ti stringe implacabile mentre il sangue ti pulsa tra le gambe, rendendo ogni respiro più carico di frustrazione.",
-    "sounding": "La **sonda uretrale d'argento** vibra a ogni scatto del bacino, mandandoti una scarica elettrica dritta alla base della schiena.",
-    "morsetti": "Le catene dei **morsetti** oscillano e tirano forte sui tuoi capezzoli a ogni movimento, tenendoti la pelle costantemente accesa.",
-    "benda": "Sotto la **benda scura** combatti affidandoti solo a suoni e contatti: ogni sfioramento sulla tua pelle sembra il doppio più intenso."
+    "plug": [
+      "Ad ogni tuo passo e scatto di fianchi il **plug anale** che porti dentro scivola e preme contro i nervi profondi, mandandoti una scossa bollente dritta al basso ventre.",
+      "Senti il peso pieno e scivoloso del **plug** stringersi tra le tue natiche ogni volta che tendi le gambe, mantenendo viva una brace calda che ti fa ansimare.",
+      "Ogni movimento brusco spinge il **plug** ancora un millimetro più a fondo, strappandoti un brivido segreto di piacere proprio nel mezzo della lotta.",
+      "Il calore umido attorno al **plug** che hai inserito pulsa a ritmo col tuo cuore accelerato, alimentando la tua voglia senza tregua."
+    ],
+    "castita": [
+      "La **gabbia di castità** stretta tra le cosce comprime spietatamente il tuo gonfiore a ogni respiro, trasformando l'eccitazione negata in un formicolio bollente e continuo.",
+      "Senti il metallo chiuso della **castità** mordere la pelle calda ogni volta che il desiderio sale, negandoti qualsiasi sollievo e facendoti fremere.",
+      "Chius{o/a} nella tua **gabbia di castità**, ogni scatto del bacino amplifica una pressione frustrante e deliziosa che ti tiene costantemente acceso.",
+      "La chiusura di **castità** ti ricorda a ogni secondo di non poter sfogare il calore che ti ribolle dentro."
+    ],
+    "sounding": [
+      "La **sonda uretrale** scivola impercettibilmente all'interno ad ogni contrazione dei tuoi muscoli, scatenando fitte elettriche così acute da farti chiudere gli occhi per un battito.",
+      "Senti il metallo liscio del **sounding** vibrare in profondità ad ogni movimento delle cosce, mandando onde di brividi intensi fino allo stomaco.",
+      "Ogni scatto brusco fa premere la **sonda** nei tessuti più sensibili, accendendo una miscela vertiginosa di fastidio e piacere estremo.",
+      "La presenza profonda del **sounding** trasforma anche un semplice passo in una scarica calda che ti fa tremare il respiro."
+    ],
+    "morsetti": [
+      "I **morsetti sui capezzoli** dondolano e tirano la carne sensibile a ogni respiro affannoso, mandando fitte roventi che scendono dritte all'inguine.",
+      "Ogni volta che muovi le spalle la stretta dei **morsetti** sui tuoi seni si fa sentire più acuta, mescolando dolore sottile e voglia liquida.",
+      "Il peso metallico appeso ai tuoi capezzoli tira la pelle calda ad ogni passo, tenendoti sul filo di una costante scarica masochista.",
+      "Senti i **morsetti** stringere ritmicamente mentre il petto si gonfia d'aria, alimentando la tua febbre carnale."
+    ],
+    "benda": [
+      "Al buio dietro la **benda sugli occhi**, ogni respiro del nemico, ogni fruscio di stoffa e ogni sfioramento sulla tua pelle ti arrivano amplificati dieci volte.",
+      "Privato della vista dalla **benda**, il tuo corpo reagisce con brividi elettrici ad ogni suono e odore caldo nella sala.",
+      "L'oscurità stretta della **benda** ti rende ipersensibile: senti il calore del nemico avvicinarsi prima ancora che le sue mani ti tocchino.",
+      "Dietro la **benda** ogni rumore di passi e cuoio ti fa battere il cuore in gola, accendendo un'attesa tesa e sensuale."
+    ]
   },
   "sera_minigame": {
     "intro": {

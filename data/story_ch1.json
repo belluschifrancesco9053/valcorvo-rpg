@@ -777,7 +777,8 @@
               "lib": 15,
               "desc": "Ti afferra per i capelli e ti spinge il viso dritto contro il suo cavallo duro ridendo sporco davanti ai clienti."
             }
-          ]
+          ],
+          "arma": "arma_mazza_strozzino"
         },
         {
           "nome": "Nira, Recupero Crediti",
@@ -818,7 +819,8 @@
               "lib": 18,
               "desc": "Ti salta addosso bloccandoti la testa tra le cosce e ti schiaccia la sua figa umida e bollente dritta sulla bocca: «Lecca, stronzo!»"
             }
-          ]
+          ],
+          "arma": "arma_frustino_credito"
         }
       ],
       "intro_lotta": "Ti alzi dal bancone facendo scricchiolare il legno sotto gli stivali e avanzi dritto verso il tavolo in fondo alla Lanterna Spenta. Uno degli strozzini tiene una cameriera piegata sul legno per i capelli mentre l'altra le strappa il corsetto ridendo. Appena gli pianti una mano pesante sulla spalla, **Bram** si volta ringhiando e **Nira** fa schioccare il frustino corto contro il tuo fianco: «Guarda chi fa l'eroe… adesso ti spogliamo davanti a tutta la sala e ti facciamo strisciare tra i tavoli!»",
@@ -897,7 +899,8 @@
               "lib": 22,
               "desc": "Ti butta sui sacchi, ti afferra l'inguine con mano ruvida e ti schiaccia le sue tette sudate e la figa bollente addosso senza lasciarti respirare."
             }
-          ]
+          ],
+          "arma": "arma_pugnale_canali"
         },
         {
           "nome": "Sgherro del Sale",
@@ -943,7 +946,8 @@
               "lib": 16,
               "desc": "Ti piega contro una cassa strusciandoti il cazzo duro contro le natiche mentre ti tiene per il collo."
             }
-          ]
+          ],
+          "arma": "arma_randello_quercia"
         }
       ],
       "intro_lotta": "Spalanchi il portone cigolante del **Magazzino del Sale**. Tra le casse marchiate con il simbolo di Ottavia, **Rossa la Tagliagole** sta seduta a gambe larghe su un sacco squarciato, leccando la lama corta con un ghigno feroce mentre il suo sgherro ti chiude la porta alle spalle facendo tintinnare una catena corta: «Ottavia manda un cagnolino senza memoria a riprendersi la roba? Bene… ti sbatto sui sacchi di sale e ti tengo al guinzaglio fino a domani.»",
@@ -1022,7 +1026,8 @@
               "lib": 24,
               "desc": "Ti inchioda la nuca contro il marmo e ti spinge la figa fradicia di vapore sulla bocca, ordinandoti di leccare mentre ti schiaffeggia le guance."
             }
-          ]
+          ],
+          "arma": "arma_frusta_serpente"
         },
         {
           "nome": "Dren il Bruto",
@@ -1068,7 +1073,8 @@
               "lib": 18,
               "desc": "Ti schiaccia prono sul bordo di pietra bollente, allargandoti le natiche con mani pesanti e strusciandoti addosso."
             }
-          ]
+          ],
+          "arma": "arma_martello_cantiere"
         }
       ],
       "intro_lotta": "Attraversi la cortina di vapore bollente dei **Bagni di Cenere**. Sul bordo della vasca principale, **Kora la Frustatrice** — pelle lucida d'acqua, corsetto slacciato e frusta a doppia coda in mano — incrocia il tuo sguardo e fischia al suo gigante a torso nudo **Dren**: «Carne fresca in cerca di guai! Dren, bloccalo sul marmo caldo che gli faccio vedere come si tratta chi ficca il naso qui dentro.»",
@@ -1126,7 +1132,8 @@
           "abiti": "Coperto",
           "oggetti_nemico": [
             "manette_acciaio"
-          ]
+          ],
+          "arma": "arma_tirapugni_ferro"
         },
         {
           "nome": "Syla, Cacciatrice",
@@ -1172,7 +1179,8 @@
           "oggetti_nemico": [
             "benda_stoffa",
             "plug_piccolo"
-          ]
+          ],
+          "arma": "arma_lama_uncinata"
         },
         {
           "nome": "Novizia d'Ombra",
@@ -1213,7 +1221,8 @@
           "oggetti_nemico": [
             "bavaglio_sfera",
             "ovetto_vibrante"
-          ]
+          ],
+          "arma": "arma_canna_bambu"
         }
       ],
       "intro_lotta": "Nel corridoio stretto dietro le vasche sbucano **tre mercenari di cenere** armati fino ai denti: Galt il picchiatore, Syla con le corde da caccia e una Novizia d'Ombra dagli occhi accesi. Ti chiudono ogni via d'uscita ridendo: «Tre contro uno… vediamo quanto reggi prima di finire al nostro guinzaglio!»",
@@ -1292,7 +1301,8 @@
           "oggetti_nemico": [
             "manette_acciaio",
             "collare_ferro"
-          ]
+          ],
+          "arma": "arma_spada_mercenario"
         },
         {
           "nome": "Leda l'Inquisitrice",
@@ -1334,7 +1344,8 @@
             "bavaglio_sfera",
             "gabbia_castita",
             "plug_piccolo"
-          ]
+          ],
+          "arma": "arma_scudiscio_mistress"
         }
       ],
       "intro_lotta": "Avanzi a passo fermo fino alla sbarra ferrata del **Ponte delle Chiuse**. **Caporale Vance** sputa nel canale impugnando il manganello, mentre **Leda l'Inquisitrice** fa scattare due manette d'acciaio con un sorriso gelido: «Non vuoi pagare il dazio? Perfetto: ti spogliamo sul ponte davanti ai mercanti e vediamo se ti piace la nostra perquisizione.»",
@@ -1401,7 +1412,8 @@
             "collare_ferro",
             "manette_acciaio",
             "cintura_castita"
-          ]
+          ],
+          "arma": "arma_martello_incudine"
         },
         {
           "nome": "Guardia Scelta dei Canali",
@@ -1448,7 +1460,8 @@
             "bavaglio_sfera",
             "plug_xl",
             "benda_stoffa"
-          ]
+          ],
+          "arma": "arma_spadone_guardia"
         }
       ],
       "intro_lotta": "Le torce della **Darsena dei Mastini** tingono di rosso sangue l'acqua nera. In fondo al molo **Marrok, Capo dei Mastini**, poggia l'ancora a catena sulle assi facendole tremare; sul suo petto brilla il **Primo Sigillo d'Ossidiana**. Al suo fianco la sua **Guardia Scelta** fa tintinnare manette e bavaglio: «Così sei tu il fantasma tornato dall'oblio? Stanotte ti spezzo di nuovo e ti butto nel canale!»",
@@ -1505,7 +1518,8 @@
               "lib": 16,
               "desc": "Ti chiude contro il muro afferrandoti l'inguine con presa bollente e sfacciata."
             }
-          ]
+          ],
+          "arma": "arma_coltello_vicolo"
         }
       ],
       "nodo_vittoria": "taglia_vicoli_vittoria",
@@ -1561,7 +1575,8 @@
               "lib": 16,
               "desc": "Ti inchioda al muro premendoti il pacco duro contro il culo."
             }
-          ]
+          ],
+          "arma": "arma_manganello_cuoio"
         },
         {
           "nome": "Lyssa, Frustatrice",
@@ -1602,7 +1617,8 @@
               "lib": 20,
               "desc": "Ti afferra la nuca spingendoti la faccia tra le sue tette sudate e ridendo mentre ti strofina la figa sulla coscia."
             }
-          ]
+          ],
+          "arma": "arma_flogger_code"
         }
       ],
       "nodo_vittoria": "taglia_pattuglia_vittoria",
@@ -1715,6 +1731,20 @@
           "azione": "lavoro_taverna"
         },
         {
+          "id": "tav_incarichi",
+          "titolo": "📜 Incarichi Giornalieri (3 Contratti/Giorno · Oro & EXP)",
+          "sottotitolo": "Contratti ripetibili scalati sul tuo livello con preludio narrativo e bonus 3/3!",
+          "tipo": "missione",
+          "azione": "apri_incarichi"
+        },
+        {
+          "id": "tav_commissioni",
+          "titolo": "👑🔥 Sessioni su Commissione Dom / Sub (Oro & Maestrie)",
+          "sottotitolo": "Clienti privati in cerca di una sessione Dom o di un servizio Sub (+Set Bonus & +XP Maestrie)",
+          "tipo": "evento",
+          "azione": "apri_commissioni"
+        },
+        {
           "id": "tav_ottavia_privato",
           "titolo": "Retrobottega Privato con Ottavia (Relazione Dom/Sub)",
           "sottotitolo": "Avvicinati alla locandiera dopo averle dimostrato quanto vali",
@@ -1726,7 +1756,7 @@
         },
         {
           "id": "tav_caffe",
-          "titolo": "Caffè Nero Speziato di Ottavia (12 Oro · Max 1/giorno)",
+          "titolo": "Caffè Nero Speziato di Ottavia (12 Oro · +35 ENE · Max 3/giorno)",
           "sottotitolo": "Tonico d'emergenza: +25% Energie/Sonno per tirare avanti quando sei stanco",
           "tipo": "esamina",
           "azione": "caffe_ottavia"
@@ -1869,6 +1899,13 @@
           "azione": "apri_club_vizio"
         },
         {
+          "id": "pz_commissioni",
+          "titolo": "👑🔥 Sessioni & Spettacoli su Commissione (Dom / Sub)",
+          "sottotitolo": "Clienti del Club e della Piazza pagano Oro pesante + XP Maestrie Dom/Sub",
+          "tipo": "evento",
+          "azione": "apri_commissioni"
+        },
+        {
           "id": "pz_caccia_notte",
           "titolo": "🌙 Ronda & Caccia Notturna nei Vicoli (Solo Notte)",
           "sottotitolo": "Cerca prede, nobili ubriachi, pet fuggiti o un incontro sui tetti con Sera",
@@ -1891,6 +1928,13 @@
           "sottotitolo": "5 ministorie complete con mini-dungeon e ritorno a piedi (spariscono una volta fatte)",
           "tipo": "missione",
           "azione": "apri_bacheca"
+        },
+        {
+          "id": "pz_incarichi",
+          "titolo": "📜 Incarichi Giornalieri dei Canali (3/Giorno · Oro & EXP)",
+          "sottotitolo": "3 contratti nuovi ogni giorno scalati sul tuo livello — farm continuo di Oro ed EXP!",
+          "tipo": "missione",
+          "azione": "apri_incarichi"
         },
         {
           "id": "pz_mondo_vivo",

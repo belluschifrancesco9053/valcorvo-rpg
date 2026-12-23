@@ -44,7 +44,12 @@
       "selfLib": 14,
       "ds": -1,
       "desc": "[Gola Lv.0] Scendi sulle ginocchia offrendo la bocca aperta: accende te (+14 Voglia) e alza la Libido di {N}.",
-      "prose": "Scivoli sulle ginocchia davanti a **{N}** schiudendo le labbra umide con uno sguardo affamato dal basso: la tua resa sfacciata fa arrossire subito il collo di **{N}** mentre le sue mani cercano i tuoi capelli."
+      "prose": "Ti lasci scivolare sulle ginocchia proprio davanti agli stivali di **{N}**, inclinando il viso all'insù con le labbra schiuse e umide di saliva. Non alzi la guardia: offri la bocca aperta con uno sguardo così affamato e sfacciato dal basso che il respiro di **{N}** si inceppa subito mentre le sue dita scendono istintive a cercare i tuoi capelli.",
+      "proses": [
+        "Ti lasci scivolare sulle ginocchia proprio davanti agli stivali di **{N}**, inclinando il viso all'insù con le labbra schiuse e umide di saliva. Non alzi la guardia: offri la bocca aperta con uno sguardo così affamato e sfacciato dal basso che il respiro di **{N}** si inceppa subito mentre le sue dita scendono istintive a cercare i tuoi capelli.",
+        "Abbassi le spalle e ti inginocchi piano tra le gambe di **{N}**, passando lentamente la punta della lingua lungo il labbro inferiore senza mai staccare gli occhi dai suoi. «Usami pure, se ne hai il coraggio.» La tua resa provocante fa avvampare il collo di **{N}** e gli toglie ogni pensiero di difesa.",
+        "Scendi a terra con grazia oscena finché il tuo volto non arriva all'altezza del bacino di **{N}**, inspirando piano il suo odore caldo e aprendo la bocca in un invito silenzioso. Un brivido di potere sporco corre lungo la schiena di **{N}**, accendendo subito la sua libido."
+      ]
     },
     {
       "id": "sm_gola_1",
@@ -59,7 +64,12 @@
       "ds": -1,
       "strip": true,
       "desc": "[Gola Lv.1] Slacci gli abiti coi denti e passi la lingua calda lungo l'inguine (+Libido, Scompone Abiti).",
-      "prose": "Afferri la fibbia di **{N}** coi denti slacciandole gli abiti di colpo, poi fai scorrere una lingua larga e carica di saliva bollente dritto sulla pelle scoperta tra le sue cosce strappandole un sussulto!"
+      "prose": "Avvicini il viso all'inguine bollente di **{N}** e inizi con una leccata lenta, larga e generosa di saliva che gli fa irrigidire di colpo i muscoli delle cosce. Ogni passaggio piatto della tua lingua lascia una scia lucida e calda mentre i tuoi occhi lucidi restano fissi sui suoi per goderti ogni sussulto.",
+      "proses": [
+        "Avvicini il viso all'inguine bollente di **{N}** e inizi con una leccata lenta, larga e generosa di saliva che gli fa irrigidire di colpo i muscoli delle cosce. Ogni passaggio piatto della tua lingua lascia una scia lucida e calda mentre i tuoi occhi lucidi restano fissi sui suoi per goderti ogni sussulto.",
+        "Senza fretta, raccogli saliva sulla lingua e tracci una linea umida e bollente lungo la pelle più sensibile di **{N}**, strappandogli un sospiro tremante. Le mani di **{N}** tremano sulla tua nuca, indecise se spingerti via o premerti ancora più a fondo contro di sé.",
+        "Soffi aria calda sulla carne tesa di **{N}** prima di avvolgerla con una leccata lenta e bagnata che fa vibrare tutto il suo ventre. Il suono umido nella sala ti accende il sangue quanto manda in tilt l'autocontrollo di **{N}**."
+      ]
     },
     {
       "id": "sm_gola_2",
@@ -73,7 +83,12 @@
       "selfLib": 14,
       "ds": -2,
       "desc": "[Gola Lv.2] Avvolgi il sesso di {N} con labbra calde e risucchio continuo.",
-      "prose": "Ti stringi ai fianchi di **{N}** prendendol{o/a} subito tra le labbra calde con un risucchio umido e impudente: le dita di **{N}** affondano nei tuoi capelli mentre le sue ginocchia iniziano a vacillare!"
+      "prose": "Serrando le labbra umide attorno alla carne calda di **{N}**, inizi un risucchio rapido, ritmato e affamato mentre le guance si incavano ad ogni tiro. **{N}** impreca sottovoce stringendoti i capelli tra le dita, la guardia completamente dimenticata mentre il piacere gli sale come una marea.",
+      "proses": [
+        "Serrando le labbra umide attorno alla carne calda di **{N}**, inizi un risucchio rapido, ritmato e affamato mentre le guance si incavano ad ogni tiro. **{N}** impreca sottovoce stringendoti i capelli tra le dita, la guardia completamente dimenticata mentre il piacere gli sale come una marea.",
+        "Abbassi e sollevi la testa con un ritmo serrato e bagnato, facendo scivolare la lingua vorticosa ad ogni risalita e succhiando con forza famelica. I fianchi di **{N}** sussultano in avanti da soli e il suo respiro si spezza in gemiti corti e incontrollabili.",
+        "Tieni le mani dietro la schiena per mostrare quanto sei arres{o/a} e lavori soltanto con bocca, labbra e risucchio frenetico su **{N}**. Un filo di saliva lucida ti scende sul mento mentre le ginocchia del tuo avversario cominciano a farsi molli."
+      ]
     },
     {
       "id": "sm_gola_4",
@@ -88,7 +103,12 @@
       "ds": -2,
       "defDown": 2,
       "desc": "[Gola Lv.4] Rilassi completamente la gola accogliendo ogni spinta fino in fondo (-2 DEF, alta Libido).",
-      "prose": "Rilassi la mascella e la gola allenata lasciando che **{N}** affondi senza incontrare alcuna resistenza: la saliva ti cola sul petto mentre gli occhi di **{N}** si spalancano travolti dal piacere puro!"
+      "prose": "Rilassi completamente il collo, guardi **{N}** negli occhi lucidi e spalanchi la gola accogliendo ogni centimetro fino in fondo senza un solo colpo di tosse. Sentire le tue labbra premute contro il suo pube e il calore stretto della tua gola fa rovesciare indietro la testa di **{N}** in un gemito strozzato.",
+      "proses": [
+        "Rilassi completamente il collo, guardi **{N}** negli occhi lucidi e spalanchi la gola accogliendo ogni centimetro fino in fondo senza un solo colpo di tosse. Sentire le tue labbra premute contro il suo pube e il calore stretto della tua gola fa rovesciare indietro la testa di **{N}** in un gemito strozzato.",
+        "Annulli ogni riflesso e affondi con il viso dritto contro il bacino bollente di **{N}**, restando fermo laggiù per tre battiti infiniti mentre la tua gola pulsa e si contrae attorno a lui. Quando risali con la bocca lucida di bava e il respiro caldo, **{N}** trema da capo a piedi.",
+        "«Fino in fondo...» Ti abbandoni senza freno sul sesso di **{N}** inghiottendolo tutto con una naturalezza sconvolgente: le lacrime agli angoli degli occhi e il suono umido della gola aperta mandano in frantumi ogni resistenza di **{N}**."
+      ]
     },
     {
       "id": "sm_gola_5",
@@ -103,7 +123,12 @@
       "ds": -2,
       "sbilancia": true,
       "desc": "[Gola Lv.5] Afferri i fianchi del nemico e ti sbatti la sua carne in gola da solo (Sbilancia + alta Libido).",
-      "prose": "Invece di aspettare, agganci con entrambe le mani le natiche di **{N}** e tiri il suo bacino dritto contro la tua faccia, sbattendoti in gola a ritmo furioso finché **{N}** non perde l'equilibrio gemendo roco!"
+      "prose": "Afferri con entrambe le mani i fianchi sodi di **{N}** e inizi a spingerti la testa avanti e indietro da sol{o/a} in un facefuck feroce e autoinflitto. Gli schiocchi bagnati, il mento fradicio di saliva e la foga con cui ti fai usare la bocca fanno perdere completamente il lume della ragione a **{N}**.",
+      "proses": [
+        "Afferri con entrambe le mani i fianchi sodi di **{N}** e inizi a spingerti la testa avanti e indietro da sol{o/a} in un facefuck feroce e autoinflitto. Gli schiocchi bagnati, il mento fradicio di saliva e la foga con cui ti fai usare la bocca fanno perdere completamente il lume della ragione a **{N}**.",
+        "Non aspetti nemmeno che **{N}** muova il bacino: gli pianti le dita nei glutei e ti sbatti la bocca addosso con colpi profondi, sporchi e implacabili, soffocando i tuoi stessi gemiti contro la sua carne calda. **{N}** ringhia piegandosi in avanti, travolto dalla tua fame estrema.",
+        "Trasformi la tua bocca in uno strumento di pura lussuria: tiri **{N}** contro il tuo viso con ritmo selvaggio, lasciando che la saliva coli fino al petto mentre gli occhi di **{N}** si velano di un piacere quasi insopportabile."
+      ]
     },
     {
       "id": "sm_gola_7",
@@ -118,7 +143,12 @@
       "ds": -3,
       "defDown": 3,
       "desc": "[Gola Lv.7] Premi il naso sul pube del nemico inghiottendo tutto fino a vibrare con la gola (-3 DEF).",
-      "prose": "Ti premi contro l'inguine bollente di **{N}** fino alla radice tenendo l'aria bloccata e facendo vibrare le pareti della gola con un gemito profondo: una scarica elettrica piega all'indietro la schiena di **{N}**!"
+      "prose": "Spingi il viso ancora più a fondo contro l'inguine di **{N}** bloccandoti il respiro contro la sua pelle sudata e restando immobile mentre la mancanza d'aria ti fa girare la testa nel Subspace. Sentirti fremere e mugolare soffocat{o/a} contro il suo sesso accende in **{N}** un brivido sadico e travolgente.",
+      "proses": [
+        "Spingi il viso ancora più a fondo contro l'inguine di **{N}** bloccandoti il respiro contro la sua pelle sudata e restando immobile mentre la mancanza d'aria ti fa girare la testa nel Subspace. Sentirti fremere e mugolare soffocat{o/a} contro il suo sesso accende in **{N}** un brivido sadico e travolgente.",
+        "Chiudi gli occhi e ti premi con forza contro il pube bollente di **{N}**, togliendoti l'aria apposta per assaporare il suo odore caldo e far vibrare i tuoi gemiti chiusi dritti sui suoi nervi più sensibili. **{N}** trattiene il fiato con le cosce in fiamme, stordito dalla tua devozione estrema.",
+        "Resti inchiodat{o/a} in fondo finché il cuore non ti martella nelle tempie e un rivolo caldo ti bagna le guance: quando riprendi aria con un rantolo umido, **{N}** è già sull'orlo del crollo."
+      ]
     },
     {
       "id": "sm_gola_8",
@@ -133,7 +163,12 @@
       "ds": -3,
       "strip": true,
       "desc": "[Gola Lv.8] Servizio orale fradicio di saliva e gemiti che distrugge ogni autocontrollo nemico.",
-      "prose": "Trasformi la tua bocca in una trappola bollente e fradicia di saliva, alternando colpi profondissimi a leccate mirate sul punto più sensibile: **{N}** dimentica perfino di tenere in mano l'arma!"
+      "prose": "La saliva cola abbondante dalle tue labbra gonfie mentre lavori **{N}** con una foga completamente persa, mescolando leccate voraci, risucchi sonori e affondi profondi fino alla base. Il suono osceno e bagnato riempie l'aria e trasforma il combattimento in pura dipendenza carnale.",
+      "proses": [
+        "La saliva cola abbondante dalle tue labbra gonfie mentre lavori **{N}** con una foga completamente persa, mescolando leccate voraci, risucchi sonori e affondi profondi fino alla base. Il suono osceno e bagnato riempie l'aria e trasforma il combattimento in pura dipendenza carnale.",
+        "Con gli occhi ormai lucidi di Subspace e il mento lucido di umori, non concedi un secondo di pausa a **{N}**: la lingua avvolge, stuzzica e divora mentre le tue dita gli stringono le cosce per impedirgli di arretrare davanti all'onda di piacere.",
+        "Ogni colpo della tua bocca sporca e instancabile svuota le gambe di **{N}** un po' di più: le sue imprecazioni si sono trasformate in gemiti rochi e suppliche senza più pudore."
+      ]
     },
     {
       "id": "sm_gola_10",
@@ -148,7 +183,12 @@
       "ds": -4,
       "defDown": 4,
       "desc": "[Gola Lv.10 MASTER] Maestria orale assoluta: porta quasi istantaneamente {N} Al Culmine (-4 DEF)!",
-      "prose": "Con la maestria assoluta della tua gola ormai temprata da decine di lotte, avvolgi **{N}** in un vortice implacabile di lingua, risucchio profondo e vibrazioni interne: **{N}** urla senza ritegno sul bordo dello svuotamento totale!"
+      "prose": "Raggiungi lo zenit assoluto della sottomissione orale: i tuoi occhi spalancati brillano di estasi nera mentre gola, lingua e labbra si muovono in una sinfonia umida e implacabile su **{N}**. Ogni nervo del tuo avversario va in fiamme, le mani gli tremano nei tuoi capelli e il suo corpo si inarca prossimo allo svuotamento totale.",
+      "proses": [
+        "Raggiungi lo zenit assoluto della sottomissione orale: i tuoi occhi spalancati brillano di estasi nera mentre gola, lingua e labbra si muovono in una sinfonia umida e implacabile su **{N}**. Ogni nervo del tuo avversario va in fiamme, le mani gli tremano nei tuoi capelli e il suo corpo si inarca prossimo allo svuotamento totale.",
+        "Senza più un filo d'orgoglio né di fatica, ti perdi completamente nell'arte di svuotare **{N}** con la bocca: risucchi profondi, vibrazioni di gola e baci bagnati sull'inguine trasformano il tuo avversario in un fascio di spasmi alla tua mercé dal basso.",
+        "La tua bocca diventa una trappola di velluto bollente a cui nessuno nei Bassifondi può resistere: **{N}** crolla con la schiena contro l'aria, gli occhi rovesciati indietro mentre la sua volontà si liquefa tra le tue labbra."
+      ]
     },
     {
       "id": "sm_anale_0",
@@ -162,7 +202,12 @@
       "selfLib": 16,
       "ds": -1,
       "desc": "[Anale Lv.0] Ti pieghi in avanti esponendo il culo: carica la tua Voglia (+16) e distrae {N}.",
-      "prose": "Ti volti di schiena piegandoti sui gomiti e inarchi le natiche verso **{N}** con uno sguardo provocante sopra la spalla: il sangue corre subito all'inguine del tuo avversario!"
+      "prose": "Volti le spalle a **{N}** con lentezza studiata, inarchi bene la schiena e spingi indietro le natiche oscillandole proprio davanti al suo sguardo. Un'occhiata sporca lanciata sopra la spalla — «Guarda pure... è tutto qui per te» — fa schizzare il sangue alla testa di **{N}**.",
+      "proses": [
+        "Volti le spalle a **{N}** con lentezza studiata, inarchi bene la schiena e spingi indietro le natiche oscillandole proprio davanti al suo sguardo. Un'occhiata sporca lanciata sopra la spalla — «Guarda pure... è tutto qui per te» — fa schizzare il sangue alla testa di **{N}**.",
+        "Ti pieghi in avanti appoggiando le mani sulle ginocchia, mettendo in mostra la curva piena del posteriore e ondeggiando piano i fianchi verso **{N}**. Il respiro del tuo avversario si fa immediatamente pesante mentre gli occhi restano incollati al tuo invito sfacciato.",
+        "Abbassi il petto e sollevi il bacino con una posa così esplicita e arrendevole che **{N}** esita a colpire, ipnotizzat{o/a} dalla pelle calda che gli stai offrendo senza alcuna vergogna."
+      ]
     },
     {
       "id": "sm_anale_1",
@@ -176,7 +221,12 @@
       "selfLib": 14,
       "ds": -1,
       "desc": "[Anale Lv.1] Spingi indietro il sedere strusciandoti sull'inguine nemico (+Libido a entrambi).",
-      "prose": "Arretri di scatto incollando le tue natiche calde al bacino di **{N}** e ondeggi lento contro di lui/lei finché non gli strappi un respiro roco e una stretta nervosa sui fianchi!"
+      "prose": "Arretri contro **{N}** e premi le natiche sode dritto contro il suo bacino, strusciandoti su e giù con un movimento lento, caldo e inequivocabile. Senti il suo corpo irrigidirsi contro la tua schiena mentre un gemito basso gli sfugge troppo tardi per nasconderlo.",
+      "proses": [
+        "Arretri contro **{N}** e premi le natiche sode dritto contro il suo bacino, strusciandoti su e giù con un movimento lento, caldo e inequivocabile. Senti il suo corpo irrigidirsi contro la tua schiena mentre un gemito basso gli sfugge troppo tardi per nasconderlo.",
+        "Senza lasciargli spazio per ricomporsi, incastri il tuo sedere tra le cosce di **{N}** e strofini i fianchi contro il suo inguine bollente, facendo correre una scossa elettrica attraverso ogni strato di pelle e stoffa.",
+        "Ti abbandoni indietro sul petto di **{N}** muovendo le chiappe in cerchi lenti e provocanti contro il suo sesso teso: l'attrito accende subito il tuo Subspace e ruba ogni lucidità al nemico."
+      ]
     },
     {
       "id": "sm_anale_2",
@@ -191,7 +241,12 @@
       "ds": -2,
       "defDown": 2,
       "desc": "[Anale Lv.2] Allarghi le chiappe con le mani sfidando {N} a prenderti (-2 DEF, +Libido).",
-      "prose": "Porti entrambe le mani dietro la schiena spalancando le natiche davanti agli occhi dilatati di **{N}**: «Avanti, fammi vedere cosa sai fare!» L'autocontrollo di **{N}** si incrina all'istante!"
+      "prose": "Ti pieghi a novanta davanti a **{N}**, afferri le tue stesse natiche con entrambe le mani e le spalanchi senza pudore mostrando il tuo ingresso caldo che si contrae al contatto dell'aria. «Lo vedi quanto è pronto?» Gli occhi di **{N}** si dilatano di pura brama predatoria.",
+      "proses": [
+        "Ti pieghi a novanta davanti a **{N}**, afferri le tue stesse natiche con entrambe le mani e le spalanchi senza pudore mostrando il tuo ingresso caldo che si contrae al contatto dell'aria. «Lo vedi quanto è pronto?» Gli occhi di **{N}** si dilatano di pura brama predatoria.",
+        "Con lo sguardo voltato indietro e un sorriso umido, scosti le chiappe e fai scivolare le tue stesse dita sul tuo anello stretto finché non luccica davanti a **{N}**. L'esibizione oscena manda in fumo la sua guardia in un solo istante.",
+        "Apri le natiche con lentezza esasperante invitando **{N}** a guardare da vicino mentre il tuo corpo freme di calore: il respiro del tuo avversario diventa roco e affannoso."
+      ]
     },
     {
       "id": "sm_anale_4",
@@ -205,7 +260,12 @@
       "selfLib": 18,
       "ds": -2,
       "desc": "[Anale Lv.4] Contrai e rilasci il muscolo allenato attorno a {N} togliendogli/le il fiato.",
-      "prose": "Accogli la spinta di **{N}** senza arretrare e stringi ritmicamente l'anello ormai allenato con una morsa calda e implacabile: **{N}** caccia un gemito strozzato perdendo il controllo del proprio ritmo!"
+      "prose": "Quando **{N}** si avvicina o affonda, contrai ritmicamente i muscoli interni con una precisione calibrata che gli strappa un ringhio di puro stupore. Ogni stretta calda e avvolgente fa tremare le ginocchia di **{N}** mentre la febbre ti sale lungo tutta la spina dorsale.",
+      "proses": [
+        "Quando **{N}** si avvicina o affonda, contrai ritmicamente i muscoli interni con una precisione calibrata che gli strappa un ringhio di puro stupore. Ogni stretta calda e avvolgente fa tremare le ginocchia di **{N}** mentre la febbre ti sale lungo tutta la spina dorsale.",
+        "Trasformi la tua resa posteriore in una morsa bollente: ti stringi attorno al contatto di **{N}** alternando rilascio profondo e contrazioni lente che gli fanno perdere il controllo del respiro.",
+        "Con un gemito basso e studiato serri i muscoli profondi proprio sull'apice del movimento di **{N}**, intrappolando il suo piacere in un vortice da cui non vuole più uscire."
+      ]
     },
     {
       "id": "sm_anale_5",
@@ -220,7 +280,12 @@
       "ds": -2,
       "sbilancia": true,
       "desc": "[Anale Lv.5] Ribalti il ritmo cavalcando indietro con spinte furiose (Sbilancia + alta Libido).",
-      "prose": "Prendi in mano il ritmo dal basso rimbalzando forte indietro contro il bacino di **{N}** con schiocchi secchi di carne: il piacere improvviso taglia le gambe a **{N}** lasciandol{o/a} sbilanciat{o/a}!"
+      "prose": "Prendi tu il ritmo da sotto: sbatti i fianchi indietro contro **{N}** in una cavalcata posteriore sfacciata e furiosa, facendo schioccare pelle contro pelle a ogni colpo. **{N}** ti afferra la vita con le nocche bianche, completamente travolto dal calore e dalla velocità delle tue spinte.",
+      "proses": [
+        "Prendi tu il ritmo da sotto: sbatti i fianchi indietro contro **{N}** in una cavalcata posteriore sfacciata e furiosa, facendo schioccare pelle contro pelle a ogni colpo. **{N}** ti afferra la vita con le nocche bianche, completamente travolto dal calore e dalla velocità delle tue spinte.",
+        "Inarchi la schiena all'estremo e spingi le natiche contro l'inguine di **{N}** con colpi secchi, profondi e spudorati, gemendo forte il suo nome a ogni impatto. La sala risuona degli schiocchi umidi mentre l'autocontrollo di **{N}** va in briciole.",
+        "Non aspetti di essere pres{o/a}: sei tu a divorare **{N}** dal basso, guidando il suo sesso a fondo nel tuo corpo con spinte selvagge che vi lasciano entrambi fradici di sudore."
+      ]
     },
     {
       "id": "sm_anale_7",
@@ -235,7 +300,12 @@
       "ds": -3,
       "defDown": 3,
       "desc": "[Anale Lv.7] Il tuo anello dilatato e pulsante munge letteralmente le forze del nemico (-3 DEF).",
-      "prose": "Guidi **{N}** fino alla base lasciando che le tue pareti interne bollenti e muscolose lo/la mungano a ondate continue: gli occhi di **{N}** si rovesciano all'indietro travolti dal piacere!"
+      "prose": "Avvolgi profondamente **{N}** nel calore stretto del tuo corpo e inizi un movimento circolare lento, viscerale e inesorabile che munge ogni goccia di energia dal suo bacino. **{N}** geme a denti stretti con gli occhi chiusi, incapace di opporsi a un piacere così totale.",
+      "proses": [
+        "Avvolgi profondamente **{N}** nel calore stretto del tuo corpo e inizi un movimento circolare lento, viscerale e inesorabile che munge ogni goccia di energia dal suo bacino. **{N}** geme a denti stretti con gli occhi chiusi, incapace di opporsi a un piacere così totale.",
+        "Resti immobile con i fianchi schiacciati contro **{N}** e lasci che siano solo le contrazioni interne profonde a lavorare senza tregua: ondata dopo ondata, senti le sue gambe cedere e il suo respiro spezzarsi.",
+        "Ogni spasmo del tuo corpo arreso avvolge **{N}** come una guaina bollente e viva, risucchiandogli via forza, rabbia e lucidità in un'unica spirale di estasi."
+      ]
     },
     {
       "id": "sm_anale_8",
@@ -250,7 +320,12 @@
       "ds": -3,
       "selfHp": 10,
       "desc": "[Anale Lv.8] Trasformi ogni spinta anale brutale in pura carica (+10 HP a te, enorme Libido nemica).",
-      "prose": "In pieno Subspace assorbi ogni spinta feroce con gemiti estasiati che ti rigenerano (+10 HP) mentre spingi il culo sempre più forte contro **{N}** fino a portarl{o/a} a un soffio dal crollo!"
+      "prose": "Completamente immers{o/a} nel Subspace, offri il tuo posteriore con un'avidità insaziabile, spingendo indietro fino all'ultimo centimetro e ansimando forte: «Più a fondo! Non fermarti!» La tua fame sporca travolge **{N}** facendogli bruciare ogni freno inibitorio.",
+      "proses": [
+        "Completamente immers{o/a} nel Subspace, offri il tuo posteriore con un'avidità insaziabile, spingendo indietro fino all'ultimo centimetro e ansimando forte: «Più a fondo! Non fermarti!» La tua fame sporca travolge **{N}** facendogli bruciare ogni freno inibitorio.",
+        "Il calore che emani è quasi febbrile: ti apri senza più alcun limite accogliendo ogni spinta di **{N}** con gemiti rochi e brividi continui che contagiano subito anche lui di una lussuria feroce.",
+        "Le tue cosce tremano, il sudore scivola lungo la schiena inarcata e ogni spinta di ritorno trasforma **{N}** in una preda del suo stesso piacere."
+      ]
     },
     {
       "id": "sm_anale_10",
@@ -265,7 +340,12 @@
       "ds": -4,
       "defDown": 4,
       "desc": "[Anale Lv.10 MASTER] Dilatazione e controllo interno assoluti: svuota qualsiasi avversario (-4 DEF)!",
-      "prose": "Con un controllo pelvico irreale inghiotti ogni centimetro di **{N}** in una morsa calda, elastica e insaziabile che risucchia letteralmente tutta la sua resistenza fino all'orlo dell'orgasmo!"
+      "prose": "Il tuo corpo diventa un abisso di puro piacere in cui **{N}** precipita senza scampo: schiacci i fianchi indietro inghiottendo ogni spinta fino in fondo mentre le tue contrazioni profonde lo mungono con una perfezione disumana. **{N}** urla un gemito strozzato, svuotato di ogni forza e ormai tuo schiavo dal basso.",
+      "proses": [
+        "Il tuo corpo diventa un abisso di puro piacere in cui **{N}** precipita senza scampo: schiacci i fianchi indietro inghiottendo ogni spinta fino in fondo mentre le tue contrazioni profonde lo mungono con una perfezione disumana. **{N}** urla un gemito strozzato, svuotato di ogni forza e ormai tuo schiavo dal basso.",
+        "Raggiungi la maestria suprema del piacere posteriore: alterni colpi violenti di bacino a strette interne bollenti finché gli occhi di **{N}** non si velano di bianco e le sue mani non si aggrappano disperate alla tua vita.",
+        "Un ritmo perfetto di resa assoluta e mungitura feroce: mentre tu brilli di estasi nel Subspace, **{N}** crolla sopra la tua schiena completamente svuotato."
+      ]
     },
     {
       "id": "sm_dol_0",
@@ -280,7 +360,12 @@
       "selfHp": 8,
       "ds": -1,
       "desc": "[Dolore Lv.0] Offri la pelle ai colpi: accende subito il tuo Subspace (+22 Voglia, +8 HP) e turba {N}.",
-      "prose": "Spalanchi le braccia offrendo il petto segnato a **{N}** con un sorriso sporco e lucido: «Tutto qui quello che sai fare? Fammi sentire male sul serio!» Il tuo piacere nel dolore spiazza ed eccita **{N}**!"
+      "prose": "Spalanchi le braccia offrendo il petto scoperto e il collo caldo a **{N}** con un sorriso sporco e gli occhi che brillano di sfida masochista: «Tutto qui quello che sai fare? Dai, fammi sentire male sul serio!» Il piacere evidente che provi nel bruciore spiazza ed eccita ferocemente **{N}**.",
+      "proses": [
+        "Spalanchi le braccia offrendo il petto scoperto e il collo caldo a **{N}** con un sorriso sporco e gli occhi che brillano di sfida masochista: «Tutto qui quello che sai fare? Dai, fammi sentire male sul serio!» Il piacere evidente che provi nel bruciore spiazza ed eccita ferocemente **{N}**.",
+        "Fai un passo verso il pugno o l'arma di **{N}** senza schivare, inarcando il busto e leccandoti le labbra: «Colpiscimi più forte... voglio vedere se riesci davvero a farmi gemere.» Il misto di sfida e abbandono fa salire il sangue alla testa di **{N}**.",
+        "Abbassi del tutto la guardia e ti stringi il petto con le mani fissando **{N}** con fame sporca: «Avanti, lasciami il tuo segno addosso!» La tua perversione accende una scintilla predatoria negli occhi del nemico."
+      ]
     },
     {
       "id": "sm_dol_1",
@@ -295,7 +380,12 @@
       "selfHp": 10,
       "ds": -1,
       "desc": "[Dolore Lv.1] Esponi le natiche chiedendo schiaffi (+20 Voglia, +10 HP, alza Libido di {N}).",
-      "prose": "Ti pieghi offrendo le chiappe già arrossate a **{N}** invitandol{o/a} a colpire: lo schiocco del suo palmo ti incendia di brividi caldi (+10 HP) mentre vedi il respiro di **{N}** farsi subito pesante!"
+      "prose": "Ti pieghi in avanti porgendo le natiche esposte a **{N}** e ti schiaffeggi tu stess{o/a} una chiappa per fargli sentire lo schiocco: «Qui. Voglio che me le fai diventare rosse fuoco.» **{N}** deglutisce a vuoto con lo sguardo fisso sulla tua pelle che già freme.",
+      "proses": [
+        "Ti pieghi in avanti porgendo le natiche esposte a **{N}** e ti schiaffeggi tu stess{o/a} una chiappa per fargli sentire lo schiocco: «Qui. Voglio che me le fai diventare rosse fuoco.» **{N}** deglutisce a vuoto con lo sguardo fisso sulla tua pelle che già freme.",
+        "Inarchi la schiena offrendo il posteriore teso alle mani e all'arma di **{N}**, sussurrando con voce tremante: «Puniscimi bene... prometto che conto ogni colpo.» L'invito allo spanking fa impennare la libido di entrambi.",
+        "Scosti ogni tessuto dalle natiche e le spingi verso **{N}** con un sorriso provocatorio: la vista della tua pelle offerta ai colpi risveglia tutta la sua crudeltà carnale."
+      ]
     },
     {
       "id": "sm_dol_2",
@@ -311,7 +401,12 @@
       "ds": -2,
       "defDown": 2,
       "desc": "[Dolore Lv.2] Leccandoti il labbro ferito spezzi la sicurezza di {N} (+14 HP, -2 DEF nemico).",
-      "prose": "Passi la lingua sul segno rosso lasciato da **{N}** ridendo basso col respiro caldo: vedere che ogni colpo ti accende invece di fermarti manda in tilt la guardia di **{N}**!"
+      "prose": "Dopo l'ultimo colpo ti passi lentamente le dita sul segno rosso caldo sulla tua pelle, poi porti la mano alle labbra con un sorriso lucido e malato che fa venire i brividi a **{N}**. Più prova a piegarti col dolore, più i tuoi occhi brillano di godimento puro.",
+      "proses": [
+        "Dopo l'ultimo colpo ti passi lentamente le dita sul segno rosso caldo sulla tua pelle, poi porti la mano alle labbra con un sorriso lucido e malato che fa venire i brividi a **{N}**. Più prova a piegarti col dolore, più i tuoi occhi brillano di godimento puro.",
+        "Un rivolo caldo ti brucia sulla pelle e invece di arretrare ti lasci sfuggire un gemito basso e soddisfatto, guardando **{N}** come se ti avesse appena fatto il regalo più dolce: «Ancora... proprio lì.»",
+        "Il bruciore sulla carne ti fa inarcare il petto con un brivido di piacere così autentico da lasciare **{N}** ipnotizzato e acceso di una voglia quasi incontrollabile."
+      ]
     },
     {
       "id": "sm_dol_4",
@@ -326,7 +421,12 @@
       "selfHp": 20,
       "ds": -2,
       "desc": "[Dolore Lv.4] Trasformi le ferite in pura endorfina (+20 HP, +24 Voglia a te, +30 Libido a {N}).",
-      "prose": "Ti getti contro l'impatto di **{N}** lasciando che il bruciore esploda in un'ondata di endorfine pure: le ferite si placano (+20 HP) mentre ti incolli bollente al petto del nemico!"
+      "prose": "Incassi la tensione trasformando ogni livido e ogni bruciore in un'ondata densa di endorfine bollenti: il respiro si fa profondo, la pelle arrossata sembra quasi immune al male e il tuo corpo freme di una forza sensuale che fa vacillare **{N}**.",
+      "proses": [
+        "Incassi la tensione trasformando ogni livido e ogni bruciore in un'ondata densa di endorfine bollenti: il respiro si fa profondo, la pelle arrossata sembra quasi immune al male e il tuo corpo freme di una forza sensuale che fa vacillare **{N}**.",
+        "Ti lanci contro la pressione di **{N}** accogliendo l'impatto a braccia aperte: la scarica di dolore ti rigenera i nervi e ti avvolge in un'aura calda di piacere che manda fuori fase il tuo avversario.",
+        "«Il tuo dolore è solo benzina per me.» Mentre il tuo corpo assorbe ogni colpo trasformandolo in calore vitale, **{N}** resta spiazzato e visibilmente eccitato dalla tua resistenza."
+      ]
     },
     {
       "id": "sm_dol_5",
@@ -341,7 +441,12 @@
       "selfHp": 14,
       "ds": -2,
       "desc": "[Dolore Lv.5] Incassi il graffio e rispondi affondando i denti sul collo di {N} (+Libido e HP).",
-      "prose": "Lasci che le unghie di **{N}** ti segnino la schiena godendoti la scossa, poi affondi i denti sul suo collo caldo strappandole un urlo carico di adrenalina e desiderio!"
+      "prose": "Ti stringi addosso a **{N}**, gli afferri la mano per premerla con forza sul tuo capezzolo sensibile e intanto affondi i denti nella sua spalla sudata. Il morso caldo e il pizzico feroce scatenano una scarica condivisa di dolore e lussuria che vi lascia entrambi senza fiato.",
+      "proses": [
+        "Ti stringi addosso a **{N}**, gli afferri la mano per premerla con forza sul tuo capezzolo sensibile e intanto affondi i denti nella sua spalla sudata. Il morso caldo e il pizzico feroce scatenano una scarica condivisa di dolore e lussuria che vi lascia entrambi senza fiato.",
+        "Avvicini la bocca al collo di **{N}** lasciandogli un morso secco mentre lo inviti a stringerti più forte la carne fino a farti gemere: il confine tra male e piacere sparisce del tutto.",
+        "Le tue unghie graffiano i fianchi di **{N}** proprio mentre offri la tua pelle al suo morso: uno scambio selvaggio di brividi roventi che fa esplodere la sua libido."
+      ]
     },
     {
       "id": "sm_dol_7",
@@ -357,7 +462,12 @@
       "ds": -3,
       "defDown": 3,
       "desc": "[Dolore Lv.7] Ogni livido ti porta in estasi assoluta (+26 HP, carica Subspace, -3 DEF nemico).",
-      "prose": "Più **{N}** colpisce duro, più gemi apertamente inarcando il corpo lucido di sudore: la tua estasi masochista ipnotizza **{N}** scatenando una fame sporca che gli fa crollare le difese!"
+      "prose": "Quando l'impatto arriva, inarchi la schiena con un grido roco di puro godimento, tremando dalla testa ai piedi mentre il dolore si scioglie in un orgasmo mentale di Subspace. Vederti godere così sotto i colpi manda **{N}** completamente in tilt.",
+      "proses": [
+        "Quando l'impatto arriva, inarchi la schiena con un grido roco di puro godimento, tremando dalla testa ai piedi mentre il dolore si scioglie in un orgasmo mentale di Subspace. Vederti godere così sotto i colpi manda **{N}** completamente in tilt.",
+        "Ogni sferzata e ogni livido risvegliano una febbre dolcissima lungo le tue cosce: ansimi con gli occhi socchiusi e le labbra umide, trasformando la brutalità di **{N}** nella tua estasi migliore.",
+        "Ti concedi ai colpi come a una carezza proibita: il suono dei tuoi gemiti carichi di piacere dopo ogni impatto spezza l'autocontrollo di **{N}**."
+      ]
     },
     {
       "id": "sm_dol_8",
@@ -373,7 +483,12 @@
       "ds": -3,
       "sbilancia": true,
       "desc": "[Dolore Lv.8] Entri in trance masochista rigenerando +32 HP e travolgendo {N} con la tua fame.",
-      "prose": "In piena trance di endorfine avanzi dritto attraverso i colpi di **{N}** sorridendo con gli occhi dilatati: il nemico indietreggia sbilanciato mentre gli piombi addosso bollente!"
+      "prose": "Entri in una trance masochista profonda: il dolore non ti frena più di un millimetro, scorre nelle vene come vino bollente mentre avanzi verso **{N}** con gli occhi lucidi e un sorriso affamato che gli fa tremare la mano.",
+      "proses": [
+        "Entri in una trance masochista profonda: il dolore non ti frena più di un millimetro, scorre nelle vene come vino bollente mentre avanzi verso **{N}** con gli occhi lucidi e un sorriso affamato che gli fa tremare la mano.",
+        "Sotto la tua pelle arrossata pulsa solo estasi pura: accogli ogni colpo con un gemito basso e uno sguardo così carico di desiderio da costringere **{N}** a subire il contagio della tua febbre.",
+        "Nulla può più spezzarti quando il male diventa il tuo afrodisiaco: la tua postura arresa e incrollabile porta **{N}** dritto verso il culmine."
+      ]
     },
     {
       "id": "sm_dol_10",
@@ -389,7 +504,12 @@
       "ds": -4,
       "defDown": 4,
       "desc": "[Dolore Lv.10 MASTER] Il dolore ti nutre del tutto (+42 HP, Subspace istantaneo, enorme Libido a {N})!",
-      "prose": "Ogni ferita sul tuo corpo diventa pura benzina di piacere: ti abbandoni con tale intensità davanti a **{N}** da risvegliare la sua perversione più oscura, piegandol{o/a} senza nemmeno alzare un pugno!"
+      "prose": "Sei il Martire del Piacere: ogni graffio, frustata e presa su di te esplode in una cascata di endorfine e calore liquido che ti rigenera completamente mentre trascina **{N}** nella follia carnale. Guardarti godere senza limite davanti ai suoi occhi gli scioglie ogni difesa.",
+      "proses": [
+        "Sei il Martire del Piacere: ogni graffio, frustata e presa su di te esplode in una cascata di endorfine e calore liquido che ti rigenera completamente mentre trascina **{N}** nella follia carnale. Guardarti godere senza limite davanti ai suoi occhi gli scioglie ogni difesa.",
+        "Sanguini piacere e respiri fuoco: le tue labbra socchiuse, la pelle marchiata e il tremito di pura estasi mentre chiedi ancora di più mandano in cortocircuito la mente di **{N}**.",
+        "Dolore e orgasmo sono ormai la stessa cosa: la tua resa masochista assoluta travolge l'intera sala e svuota **{N}** di ogni resistenza."
+      ]
     },
     {
       "id": "sm_bnd_0",
@@ -403,7 +523,12 @@
       "selfLib": 18,
       "ds": -1,
       "desc": "[Bondage Lv.0] Offri i polsi uniti al nemico: +18 Voglia a te e distrai {N} (+Libido).",
-      "prose": "Unisci lentamente i polsi davanti al petto offrendoli a **{N}** con lo sguardo abbassato: «Legami pure se hai il coraggio di usarmi.» Il lampo di arroganza che attraversa **{N}** gli abbassa subito la guardia!"
+      "prose": "Avanzi di un passo verso **{N}** e gli porgi entrambi i polsi uniti davanti al petto con gli occhi bassi ma carichi di malizia: «Legami pure se hai paura che scappi...» Il gesto di consegna volontaria manda una scossa elettrica dritta all'inguine di **{N}**.",
+      "proses": [
+        "Avanzi di un passo verso **{N}** e gli porgi entrambi i polsi uniti davanti al petto con gli occhi bassi ma carichi di malizia: «Legami pure se hai paura che scappi...» Il gesto di consegna volontaria manda una scossa elettrica dritta all'inguine di **{N}**.",
+        "Incroci i polsi davanti al corpo e sollevi lo sguardo lucido su **{N}** offrendoti ai suoi vincoli senza lottare. L'idea di averti legat{o/a} e inerme distrae subito **{N}** accendendogli una voglia feroce.",
+        "«Prendimi i polsi, dai.» La facilità sfacciata con cui ti consegni alle mani di **{N}** trasforma lo scontro in un gioco di dominio dove è la sua stessa eccitazione a tradirlo."
+      ]
     },
     {
       "id": "sm_bnd_1",
@@ -417,7 +542,12 @@
       "selfLib": 16,
       "ds": -1,
       "desc": "[Bondage Lv.1] Metti la mano di {N} sul tuo Collare Spezzato accendendo il controllo.",
-      "prose": "Prendi la mano di **{N}** e gliela guidi dritta sul ferro freddo del tuo Collare Spezzato, appoggiando la gola nella sua presa: sentirsi padrone per un attimo manda subito il sangue all'inguine di **{N}**!"
+      "prose": "Afferri la mano di **{N}** e la guidi dritta sul tuo collare spezzato, tirando tu stess{o/a} verso il basso finché il metallo non preme sulla tua gola calda: «Tirami dove vuoi.» Il controllo che gli metti in mano gli fa battere il cuore all'impazzata.",
+      "proses": [
+        "Afferri la mano di **{N}** e la guidi dritta sul tuo collare spezzato, tirando tu stess{o/a} verso il basso finché il metallo non preme sulla tua gola calda: «Tirami dove vuoi.» Il controllo che gli metti in mano gli fa battere il cuore all'impazzata.",
+        "Porgi il collo scoperto a **{N}** lasciandogli agganciare le dita al ferro del collare mentre il tuo respiro caldo gli sfiora il polso. Un brivido di potere assoluto attraversa **{N}**, facendo salire di colpo la sua libido.",
+        "Ti lasci strattonare dal collare con un gemito basso e arrendevole, gli occhi umidi incollati ai suoi: la tua obbedienza immediata lo avvolge come una trappola dolce."
+      ]
     },
     {
       "id": "sm_bnd_2",
@@ -432,7 +562,12 @@
       "ds": -2,
       "defDown": 2,
       "desc": "[Bondage Lv.2] Funziona anche da Legato/Bloccato! Ti contorci strofinandoti su {N} (-2 DEF).",
-      "prose": "Senza nemmeno provare a scappare, ti dimeni lentamente contro il corpo di **{N}** esibendo ogni muscolo teso nei vincoli: il tuo contorcerti impotente accende una vampa immediata in **{N}**!"
+      "prose": "Ti dimeni apposta con lentezza sensuale contro le prese e i vincoli, facendo inarcare il petto, strofinando le cosce l'una contro l'altra e lasciando sfuggire gemiti corti. Ogni tuo movimento apparentemente impotente è uno spettacolo ipnotico che fa bollire il sangue di **{N}**.",
+      "proses": [
+        "Ti dimeni apposta con lentezza sensuale contro le prese e i vincoli, facendo inarcare il petto, strofinando le cosce l'una contro l'altra e lasciando sfuggire gemiti corti. Ogni tuo movimento apparentemente impotente è uno spettacolo ipnotico che fa bollire il sangue di **{N}**.",
+        "Tendi le braccia bloccate e spingi il bacino in avanti ansimando piano: la vista del tuo corpo che si contorce eccitato nei vincoli fa perdere completamente la concentrazione a **{N}**.",
+        "Più sembri intrappolat{o/a}, più il tuo corpo si muove in modo osceno e irresistibile: **{N}** resta imbambolato a guardare i tuoi fianchi mentre la sua guardia scivola via."
+      ]
     },
     {
       "id": "sm_bnd_4",
@@ -447,7 +582,12 @@
       "ds": -2,
       "sbilancia": true,
       "desc": "[Bondage Lv.4] Strisci tra gli stivali di {N} leccandogli le gambe e facendogli perdere l'equilibrio.",
-      "prose": "Scendi a quattro zampe strisciando dritto tra gli stivali di **{N}**, strusciandoti sulle sue cosce e tirandogli i lacci dei pantaloni coi denti finché non vacilla stordit{o/a} dal desiderio!"
+      "prose": "Scendi a quattro zampe davanti a **{N}** con la schiena inarcata e avanzi sulle ginocchia fin sotto le sue gambe, appoggiando la guancia calda contro la sua coscia come un cane al guinzaglio in calore. **{N}** ride piano, ma il suo respiro è già pesante e rotto dalla voglia.",
+      "proses": [
+        "Scendi a quattro zampe davanti a **{N}** con la schiena inarcata e avanzi sulle ginocchia fin sotto le sue gambe, appoggiando la guancia calda contro la sua coscia come un cane al guinzaglio in calore. **{N}** ride piano, ma il suo respiro è già pesante e rotto dalla voglia.",
+        "Strisci con movenze lente e flessuose ai piedi di **{N}** guardandolo dal basso con occhi lucidi e affamati: la tua umiliazione volontaria gli infiamma l'ego e l'inguine nello stesso momento.",
+        "Ti metti in posa da pet obbediente con le natiche alte e il collo offerto, strofinando il viso sulle ginocchia di **{N}** finché non senti tremare le sue mani."
+      ]
     },
     {
       "id": "sm_bnd_5",
@@ -462,7 +602,12 @@
       "ds": -2,
       "strip": true,
       "desc": "[Bondage Lv.5] Usi le corde/vincoli per legarti stretto al corpo di {N} strappandogli gli abiti!",
-      "prose": "Sfrutti il contatto ravvicinato per intrecciare le tue stesse cinghie attorno ai fianchi di **{N}**, tirandol{o/a} addosso a te e strappandole gli abiti in un abbraccio sporco e inseparabile!"
+      "prose": "Chiudi le braccia dietro la schiena come se fossi già in gabbia e offri ogni centimetro del tuo corpo immobile allo sguardo famelico di **{N}**: «Sono tu{o/a}. Fai quello che vuoi con me.» La resa totale lo manda fuori di testa.",
+      "proses": [
+        "Chiudi le braccia dietro la schiena come se fossi già in gabbia e offri ogni centimetro del tuo corpo immobile allo sguardo famelico di **{N}**: «Sono tu{o/a}. Fai quello che vuoi con me.» La resa totale lo manda fuori di testa.",
+        "Resti immobile in posa di sottomissione completa, il petto che si alza e si abbassa veloce, trasformandoti in una preda viva che accende gli istinti più sporchi di **{N}**.",
+        "Offri collo, petto e fianchi senza opporre un solo muscolo: la tua prigionia volontaria fa esplodere il desiderio di **{N}** togliendogli ogni prudenza."
+      ]
     },
     {
       "id": "sm_bnd_7",
@@ -477,7 +622,12 @@
       "ds": -3,
       "defDown": 3,
       "desc": "[Bondage Lv.7] Anche legato o in ginocchio, la tua resa totale ipnotizza {N} (-3 DEF).",
-      "prose": "Inarchi la schiena dal pavimento guardando **{N}** con gli occhi umidi e le labbra socchiuse: la tua impotenza esibita è così intensa che **{N}** abbassa completamente l'arma per toccarti!"
+      "prose": "Rovesciat{o/a} in basso, sollevi le gambe o inclini il busto aprendoti con uno sguardo così carico di promesse oscene da attirare **{N}** dritto nella tua orbita. Da sotto, sei tu a dettare il ritmo del suo respiro e della sua rovina.",
+      "proses": [
+        "Rovesciat{o/a} in basso, sollevi le gambe o inclini il busto aprendoti con uno sguardo così carico di promesse oscene da attirare **{N}** dritto nella tua orbita. Da sotto, sei tu a dettare il ritmo del suo respiro e della sua rovina.",
+        "Anche bloccato a terra riesci a sedurre **{N}** con la voce bassa, le labbra schiuse e il calore liquido che emani: il tuo avversario si china su di te dimenticando di combattere.",
+        "Dal pavimento lo guardi come una sirena incatenata: ogni sospiro e ogni movimento lento delle tue cosce lo spinge sempre più vicino al culmine."
+      ]
     },
     {
       "id": "sm_bnd_8",
@@ -492,7 +642,12 @@
       "ds": -3,
       "sbilancia": true,
       "desc": "[Bondage Lv.8] Ti lasci incatenare solo per chiudere {N} tra le tue cosce sbilanciandolo!",
-      "prose": "Accetti la presa di **{N}** fino all'ultimo centimetro, poi gli/le chiudi di scatto le gambe attorno alla vita inchiodandol{o/a} al tuo bacino bollente senza lasciarlo staccare!"
+      "prose": "Usi i tuoi stessi vincoli per avvolgere il braccio o il collo di **{N}** trascinandolo giù addosso al tuo corpo bollente! Nel groviglio stretto di pelle sudata e corde tese, **{N}** resta impigliato nel tuo calore e perde del tutto l'equilibrio.",
+      "proses": [
+        "Usi i tuoi stessi vincoli per avvolgere il braccio o il collo di **{N}** trascinandolo giù addosso al tuo corpo bollente! Nel groviglio stretto di pelle sudata e corde tese, **{N}** resta impigliato nel tuo calore e perde del tutto l'equilibrio.",
+        "Fai scivolare il guinzaglio o le corde attorno ai fianchi di **{N}** tirandolo contro il tuo petto ansante: chi doveva essere il prigioniero ora tiene l'altro incatenato al proprio desiderio.",
+        "Intrecci le tue gambe attorno a **{N}** mentre i vincoli tintinnano tra voi due, trasformando la sua presa in una trappola bollente di puro piacere."
+      ]
     },
     {
       "id": "sm_bnd_10",
@@ -507,7 +662,12 @@
       "ds": -4,
       "defDown": 4,
       "desc": "[Bondage Lv.10 MASTER] Domini lo scontro stando legato: {N} perde ogni lucidità (-4 DEF)!",
-      "prose": "Dimostri la legge segreta di Kharven: chi sa arrendersi fino in fondo comanda davvero il proprio padrone. Tra gemiti, sguardo devoto e contorsioni nei vincoli porti **{N}** sul bordo dello svenimento di piacere!"
+      "prose": "Sei il Prigioniero Perfetto: immobile nei vincoli eppure padrone assoluto della mente di **{N}**. Ogni tuo tremito, ogni gemito strozzato e ogni sguardo supplichevole dal basso incatenano **{N}** al tuo corpo finché non crolla travolto dalla sua stessa lussuria.",
+      "proses": [
+        "Sei il Prigioniero Perfetto: immobile nei vincoli eppure padrone assoluto della mente di **{N}**. Ogni tuo tremito, ogni gemito strozzato e ogni sguardo supplichevole dal basso incatenano **{N}** al tuo corpo finché non crolla travolto dalla sua stessa lussuria.",
+        "La tua resa totale nei vincoli diventa l'arma più letale di Kharven: **{N}** si perde nel potere che crede di avere su di te, mentre tu gli risucchi via lucidità e controllo fino allo svuotamento.",
+        "Legat{o/a}, sudat{o/a} e irresistibile, governi il ritmo dello scontro da ginocchia e catene finché il tuo avversario non cede completamente."
+      ]
     },
     {
       "id": "sm_edg_0",
@@ -521,7 +681,12 @@
       "selfLib": 28,
       "ds": -1,
       "desc": "[Edging Lv.0] Ti tocchi davanti al nemico per entrare subito in Subspace (+28 Voglia a te!).",
-      "prose": "Infili una mano tra le tue stesse cosce fissando **{N}** dritto negli occhi con il respiro che accelera: ti porti rapidamente verso il Subspace (+28 Voglia) mentre **{N}** resta ipnotizzat{o/a} dallo spettacolo!"
+      "prose": "Senza distogliere gli occhi da **{N}**, fai scivolare una mano giù sul tuo stesso inguine e inizi a toccarti lentamente davanti a lui, schiudendo le labbra in un gemito caldo. Vederti accendere da sol{o/a} nel mezzo della lotta fa schizzare il desiderio di **{N}** alle stelle.",
+      "proses": [
+        "Senza distogliere gli occhi da **{N}**, fai scivolare una mano giù sul tuo stesso inguine e inizi a toccarti lentamente davanti a lui, schiudendo le labbra in un gemito caldo. Vederti accendere da sol{o/a} nel mezzo della lotta fa schizzare il desiderio di **{N}** alle stelle.",
+        "Ti appoggi indietro e fai correre le dita sul tuo petto e poi tra le cosce con gesti lenti e spudorati, sussurrando il nome di **{N}** a ogni brivido. Il tuo spettacolo osceno accende subito il tuo Subspace e ipnotizza il nemico.",
+        "«Guarda cosa mi fai...» Ti accarezzi con arroganza sfacciata davanti agli occhi sbarrati di **{N}**, respirando forte finché l'odore della tua eccitazione non riempie l'aria."
+      ]
     },
     {
       "id": "sm_edg_1",
@@ -536,7 +701,12 @@
       "selfHp": 10,
       "ds": -1,
       "desc": "[Edging Lv.1] Controlli l'eccitazione per stabilizzare il Subspace (+22 Voglia, +10 HP).",
-      "prose": "Trattieni un gemito profondo lasciando che il calore ti salga alla gola senza esplodere: ogni fibra del corpo vibra pronta a reggere qualsiasi assalto (+10 HP, +22 Voglia)!"
+      "prose": "Chiudi gli occhi per un battito e guidi il tuo respiro esattamente lungo il filo rasoio del piacere, accumulando calore bollente nel ventre senza lasciarlo traboccare. L'energia del Subspace ti rigenera il corpo mentre il tuo ansimare lento accende **{N}**.",
+      "proses": [
+        "Chiudi gli occhi per un battito e guidi il tuo respiro esattamente lungo il filo rasoio del piacere, accumulando calore bollente nel ventre senza lasciarlo traboccare. L'energia del Subspace ti rigenera il corpo mentre il tuo ansimare lento accende **{N}**.",
+        "Inspiri lungo, trattieni il fiato mentre le cosce tremano e butti fuori un gemito controllato: resti sul bordo perfetto dell'eccitazione, lucido e incandescente davanti a **{N}**.",
+        "Controlli ogni battito del cuore sul filo del culmine: la tensione erotica che irradi trasforma l'aria attorno a **{N}** in brace viva."
+      ]
     },
     {
       "id": "sm_edg_2",
@@ -551,7 +721,12 @@
       "ds": -2,
       "defDown": 2,
       "desc": "[Edging Lv.2] Supplica rotta che gonfia l'arroganza e la Libido di {N} (-2 DEF).",
-      "prose": "Ti stringi le cosce tremando davanti a **{N}** con la voce spezzata dall'edging: «Non ce la faccio più… toccami o impazzisco!» La supplica accende una vampata di eccitazione brutale in **{N}**!"
+      "prose": "Alzi gli occhi umidi e disperati su **{N}** stringendo le cosce tremanti e implori con voce spezzata: «Ti prego... non ce la faccio più, fammi venire... toccami!» La tua supplica oscena colpisce l'ego e il desiderio di **{N}** come una frustata al basso ventre.",
+      "proses": [
+        "Alzi gli occhi umidi e disperati su **{N}** stringendo le cosce tremanti e implori con voce spezzata: «Ti prego... non ce la faccio più, fammi venire... toccami!» La tua supplica oscena colpisce l'ego e il desiderio di **{N}** come una frustata al basso ventre.",
+        "Ti mordi il labbro fino a farlo arrossare e allunghi le mani verso **{N}** supplicando sollievo con respiro corto e caldo: il potere che sente di avere su di te lo eccita fino a fargli tremare la presa.",
+        "«Solo una volta, ti prego...» Il tono spezzato e la postura completamente esposta mandano in fiamme la mente di **{N}**."
+      ]
     },
     {
       "id": "sm_edg_3",
@@ -565,7 +740,12 @@
       "selfLib": 16,
       "ds": -2,
       "desc": "[Edging Lv.3] Più sei vicino al 100%, più la tua carica travolge {N}!",
-      "prose": "Ti premi contro **{N}** col corpo bollente e fradicio di sudore sul filo dell'orgasmo: il tuo tremito incessante contagia subito il battito di **{N}** facendogli perdere il controllo!"
+      "prose": "Ti stringi contro **{N}** lasciando che il calore febbrile della tua pelle sudata e il tuo tremito da edging si trasmettano dritti al suo corpo. Il tuo respiro bollente sul suo collo contagia subito anche **{N}** di una voglia insopportabile.",
+      "proses": [
+        "Ti stringi contro **{N}** lasciando che il calore febbrile della tua pelle sudata e il tuo tremito da edging si trasmettano dritti al suo corpo. Il tuo respiro bollente sul suo collo contagia subito anche **{N}** di una voglia insopportabile.",
+        "Schiacci il ventre tremante contro il fianco di **{N}** facendogli sentire quanto stai bruciando: la tua febbre carnale diventa subito la sua, facendogli perdere ogni freddezza.",
+        "Ogni brivido che ti scuote mentre sei sul filo si riversa addosso a **{N}** in un'onda densa di calore, sudore e gemiti bassi."
+      ]
     },
     {
       "id": "sm_edg_5",
@@ -580,7 +760,12 @@
       "ds": -2,
       "sbilancia": true,
       "desc": "[Edging Lv.5] Reggi il 99% del piacere provocando {N} finché non perde il ritmo (Sbilancia).",
-      "prose": "Sostieni lo sguardo di **{N}** ansimando a un soffio dallo scoppio mentre gli/le strofini addosso il tuo sesso gonfio: «Vediamo chi cede prima tra noi due!» **{N}** vacilla travolto dalla foga!"
+      "prose": "Fissi **{N}** con sfida bagnata mentre ti tieni sull'orlo dell'orgasmo senza cedere di un centimetro: «Vediamo chi crolla per primo tra noi due... io reggo tutta la notte.» La provocazione accende una gara carnale furiosa che spinge **{N}** al limite.",
+      "proses": [
+        "Fissi **{N}** con sfida bagnata mentre ti tieni sull'orlo dell'orgasmo senza cedere di un centimetro: «Vediamo chi crolla per primo tra noi due... io reggo tutta la notte.» La provocazione accende una gara carnale furiosa che spinge **{N}** al limite.",
+        "Annaspi sul filo del piacere ma non molli lo sguardo, muovendo i fianchi con ritmo ipnotico per trascinare **{N}** con te verso il precipizio.",
+        "Trasformi la tua resistenza estrema in una tortura visiva per **{N}**: ogni secondo in cui resisti sul bordo fa salire la sua libido a dismisura."
+      ]
     },
     {
       "id": "sm_edg_6",
@@ -596,7 +781,12 @@
       "ds": -3,
       "aoe": true,
       "desc": "[Edging Lv.6] Magia del Subspace ad AREA! Colpisce la Libido di TUTTI i nemici e ti cura +16 HP!",
-      "prose": "Lasci straripare la febbre del tuo Subspace attraverso il Collare Spezzato: un'onda densa di calore e feromoni investe l'intera stanza travolgendo tutti gli avversari in campo!"
+      "prose": "Un'onda travolgente di Subspace esplode dal tuo respiro spezzato e dai tuoi movimenti fluidi: ogni nemico vicino sente il calore denso della tua resa invadergli i sensi, offuscando rabbia e guardia sotto una coltre di puro desiderio.",
+      "proses": [
+        "Un'onda travolgente di Subspace esplode dal tuo respiro spezzato e dai tuoi movimenti fluidi: ogni nemico vicino sente il calore denso della tua resa invadergli i sensi, offuscando rabbia e guardia sotto una coltre di puro desiderio.",
+        "Ti lasci attraversare dal picco di endorfine inarcando la schiena con un lungo gemito vibrante che fa voltare tutti gli occhi della sala sul tuo corpo sudato e fremente.",
+        "Il tuo Subspace è così profondo da diventare palpabile: l'aria stessa odora di pelle calda e abbandono, piegando la volontà di chi ti circonda."
+      ]
     },
     {
       "id": "sm_edg_7",
@@ -611,7 +801,12 @@
       "ds": -3,
       "defDown": 3,
       "desc": "[Edging Lv.7] Porti {N} sul bordo del culmine fermandoti di colpo (-3 DEF, enorme Libido).",
-      "prose": "Lavori **{N}** con furia sapiente fino a sentirgli tremare le cosce, poi ti fermi di colpo sorridendo dal basso: la frustrazione improvvisa manda in frantumi ogni sua difesa!"
+      "prose": "Arrivi a un soffio dal cedere davanti a **{N}**, gli fai credere che stai per esplodere tra le sue mani — poi ti fermi di colpo con un sorriso umido e feroce, negandogli la soddisfazione e lasciandolo impazzire di frustrazione bollente.",
+      "proses": [
+        "Arrivi a un soffio dal cedere davanti a **{N}**, gli fai credere che stai per esplodere tra le sue mani — poi ti fermi di colpo con un sorriso umido e feroce, negandogli la soddisfazione e lasciandolo impazzire di frustrazione bollente.",
+        "Sussurri «No, non ancora...» proprio mentre **{N}** credeva di averti spezzat{o/a}: il tuo autocontrollo sul filo del rasoio lo manda su tutte le furie e gli fa ribollire il sangue.",
+        "Ti trattieni all'ultimo istante con le gambe tremanti, trasformando la tua negazione in una provocazione che spinge **{N}** ancora più vicino al proprio crollo."
+      ]
     },
     {
       "id": "sm_edg_9",
@@ -626,7 +821,12 @@
       "selfHp": 20,
       "ds": -3,
       "desc": "[Edging Lv.9] Trasformi l'edging estremo in pura energia vitale (+20 HP, +54 Libido a {N}).",
-      "prose": "Con il respiro ormai ridotto a gemiti corti e il corpo che brucia al 99%, ti aggrappi a **{N}** travolgendol{o/a} con una fame febbrile impossibile da respingere!"
+      "prose": "Sei un fascio vivo di nervi scoperti e febbre al 99%: ogni sfioramento ti fa gemere forte, la pelle arde di sudore e il tuo corpo irradia un magnetismo carnale impossibile da ignorare per **{N}**.",
+      "proses": [
+        "Sei un fascio vivo di nervi scoperti e febbre al 99%: ogni sfioramento ti fa gemere forte, la pelle arde di sudore e il tuo corpo irradia un magnetismo carnale impossibile da ignorare per **{N}**.",
+        "Sospes{o/a} sull'orlo dell'estasi assoluta, ti muovi con abbandono ipnotico strofinandoti contro **{N}** finché anche il suo respiro non diventa un rantolo spezzato.",
+        "La tua eccitazione estrema travolge ogni difesa: **{N}** resta catturato dal tremito incessante delle tue cosce e dal suono roco della tua voce."
+      ]
     },
     {
       "id": "sm_edg_10",
@@ -642,7 +842,12 @@
       "ds": -4,
       "defDown": 4,
       "desc": "[Edging Lv.10 MASTER] Piacere infinito al limite: ti rigenera (+24 HP) e spezza {N} sul colpo!",
-      "prose": "Sospes{o/a} sull'orlo eterno dell'orgasmo senza mai cedere, avvolgi **{N}** in un ritmo ipnotico e disperato che gli risucchia ogni residuo di forza lasciandol{o/a} a un passo dallo svuotamento!"
+      "prose": "Estasi Senza Fine: domini completamente il precipizio dell'orgasmo, ondeggiando in uno stato di godimento perpetuo che ti cura e potenzia mentre brucia fino all'ultima resistenza di **{N}**. Nessuno può restare lucido davanti a uno spettacolo simile.",
+      "proses": [
+        "Estasi Senza Fine: domini completamente il precipizio dell'orgasmo, ondeggiando in uno stato di godimento perpetuo che ti cura e potenzia mentre brucia fino all'ultima resistenza di **{N}**. Nessuno può restare lucido davanti a uno spettacolo simile.",
+        "Il tuo corpo vibra in una frequenza di piacere puro e infinito: ogni gemito, ogni sguardo velato e ogni tocco che scambi con **{N}** lo trascina direttamente oltre il suo limite.",
+        "Padrone assoluto del filo del rasoio: trasformi il tuo stesso edging in una tempesta erotica che travolge **{N}** e lo lascia svuotato ai tuoi piedi."
+      ]
     },
     {
       "id": "sm_srv_0",
@@ -656,7 +861,12 @@
       "selfLib": 14,
       "ds": -1,
       "desc": "[Servizio Lv.0] Ti inginocchi baciando stivali e interno coscia di {N} (+Libido a entrambi).",
-      "prose": "Scendi in ginocchio posando baci caldi e lenti dagli stivali fino all'interno coscia di **{N}**: il contrasto tra la tua umiltà e la tua lingua bollente fa sussultare subito **{N}**!"
+      "prose": "Scendi lentamente ai piedi di **{N}** e posi le labbra calde prima sulla punta dello stivale, poi risali con baci umidi e lenti lungo i polpacci e l'interno coscia. **{N}** trasale col fiato corto mentre le tue mani gli accarezzano i fianchi dal basso.",
+      "proses": [
+        "Scendi lentamente ai piedi di **{N}** e posi le labbra calde prima sulla punta dello stivale, poi risali con baci umidi e lenti lungo i polpacci e l'interno coscia. **{N}** trasale col fiato corto mentre le tue mani gli accarezzano i fianchi dal basso.",
+        "Ti inginocchi con devozione teatrale davanti a **{N}**, baciando il cuoio degli stivali prima di far scivolare la guancia bollente contro la sua coscia muscolosa. L'umiliazione sensuale accende subito il fuoco tra voi due.",
+        "Risali lentamente con la bocca aperta lungo le gambe di **{N}**, lasciando baci umidi fin quasi all'inguine mentre lo guardi dal basso con occhi lucidi di sottomissione."
+      ]
     },
     {
       "id": "sm_srv_1",
@@ -671,7 +881,12 @@
       "ds": -1,
       "strip": true,
       "desc": "[Servizio Lv.1] Spogli l'inguine di {N} e lo/la lavori subito con entrambe le mani.",
-      "prose": "Sfili i lacci di **{N}** con dita leggere e sicure, prendendol{o/a} subito tra le mani calde con un ritmo preciso che gli fa perdere subito il filo dello scontro!"
+      "prose": "Avvicini entrambe le mani all'inguine di **{N}** con gesti esperti, sicuri e caldissimi: accarezzi, premi e massaggi il punto esatto che gli fa tremare le cosce, leggendo ogni contrazione del suo ventre per dargli esattamente ciò che lo fa cedere.",
+      "proses": [
+        "Avvicini entrambe le mani all'inguine di **{N}** con gesti esperti, sicuri e caldissimi: accarezzi, premi e massaggi il punto esatto che gli fa tremare le cosce, leggendo ogni contrazione del suo ventre per dargli esattamente ciò che lo fa cedere.",
+        "Le tue dita scivolano sotto i panni di **{N}** con una perizia devastante, alternando carezze leggere a pressioni profonde e ritmate che gli strappano un gemito strozzato.",
+        "Ti dedichi con mani sapienti e oliate al piacere di **{N}**, trovando il ritmo esatto che gli svuota le braccia e gli annebbia lo sguardo."
+      ]
     },
     {
       "id": "sm_srv_2",
@@ -685,7 +900,12 @@
       "selfLib": 14,
       "ds": -2,
       "desc": "[Servizio Lv.2] Leccata lunga e insistente sui punti più caldi di {N}.",
-      "prose": "Tracci una scia bollente con la lingua lungo le cosce tremanti di **{N}** fino al centro del suo sesso scoperto, strappandole un gemito profondo e incontrollato!"
+      "prose": "Allarghi piano le cosce di **{N}** e inizi a tracciare scie bollenti di lingua lungo l'interno coscia, salendo millimetro dopo millimetro fino a lambire direttamente il suo sesso scoperto. **{N}** geme forte stringendoti le spalle mentre le sue gambe vacillano.",
+      "proses": [
+        "Allarghi piano le cosce di **{N}** e inizi a tracciare scie bollenti di lingua lungo l'interno coscia, salendo millimetro dopo millimetro fino a lambire direttamente il suo sesso scoperto. **{N}** geme forte stringendoti le spalle mentre le sue gambe vacillano.",
+        "Ti inginocchi tra le gambe di **{N}** e affondi la lingua calda e piatta sul suo inguine umido, lavorando con leccate lunghe, avide e sonore che gli tolgono il fiato.",
+        "Con devozione affamata baci, succhi e lecchi il sesso bollente di **{N}** senza concedere un secondo di tregua, guardandolo tremare sopra di te."
+      ]
     },
     {
       "id": "sm_srv_3",
@@ -699,7 +919,12 @@
       "selfLib": 18,
       "ds": -2,
       "desc": "[Servizio Lv.3] Ti lasci montare o monti {N} per svuotarlo/a il prima possibile.",
-      "prose": "Guidi il bacino di **{N}** contro il tuo corpo caldo muovendoti esattamente al ritmo che gli fa perdere la testa: ogni spinta ti carica il Subspace mentre prosciuga la resistenza di **{N}**!"
+      "prose": "Sali sopra **{N}** e inizi una cavalcata di servizio fluida, profonda e generosa, muovendo il bacino con onde lente e poi sempre più serrate per spremergli ogni brivido di piacere. I vostri corpi sudati scivolano insieme mentre **{N}** geme sotto il tuo ritmo.",
+      "proses": [
+        "Sali sopra **{N}** e inizi una cavalcata di servizio fluida, profonda e generosa, muovendo il bacino con onde lente e poi sempre più serrate per spremergli ogni brivido di piacere. I vostri corpi sudati scivolano insieme mentre **{N}** geme sotto il tuo ritmo.",
+        "Ti accomodi sull'inguine di **{N}** tenendogli le mani sui tuoi fianchi e guidi ogni spinta dall'alto con sguardi umidi e gemiti bassi che lo spingono dritto verso il culmine.",
+        "Cavalchi **{N}** pensando solo a farlo impazzire di godimento: il tuo bacino ondeggia instancabile finché le sue difese non spariscono nel puro piacere."
+      ]
     },
     {
       "id": "sm_srv_5",
@@ -714,7 +939,12 @@
       "ds": -2,
       "defDown": 2,
       "desc": "[Servizio Lv.5] Offri tutto il corpo a quattro zampe spingendo {N} a svuotarsi su di te (-2 DEF).",
-      "prose": "Ti offri a quattro zampe davanti a **{N}** invitandol{o/a} a prenderti senza freni: l'istinto predatorio prende il sopravvento sulla tattica di **{N}**, lasciandol{o/a} del tutto scopert{o/a} al piacere!"
+      "prose": "Ti posizioni a quattro zampe davanti a **{N}** offrendo contemporaneamente la schiena inarcata, il sedere pronto e la voce obbediente: «Usami come preferisci...» La facilità con cui ti metti al suo servizio carnale fa perdere a **{N}** ogni ritegno.",
+      "proses": [
+        "Ti posizioni a quattro zampe davanti a **{N}** offrendo contemporaneamente la schiena inarcata, il sedere pronto e la voce obbediente: «Usami come preferisci...» La facilità con cui ti metti al suo servizio carnale fa perdere a **{N}** ogni ritegno.",
+        "A mani e ginocchia a terra, ti muovi contro **{N}** guidandolo dentro di te con gesti docili e osceni che gli accendono una fame cieca e incontrollabile.",
+        "In posa di totale servizio a quattro zampe, accogli ogni spinta e ogni presa di **{N}** con gemiti umidi che lo trascinano verso lo svuotamento."
+      ]
     },
     {
       "id": "sm_srv_6",
@@ -729,7 +959,12 @@
       "ds": -3,
       "sbilancia": true,
       "desc": "[Servizio Lv.6] Coordinazione perfetta tra bocca, lingua e mani che toglie il fiato a {N}.",
-      "prose": "Mentre la tua lingua lavora con precisione feroce, le tue mani salgono a stringere seno, fianchi e natiche di **{N}**: il sovraccarico sensoriale gli/le fa piegare le ginocchia!"
+      "prose": "Coordini bocca e mani in un assalto di servizio senza respiro: mentre le labbra e la lingua lavorano avidamente il sesso di **{N}**, le tue dita accarezzano e stimolano contemporaneamente interno coscia, petto e zone più sensibili.",
+      "proses": [
+        "Coordini bocca e mani in un assalto di servizio senza respiro: mentre le labbra e la lingua lavorano avidamente il sesso di **{N}**, le tue dita accarezzano e stimolano contemporaneamente interno coscia, petto e zone più sensibili.",
+        "Non lasci un solo punto scoperto a **{N}**: mani calde e bocca bollente si muovono all'unisono in un ritmo così avvolgente che il tuo avversario crolla quasi all'indietro dal piacere.",
+        "Doppia carezza implacabile — lingua umida da una parte, dita esperte dall'altra — finché **{N}** non ansima il tuo nome dimenticando la lotta."
+      ]
     },
     {
       "id": "sm_srv_7",
@@ -744,7 +979,12 @@
       "ds": -3,
       "defDown": 3,
       "desc": "[Servizio Lv.7] Servizio estremo anche sul retro di {N} che lo/la manda fuori di testa (-3 DEF).",
-      "prose": "Spalanchi senza esitazione le chiappe di **{N}** affondando la lingua calda proprio sul punto più proibito: un brivido violento attraversa il nemico mandandogli la Libido alle stelle!"
+      "prose": "Abbassi il viso tra le natiche di **{N}** e, con un'audacia senza alcun tabù, passi la lingua calda e appuntita sul suo punto più proibito e sensibile. Un sussulto violento e un gemito strozzato scuotono **{N}** da capo a piedi, mandandogli il cervello completamente in fumo.",
+      "proses": [
+        "Abbassi il viso tra le natiche di **{N}** e, con un'audacia senza alcun tabù, passi la lingua calda e appuntita sul suo punto più proibito e sensibile. Un sussulto violento e un gemito strozzato scuotono **{N}** da capo a piedi, mandandogli il cervello completamente in fumo.",
+        "Con devozione oscena e profonda spalanchi le chiappe di **{N}** e lavori con baci umidi e lingua decisa proprio dove non si sarebbe mai aspettato di cedere: le sue ginocchia si piegano di colpo.",
+        "Il bacio nero arriva inaspettato e bollente: **{N}** trema con le mani aggrappate al nulla, travolto da un piacere tanto proibito quanto devastante."
+      ]
     },
     {
       "id": "sm_srv_9",
@@ -759,7 +999,12 @@
       "ds": -3,
       "strip": true,
       "desc": "[Servizio Lv.9] Assalto di puro piacere dedicato a far crollare {N} in un orgasmo travolgente.",
-      "prose": "Conosci ogni punto debole del corpo di **{N}** e lo lavori senza un secondo di pausa: tra gemiti rotti e gambe molli, il tuo avversario sta letteralmente cedendo sotto le tue mani!"
+      "prose": "Afferri **{N}** con mani, bocca e fianchi in una mungitura implacabile studiata per svuotargli fino all'ultima goccia di energia: ogni spasmo che provochi gli toglie forza dai muscoli e lucidità dalla testa.",
+      "proses": [
+        "Afferri **{N}** con mani, bocca e fianchi in una mungitura implacabile studiata per svuotargli fino all'ultima goccia di energia: ogni spasmo che provochi gli toglie forza dai muscoli e lucidità dalla testa.",
+        "Ti dedichi a mungere **{N}** senza pietà né pause, mantenendo un ritmo perfetto e bagnato che lo spinge inesorabilmente oltre il limite.",
+        "Sotto la tua tecnica di mungitura estrema, **{N}** resta in balia di ondate continue di piacere che gli prosciugano completamente la volontà di combattere."
+      ]
     },
     {
       "id": "sm_srv_10",
@@ -774,7 +1019,12 @@
       "ds": -4,
       "defDown": 4,
       "desc": "[Servizio Lv.10 MASTER] Il culmine dell'arte Sub: porta chiunque a venire svuotato ai tuoi piedi!",
-      "prose": "Ti consegni con una maestria carnale totale — bocca, mani, corpo e sguardo devoto fusi in un unico vortice implacabile: nessuna guardia a Kharven regge un simile abbandono senza esplodere svuotata!"
+      "prose": "Devozione Totale: metti anima, bocca, mani e intero corpo al servizio assoluto del piacere di **{N}** in una tempesta carnale così travolgente da annientare ogni sua barriera. Sotto il tuo tocco instancabile e i tuoi occhi lucidi, **{N}** si scioglie in un orgasmo devastante che lo lascia svuotato a terra.",
+      "proses": [
+        "Devozione Totale: metti anima, bocca, mani e intero corpo al servizio assoluto del piacere di **{N}** in una tempesta carnale così travolgente da annientare ogni sua barriera. Sotto il tuo tocco instancabile e i tuoi occhi lucidi, **{N}** si scioglie in un orgasmo devastante che lo lascia svuotato a terra.",
+        "È l'apoteosi del servizio Sub: guidi ogni respiro, ogni spasmo e ogni goccia di sudore di **{N}** finché il tuo avversario non si arrende completamente al piacere che gli stai regalando dal basso.",
+        "Senza risparmiarti un solo secondo, svuoti corpo e mente di **{N}** in un tripudio umido di baci, mani esperte e abbandono totale."
+      ]
     }
   ]
 }

@@ -1,0 +1,360 @@
+[
+  {
+    "id": "dc_debitori_molo",
+    "titolo": "Recupero Crediti al Molo Vecchio",
+    "zona": "Banchina Est",
+    "oro_base": 115,
+    "xp_base": 85,
+    "diff": 1,
+    "desc": "Due balordi rifiutano di saldare il conto della Lanterna Spenta. Vai a riscuotere con le buone o con le catene.",
+    "intro": "Trovi i due debitori seduti su un parapetto marcio sopra l'acqua nera del canale, intenti a scommettere i soldi di Ottavia a dadi. Appena ti fermi davanti a loro, **Bardo** afferra il suo randello con un ghigno sporco mentre **Talia** ti squadra con aria provocatoria: «Se vuoi l'oro di Ottavia, prova a venirlo a prendere dalle nostre tasche!»",
+    "nemici": [
+      {
+        "nome": "Bardo, Debitore Arrogante",
+        "genere": "uomo",
+        "ruolo": "Bloccante",
+        "arma": "arma_randello_quercia",
+        "abiti": "Coperto",
+        "debolezze": [
+          "Vincolo",
+          "Piacere"
+        ],
+        "resistenze": []
+      },
+      {
+        "nome": "Talia, Complice Sfrontata",
+        "genere": "donna",
+        "ruolo": "Provocatore",
+        "arma": "arma_coltello_vicolo",
+        "abiti": "Scomposto",
+        "debolezze": [
+          "Fisico",
+          "Piacere"
+        ],
+        "resistenze": []
+      }
+    ]
+  },
+  {
+    "id": "dc_scorta_spezie",
+    "titolo": "Imboscata al Carretto delle Spezie",
+    "zona": "Vicolo dei Tintori",
+    "oro_base": 130,
+    "xp_base": 95,
+    "diff": 1,
+    "desc": "Un mercante paga bene per liberare la sua strada da una tagliagole che pretende il pizzo in natura.",
+    "intro": "Nel budello stretto dietro le tintorie, **Kira la Lama** tiene il piede appoggiato su una cassa di spezie afrodisiache facendo tintinnare il suo pugnale contro la fibbia della cintura. «Altro cliente che vuole passare gratis? Vediamo se reggi in piedi cinque minuti con me.»",
+    "nemici": [
+      {
+        "nome": "Kira, Tagliagole delle Spezie",
+        "genere": "donna",
+        "ruolo": "Provocatore",
+        "arma": "arma_pugnale_canali",
+        "abiti": "Scomposto",
+        "debolezze": [
+          "Vincolo",
+          "Fisico"
+        ],
+        "resistenze": []
+      }
+    ]
+  },
+  {
+    "id": "dc_caccia_ladri",
+    "titolo": "Sgombero della Cantina Occupata",
+    "zona": "Sottopasso del Sale",
+    "oro_base": 145,
+    "xp_base": 105,
+    "diff": 2,
+    "desc": "Due sciacalli hanno trasformato una cantina di Ottavia in un covo clandestino. Ripuliscila subito.",
+    "intro": "Scendi nella cantina illuminata da una sola lanterna rossa: l'aria sa di vino versato e cuoio umido. **Goran** solleva la mazza ferrata ridacchiando mentre **Mina** fa schioccare un frustino corto sulle proprie cosce: «Ottimo, ci serviva proprio un giocattolo nuovo per passare la serata!»",
+    "nemici": [
+      {
+        "nome": "Goran, Sciacallo di Cantina",
+        "genere": "uomo",
+        "ruolo": "Bloccante",
+        "arma": "arma_mazza_strozzino",
+        "abiti": "Coperto",
+        "debolezze": [
+          "Piacere",
+          "Ombra"
+        ],
+        "resistenze": []
+      },
+      {
+        "nome": "Mina, Frustatrice Randagia",
+        "genere": "donna",
+        "ruolo": "Provocatore",
+        "arma": "arma_frustino_credito",
+        "abiti": "Scomposto",
+        "debolezze": [
+          "Fisico",
+          "Vincolo"
+        ],
+        "resistenze": []
+      }
+    ]
+  },
+  {
+    "id": "dc_esattore_abusivo",
+    "titolo": "Zittisci l'Esattore del Ponte",
+    "zona": "Arcate del Canale",
+    "oro_base": 150,
+    "xp_base": 115,
+    "diff": 2,
+    "desc": "Un ex-guardiano chiede pedaggi abusivi ai mercanti della Piazza. Fagli passare la voglia.",
+    "intro": "Sotto l'arco umido del ponte **Varn** blocca la strada facendo roteare un pesante manganello piombato. Ti squadra dal collo agli stivali con un sorriso crudele: «Qui nessuno passa senza pagare... in oro o in ginocchio sul selciato.»",
+    "nemici": [
+      {
+        "nome": "Varn, Esattore Abusivo",
+        "genere": "uomo",
+        "ruolo": "Bloccante",
+        "arma": "arma_manganello_cuoio",
+        "abiti": "Coperto",
+        "debolezze": [
+          "Piacere",
+          "Vincolo"
+        ],
+        "resistenze": [
+          "Fisico"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dc_novizia_eretica",
+    "titolo": "Caccia alla Fattucchiera dei Vicoli",
+    "zona": "Chiostro Rotto",
+    "oro_base": 165,
+    "xp_base": 125,
+    "diff": 2,
+    "desc": "Una novizia rinnegata stordisce i passanti con fumi afrodisiaci per derubarli. Fermala e prendi la taglia.",
+    "intro": "Tra le colonne spezzate del chiostro brucia un incenso dolce che ti fa subito bollire il sangue. **Sorella Vespera** scivola fuori dall'ombra con la canna da disciplina stretta in pugno: «Che splendido corpo viene a consegnarsi da solo al mio altare...»",
+    "nemici": [
+      {
+        "nome": "Sorella Vespera, Eretica",
+        "genere": "donna",
+        "ruolo": "Arcanista",
+        "arma": "arma_canna_bambu",
+        "abiti": "Scomposto",
+        "debolezze": [
+          "Fisico",
+          "Vincolo"
+        ],
+        "resistenze": [
+          "Ombra"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dc_duello_darsena",
+    "titolo": "Sfida d'Onore sulla Banchina",
+    "zona": "Darsena Nord",
+    "oro_base": 180,
+    "xp_base": 135,
+    "diff": 3,
+    "desc": "Una corsara spaccona offre una borsa d'oro a chi riesce a piegarla in un duello senza regole.",
+    "intro": "Sulla banchina illuminata dai bracieri **Capitana Rhea** fa fischiare la sua sciabola nera davanti a un capannello di scaricatori. «Cento e ottanta monete sul barile: se mi butti giù sono tue, se cedi tu diventi il mio trofeo per tutta la notte!»",
+    "nemici": [
+      {
+        "nome": "Capitana Rhea, Corsara",
+        "genere": "donna",
+        "ruolo": "Provocatore",
+        "arma": "arma_sciabola_corsara",
+        "abiti": "Coperto",
+        "debolezze": [
+          "Piacere",
+          "Vincolo"
+        ],
+        "resistenze": []
+      }
+    ]
+  },
+  {
+    "id": "dc_coppia_bisca",
+    "titolo": "Recupero Debito della Bisca",
+    "zona": "Retrobottega del Porto",
+    "oro_base": 195,
+    "xp_base": 145,
+    "diff": 3,
+    "desc": "Due bari armati hanno svuotato il banco della bisca e si nascondono nei magazzini. Riporta il bottino.",
+    "intro": "Sfondi la porta del magazzino trovando **Dario** e **Nadia** intenti a spartirsi sacchetti di monete. Dario impugna subito la spada da mercenario mentre Nadia si infila gli artigli d'acciaio ridendo: «Uno solo contro due? Ti spogliamo in un minuto!»",
+    "nemici": [
+      {
+        "nome": "Dario, Baro Armato",
+        "genere": "uomo",
+        "ruolo": "Bloccante",
+        "arma": "arma_spada_mercenario",
+        "abiti": "Coperto",
+        "debolezze": [
+          "Piacere",
+          "Ombra"
+        ],
+        "resistenze": []
+      },
+      {
+        "nome": "Nadia, Lama dei Bari",
+        "genere": "donna",
+        "ruolo": "Provocatore",
+        "arma": "arma_artigli_ombra",
+        "abiti": "Scomposto",
+        "debolezze": [
+          "Vincolo",
+          "Fisico"
+        ],
+        "resistenze": []
+      }
+    ]
+  },
+  {
+    "id": "dc_cacciatore_pet",
+    "titolo": "Ferma il Rapitore di Pet",
+    "zona": "Vicolo delle Gabbie",
+    "oro_base": 205,
+    "xp_base": 155,
+    "diff": 3,
+    "desc": "Un bracconiere cattura pet e passanti isolati nei vicoli bui. Dagli una lezione definitiva.",
+    "intro": "**Kael il Carceriere** fa tintinnare la sua catena corta d'addestratore bloccando il vicolo cieco. Ti fissa con occhi voraci: «Proprio quello che cercavo! Un altro collo perfetto per il mio guinzaglio...»",
+    "nemici": [
+      {
+        "nome": "Kael, Bracconiere di Pet",
+        "genere": "uomo",
+        "ruolo": "Bloccante",
+        "arma": "arma_catena_addestratore",
+        "abiti": "Coperto",
+        "debolezze": [
+          "Piacere",
+          "Fisico"
+        ],
+        "resistenze": [
+          "Vincolo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dc_nobile_sadica",
+    "titolo": "Capriccio della Nobile Mascherata",
+    "zona": "Corte Alta (Sottoportico)",
+    "oro_base": 225,
+    "xp_base": 170,
+    "diff": 4,
+    "desc": "Una dama mascherata della Corte sfida mercenari dei Bassifondi a resistere al suo scudiscio d'argento.",
+    "intro": "Sotto un portico di marmo nero **Lady Isolde** batte lo scudiscio d'argento sul palmo guantato mentre la sua guardia incrocia le braccia alle sue spalle. «Mostrami se nei Bassifondi esiste ancora qualcuno capace di reggere il mio ritmo... o finisci al mio guinzaglio.»",
+    "nemici": [
+      {
+        "nome": "Lady Isolde, Maschera di Velluto",
+        "genere": "donna",
+        "ruolo": "Provocatore",
+        "arma": "arma_scudiscio_mistress",
+        "abiti": "Coperto",
+        "debolezze": [
+          "Vincolo",
+          "Piacere"
+        ],
+        "resistenze": []
+      },
+      {
+        "nome": "Scudiero della Corte",
+        "genere": "uomo",
+        "ruolo": "Bloccante",
+        "arma": "arma_stocco_velluto",
+        "abiti": "Coperto",
+        "debolezze": [
+          "Fisico",
+          "Ombra"
+        ],
+        "resistenze": []
+      }
+    ]
+  },
+  {
+    "id": "dc_bruto_chiatta",
+    "titolo": "Il Gigante delle Chiatte",
+    "zona": "Molo del Catrame",
+    "oro_base": 215,
+    "xp_base": 165,
+    "diff": 4,
+    "desc": "Un picchiatore colossale blocca lo scarico merci al molo. Piegare la sua mole vale una taglia pesante.",
+    "intro": "**Torvald** poggia la mazza chiodata sul legno scricchiolante con un grugnito profondo: «Chi vuole lavorare al molo passa prima sul mio corpo. E se perdi, lavori per me senza vestiti!»",
+    "nemici": [
+      {
+        "nome": "Torvald, Colosso del Catrame",
+        "genere": "uomo",
+        "ruolo": "Bloccante",
+        "arma": "arma_mazza_chiodata",
+        "abiti": "Scomposto",
+        "debolezze": [
+          "Piacere",
+          "Ombra"
+        ],
+        "resistenze": [
+          "Fisico"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dc_duo_inquisizione",
+    "titolo": "Pattuglia dell'Inquisizione Privata",
+    "zona": "Piazza delle Lanterne",
+    "oro_base": 245,
+    "xp_base": 185,
+    "diff": 5,
+    "desc": "Due inquisitori freelance sequestrano merce e giocattoli al mercato. Riprenditi tutto con gli interessi.",
+    "intro": "**Sorella Carmilla** srotola il gatto a nove code mentre **Fratello Draven** fa schioccare i guanti avvolti di catene: «Un peccatore così sfrontato merita una confessione pubblica proprio qui sulle pietre!»",
+    "nemici": [
+      {
+        "nome": "Sorella Carmilla, Flagellatrice",
+        "genere": "donna",
+        "ruolo": "Arcanista",
+        "arma": "arma_gatto_nove_code",
+        "abiti": "Coperto",
+        "debolezze": [
+          "Fisico",
+          "Piacere"
+        ],
+        "resistenze": [
+          "Ombra"
+        ]
+      },
+      {
+        "nome": "Fratello Draven, Catene",
+        "genere": "uomo",
+        "ruolo": "Bloccante",
+        "arma": "arma_guanti_catene",
+        "abiti": "Coperto",
+        "debolezze": [
+          "Piacere",
+          "Vincolo"
+        ],
+        "resistenze": []
+      }
+    ]
+  },
+  {
+    "id": "dc_campione_errante",
+    "titolo": "Sfida del Duellante d'Ombra",
+    "zona": "Ponte Vecchio",
+    "oro_base": 265,
+    "xp_base": 200,
+    "diff": 5,
+    "desc": "Un duellante leggendario scommette una borsa d'oro contro chiunque osi affrontarlo di notte sul ponte.",
+    "intro": "Sotto la nebbia del ponte **Kaelen l'Ombra** sguaina la sua lama lunga d'acciaio ripiegato con un inchino ironico: «Niente scuse, nessuna regola. Chi resta in piedi si prende l'oro e decide cosa fare del corpo dell'altro.»",
+    "nemici": [
+      {
+        "nome": "Kaelen, Duellante d'Ombra",
+        "genere": "uomo",
+        "ruolo": "Boss",
+        "arma": "arma_katana_ombra",
+        "abiti": "Coperto",
+        "debolezze": [
+          "Piacere",
+          "Vincolo"
+        ],
+        "resistenze": []
+      }
+    ]
+  }
+]

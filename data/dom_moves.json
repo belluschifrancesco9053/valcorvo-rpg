@@ -1,0 +1,944 @@
+{
+  "areas": {
+    "frusta": {
+      "nome": "Frusta & Impatto",
+      "ico": "🔥",
+      "desc": "Schiocchi secchi, segni roventi su cosce e natiche, spanking e dolore che piega l'orgoglio in eccitazione."
+    },
+    "strappo": {
+      "nome": "Strappo & Esposizione",
+      "ico": "✂",
+      "desc": "Recidere lacci, aprire corpetti e lasciare la preda nuda ed esposta agli sguardi fino a farla avvampare."
+    },
+    "vincoli": {
+      "nome": "Legatura & Vincoli",
+      "ico": "⛓",
+      "desc": "Immobilizzare polsi, caviglie e collo con corde, catene e guinzagli togliendo ogni via di fuga."
+    },
+    "comando": {
+      "nome": "Comando & Servizio",
+      "ico": "👄",
+      "desc": "Forzare in ginocchio, aprire la bocca col comando della voce e piegare la preda al bacio e al servizio."
+    },
+    "negazione": {
+      "nome": "Controllo & Negazione",
+      "ico": "⏳",
+      "desc": "Portare il bersaglio sull'orlo dell'orgasmo e bloccargli il culmine per farlo tremare e supplicare."
+    },
+    "possesso": {
+      "nome": "Possesso & Sottomissione",
+      "ico": "👑",
+      "desc": "Prese di dominio assoluto, corpo schiacciato sotto il tuo peso e spinte profonde fino alla resa totale."
+    }
+  },
+  "moves": [
+    {
+      "id": "dm_frusta_0",
+      "area": "frusta",
+      "reqLv": 0,
+      "nome": "Schiaffo di Disciplina",
+      "mp": 0,
+      "tipo": "Fisico",
+      "hp": 8,
+      "lib": 10,
+      "ds": 2,
+      "desc": "[Frusta Lv.0] Colpo secco con {W} su guancia, petto o coscia: brucia l'orgoglio di {N} e accende il sangue.",
+      "proses": [
+        "Fai un passo dentro la guardia di **{N}** e scarichi un colpo secco e preciso con **{W}** proprio lungo la curva della coscia. Lo schiocco rimbomba nella sala: la pelle avvampa di rosso vivo e il respiro di **{N}** si spezza in un gemito strozzato che {lui/lei} cerca subito di nascondere a denti stretti.",
+        "Non lasci a **{N}** il tempo di alzare le braccia: un fendente corto con **{W}** lascia una striscia bollente sul suo fianco scoperto. **{N}** sussulta con gli occhi lucidi, i muscoli tesi tra rabbia e una scossa calda che scende dritta all'inguine.",
+        "Afferri **{N}** per la spalla, {lo/la} tiri a un palmo dal tuo respiro e cali uno schiaffo sonoro di piatto con **{W}**. Il colpo {lo/la} fa barcollare col viso infiammato mentre il tuo sguardo freddo {gli/le} ricorda subito chi comanda."
+      ]
+    },
+    {
+      "id": "dm_frusta_1",
+      "area": "frusta",
+      "reqLv": 1,
+      "nome": "Riga Rovente sulle Natiche",
+      "mp": 3,
+      "tipo": "Piacere",
+      "hp": 11,
+      "lib": 16,
+      "ds": 2,
+      "sbilancia": true,
+      "desc": "[Frusta Lv.1] Fai girare {N} di fianco e cali una sferzata profonda sulle natiche (+16 Libido, sbilancia).",
+      "proses": [
+        "Agganci il fianco di **{N}**, {lo/la} fai ruotare di forza esponendone il posteriore e lasci partire una sferzata tesa con **{W}**. Il suono secco fa voltare gli occhi di **{N}** indietro verso di te: le sue ginocchia cedono di mezzo palmo mentre le natiche pulsano di un calore feroce.",
+        "Costringi **{N}** a piegarsi in avanti con una spinta sulla nuca e tracci due colpi rapidi con **{W}** proprio sotto la curva del sedere. Ogni impatto strappa a **{N}** un verso roco e umido, mentre il bacino si inarca istintivamente verso la tua mano.",
+        "Colpisci **{N}** di traverso sul posteriore usando **{W}** con precisione chirurgica. La pelle si arrossa di colpo e il brivido corre fin tra le sue cosce, facendol{o/a} vacillare con il respiro già corto e irregolare."
+      ]
+    },
+    {
+      "id": "dm_frusta_2",
+      "area": "frusta",
+      "reqLv": 2,
+      "nome": "Marchio sui Capezzoli & Petto",
+      "mp": 5,
+      "tipo": "Piacere",
+      "hp": 13,
+      "lib": 22,
+      "ds": 3,
+      "desc": "[Frusta Lv.2] Colpi corti e calibrati sul petto sensibile di {N}, lasciando bruciore e pelle d'oca (+22 Libido).",
+      "proses": [
+        "Fai scivolare la punta di **{W}** lungo il petto di **{N}** finché i capezzoli non si induriscono al contatto freddo, poi schiocchi un colpo netto e controllato. **{N}** inarca la schiena con un gemito acuto, incapace di staccare gli occhi dalla tua mano pronta al colpo successivo.",
+        "Senza fretta, spingi indietro le spalle di **{N}** e colpisci due volte di seguito il suo torace teso con **{W}**. Il bruciore immediato si mescola a un'ondata di piacere sporco: le labbra di **{N}** si schiudono umide e il suo battito martella visibile sul collo.",
+        "Sfiori la clavicola di **{N}** sussurrando «Ferm{o/a} dove sei», poi cali una sferzata precisa sul petto sensibile con **{W}**. Il sussulto di **{N}** è profondo, carico di un'eccitazione che {gli/le} toglie forza dalle braccia."
+      ]
+    },
+    {
+      "id": "dm_frusta_3",
+      "area": "frusta",
+      "reqLv": 3,
+      "nome": "Sferzata sull'Interno Cosce",
+      "mp": 6,
+      "tipo": "Piacere",
+      "hp": 15,
+      "lib": 28,
+      "ds": 3,
+      "defDown": 2,
+      "desc": "[Frusta Lv.3] Colpisci la carne più tenera tra le cosce di {N}, spezzando la guardia (-2 DEF, +28 Libido).",
+      "proses": [
+        "Divarichi la guardia di **{N}** con una ginocchiata secca e fai schioccare **{W}** dritto sull'interno coscia, a un soffio dall'inguine. **{N}** trattiene il fiato di colpo, stringendo le gambe tremanti mentre il calore divampa fin nel basso ventre.",
+        "Con un movimento fluido dal basso verso l'alto, lasci che **{W}** morda la pelle morbida tra le cosce di **{N}**. Un gemito involontario {gli/le} sfugge dalla gola: la guardia crolla aperta mentre il corpo tradisce ogni resistenza.",
+        "«Allarga le gambe.» Prima ancora che **{N}** possa ribattere, il colpo secco di **{W}** brucia l'interno coscia sinistra e poi la destra. La pelle pulsa rossa, le dita di **{N}** si serrano a vuoto e l'odore della sua eccitazione riempie l'aria."
+      ]
+    },
+    {
+      "id": "dm_frusta_4",
+      "area": "frusta",
+      "reqLv": 4,
+      "nome": "Cadenza di Tre Colpi (Spanking)",
+      "mp": 8,
+      "tipo": "Piacere",
+      "hp": 19,
+      "lib": 34,
+      "ds": 4,
+      "sbilancia": true,
+      "desc": "[Frusta Lv.4] Blocchi {N} piegat{o/a} e conti tre colpi ritmati fino a fargli perdere il conto tra dolore e piacere.",
+      "proses": [
+        "Blocchi **{N}** per i fianchi piegandol{o/a} in avanti e conti a voce bassa: «Uno... due... tre.» Ogni colpo di **{W}** scende più pesante del precedente sulle natiche ormai bollenti; al terzo schiocco **{N}** non protesta più, geme soltanto contro il proprio braccio.",
+        "Trascini **{N}** contro il tuo ginocchio tenendol{o/a} fermo per la nuca e scandisci tre colpi netti e inesorabili con **{W}**. Al primo **{N}** impreca, al secondo trema, al terzo i suoi fianchi spingono indietro da soli chiedendone ancora.",
+        "Con una mano inchiodi la schiena di **{N}** in basso e con l'altra scateni una sequenza ritmata di tre sferzate con **{W}**. Le natiche di **{N}** bruciano di scarlatto vivo e un filo di saliva {gli/le} scivola dall'angolo della bocca socchiusa."
+      ]
+    },
+    {
+      "id": "dm_frusta_6",
+      "area": "frusta",
+      "reqLv": 6,
+      "nome": "Grandine di Cuoio & Dolore",
+      "mp": 11,
+      "tipo": "Fisico",
+      "hp": 25,
+      "lib": 40,
+      "ds": 5,
+      "aoe": true,
+      "desc": "[Frusta Lv.6] Raffica ampia con {W} che investe tutti i nemici, marchiando schiene e fianchi (+40 Libido a tutti).",
+      "proses": [
+        "Fai roteare **{W}** in un arco implacabile che taglia la sala e frusta ogni pelle a tiro. Quando il colpo raggiunge **{N}**, l'impatto {lo/la} travolge con una scossa elettrica che accende dolore bruciante e voglia incontrollabile nello stesso respiro.",
+        "Avanzi senza freni imponendo il tuo ritmo brutale: **{W}** sibila e morde con schiocchi secchi che risuonano contro le pareti. **{N}** incassa il colpo piegandosi sulle ginocchia, gli occhi dilatati e il petto che si alza e si abbassa in affanno.",
+        "Trasformi lo spazio intorno a te in una camera di disciplina: una pioggia calibrata di colpi di **{W}** segna fianchi, cosce e schiena di **{N}** lasciandol{o/a} scoss{o/a} da brividi continui."
+      ]
+    },
+    {
+      "id": "dm_frusta_8",
+      "area": "frusta",
+      "reqLv": 8,
+      "nome": "Impatto all'Inguine Calibrato",
+      "mp": 14,
+      "tipo": "Piacere",
+      "hp": 28,
+      "lib": 52,
+      "ds": 6,
+      "stato": {
+        "nome": "Shock",
+        "prob": 75,
+        "turni": 1
+      },
+      "desc": "[Frusta Lv.8] Un colpo millimetrico sulla zona più esposta di {N}: toglie il respiro, manda in Shock (75%) e fa esplodere la Libido.",
+      "proses": [
+        "Costringi **{N}** a spalancare le cosce e lasci scendere **{W}** con precisione spietata proprio sul punto più caldo e vulnerabile tra le sue gambe. Un sussulto violento attraversa l'intera spina dorsale di **{N}**: gli occhi si rovesciano indietro mentre un gemito spezzato si perde nella gola.",
+        "Fermi l'aria per un battito appoggiando **{W}** direttamente sull'inguine bollente di **{N}** — poi schiocchi un colpo netto e chirurgico. Il piacere violento che nasce dal dolore paralizza **{N}** sul posto con le gambe molli e frementi.",
+        "«Guarda dove arriva il tuo orgoglio.» Colpisci con **{W}** esattamente sul nervo più sensibile tra le gambe di **{N}**. La scarica è così intensa da spegnere ogni pensiero difensivo, lasciandol{o/a} ansimante e completamente alla tua mercé."
+      ]
+    },
+    {
+      "id": "dm_frusta_10",
+      "area": "frusta",
+      "reqLv": 10,
+      "nome": "Litania del Flagello Sovrano",
+      "mp": 18,
+      "tipo": "Piacere",
+      "hp": 36,
+      "lib": 68,
+      "ds": 8,
+      "sbilancia": true,
+      "defDown": 3,
+      "desc": "[Frusta Lv.10] Maestro dell'impatto: una sinfonia di colpi con {W} che trascina {N} in un Subspace forzato fino alle lacrime.",
+      "proses": [
+        "Prendi il controllo totale del respiro di **{N}**: un colpo lento sul petto, due secchi sui fianchi, uno profondo tra le cosce con **{W}**. Il ritmo inesorabile spezza la mente prima ancora del corpo — **{N}** crolla in avanti tremando di estasi nera, la pelle marchiata dal tuo passaggio e gli occhi lucidi che implorano il colpo finale.",
+        "Non è più una lotta, è una sessione completa davanti a tutti: guidi ogni spasmo di **{N}** con la cadenza perfetta di **{W}**, alternando carezze lente a sferzate che {gli/le} strappano singhiozzi rochi di puro piacere. Quando ti fermi, **{N}** resta sospes{o/a} sulle ginocchia tremanti, ormai del tutto tu{o/a}.",
+        "Sotto la tempesta millimetrica di **{W}**, ogni barriera di **{N}** si scioglie in calore liquido e respiro rotto. Le sue mani scivolano giù lungo i fianchi abbandonando ogni difesa mentre il corpo cede al dolore trasfigurato in desiderio assoluto."
+      ]
+    },
+    {
+      "id": "dm_strappo_0",
+      "area": "strappo",
+      "reqLv": 0,
+      "nome": "Strappo del Corpetto",
+      "mp": 0,
+      "tipo": "Fisico",
+      "hp": 6,
+      "lib": 12,
+      "ds": 2,
+      "strip": true,
+      "desc": "[Strappo Lv.0] Afferri gli abiti di {N} o usi {W} per aprirli di netto, esponendo pelle calda e abbassando le difese.",
+      "proses": [
+        "Infili le dita nello scollo di **{N}** — o agganci i lacci con **{W}** — e dai uno strattone secco verso il basso. La stoffa cede con un rumore lacerante, scoprendo il petto sudato di **{N}** all'aria fredda mentre le sue guance avvampano di vergogna e rabbia.",
+        "Con un gesto brusco e sicuro, strappi via le fibbie e i bottoni di **{N}** usando **{W}**. I vestiti scivolano aperti lungo le spalle, lasciando la pelle vulnerabile sotto il tuo sguardo famelico e predatorio.",
+        "«Troppi strati addosso, **{N}**.» Un solo taglio preciso o strappo deciso spalanca i suoi panni sul davanti, costringendol{o/a} a scegliere in un attimo se coprirsi o difendersi."
+      ]
+    },
+    {
+      "id": "dm_strappo_1",
+      "area": "strappo",
+      "reqLv": 1,
+      "nome": "Fendente Sfila-Lacci",
+      "mp": 3,
+      "tipo": "Fisico",
+      "hp": 10,
+      "lib": 18,
+      "ds": 2,
+      "strip": true,
+      "defDown": 1,
+      "desc": "[Strappo Lv.1] Recidi cinture e stringhe di {N} lasciando cadere i vestiti lungo i fianchi (Strappa Abiti, -1 DEF).",
+      "proses": [
+        "Sfrecci dentro la guardia di **{N}** e fai correre **{W}** lungo la cintura e i laccetti laterali. Il tessuto si apre di colpo scivolando sui fianchi, esponendo l'intimo e la pelle calda proprio dove **{N}** non voleva essere guardat{o/a}.",
+        "Agganci la cintura di **{N}** con uno scatto secco e la strappi via di mano. Senza sostegno, gli abiti si scompongono scendendo lungo le cosce, lasciando **{N}** a muoversi impacciat{o/a} e bollente d'imbarazzo.",
+        "Un doppio guizzo di **{W}** recide spalline e allacciature in un lampo: l'aria fresca colpisce la pelle nuda di **{N}** facendol{o/a} rabbrividire mentre i capezzoli si tendono subito sotto i tuoi occhi."
+      ]
+    },
+    {
+      "id": "dm_strappo_2",
+      "area": "strappo",
+      "reqLv": 2,
+      "nome": "Mani Sotto i Panni",
+      "mp": 5,
+      "tipo": "Piacere",
+      "hp": 7,
+      "lib": 25,
+      "ds": 3,
+      "strip": true,
+      "desc": "[Strappo Lv.2] Non strappi solo la stoffa: infili le mani sotto i vestiti di {N} palpando e scoprendo la carne viva (+25 Libido).",
+      "proses": [
+        "Invece di colpire da lontano, scivoli addosso a **{N}** e infili entrambe le mani sotto i suoi abiti. Le tue dita calde stringono prima i fianchi, poi risalgono con arroganza sul petto e scendono a spostare l'intimo di lato, strappando a **{N}** un gemito roco mentre la stoffa cade a pezzi.",
+        "Bloccando **{N}** con un braccio attorno alla vita, fai scorrere la mano libera dentro i suoi panni fino a stringere la carne morbida e bollente. Quando tiri via la mano, porti via metà del tessuto lasciando **{N}** scoss{o/a} e con le gambe pesanti.",
+        "«Vediamo cosa nascondi qui sotto.» Le tue dita frugano senza pudore sotto i vestiti di **{N}**, sfiorando i punti più sensibili prima di squarciare via la copertura con uno strattone crudele."
+      ]
+    },
+    {
+      "id": "dm_strappo_3",
+      "area": "strappo",
+      "reqLv": 3,
+      "nome": "Denudamento Pubblico",
+      "mp": 7,
+      "tipo": "Piacere",
+      "hp": 11,
+      "lib": 31,
+      "ds": 4,
+      "strip": true,
+      "sbilancia": true,
+      "desc": "[Strappo Lv.3] Spogli {N} con calma teatrale costringendol{o/a} a restare espost{o/a} (+31 Libido, Strappa Abiti, Sbilancia).",
+      "proses": [
+        "Afferri l'orlo degli abiti di **{N}** e glieli tiri via di dosso con uno strappo lento e teatrale, gettandoli a terra lontano dalla sua portata. **{N}** resta semispogliat{o/a} sotto la luce cruda, le braccia che si alzano istintive per coprirsi mentre il rossore {gli/le} brucia dal collo fino al petto.",
+        "Giri attorno a **{N}** tagliando con **{W}** l'ultimo strato rimasto finché non cade ai suoi piedi. Con una spinta leggera sul mento {lo/la} obblighi a tenere la schiena dritta: ogni curva, ogni brivido e ogni segno di eccitazione ora sono completamente visibili.",
+        "Spalanchi i vestiti di **{N}** strappandoli via dalle spalle fino alle ginocchia e bloccandogli le mani quando tenta di nascondersi: «No. Voglio vederti arrossire tutt{o/a} inter{o/a}.»"
+      ]
+    },
+    {
+      "id": "dm_strappo_4",
+      "area": "strappo",
+      "reqLv": 4,
+      "nome": "Spogliarello Forzato Sotto Minaccia",
+      "mp": 9,
+      "tipo": "Piacere",
+      "hp": 12,
+      "lib": 38,
+      "ds": 4,
+      "strip": true,
+      "defDown": 2,
+      "desc": "[Strappo Lv.4] Costringi {N} a slacciarsi da sol{o/a} sotto la punta di {W}: umiliazione pura che fa impennare la Libido.",
+      "proses": [
+        "Appoggi la punta fredda di **{W}** sotto la gola di **{N}** e ordini con voce bassa e inappellabile: «Toglilo. Adesso, lentamente, con le tue mani.» Con le dita che tremano di rabbia e di un'eccitazione vergognosa, **{N}** obbedisce slacciando i propri panni finché la pelle nuda non brilla di sudore.",
+        "Blocchi ogni via di fuga di **{N}** puntandogli **{W}** tra le scapole e costringendol{o/a} a sfilarsi da sol{o/a} gli ultimi indumenti. Il fatto di doverlo fare con le proprie mani spezza qualcosa dentro **{N}**, accendendo nei suoi occhi una luce umida di resa.",
+        "«Se lo strappo io, ti faccio male. Sfilatelo da sol{o/a}.» Sotto il tuo sguardo gelido, **{N}** abbassa lentamente la stoffa lungo i fianchi, tradit{o/a} dal proprio respiro sempre più affannoso."
+      ]
+    },
+    {
+      "id": "dm_strappo_6",
+      "area": "strappo",
+      "reqLv": 6,
+      "nome": "Vetrina della Vergogna",
+      "mp": 12,
+      "tipo": "Piacere",
+      "hp": 14,
+      "lib": 46,
+      "ds": 5,
+      "strip": true,
+      "aoe": true,
+      "desc": "[Strappo Lv.6] Strappi gli abiti e umili tutti i bersagli davanti alla sala (+46 Libido, Strappa Abiti a tutti).",
+      "proses": [
+        "Ti muovi come una tempesta fredda strappando stoffe e lacci a destra e sinistra con **{W}**. Quando raggiungi **{N}**, l'ultimo lembo che {lo/la} copriva vola via lasciandol{o/a} nudo ed esposto al calore degli sguardi e delle risate pesanti.",
+        "Esponi la carne nuda di **{N}** girandol{o/a} verso la luce e tracciando con la punta di **{W}** un cerchio lento attorno ai suoi punti più sensibili. L'umiliazione di essere guardat{o/a} così manda la sua libido fuori controllo.",
+        "Con gesti netti e spietati trasformi **{N}** in un trofeo spogliato davanti a tutti: nessun riparo, nessuna stoffa tra la sua pelle bollente e la tua mano."
+      ]
+    },
+    {
+      "id": "dm_strappo_8",
+      "area": "strappo",
+      "reqLv": 8,
+      "nome": "Ispezione Intima Forzata",
+      "mp": 15,
+      "tipo": "Piacere",
+      "hp": 16,
+      "lib": 56,
+      "ds": 6,
+      "strip": true,
+      "defDown": 3,
+      "desc": "[Strappo Lv.8] Spalanchi le gambe di {N} ormai espost{o/a} e ispezioni con le dita la sua eccitazione davanti a tutti.",
+      "proses": [
+        "Inchiodi la schiena di **{N}** indietro, gli afferri l'interno delle cosce e le spalanchi senza alcuna pietà. Le tue dita scivolano dritte sull'inguine umido e bollente, raccogliendo la prova della sua eccitazione per poi portargliela sotto il naso: «Senti quanto sei già pront{o/a}?» **{N}** geme spezzat{o/a} di vergogna e voglia.",
+        "Costringi **{N}** ad appoggiare le mani indietro e ad aprire le gambe mentre accarezzi lentamente la carne gonfia tra le cosce con due dita lente e arroganti. Ogni centimetro del suo corpo freme esposto al tuo esame minuzioso.",
+        "Con la freddezza di un giudice, divarichi le cosce di **{N}** e premi due dita proprio dove pulsa il suo desiderio, commentando a voce alta ogni brivido e ogni goccia di calore finché **{N}** non nasconde il viso bollente."
+      ]
+    },
+    {
+      "id": "dm_strappo_10",
+      "area": "strappo",
+      "reqLv": 10,
+      "nome": "Trofeo Nudo del Trono",
+      "mp": 18,
+      "tipo": "Piacere",
+      "hp": 22,
+      "lib": 70,
+      "ds": 8,
+      "strip": true,
+      "sbilancia": true,
+      "desc": "[Strappo Lv.10] Riduci {N} alla nudità totale e ne fai un'esibizione vivente: la vergogna si trasforma in estasi devastante.",
+      "proses": [
+        "In un'unica sequenza magistrale strappi via l'ultimo filo di stoffa da **{N}**, gli pieghi le braccia dietro la schiena perché non possa coprirsi e sollevi il suo mento con **{W}**. Completamente nud{o/a}, sudat{o/a} e tremolante sotto i tuoi occhi, **{N}** sente la propria vergogna esplodere in un'ondata travolgente di calore che {gli/le} scioglie le ginocchia.",
+        "Non resta un solo brandello a proteggere **{N}**: lo giri lentamente come merce preziosa, accarezzando con arroganza petto, fianchi e inguine gonfio finché il suo orgoglio non crolla in un respiro umido e disperato.",
+        "La nudità forzata diventa la tua catena più pesante: espost{o/a} senza difese sotto il tuo tocco lento e le tue parole oscene, **{N}** barcolla ormai sull'orlo dello svenimento di piacere."
+      ]
+    },
+    {
+      "id": "dm_vincoli_0",
+      "area": "vincoli",
+      "reqLv": 0,
+      "nome": "Blocco ai Polsi",
+      "mp": 2,
+      "tipo": "Vincolo",
+      "hp": 6,
+      "lib": 11,
+      "ds": 2,
+      "stato": {
+        "nome": "Legata",
+        "prob": 60,
+        "turni": 1
+      },
+      "desc": "[Vincoli Lv.0] Afferri e torci entrambi i polsi di {N} bloccandoli in una morsa stretta (60% Legato 1t).",
+      "proses": [
+        "Intercetti il braccio di **{N}** a mezz'aria, glielo torci dietro la schiena e chiudi entrambi i polsi in una sola mano ferrea. Sentendoti il petto premuto contro le scapole e il fiato caldo sull'orecchio, **{N}** si dimena invano mentre il cuore {gli/le} schizza in gola.",
+        "Con uno scatto rapido incroci i polsi di **{N}** davanti al petto e li serri con un laccio stretto di cuoio. La perdita improvvisa di libertà fa irrigidire tutto il suo corpo tra panico e un brivido inconfessabile.",
+        "Inchiodi i polsi di **{N}** sopra la sua testa contro il legno o il muro, premendogli il fianco con il tuo corpo: «Stai ferm{o/a}. Non ti ho dato il permesso di muovere le mani.»"
+      ]
+    },
+    {
+      "id": "dm_vincoli_1",
+      "area": "vincoli",
+      "reqLv": 1,
+      "nome": "Presa alla Gola & Collare",
+      "mp": 4,
+      "tipo": "Vincolo",
+      "hp": 9,
+      "lib": 18,
+      "ds": 3,
+      "sbilancia": true,
+      "desc": "[Vincoli Lv.1] Stringi la mano attorno al collo di {N} togliendo respiro e comando (Sbilancia, +18 Libido).",
+      "proses": [
+        "La tua mano si chiude larga e decisa attorno alla gola di **{N}**, premendo appena sui lati del collo quanto basta per fargli sentire il proprio battito nelle tempie. Gli occhi di **{N}** si spalancano lucidi, la bocca si apre cercando aria mentre le gambe si fanno molli.",
+        "Afferri **{N}** per il collo o per il collare strattonandol{o/a} verso di te finché i vostri nasi non si sfiorano. Senza fiato per rispondere a tono, **{N}** resta appes{o/a} alla tua presa con un brivido caldo lungo tutta la schiena.",
+        "Serrando le dita sulla gola calda di **{N}**, {lo/la} spingi all'indietro finché il suo equilibrio non salta. Il controllo totale sul suo respiro accende nei suoi occhi un misto feroce di paura e desiderio."
+      ]
+    },
+    {
+      "id": "dm_vincoli_2",
+      "area": "vincoli",
+      "reqLv": 2,
+      "nome": "Corda Shibari sul Petto",
+      "mp": 6,
+      "tipo": "Vincolo",
+      "hp": 8,
+      "lib": 24,
+      "ds": 3,
+      "stato": {
+        "nome": "Legata",
+        "prob": 75,
+        "turni": 2
+      },
+      "desc": "[Vincoli Lv.2] Avvolgi canapa stretta attorno al torace e alle braccia di {N}, comprimendo il petto (75% Legato 2t).",
+      "proses": [
+        "Fai scorrere una corda di canapa ruvida sopra le spalle e attorno al petto di **{N}**, tirando il nodo finché la corda non affonda nella carne morbida e mette in risalto ogni curva. Ogni volta che **{N}** respira, la canapa sfrega contro i capezzoli induriti mandando scosse calde fino all'inguine.",
+        "Con tre giri rapidi e serrati imprigioni le braccia di **{N}** dietro la schiena in un'imbracatura stretta che gli spinge il petto in fuori, completamente esposto. **{N}** tira contro i nodi ma ogni strattone stringe la corda ancora di più.",
+        "La corda sibila mentre la tendi sul busto di **{N}**, legando gomiti e torso con precisione spietata. Intrappolat{o/a} nel tuo intreccio, **{N}** ansima con il volto acceso e le spalle sollevate."
+      ]
+    },
+    {
+      "id": "dm_vincoli_3",
+      "area": "vincoli",
+      "reqLv": 3,
+      "nome": "Guinzaglio & Trazione Umiliante",
+      "mp": 7,
+      "tipo": "Vincolo",
+      "hp": 11,
+      "lib": 29,
+      "ds": 4,
+      "sbilancia": true,
+      "defDown": 2,
+      "desc": "[Vincoli Lv.3] Agganci un guinzaglio al collo di {N} e strattoni per trascinarl{o/a} dove vuoi (-2 DEF, Sbilancia).",
+      "proses": [
+        "Fai scattare un moschettone freddo attorno al collo di **{N}** e dai uno strattone deciso al guinzaglio. **{N}** incespica in avanti costrett{o/a} a seguirti col collo teso e lo sguardo basso, mentre la sua dignità si sgretola passo dopo passo.",
+        "Avvolgi la catena corta attorno al tuo pugno e tiri **{N}** a te finché non cade quasi ai tuoi piedi. «Qui, al passo.» La trazione al collo strappa a **{N}** un verso strozzato, le guance in fiamme e il respiro caldo contro le tue ginocchia.",
+        "Con uno schiocco del guinzaglio costringi **{N}** a girare su se stess{o/a} come un cane al comando: ogni tentativo di resistere non fa che serrare l'anello contro la pelle sudata della gola."
+      ]
+    },
+    {
+      "id": "dm_vincoli_4",
+      "area": "vincoli",
+      "reqLv": 4,
+      "nome": "Nodo Inguinale (Crotch Rope)",
+      "mp": 9,
+      "tipo": "Piacere",
+      "hp": 10,
+      "lib": 39,
+      "ds": 4,
+      "stato": {
+        "nome": "Legata",
+        "prob": 80,
+        "turni": 2
+      },
+      "desc": "[Vincoli Lv.4] Fai passare una corda tesa proprio tra le gambe di {N}: ogni movimento strofina e accende la Libido (+39).",
+      "proses": [
+        "Fai scorrere una corda nodosa dalla vita dritta in mezzo alle gambe di **{N}**, tirandola verso l'alto finché il nodo centrale non preme spietatamente contro il punto più sensibile dell'inguine. Appena **{N}** prova a spostarsi di un centimetro, la canapa sfrega così forte da strappargli un gemito acuto.",
+        "Annodi un laccio stretto tra le cosce di **{N}** e lo tendi verso la schiena con uno strattone lento e calcolato. Le sue ginocchia si piegano di colpo: più lotta contro i vincoli, più la corda {lo/la} stimola senza tregua.",
+        "Stringi la corda inguinale finché **{N}** non resta sulla punta dei piedi, con gli occhi sbarrati e il bacino che freme contro il nodo ruvido. «Muoviti pure se hai coraggio.»"
+      ]
+    },
+    {
+      "id": "dm_vincoli_6",
+      "area": "vincoli",
+      "reqLv": 6,
+      "nome": "Rete di Catene & Polsi Dietro",
+      "mp": 12,
+      "tipo": "Vincolo",
+      "hp": 16,
+      "lib": 44,
+      "ds": 5,
+      "aoe": true,
+      "stato": {
+        "nome": "Legata",
+        "prob": 70,
+        "turni": 2
+      },
+      "desc": "[Vincoli Lv.6] Impigli e blocchi i movimenti di tutti gli avversari con corde e maglie di ferro (70% Legato 2t).",
+      "proses": [
+        "Lanci un giro rapido di corde pesanti e catene che sibilano e si chiudono sui polsi e sulle caviglie di **{N}**, tirandol{o/a} di colpo fuori equilibrio. Il metallo gelido sulla pelle accaldata fa rabbrividire ogni muscolo mentre i vincoli si serrano.",
+        "Trasformi lo scontro in una trappola serrata: le tue mani esperte incrociano polsi e caviglie di **{N}** bloccandone la difesa prima che possa reagire, lasciandol{o/a} inerme e ansante.",
+        "Con la freddezza di un carceriere dei Bassifondi, leghi strett{o/a} **{N}** riducendo ogni suo calcio e pugno a un inutile dimenarsi che non fa che stuzzicare la sua eccitazione."
+      ]
+    },
+    {
+      "id": "dm_vincoli_8",
+      "area": "vincoli",
+      "reqLv": 8,
+      "nome": "Bavaglio & Privazione Totale",
+      "mp": 15,
+      "tipo": "Vincolo",
+      "hp": 14,
+      "lib": 54,
+      "ds": 6,
+      "stato": {
+        "nome": "Imbavagliata",
+        "prob": 90,
+        "turni": 2
+      },
+      "desc": "[Vincoli Lv.8] Tappi la bocca di {N} e serri le cinghie dietro la nuca: restano solo gemiti soffocati (90% Imbavagliato 2t).",
+      "proses": [
+        "Afferri la mascella di **{N}** costringendol{o/a} ad aprire la bocca, vi premi dentro un bavaglio lucido e tiri le cinghie strette dietro la nuca. Le sue proteste si trasformano all'istante in mugolii umidi e disperati mentre un filo di saliva lucida gli scivola sul mento.",
+        "Senza concedere un'altra parola, chiudi la bocca di **{N}** con una cinghia tesa tra i denti e gli tiri indietro i capelli per guardarne gli occhi sbarrati. Ridott{o/a} al silenzio assoluto, **{N}** può solo ansimare dal naso mentre il tuo tocco scende lungo il suo corpo.",
+        "«Basta chiacchiere.» Il bavaglio si chiude stretto nella bocca di **{N}**, riempiendola e soffocando ogni imprecazione in un gemito basso che ti fa sorridere."
+      ]
+    },
+    {
+      "id": "dm_vincoli_10",
+      "area": "vincoli",
+      "reqLv": 10,
+      "nome": "Sospensione del Rigger Sovrano",
+      "mp": 18,
+      "tipo": "Vincolo",
+      "hp": 24,
+      "lib": 66,
+      "ds": 8,
+      "stato": {
+        "nome": "Legata",
+        "prob": 100,
+        "turni": 3
+      },
+      "desc": "[Vincoli Lv.10] Immobilizzazione integrale da maestro: {N} resta del tutto inerme e sospes{o/a} alla tua mercé (100% Legato 3t).",
+      "proses": [
+        "In una danza ipnotica di nodi serrati, avvolgi polsi, torace, cosce e caviglie di **{N}** fino a sollevarne il peso sulle punte, completamente spalancat{o/a} e incapace di muovere un dito. Sospes{o/a} nei tuoi vincoli, **{N}** freme ad ogni respiro mentre la tua mano scorre impunemente su ogni centimetro della sua pelle arresa.",
+        "Stringi l'ultimo nodo del tuo capolavoro di bondage: **{N}** è piegat{o/a}, bloccato e perfettamente esposto, con il petto che si gonfia contro le corde e gli occhi lucidi che ti fissano sapendo di non avere più alcuna difesa.",
+        "Le corde cantano sotto tensione mentre trasformi **{N}** in una statua viva di carne calda e nodi stretti: ogni resistenza fisica è finita, e la sua libido esplode nel puro abbandono."
+      ]
+    },
+    {
+      "id": "dm_comando_0",
+      "area": "comando",
+      "reqLv": 0,
+      "nome": "«In Ginocchio, Adesso!»",
+      "mp": 0,
+      "tipo": "Piacere",
+      "hp": 5,
+      "lib": 14,
+      "ds": 2,
+      "sbilancia": true,
+      "desc": "[Comando Lv.0] Spingi {N} sulle ginocchia con un colpo dietro le gambe e un ordine secco (Sbilancia, +14 Libido).",
+      "proses": [
+        "Colpisci il retro del ginocchio di **{N}** e premi la mano pesante sulla sua spalla con voce gelida: «In ginocchio. Guardami dal basso.» **{N}** crolla sul pavimento duro con un sussulto, il viso all'altezza del tuo bacino e le guance di fuoco.",
+        "Senza alzare la voce, inchiodi lo sguardo di **{N}** e glielo spezzi con un gesto secco verso il basso mentre gli spingi giù il collo. Quando le sue ginocchia toccano terra, metà della sua spavalderia evapora di colpo.",
+        "Afferri **{N}** per i capelli o il bavero e {lo/la} trascini giù in ginocchio davanti a te. Da laggiù, col tuo respiro che incombe dall'alto, **{N}** sente il proprio corpo irrigidirsi di sottomissione involontaria."
+      ]
+    },
+    {
+      "id": "dm_comando_1",
+      "area": "comando",
+      "reqLv": 1,
+      "nome": "Bacio Forzato sullo Stivale",
+      "mp": 3,
+      "tipo": "Piacere",
+      "hp": 7,
+      "lib": 20,
+      "ds": 3,
+      "defDown": 1,
+      "desc": "[Comando Lv.1] Costringi {N} a terra e gli appoggi lo stivale contro le labbra umide (-1 DEF, +20 Libido).",
+      "proses": [
+        "Spingi la nuca di **{N}** verso il basso e sollevi la punta dello stivale fin contro la sua bocca: «Bacia. O ti ci premo sopra più forte.» Le labbra calde di **{N}** tremano contro il cuoio freddo, poi si schiudono con un gemito umiliato che gli scalda il basso ventre.",
+        "Appoggi il tacco sul petto di **{N}** inchiodandol{o/a} a terra, poi fai scivolare la punta dello stivale lungo il mento fin dentro le sue labbra socchiuse. La resa umiliante accende un fuoco sporco negli occhi di **{N}**.",
+        "«Pulisci la polvere dai miei stivali, **{N}**.» Tenendol{o/a} per la chioma, strofini lentamente la bocca calda di **{N}** contro il cuoio lucido finché la sua lingua non esce timida e tremante."
+      ]
+    },
+    {
+      "id": "dm_comando_2",
+      "area": "comando",
+      "reqLv": 2,
+      "nome": "Dita in Bocca & Sapore",
+      "mp": 5,
+      "tipo": "Piacere",
+      "hp": 6,
+      "lib": 26,
+      "ds": 3,
+      "desc": "[Comando Lv.2] Afferri le guance di {N} e gli infili due dita in bocca fino a fargliele succhiare (+26 Libido).",
+      "proses": [
+        "Stringi le guance di **{N}** tra pollice e indice aprendogli la bocca a forza e vi affondi lentamente due dita, premendo giù la lingua calda. «Succhia.» Dopo un secondo di esitazione, le labbra di **{N}** si chiudono umide sulle tue nocche mentre gli occhi si velano di desiderio.",
+        "Trascini il viso di **{N}** vicino al tuo e gli spingi le dita tra i denti fino in fondo alla gola, strappandogli un conato basso e umido. Quando le sfili lucide di saliva e gliele passi sul labbro inferiore, **{N}** trema da capo a piedi.",
+        "Imponi due dita dentro la bocca bollente di **{N}** costringendol{o/a} a leccarle lentamente sotto il tuo sguardo divertito: il respiro gli si spezza e la resistenza crolla."
+      ]
+    },
+    {
+      "id": "dm_comando_3",
+      "area": "comando",
+      "reqLv": 3,
+      "nome": "Sputo & Schiaffo Umiliante",
+      "mp": 6,
+      "tipo": "Piacere",
+      "hp": 11,
+      "lib": 32,
+      "ds": 4,
+      "sbilancia": true,
+      "desc": "[Comando Lv.3] Schiaffeggi il viso di {N} e marchi la sua bocca con arroganza cruda (+32 Libido, Sbilancia).",
+      "proses": [
+        "Afferri il mento di **{N}** costringendol{o/a} a tenerti gli occhi addosso, gli lasci andare uno schiaffo secco sulla guancia e poi gli sputi dritto sulle labbra socchiuse. **{N}** trasale con un verso strozzato: invece di reagire, deglutisce piano mentre il calore gli invade le cosce.",
+        "«Apri la bocca, bestiola.» Con la testa tenuta indietro per i capelli, umili **{N}** con due schiaffi leggeri e uno sputo caldo sulla lingua, guardando l'orgoglio sciogliersi nei suoi occhi lucidi.",
+        "Un colpo secco sul viso gira la testa di **{N}** di lato; poi gli afferri la gola e gli passi il pollice sulle labbra umide, ridendo piano del tremito incontrollabile del suo corpo."
+      ]
+    },
+    {
+      "id": "dm_comando_4",
+      "area": "comando",
+      "reqLv": 4,
+      "nome": "Gola Forzata in Ginocchio",
+      "mp": 9,
+      "tipo": "Piacere",
+      "hp": 12,
+      "lib": 40,
+      "ds": 5,
+      "defDown": 2,
+      "desc": "[Comando Lv.4] Trascini la testa di {N} contro il tuo inguine imponendo un servizio orale profondo e ritmato.",
+      "proses": [
+        "Stringi entrambe le mani tra i capelli di **{N}** in ginocchio e {lo/la} tiri contro il tuo bacino scoperto con un ordine basso: «Usala bene quella bocca.» Guidi il ritmo della sua testa avanti e indietro mentre **{N}** ansima, le labbra calde e la lingua che presto smettono di opporsi e cominciano a servirti con foga affamata.",
+        "Inchini **{N}** davanti alle tue gambe divaricate e gli premi il viso dritto contro il tuo inguine bollente, costringendol{o/a} a respirare il tuo odore e a lavorare con la bocca al tuo ritmo implacabile. I suoi gemiti vibrano sulla tua pelle mentre le sue cosce si stringono di pura eccitazione.",
+        "Tenendo la nuca di **{N}** ferma al tuo comando, detti ogni affondo e ogni pausa della sua bocca fino a lasciargli gli occhi umidi, le guance arrossate e le mani aggrappate alle tue cosce."
+      ]
+    },
+    {
+      "id": "dm_comando_6",
+      "area": "comando",
+      "reqLv": 6,
+      "nome": "Sottomissione del Pet (A Quattro Zampe)",
+      "mp": 11,
+      "tipo": "Piacere",
+      "hp": 14,
+      "lib": 46,
+      "ds": 5,
+      "sbilancia": true,
+      "desc": "[Comando Lv.6] Pieghi {N} a quattro zampe davanti a te con le natiche alte, umiliandol{o/a} come un pet obbediente.",
+      "proses": [
+        "Premi con decisione tra le scapole di **{N}** finché non cade sulle mani e sulle ginocchia col posteriore inarcato verso di te. Gli accarezzi la testa con ironia feroce — «Brav{o/a} così, resta giù» — mentre un brivido lungo la schiena fa tremare i fianchi di **{N}**.",
+        "Costringi **{N}** a mettersi a quattro zampe sul pavimento freddo e gli dai un colpetto secco sul sedere esposto con **{W}**. In quella posizione, con lo sguardo basso e il corpo offerto, la sua resa diventa quasi tangibile.",
+        "Pieghi **{N}** a terra come un animale addestrato, tenendogli il viso basso e i fianchi sollevati: ogni centimetro della sua postura grida obbedienza mentre il respiro si fa pesante e bagnato."
+      ]
+    },
+    {
+      "id": "dm_comando_8",
+      "area": "comando",
+      "reqLv": 8,
+      "nome": "Faccia Premuta & Trono Vivo",
+      "mp": 15,
+      "tipo": "Piacere",
+      "hp": 16,
+      "lib": 58,
+      "ds": 7,
+      "stato": {
+        "nome": "Shock",
+        "prob": 75,
+        "turni": 1
+      },
+      "desc": "[Comando Lv.8] Usi il viso di {N} come sedile vivo costringendol{o/a} a servirti col respiro corto (75% Shock, +58 Libido).",
+      "proses": [
+        "Spingi **{N}** supin{o/a} a terra, gli scavalchi il petto e abbassi il tuo inguine caldo direttamente sulla sua bocca aperta, bloccandogli le tempie con le cosce. **{N}** mugola sotto il tuo peso, costrett{o/a} a leccare e respirare solo quando sollevi i fianchi di un dito.",
+        "Ti siedi con arroganza sul viso di **{N}** mentre le tue dita gli stringono i polsi a terra: la sua lingua lavora frenetica per farti piacere mentre la mancanza d'aria e il tuo calore gli mandano il cervello in corto circuito.",
+        "«Respira solo attraverso di me.» Schiacci il tuo sesso caldo contro le labbra di **{N}** muovendo lentamente il bacino fino a strappargli gemiti soffocati che gli fanno inarcare tutta la schiena."
+      ]
+    },
+    {
+      "id": "dm_comando_10",
+      "area": "comando",
+      "reqLv": 10,
+      "nome": "Editto d'Obbedienza Assoluta",
+      "mp": 18,
+      "tipo": "Piacere",
+      "hp": 22,
+      "lib": 72,
+      "ds": 8,
+      "aoe": true,
+      "desc": "[Comando Lv.10] La tua voce da Padron{e/a} piega la sala intera: ogni nemico vacilla in ginocchio travolto dal desiderio di servirti.",
+      "proses": [
+        "Non hai nemmeno bisogno di correre: avanzi lentamente con **{W}** basso lungo il fianco e pronunci una sola frase gelida e oscena. Lo sguardo di **{N}** si spezza sotto il peso della tua autorità — il suo corpo si abbassa da solo verso le ginocchia, tremando di un bisogno disperato di obbedirti e compiacerti.",
+        "Afferri il viso di **{N}** e gli sussurri all'orecchio esattamente cosa gli farai appena cederà. Le tue parole entrano come veleno dolce nel sangue: la bocca di **{N}** si schiude umida, le spalle cadono e l'intera sala respira al tuo comando.",
+        "La tua presenza domina l'aria stessa: basta il gesto secco di due dita per far piegare **{N}** verso di te con occhi imploranti e il corpo incendiato dalla sottomissione."
+      ]
+    },
+    {
+      "id": "dm_negazione_0",
+      "area": "negazione",
+      "reqLv": 0,
+      "nome": "Sfioramento Proibito",
+      "mp": 0,
+      "tipo": "Piacere",
+      "hp": 3,
+      "lib": 15,
+      "ds": 2,
+      "desc": "[Negazione Lv.0] Accarezzi i punti più caldi di {N} e ritrai la mano un istante prima che possa goderne (+15 Libido).",
+      "proses": [
+        "Fai scorrere le dita leggere come piume lungo il collo, il ventre e fino al bordo esatto dell'inguine di **{N}** — poi ti ritiri di scatto proprio quando il suo bacino si spinge verso la tua mano. **{N}** emette un gemito frustrato, già affamat{o/a} del tocco successivo.",
+        "Sfiori appena la pelle sensibile di **{N}** con la punta delle dita e di **{W}**, abbastanza da accendere brividi violenti ma troppo poco per dargli sollievo. Il respiro di **{N}** si fa subito più corto e impaziente.",
+        "«Non ancora.» Accarezzi con lentezza esasperante l'interno coscia di **{N}** fermandoti sempre a un millimetro dal centro del piacere, finché non lo vedi mordere il labbro per la frustrazione."
+      ]
+    },
+    {
+      "id": "dm_negazione_1",
+      "area": "negazione",
+      "reqLv": 1,
+      "nome": "Pizzico & Sussurro Crudele",
+      "mp": 3,
+      "tipo": "Piacere",
+      "hp": 6,
+      "lib": 21,
+      "ds": 2,
+      "desc": "[Negazione Lv.1] Torci piano i capezzoli di {N} sussurrando che non avrà il permesso di venire (+21 Libido).",
+      "proses": [
+        "Stringi entrambi i capezzoli di **{N}** tra le dita ruotandoli piano mentre gli mordi il lobo dell'orecchio: «Senti come sei sensibile? Peccato che stasera non verrai finché non lo dico io.» **{N}** sussulta con un gemito basso e rabbioso di pura eccitazione.",
+        "Pizzichi con forza calibrata il petto caldo di **{N}**, tenendo la presa finché il dolore non si scioglie in un calore pulsante, poi lasci andare di colpo lasciandol{o/a} ansimante e vuot{o/a}.",
+        "Le tue dita tormentano la carne sensibile di **{N}** alternando carezze umide e pizzichi crudeli che mandano scosse dirette tra le sue gambe."
+      ]
+    },
+    {
+      "id": "dm_negazione_2",
+      "area": "negazione",
+      "reqLv": 2,
+      "nome": "Stimolo al Bordo (Edging)",
+      "mp": 5,
+      "tipo": "Piacere",
+      "hp": 5,
+      "lib": 29,
+      "ds": 3,
+      "defDown": 1,
+      "desc": "[Negazione Lv.2] Porti {N} vicinissim{o/a} al piacere con dita esperte e ti fermi di colpo (-1 DEF, +29 Libido).",
+      "proses": [
+        "Bloccando i fianchi di **{N}** contro di te, lavori con dita esperte e veloci proprio sul punto più sensibile finché il suo respiro non diventa un singhiozzo spezzato — poi stacchi la mano di colpo lasciandol{o/a} sospes{o/a} nel vuoto. **{N}** geme disperat{o/a} con le gambe che cedono.",
+        "Accarezzi l'inguine gonfio e bollente di **{N}** aumentando il ritmo secondo dopo secondo, leggendo ogni spasmo del suo ventre; all'attimo esatto prima del crollo, blocchi il suo bacino e sorridi: «No. Resta sul filo.»",
+        "Le tue dita accendono un incendio tra le cosce di **{N}** per poi fermarsi immobili, trasformando ogni battito del suo cuore in una tortura dolcissima."
+      ]
+    },
+    {
+      "id": "dm_negazione_3",
+      "area": "negazione",
+      "reqLv": 3,
+      "nome": "Stop Brutale al Culmine",
+      "mp": 7,
+      "tipo": "Piacere",
+      "hp": 9,
+      "lib": 35,
+      "ds": 4,
+      "sbilancia": true,
+      "desc": "[Negazione Lv.3] Schiaffo secco sull'inguine o presa stretta alla base proprio sul bordo: {N} impazzisce di bisogno.",
+      "proses": [
+        "Quando senti **{N}** irrigidirsi sull'orlo dell'orgasmo, gli dai uno schiaffo secco sull'interno coscia e gli fermi il bacino con forza brutale. Il culmine negato rimbalza indietro in tutto il corpo di **{N}** lasciandol{o/a} con gli occhi lucidi e un lamento involontario.",
+        "«Chi ti ha dato il permesso di venire?!» Afferri **{N}** di colpo interrompendo ogni stimolo all'apice del calore: il suo corpo trema di frustrazione bollente, incapace di pensare a qualsiasi difesa.",
+        "Ti fermi sul millimetro esatto che separa **{N}** dal sollievo e gli soffi piano sulla pelle umida e ipersensibile, facendol{o/a} sussultare come colpito da un fulmine."
+      ]
+    },
+    {
+      "id": "dm_negazione_4",
+      "area": "negazione",
+      "reqLv": 4,
+      "nome": "Vibrazione & Conto alla Rovescia",
+      "mp": 9,
+      "tipo": "Piacere",
+      "hp": 8,
+      "lib": 43,
+      "ds": 5,
+      "defDown": 2,
+      "desc": "[Negazione Lv.4] Stimolazione continua e ritmata seguita da pause crudeli che svuotano ogni lucidità di {N}.",
+      "proses": [
+        "Premi con ritmo ipnotico contro il centro nevralgico del piacere di **{N}**, contando piano: «Dieci... nove... otto...» Ma arrivati a due ti fermi e allontani la mano. Le cosce di **{N}** tremano visibilmente e la sua voce si spezza in una mezza supplica.",
+        "Alterni onde di pressione profonda e pause gelide sull'inguine fradicio di **{N}**: il suo cervello non ragiona più da combattente, insegue soltanto il movimento della tua mano come un'ossessione.",
+        "Sotto il tuo ritmo sadico e perfetto, **{N}** si aggrappa alle tue spalle con le unghie, inarcando la schiena e implorando a occhi chiusi di non fermarti ancora."
+      ]
+    },
+    {
+      "id": "dm_negazione_6",
+      "area": "negazione",
+      "reqLv": 6,
+      "nome": "Tortura dell'Attesa (Supplica)",
+      "mp": 12,
+      "tipo": "Piacere",
+      "hp": 11,
+      "lib": 50,
+      "ds": 6,
+      "stato": {
+        "nome": "Shock",
+        "prob": 70,
+        "turni": 1
+      },
+      "desc": "[Negazione Lv.6] Costringi {N} a chiederti ad alta voce di poter venire mentre lo tieni in edging costante (+50 Libido).",
+      "proses": [
+        "Tieni le dita ferme a un soffio dalla carne pulsante di **{N}** senza toccarlo finché il suo bacino non si spinge da solo nel vuoto. «Chiedimelo bene, **{N}**. Dimmi quanto lo vuoi.» Umiliat{o/a} e bruciante di voglia, **{N}** balbetta una preghiera roca che ti fa sorridere.",
+        "Blocchi i polsi di **{N}** dietro la schiena e strofini appena la punta delle dita lungo la sua eccitazione gonfia: abbastanza per farlo gemere, mai abbastanza per farlo venire. La sua mente cede prima del corpo.",
+        "Ogni volta che **{N}** prova a sfregarsi contro la tua coscia per trovare sollievo, ti sposti di un centimetro lasciandol{o/a} a tremare in uno stato di febbre quasi insopportabile."
+      ]
+    },
+    {
+      "id": "dm_negazione_8",
+      "area": "negazione",
+      "reqLv": 8,
+      "nome": "Orgasmo Rovinato (Ruined)",
+      "mp": 15,
+      "tipo": "Piacere",
+      "hp": 15,
+      "lib": 60,
+      "ds": 7,
+      "defDown": 3,
+      "desc": "[Negazione Lv.8] Spingi {N} oltre il punto di non ritorno e ritrai ogni contatto all'istante: spasmi a vuoto e disperazione totale.",
+      "proses": [
+        "Porti **{N}** un millimetro oltre il precipizio e poi togli bruscamente le mani lasciandolo solo nel mezzo dello spasmo. Il suo corpo si contrae in un orgasmo rovinato, debole e crudele che non dà alcun sollievo ma amplifica la fame dieci volte tanto — **{N}** piagnucola quasi, completamente spezzat{o/a}.",
+        "Senti il suo corpo irrigidirsi nel punto di non ritorno e subito blocchi tutto, restando a guardare **{N}** tremare in spasmi vuoti e bollenti: «Vedi? Neanche il tuo piacere ti appartiene più.»",
+        "Gli rovini il culmine sul filo dell'ultimo secondo: le gocce di sudore scendono sul petto ansante di **{N}** mentre la frustrazione esplode in una resa totale."
+      ]
+    },
+    {
+      "id": "dm_negazione_10",
+      "area": "negazione",
+      "reqLv": 10,
+      "nome": "Gabbia del Desiderio Infinito",
+      "mp": 18,
+      "tipo": "Piacere",
+      "hp": 18,
+      "lib": 75,
+      "ds": 8,
+      "sbilancia": true,
+      "desc": "[Negazione Lv.10] Catena di tre edging consecutivi senza pietà: il corpo di {N} implode di desiderio puro.",
+      "proses": [
+        "Porti **{N}** sull'orlo una volta — stop. Due volte — stop, con le sue mani che ti afferrano disperate i fianchi. Alla terza volta la sua mente bianca non regge più la tensione accumulata: **{N}** resta sospes{o/a} in un tremito continuo di piacere insopportabile, pront{o/a} a crollare al minimo soffio.",
+        "Sotto il tuo controllo assoluto del suo piacere, **{N}** dimentica il proprio nome, la propria arma e il motivo per cui combatteva: esiste solo la tua mano che concede o nega l'aria stessa.",
+        "Con precisione demoniaca tieni **{N}** bloccato sul filo del 99% finché le lacrime di frustrazione ed estasi non gli rigano le guance bollenti."
+      ]
+    },
+    {
+      "id": "dm_possesso_0",
+      "area": "possesso",
+      "reqLv": 0,
+      "nome": "Placcaggio & Peso Addosso",
+      "mp": 0,
+      "tipo": "Fisico",
+      "hp": 9,
+      "lib": 11,
+      "ds": 2,
+      "sbilancia": true,
+      "desc": "[Possesso Lv.0] Chiudi la distanza, schiacci {N} col peso del tuo corpo e gli togli aria e spazio (Sbilancia).",
+      "proses": [
+        "Entri di prepotenza nello spazio di **{N}**, gli blocchi i fianchi e lo schiacci indietro contro il muro o il tavolo col peso pieno del tuo corpo. Il tuo ginocchio si infila duro tra le sue cosce, facendogli sentire tutta la tua forza e il tuo calore a un soffio dalla bocca.",
+        "Afferri **{N}** per la vita e lo ribalti sotto il tuo baricentro con una presa possente. Intrappolat{o/a} contro il tuo petto, **{N}** sente il tuo respiro caldo sul collo e capisce subito che la distanza è finita.",
+        "Spingi **{N}** all'indietro con una carica secca che gli svuota i polmoni, inchiodandogli le spalle e premendo il tuo bacino contro il suo in una dichiarazione di possesso inequivocabile."
+      ]
+    },
+    {
+      "id": "dm_possesso_1",
+      "area": "possesso",
+      "reqLv": 1,
+      "nome": "Presa sui Fianchi & Sfregamento",
+      "mp": 4,
+      "tipo": "Piacere",
+      "hp": 8,
+      "lib": 22,
+      "ds": 3,
+      "desc": "[Possesso Lv.1] Blocchi {N} da dietro o di fronte e strofini il tuo bacino con ritmo lento e dominante (+22 Libido).",
+      "proses": [
+        "Afferri i fianchi di **{N}** da dietro, tiri il suo posteriore contro il tuo inguine duro e imprimi un movimento lento, pesante e inequivocabile. Il fiato di **{N}** si blocca in gola mentre il calore del contatto attraversa ogni strato rimasto.",
+        "Inchiodi **{N}** di fronte a te e strusci con arroganza la tua coscia e il tuo bacino contro il suo inguine, tenendogli i polsi fermi mentre il suo respiro si fa caldo e spezzato sul tuo collo.",
+        "Le tue mani affondano nella carne morbida dei fianchi di **{N}** guidandolo contro di te con forza lenta e possessiva finché non lo senti cedere al ritmo."
+      ]
+    },
+    {
+      "id": "dm_possesso_2",
+      "area": "possesso",
+      "reqLv": 2,
+      "nome": "Dita Profonde & Controllo",
+      "mp": 6,
+      "tipo": "Piacere",
+      "hp": 9,
+      "lib": 30,
+      "ds": 4,
+      "defDown": 1,
+      "desc": "[Possesso Lv.2] Pieghi {N} in avanti e affondi le dita in profondità con spinte lente e autoritarie (+30 Libido).",
+      "proses": [
+        "Tenendo **{N}** piegat{o/a} in avanti con una mano ferma tra le scapole, fai scivolare le dita dell'altra mano dentro la sua intimità calda e umida. Affondi lento, poi più profondo, incurvando i polpastrelli finché **{N}** non spalanca la bocca in un gemito lungo e incontrollabile.",
+        "Apri le gambe di **{N}** e spingi due dita in profondità senza chiedere permesso, trovando subito il punto che gli fa tremare le ginocchia. Ogni spinta del tuo polso strappa a **{N}** un verso sempre più arreso.",
+        "«Senti quanto ti apri bene per me?» Le tue dita lavorano lente e inesorabili dentro **{N}**, togliendogli ogni forza difensiva mentre il suo bacino comincia a muoversi al tuo tempo."
+      ]
+    },
+    {
+      "id": "dm_possesso_3",
+      "area": "possesso",
+      "reqLv": 3,
+      "nome": "Morsa alla Nuca & Spinta",
+      "mp": 8,
+      "tipo": "Piacere",
+      "hp": 14,
+      "lib": 36,
+      "ds": 4,
+      "sbilancia": true,
+      "desc": "[Possesso Lv.3] Prendi {N} da dietro per la nuca piegandol{o/a} verso terra con spinte secche e dominanti.",
+      "proses": [
+        "Afferri la nuca di **{N}** spingendogli il petto verso il basso, allarghi i suoi fianchi e prendi il ritmo da dietro con spinte profonde e secche. Ogni impatto fa scivolare in avanti il corpo di **{N}** tra gemiti soffocati e brividi bollenti.",
+        "Con una mano avvolta nei capelli di **{N}** per inarcargli la schiena e l'altra che stringe il fianco fino a lasciare il segno delle dita, imponi il tuo possesso con una cadenza brutale e avvolgente.",
+        "Schiacci **{N}** sotto il tuo controllo da dietro, lasciando che senta ogni centimetro del tuo dominio mentre le sue mani cercano invano un appiglio."
+      ]
+    },
+    {
+      "id": "dm_possesso_4",
+      "area": "possesso",
+      "reqLv": 4,
+      "nome": "Cavalcata & Dominio Totale",
+      "mp": 10,
+      "tipo": "Piacere",
+      "hp": 16,
+      "lib": 44,
+      "ds": 5,
+      "defDown": 2,
+      "desc": "[Possesso Lv.4] Rovesci {N} sulla schiena, gli inchiodi i polsi sopra la testa e lo possiedi guardandol{o/a} negli occhi.",
+      "proses": [
+        "Butti **{N}** sulla schiena, gli incroci i polsi sopra la testa in una sola mano e scendi sul suo corpo prendendolo con spinte lunghe e profonde, senza mai staccare gli occhi dai suoi. **{N}** inarca il collo ansimando, completamente intrappolato nel ritmo implacabile dei tuoi fianchi.",
+        "Domini **{N}** dall'alto con le ginocchia strette ai suoi fianchi: affondi lento fino in fondo, poi acceleri senza pietà mentre il sudore scivola tra i vostri petti e i suoi gemiti riempiono la sala.",
+        "«Guardami mentre ti prendo.» Inchiodat{o/a} sotto il tuo peso, **{N}** non riesce più a resistere: le sue gambe si stringono involontarie attorno alla tua vita mentre il piacere {lo/la} travolge."
+      ]
+    },
+    {
+      "id": "dm_possesso_6",
+      "area": "possesso",
+      "reqLv": 6,
+      "nome": "Affondo di Strap-on / Possesso Profondo",
+      "mp": 13,
+      "tipo": "Piacere",
+      "hp": 20,
+      "lib": 54,
+      "ds": 6,
+      "sbilancia": true,
+      "desc": "[Possesso Lv.6] Penetrazione di dominio profonda e implacabile che piega schiena e resistenza di {N} (+54 Libido).",
+      "proses": [
+        "Spalanchi le natiche di **{N}** piegat{o/a} davanti a te, spingi la punta calda contro l'ingresso stretto e affondi con decisione inesorabile fino in fondo. Un grido roco e tremante esplode dalla gola di **{N}** mentre inizi un ritmo profondo che gli fa perdere ogni equilibrio e lucidità.",
+        "Senza concedere tregua, tiri i fianchi di **{N}** indietro contro ogni tua spinta profonda: lo schiocco della pelle contro pelle rimbomba mentre il corpo di **{N}** si scioglie nel pieno abbandono del possesso.",
+        "Affondi lento per fargli sentire ogni centimetro, poi colpisci in profondità con ritmo serrato finché le gambe di **{N}** non cedono in un tremito continuo."
+      ]
+    },
+    {
+      "id": "dm_possesso_8",
+      "area": "possesso",
+      "reqLv": 8,
+      "nome": "Marchio della Resa (Collo & Fianchi)",
+      "mp": 16,
+      "tipo": "Piacere",
+      "hp": 25,
+      "lib": 64,
+      "ds": 7,
+      "stato": {
+        "nome": "Legata",
+        "prob": 80,
+        "turni": 2
+      },
+      "desc": "[Possesso Lv.8] Blocchi {N} stretto, gli mordi il collo lasciando il tuo segno e spingi fino a spezzarne l'ultima barriera.",
+      "proses": [
+        "Chiudi un braccio attorno al petto di **{N}** bloccandolo contro di te, affondi i denti nella pelle sudata del suo collo e lo prendi con spinte profonde e possenti. Tra il morso sul collo e il ritmo inesorabile dentro di sé, **{N}** emette un gemito spezzato e smette di lottare.",
+        "Lo tieni intrappolato fra le tue braccia mentre ogni spinta scava sempre più a fondo nella sua resa, marcandogli la spalla con i denti e le mani sui fianchi finché non senti i suoi muscoli abbandonarsi del tutto.",
+        "«Sei mi{o/a} adesso.» Il morso caldo sulla gola e la spinta profonda arrivano insieme, travolgendo **{N}** in una scarica che gli svuota le braccia."
+      ]
+    },
+    {
+      "id": "dm_possesso_10",
+      "area": "possesso",
+      "reqLv": 10,
+      "nome": "Incoronazione del Trono di Carne",
+      "mp": 20,
+      "tipo": "Piacere",
+      "hp": 34,
+      "lib": 80,
+      "ds": 10,
+      "sbilancia": true,
+      "defDown": 3,
+      "desc": "[Possesso Lv.10] Apice del Dominio: pieghi {N} completamente sotto la tua volontà in un amplesso di conquista totale.",
+      "proses": [
+        "Riduci **{N}** a puro respiro e carne tremante sotto di te: una mano serra la gola, l'altra affonda nei fianchi nudi mentre lo possiedi con spinte profonde, lente e poi furiose che gli strappano l'anima dal petto. Gli occhi di **{N}** si perdono nei tuoi in una resa assoluta — sconfitto, marchiato e completamente tu{o/a}.",
+        "Sotto il peso sovrano del tuo corpo e del tuo ritmo implacabile, ogni difesa di **{N}** va in frantumi: le sue dita si intrecciano alle tue, la schiena si inarca all'estremo e un gemito lungo e disperato consacra la tua vittoria totale.",
+        "Non rimane più alcun avversario, solo una preda bollente che freme sotto il tuo possesso assoluto e cede al culmine al solo suono del tuo comando."
+      ]
+    }
+  ]
+}

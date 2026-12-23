@@ -7756,5 +7756,2013 @@
     "buff_txt": "+3 DEF, +1 SPD",
     "debuff_txt": "Nessuno",
     "desc": "Resistenti e affidabili per lunghe spedizioni."
+  },
+  {
+    "id": "arma_coltello_vicolo",
+    "nome": "Coltello da Vicolo Arrugginito",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Lame",
+    "weapon_cat": "lame",
+    "prezzo": 45,
+    "slots": 1,
+    "buff": {
+      "atk": 3,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 ATK, +1 SPD · Lama agile (+Strappo)",
+    "debuff_txt": "Nessuno",
+    "desc": "Una lama corta dall'impugnatura fasciata in cuoio sudato: sporca, leggera e velocissima nel recidere stringhe e cinture."
+  },
+  {
+    "id": "arma_stiletto_ottavia",
+    "nome": "Stiletto Sottile della Lanterna",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Lame",
+    "weapon_cat": "lame",
+    "prezzo": 95,
+    "slots": 1,
+    "buff": {
+      "atk": 5,
+      "spd": 2,
+      "ep": 1
+    },
+    "debuff": {},
+    "buff_txt": "+5 ATK, +2 SPD, +1 EP · Lama chirurgica",
+    "debuff_txt": "Nessuno",
+    "desc": "Acciaio affusolato che scivola sotto i corsetti senza graffiare la pelle, a meno che tu non decida di premere."
+  },
+  {
+    "id": "arma_rasoio_cerusica",
+    "nome": "Rasoio a Serramanico della Cerusica",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Lame",
+    "weapon_cat": "lame",
+    "prezzo": 145,
+    "slots": 1,
+    "buff": {
+      "atk": 6,
+      "spd": 3,
+      "ep": 2
+    },
+    "debuff": {},
+    "buff_txt": "+6 ATK, +3 SPD, +2 EP · Taglia abiti di netto",
+    "debuff_txt": "Nessuno",
+    "desc": "Filo a specchio da sala operatoria: basta un passaggio freddo lungo la clavicola per far cedere chiunque prima ancora del taglio."
+  },
+  {
+    "id": "arma_pugnale_canali",
+    "nome": "Pugnale Ricurvo dei Canali",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Lame",
+    "weapon_cat": "lame",
+    "prezzo": 195,
+    "slots": 1,
+    "buff": {
+      "atk": 8,
+      "spd": 3,
+      "dom": 1
+    },
+    "debuff": {},
+    "buff_txt": "+8 ATK, +3 SPD, +1 Dom · Lama da strappo",
+    "debuff_txt": "Nessuno",
+    "desc": "Lama a mezzaluna usata dai tagliagole della darsena per sventrare sacchi, corde e corpetti con un solo gesto del polso."
+  },
+  {
+    "id": "arma_daga_velluto",
+    "nome": "Daga d'Argento della Corte di Velluto",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Lame",
+    "weapon_cat": "lame",
+    "prezzo": 280,
+    "slots": 1,
+    "buff": {
+      "atk": 10,
+      "spd": 4,
+      "ep": 3,
+      "dom": 2
+    },
+    "debuff": {},
+    "buff_txt": "+10 ATK, +4 SPD, +3 EP, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Elsa intarsiata d'argento annerito e lama sottilissima che lascia brividi gelidi dove sfiora la pelle calda."
+  },
+  {
+    "id": "arma_lama_uncinata",
+    "nome": "Pugnale Uncinato da Spogliazione",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Lame",
+    "weapon_cat": "lame",
+    "prezzo": 340,
+    "slots": 1,
+    "buff": {
+      "atk": 11,
+      "spd": 4,
+      "ep": 4,
+      "ctrl": 10
+    },
+    "debuff": {},
+    "buff_txt": "+11 ATK, +4 SPD, +4 EP, +10% Ctrl",
+    "debuff_txt": "Nessuno",
+    "desc": "Dotato di un piccolo gancio sul dorso pensato apposta per agganciare lacci, spalline e slip e strapparli via con uno schiocco."
+  },
+  {
+    "id": "arma_stiletto_cremisi",
+    "nome": "Stiletto Cremisi del Vicolo Buio",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Lame",
+    "weapon_cat": "lame",
+    "prezzo": 430,
+    "slots": 1,
+    "buff": {
+      "atk": 14,
+      "spd": 5,
+      "ep": 3,
+      "dom": 2
+    },
+    "debuff": {},
+    "buff_txt": "+14 ATK, +5 SPD, +3 EP, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Lama triangolare brunita di rosso scuro: entra come seta e inchioda il respiro di chi se la sente premuta sotto il mento."
+  },
+  {
+    "id": "arma_coltelli_gemelli",
+    "nome": "Coppia di Pugnali Gemelli d'Ombra",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Lame",
+    "weapon_cat": "lame",
+    "prezzo": 540,
+    "slots": 1,
+    "buff": {
+      "atk": 17,
+      "spd": 6,
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+17 ATK, +6 SPD, +3 EP · Doppio fendente",
+    "debuff_txt": "Nessuno",
+    "desc": "Due lame corte perfettamente bilanciate per aprire abiti e difese in una raffica continua di scatti silenziosi."
+  },
+  {
+    "id": "arma_daga_runica",
+    "nome": "Daga Runica della Fiamma Fredda",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Lame",
+    "weapon_cat": "lame",
+    "prezzo": 690,
+    "slots": 1,
+    "buff": {
+      "atk": 20,
+      "spd": 6,
+      "mag": 4,
+      "ep": 5
+    },
+    "debuff": {},
+    "buff_txt": "+20 ATK, +6 SPD, +4 MAG, +5 EP",
+    "debuff_txt": "Nessuno",
+    "desc": "Incisa con glifi afrodisiaci: ogni graffio o tocco di piatto accende un formicolio elettrico sotto la pelle della preda."
+  },
+  {
+    "id": "arma_zanna_ossidiana",
+    "nome": "Zanna del Trono d'Ossidiana",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Lame",
+    "weapon_cat": "lame",
+    "prezzo": 920,
+    "slots": 1,
+    "buff": {
+      "atk": 25,
+      "spd": 8,
+      "ep": 6,
+      "dom": 4
+    },
+    "debuff": {},
+    "buff_txt": "+25 ATK, +8 SPD, +6 EP, +4 Dom · Reliquia",
+    "debuff_txt": "Nessuno",
+    "desc": "Lama nera come vetro vulcanico forgiata per gli esecutori dell'antico Trono: taglia lacci, stoffe e volontà senza esitare."
+  },
+  {
+    "id": "arma_spada_corta_molo",
+    "nome": "Spada Corta da Molo",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Spade",
+    "weapon_cat": "spade",
+    "prezzo": 75,
+    "slots": 1,
+    "buff": {
+      "atk": 5,
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+5 ATK, +1 DEF · Lama da duello",
+    "debuff_txt": "Nessuno",
+    "desc": "Ferro grezzo ma solido, facile da brandire negli spazi stretti di taverne, pontili e magazzini."
+  },
+  {
+    "id": "arma_sciabola_dogana",
+    "nome": "Sciabola d'Abbordaggio della Dogana",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Spade",
+    "weapon_cat": "spade",
+    "prezzo": 135,
+    "slots": 1,
+    "buff": {
+      "atk": 7,
+      "def": 2,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+7 ATK, +2 DEF, +1 SPD",
+    "debuff_txt": "Nessuno",
+    "desc": "Guardia a cesto in ottone ammaccato e filo curvo: perfetta per deviare i colpi e rispondere di taglio."
+  },
+  {
+    "id": "arma_stocco_duellante",
+    "nome": "Stocco Snello del Duellante",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Spade",
+    "weapon_cat": "spade",
+    "prezzo": 195,
+    "slots": 1,
+    "buff": {
+      "atk": 9,
+      "spd": 3,
+      "ep": 2
+    },
+    "debuff": {},
+    "buff_txt": "+9 ATK, +3 SPD, +2 EP · Punta precisa",
+    "debuff_txt": "Nessuno",
+    "desc": "Lama lunga ed elastica: con la punta sollevi menti, slacci bottoni e tieni a bada chiunque provi ad avvicinarsi."
+  },
+  {
+    "id": "arma_spada_mercenario",
+    "nome": "Spada Lunga da Mercenario dei Canali",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Spade",
+    "weapon_cat": "spade",
+    "prezzo": 265,
+    "slots": 2,
+    "buff": {
+      "atk": 12,
+      "def": 3
+    },
+    "debuff": {},
+    "buff_txt": "+12 ATK, +3 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Acciaio temprato da veterano, pesante quanto basta per spaccare guardie improvvisate con un solo arco discendente."
+  },
+  {
+    "id": "arma_sciabola_corsara",
+    "nome": "Sciabola Nera della Corsara",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Spade",
+    "weapon_cat": "spade",
+    "prezzo": 340,
+    "slots": 1,
+    "buff": {
+      "atk": 14,
+      "spd": 4,
+      "def": 2,
+      "dom": 2
+    },
+    "debuff": {},
+    "buff_txt": "+14 ATK, +4 SPD, +2 DEF, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Lama brunita leggermente ricurva che fischia nell'aria umida della notte: elegante, spietata e rapida."
+  },
+  {
+    "id": "arma_stocco_velluto",
+    "nome": "Stocco Dorato della Corte",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Spade",
+    "weapon_cat": "spade",
+    "prezzo": 440,
+    "slots": 1,
+    "buff": {
+      "atk": 16,
+      "spd": 4,
+      "ep": 4,
+      "dom": 3
+    },
+    "debuff": {},
+    "buff_txt": "+16 ATK, +4 SPD, +4 EP, +3 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Un'arma da nobili perversi: punisce con stoccate fulminee e accarezza la gola dell'avversario col freddo del piatto."
+  },
+  {
+    "id": "arma_katana_ombra",
+    "nome": "Lama Lunga d'Acciaio Ripiegato",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Spade",
+    "weapon_cat": "spade",
+    "prezzo": 560,
+    "slots": 2,
+    "buff": {
+      "atk": 20,
+      "spd": 5,
+      "def": 2
+    },
+    "debuff": {},
+    "buff_txt": "+20 ATK, +5 SPD, +2 DEF",
+    "debuff_txt": "Nessuno",
+    "desc": "Filo sottilissimo importato dalle isole d'oriente: recide sete, cuoio e resistenza in un unico lampo silenzioso."
+  },
+  {
+    "id": "arma_spadone_guardia",
+    "nome": "Spada Bastarda della Guardia Scelta",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Spade",
+    "weapon_cat": "spade",
+    "prezzo": 680,
+    "slots": 2,
+    "buff": {
+      "atk": 23,
+      "def": 5,
+      "dom": 3
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+23 ATK, +5 DEF, +3 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "Lama imponente dall'elsa a croce scura: impone silenzio nella sala ancora prima che la sguaini del tutto."
+  },
+  {
+    "id": "arma_lama_inquisitore",
+    "nome": "Spada dell'Inquisitrice Cremisi",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Spade",
+    "weapon_cat": "spade",
+    "prezzo": 830,
+    "slots": 2,
+    "buff": {
+      "atk": 26,
+      "def": 4,
+      "mag": 4,
+      "ep": 4,
+      "dom": 4
+    },
+    "debuff": {},
+    "buff_txt": "+26 ATK, +4 DEF, +4 MAG, +4 EP, +4 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Temprata nel sangue alchemico e percorsa da vene scarlatte: brucia di piacere proibito chiunque venga toccato dal piatto."
+  },
+  {
+    "id": "arma_spada_trono",
+    "nome": "Spada Sovrana di Kharven",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Spade",
+    "weapon_cat": "spade",
+    "prezzo": 1100,
+    "slots": 2,
+    "buff": {
+      "atk": 32,
+      "def": 6,
+      "spd": 4,
+      "ep": 5,
+      "dom": 6
+    },
+    "debuff": {},
+    "buff_txt": "+32 ATK, +6 DEF, +4 SPD, +5 EP, +6 Dom · Reliquia",
+    "debuff_txt": "Nessuno",
+    "desc": "Lama regale in acciaio d'ossidiana e oro brunito: nata per piegare re, campioni della Fossa e nemici in ginocchio."
+  },
+  {
+    "id": "arma_randello_quercia",
+    "nome": "Randello di Quercia Ferrato",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Mazze",
+    "weapon_cat": "mazze",
+    "prezzo": 55,
+    "slots": 1,
+    "buff": {
+      "atk": 5,
+      "dom": 1
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+5 ATK, +1 Dom · Impatto pesante",
+    "debuff_txt": "-1 SPD",
+    "desc": "Legno nodoso cerchiato di ferro arrugginito: semplice, brutale e perfetto per togliere il fiato a chi fa troppo il gradasso."
+  },
+  {
+    "id": "arma_manganello_cuoio",
+    "nome": "Manganello Piombato in Cuoio",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Mazze",
+    "weapon_cat": "mazze",
+    "prezzo": 110,
+    "slots": 1,
+    "buff": {
+      "atk": 7,
+      "ctrl": 10,
+      "dom": 2
+    },
+    "debuff": {},
+    "buff_txt": "+7 ATK, +10% Ctrl, +2 Dom · Stordente",
+    "debuff_txt": "Nessuno",
+    "desc": "Sacca di cuoio rigido riempita di pallini di piombo: colpisce sordo senza spaccare la pelle, piegando le ginocchia al primo colpo."
+  },
+  {
+    "id": "arma_mazza_strozzino",
+    "nome": "Mazza Ferrata da Strozzino",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Mazze",
+    "weapon_cat": "mazze",
+    "prezzo": 165,
+    "slots": 2,
+    "buff": {
+      "atk": 10,
+      "def": 1,
+      "dom": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+10 ATK, +1 DEF, +2 Dom",
+    "debuff_txt": "-1 SPD",
+    "desc": "L'arma preferita dai Mastini del Canale: testa costolata in ferro nero pensata per sfondare porte e costole."
+  },
+  {
+    "id": "arma_martello_cantiere",
+    "nome": "Martello da Carpentiere della Darsena",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Mazze",
+    "weapon_cat": "mazze",
+    "prezzo": 230,
+    "slots": 2,
+    "buff": {
+      "atk": 13,
+      "def": 2
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+13 ATK, +2 DEF · Sfonda guardia",
+    "debuff_txt": "-1 SPD",
+    "desc": "Testa quadrata d'acciaio pesante con leva sul retro: spezza lucchetti, scudi e ossa con la stessa indifferenza."
+  },
+  {
+    "id": "arma_mazzafrusto_canale",
+    "nome": "Mazzafrusto a Catena Corta",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Mazze",
+    "weapon_cat": "mazze",
+    "prezzo": 320,
+    "slots": 2,
+    "buff": {
+      "atk": 16,
+      "dom": 3,
+      "ctrl": 8
+    },
+    "debuff": {
+      "spd": -1
+    },
+    "buff_txt": "+16 ATK, +3 Dom, +8% Ctrl",
+    "debuff_txt": "-1 SPD",
+    "desc": "Sfera chiodata appesa a cinque anelli di ferro: aggira le parate e lascia il bersaglio senza respiro."
+  },
+  {
+    "id": "arma_scettro_ottone",
+    "nome": "Scettro Pesante del Carceriere",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Mazze",
+    "weapon_cat": "mazze",
+    "prezzo": 420,
+    "slots": 1,
+    "buff": {
+      "atk": 18,
+      "ep": 3,
+      "dom": 4,
+      "ctrl": 12
+    },
+    "debuff": {},
+    "buff_txt": "+18 ATK, +3 EP, +4 Dom, +12% Ctrl",
+    "debuff_txt": "Nessuno",
+    "desc": "Asta corta d'ottone massiccio dalla testa liscia e arrotondata: punisce con colpi secchi e sottomette con autorità."
+  },
+  {
+    "id": "arma_mazza_chiodata",
+    "nome": "Mazza Chiodata della Fossa",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Mazze",
+    "weapon_cat": "mazze",
+    "prezzo": 550,
+    "slots": 2,
+    "buff": {
+      "atk": 22,
+      "def": 2,
+      "dom": 4
+    },
+    "debuff": {
+      "spd": -2
+    },
+    "buff_txt": "+22 ATK, +2 DEF, +4 Dom",
+    "debuff_txt": "-2 SPD",
+    "desc": "Forgiata per i campioni dei combattimenti clandestini: ogni oscillazione rimbomba come un tuono nel petto."
+  },
+  {
+    "id": "arma_martello_incudine",
+    "nome": "Maglio Spezzacollo del Macellaio",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Mazze",
+    "weapon_cat": "mazze",
+    "prezzo": 700,
+    "slots": 2,
+    "buff": {
+      "atk": 27,
+      "def": 3,
+      "dom": 5
+    },
+    "debuff": {
+      "spd": -2
+    },
+    "buff_txt": "+27 ATK, +3 DEF, +5 Dom",
+    "debuff_txt": "-2 SPD",
+    "desc": "Un blocco d'acciaio scuro su manico rinforzato: fa volare via la guardia e schianta a terra anche i bruti più grossi."
+  },
+  {
+    "id": "arma_stella_mattino",
+    "nome": "Stella del Mattino d'Ossidiana",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Mazze",
+    "weapon_cat": "mazze",
+    "prezzo": 870,
+    "slots": 2,
+    "buff": {
+      "atk": 31,
+      "mag": 3,
+      "dom": 5
+    },
+    "debuff": {
+      "spd": -2
+    },
+    "buff_txt": "+31 ATK, +3 MAG, +5 Dom",
+    "debuff_txt": "-2 SPD",
+    "desc": "Punte sfaccettate di pietra nera e ferro battuto: incute puro terrore a ogni sibilo."
+  },
+  {
+    "id": "arma_martello_tiranno",
+    "nome": "Martello del Tiranno dei Bassifondi",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Mazze",
+    "weapon_cat": "mazze",
+    "prezzo": 1150,
+    "slots": 2,
+    "buff": {
+      "atk": 38,
+      "def": 5,
+      "dom": 7
+    },
+    "debuff": {
+      "spd": -2
+    },
+    "buff_txt": "+38 ATK, +5 DEF, +7 Dom · Reliquia",
+    "debuff_txt": "-2 SPD",
+    "desc": "L'arma suprema della forza bruta a Kharven: un colpo ben assestato manda in ginocchio anche il Signore della Fossa."
+  },
+  {
+    "id": "arma_frustino_credito",
+    "nome": "Frustino Corto da Recupero Crediti",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Fruste & Dom",
+    "weapon_cat": "fruste",
+    "prezzo": 60,
+    "slots": 1,
+    "buff": {
+      "atk": 3,
+      "ep": 3,
+      "dom": 2,
+      "ctrl": 10
+    },
+    "debuff": {},
+    "buff_txt": "+3 ATK, +3 EP, +2 Dom, +10% Ctrl · Sinergia Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Bacchetta flessibile con linguetta in pelle nera: schiocca secca sulle cosce e sui fianchi lasciando bruciore e obbedienza."
+  },
+  {
+    "id": "arma_paddle_cuoio",
+    "nome": "Paddle Pesante in Cuoio Imbottito",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Fruste & Dom",
+    "weapon_cat": "fruste",
+    "prezzo": 115,
+    "slots": 1,
+    "buff": {
+      "atk": 5,
+      "ep": 4,
+      "dom": 3,
+      "ctrl": 12
+    },
+    "debuff": {},
+    "buff_txt": "+5 ATK, +4 EP, +3 Dom, +12% Ctrl · Sinergia Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Pala larga a doppio strato di cuoio cucito: rimbomba sulle natiche con uno schiocco profondo che accende subito il calore."
+  },
+  {
+    "id": "arma_canna_bambu",
+    "nome": "Canna Flessibile da Disciplina",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Fruste & Dom",
+    "weapon_cat": "fruste",
+    "prezzo": 175,
+    "slots": 1,
+    "buff": {
+      "atk": 7,
+      "spd": 2,
+      "ep": 5,
+      "dom": 4,
+      "ctrl": 14
+    },
+    "debuff": {},
+    "buff_txt": "+7 ATK, +2 SPD, +5 EP, +4 Dom, +14% Ctrl",
+    "debuff_txt": "Nessuno",
+    "desc": "Sottile, elastica e implacabile: fischia nell'aria prima di lasciare righe roventi che fanno tremare le ginocchia."
+  },
+  {
+    "id": "arma_flogger_code",
+    "nome": "Flogger a Dodici Code di Pelle Morbida",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Fruste & Dom",
+    "weapon_cat": "fruste",
+    "prezzo": 240,
+    "slots": 1,
+    "buff": {
+      "atk": 8,
+      "ep": 6,
+      "dom": 4,
+      "ctrl": 16
+    },
+    "debuff": {},
+    "buff_txt": "+8 ATK, +6 EP, +4 Dom, +16% Ctrl · Sinergia Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Dodici strisce pesanti di cuoio oliato: alternano carezze lente sulla pelle nuda a sferzate che mandano il sangue alla testa."
+  },
+  {
+    "id": "arma_frusta_serpente",
+    "nome": "Frusta Lunga a Coda di Serpente",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Fruste & Dom",
+    "weapon_cat": "fruste",
+    "prezzo": 330,
+    "slots": 1,
+    "buff": {
+      "atk": 11,
+      "spd": 3,
+      "ep": 6,
+      "dom": 5,
+      "ctrl": 18
+    },
+    "debuff": {},
+    "buff_txt": "+11 ATK, +3 SPD, +6 EP, +5 Dom, +18% Ctrl",
+    "debuff_txt": "Nessuno",
+    "desc": "Cuoio intrecciato a mano lungo due metri: schiocca a distanza, avvolge caviglie e polsi e strappa stoffe al volo."
+  },
+  {
+    "id": "arma_gatto_nove_code",
+    "nome": "Gatto a Nove Code con Nodi d'Ottone",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Fruste & Dom",
+    "weapon_cat": "fruste",
+    "prezzo": 435,
+    "slots": 1,
+    "buff": {
+      "atk": 14,
+      "ep": 7,
+      "dom": 6,
+      "ctrl": 20
+    },
+    "debuff": {},
+    "buff_txt": "+14 ATK, +7 EP, +6 Dom, +20% Ctrl · Sinergia Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Nove trecce serrate con piccoli nodi metallici alle punte: trasforma ogni frustata in una scarica di dolore ed estasi."
+  },
+  {
+    "id": "arma_catena_addestratore",
+    "nome": "Catena Corta dell'Addestratore",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Fruste & Dom",
+    "weapon_cat": "fruste",
+    "prezzo": 550,
+    "slots": 1,
+    "buff": {
+      "atk": 17,
+      "def": 2,
+      "ep": 6,
+      "dom": 6,
+      "ctrl": 24
+    },
+    "debuff": {},
+    "buff_txt": "+17 ATK, +2 DEF, +6 EP, +6 Dom, +24% Ctrl",
+    "debuff_txt": "Nessuno",
+    "desc": "Maglie lucide d'acciaio con impugnatura in cuoio e moschettone rapido: frusta, blocca il collo e trascina in ginocchio."
+  },
+  {
+    "id": "arma_scudiscio_mistress",
+    "nome": "Scudiscio d'Argento della Mistress",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Fruste & Dom",
+    "weapon_cat": "fruste",
+    "prezzo": 690,
+    "slots": 1,
+    "buff": {
+      "atk": 19,
+      "spd": 4,
+      "ep": 9,
+      "dom": 7,
+      "ctrl": 24
+    },
+    "debuff": {},
+    "buff_txt": "+19 ATK, +4 SPD, +9 EP, +7 Dom, +24% Ctrl",
+    "debuff_txt": "Nessuno",
+    "desc": "Anima elastica fasciata in pelle lucida con punta biforcuta: basta appoggiarlo sotto un mento per ottenere silenzio assoluto."
+  },
+  {
+    "id": "arma_frusta_scarlatta",
+    "nome": "Frusta Runica della Fiamma Scarlatta",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Fruste & Dom",
+    "weapon_cat": "fruste",
+    "prezzo": 860,
+    "slots": 1,
+    "buff": {
+      "atk": 22,
+      "mag": 5,
+      "ep": 11,
+      "dom": 8,
+      "ctrl": 26
+    },
+    "debuff": {},
+    "buff_txt": "+22 ATK, +5 MAG, +11 EP, +8 Dom, +26% Ctrl",
+    "debuff_txt": "Nessuno",
+    "desc": "Ogni schiocco lascia un'aura di calore afrodisiaco che arrossa la pelle e scioglie l'orgoglio in gemiti incontrollabili."
+  },
+  {
+    "id": "arma_flagello_trono",
+    "nome": "Flagello Imperiale del Trono d'Ossidiana",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Fruste & Dom",
+    "weapon_cat": "fruste",
+    "prezzo": 1180,
+    "slots": 1,
+    "buff": {
+      "atk": 27,
+      "spd": 4,
+      "ep": 14,
+      "dom": 10,
+      "ctrl": 32
+    },
+    "debuff": {},
+    "buff_txt": "+27 ATK, +4 SPD, +14 EP, +10 Dom, +32% Ctrl · Reliquia",
+    "debuff_txt": "Nessuno",
+    "desc": "Impugnatura d'ossidiana e code intessute di filo d'oro nero: il simbolo stesso del dominio assoluto nei Bassifondi."
+  },
+  {
+    "id": "arma_fasce_lotta",
+    "nome": "Fasce da Lotta Imbevute di Pece",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Guanti & Lotta",
+    "weapon_cat": "guanti",
+    "prezzo": 40,
+    "slots": 1,
+    "buff": {
+      "atk": 3,
+      "spd": 2,
+      "ctrl": 8
+    },
+    "debuff": {},
+    "buff_txt": "+3 ATK, +2 SPD, +8% Ctrl · Lotta stretta",
+    "debuff_txt": "Nessuno",
+    "desc": "Bende ruvide arrotolate sulle nocche: proteggono le mani e danno una presa feroce su capelli, polsi e vestiti."
+  },
+  {
+    "id": "arma_tirapugni_ferro",
+    "nome": "Tirapugni in Ferro dei Vicoli",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Guanti & Lotta",
+    "weapon_cat": "guanti",
+    "prezzo": 95,
+    "slots": 1,
+    "buff": {
+      "atk": 6,
+      "spd": 2
+    },
+    "debuff": {},
+    "buff_txt": "+6 ATK, +2 SPD · Colpi ravvicinati",
+    "debuff_txt": "Nessuno",
+    "desc": "Quattro anelli spessi di ferro fuso: trasforma un gancio veloce in un colpo che fa vedere le stelle."
+  },
+  {
+    "id": "arma_guanti_borchiati",
+    "nome": "Guanti in Cuoio Borchiato da Dominio",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Guanti & Lotta",
+    "weapon_cat": "guanti",
+    "prezzo": 155,
+    "slots": 1,
+    "buff": {
+      "atk": 7,
+      "def": 2,
+      "ep": 3,
+      "dom": 2,
+      "ctrl": 14
+    },
+    "debuff": {},
+    "buff_txt": "+7 ATK, +2 DEF, +3 EP, +2 Dom, +14% Ctrl",
+    "debuff_txt": "Nessuno",
+    "desc": "Pelle nera aderente con borchie lisce sulle nocche: letali nel corpo a corpo, provocanti quando afferrano una gola."
+  },
+  {
+    "id": "arma_bastone_ferrato",
+    "nome": "Bastone Ferrato del Sorvegliante",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Guanti & Lotta",
+    "weapon_cat": "guanti",
+    "prezzo": 220,
+    "slots": 2,
+    "buff": {
+      "atk": 10,
+      "def": 3,
+      "spd": 2,
+      "ctrl": 12
+    },
+    "debuff": {},
+    "buff_txt": "+10 ATK, +3 DEF, +2 SPD, +12% Ctrl",
+    "debuff_txt": "Nessuno",
+    "desc": "Asta di frassino nero rinforzata alle estremità in acciaio: spazza le caviglie, blocca le braccia e tiene la distanza."
+  },
+  {
+    "id": "arma_cestus_arena",
+    "nome": "Cestus di Cuoio e Ottone della Fossa",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "bottega",
+    "shop_cat": "Armi: Guanti & Lotta",
+    "weapon_cat": "guanti",
+    "prezzo": 310,
+    "slots": 1,
+    "buff": {
+      "atk": 13,
+      "def": 3,
+      "spd": 2,
+      "dom": 2
+    },
+    "debuff": {},
+    "buff_txt": "+13 ATK, +3 DEF, +2 SPD, +2 Dom",
+    "debuff_txt": "Nessuno",
+    "desc": "Guanti da gladiatore clandestino con placche d'ottone: fatti per rompere la guardia e inchiodare l'avversario a terra."
+  },
+  {
+    "id": "arma_artigli_ombra",
+    "nome": "Artigli d'Acciaio della Pantera",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Guanti & Lotta",
+    "weapon_cat": "guanti",
+    "prezzo": 425,
+    "slots": 1,
+    "buff": {
+      "atk": 15,
+      "spd": 5,
+      "ep": 4,
+      "dom": 3
+    },
+    "debuff": {},
+    "buff_txt": "+15 ATK, +5 SPD, +4 EP, +3 Dom · Lacera abiti",
+    "debuff_txt": "Nessuno",
+    "desc": "Lame curve fissate alle dita di guanti neri: sfiorano la schiena provocando brividi o squarciano un corpetto in un battito."
+  },
+  {
+    "id": "arma_tonfa_carceriere",
+    "nome": "Doppi Tonfa d'Acciaio Scuro",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Guanti & Lotta",
+    "weapon_cat": "guanti",
+    "prezzo": 530,
+    "slots": 1,
+    "buff": {
+      "atk": 17,
+      "def": 5,
+      "spd": 3,
+      "ctrl": 18
+    },
+    "debuff": {},
+    "buff_txt": "+17 ATK, +5 DEF, +3 SPD, +18% Ctrl",
+    "debuff_txt": "Nessuno",
+    "desc": "Parano i fendenti con facilità e permettono leve fulminee sui polsi per forzare chiunque con il petto contro il pavimento."
+  },
+  {
+    "id": "arma_guanti_catene",
+    "nome": "Guanti d'Arme con Catene Avvolte",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Guanti & Lotta",
+    "weapon_cat": "guanti",
+    "prezzo": 670,
+    "slots": 1,
+    "buff": {
+      "atk": 21,
+      "def": 4,
+      "ep": 4,
+      "dom": 5,
+      "ctrl": 22
+    },
+    "debuff": {},
+    "buff_txt": "+21 ATK, +4 DEF, +4 EP, +5 Dom, +22% Ctrl",
+    "debuff_txt": "Nessuno",
+    "desc": "Manopole in pelle spessa avvolte da maglie di ferro freddo: pesanti sul volto, inesorabili quando serrano una presa."
+  },
+  {
+    "id": "arma_artigli_cremisi",
+    "nome": "Guanti Artigliati della Vedova Cremisi",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Guanti & Lotta",
+    "weapon_cat": "guanti",
+    "prezzo": 840,
+    "slots": 1,
+    "buff": {
+      "atk": 24,
+      "spd": 6,
+      "ep": 8,
+      "dom": 6,
+      "ctrl": 20
+    },
+    "debuff": {},
+    "buff_txt": "+24 ATK, +6 SPD, +8 EP, +6 Dom, +20% Ctrl",
+    "debuff_txt": "Nessuno",
+    "desc": "Pelle lucida e unghie metalliche cesellate in oro rosso: accarezzano i capezzoli, aprono i vestiti e lasciano il tuo marchio."
+  },
+  {
+    "id": "arma_guanti_sovrano",
+    "nome": "Guanti d'Ossidiana della Presa Sovrana",
+    "tab": "armi",
+    "slot": "arma",
+    "shop": "clandestino",
+    "shop_cat": "Armi: Guanti & Lotta",
+    "weapon_cat": "guanti",
+    "prezzo": 1120,
+    "slots": 1,
+    "buff": {
+      "atk": 29,
+      "def": 6,
+      "spd": 5,
+      "ep": 8,
+      "dom": 8,
+      "ctrl": 28
+    },
+    "debuff": {},
+    "buff_txt": "+29 ATK, +6 DEF, +5 SPD, +8 EP, +8 Dom, +28% Ctrl · Reliquia",
+    "debuff_txt": "Nessuno",
+    "desc": "Forgiati a scaglie articolate nere e dorate: quando chiudono le dita su un polso o su una gola, la resa è già scritta."
+  },
+  {
+    "id": "latex_intimo",
+    "nome": "Perizoma in Latex con Cerniera Aperta",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Set: Latex",
+    "set": "latex",
+    "prezzo": 125,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "lib_gen": 10
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +10% Sens. (Set Latex)",
+    "debuff_txt": "Nessuno",
+    "desc": "Gomma lucida aderentissima con piccola zip metallica strategica che scivola giù con un solo gesto."
+  },
+  {
+    "id": "latex_calze",
+    "nome": "Calze Autoreggenti in Latex Lucido",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Set: Latex",
+    "set": "latex",
+    "prezzo": 140,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "def": 1,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +1 DEF, +1 SPD (Set Latex)",
+    "debuff_txt": "Nessuno",
+    "desc": "Fasciano le cosce come una seconda pelle a specchio riflettendo la luce rossa delle lanterne."
+  },
+  {
+    "id": "latex_stivali",
+    "nome": "Stivali a Spillo in Latex Verniciato",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Set: Latex",
+    "set": "latex",
+    "prezzo": 165,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "dom": 2,
+      "atk": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +2 Dom, +2 ATK (Set Latex)",
+    "debuff_txt": "Nessuno",
+    "desc": "Tacchi vertiginosi lucidi che risuonano secchi sulle pietre dei Bassifondi."
+  },
+  {
+    "id": "harem_velo_torace",
+    "nome": "Top a Veli Trasparenti dell'Harem",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Set: Harem",
+    "set": "harem",
+    "prezzo": 115,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "spd": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +2 SPD (Set Harem)",
+    "debuff_txt": "Nessuno",
+    "desc": "Seta cremisi velata bordata di monetine dorate che lasciano intravedere ogni curva a ogni respiro."
+  },
+  {
+    "id": "harem_intimo",
+    "nome": "Intimo Sottile di Seta & Perline",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Set: Harem",
+    "set": "harem",
+    "prezzo": 85,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "lib_gen": 8
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +8% Sens. (Set Harem)",
+    "debuff_txt": "Nessuno",
+    "desc": "Fili d'oro e velo leggerissimo che accarezzano i fianchi tintinnando a ogni passo."
+  },
+  {
+    "id": "harem_veli_gambe",
+    "nome": "Pantaloni a Veli Spaccati dell'Harem",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Set: Harem",
+    "set": "harem",
+    "prezzo": 110,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "spd": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +2 SPD (Set Harem)",
+    "debuff_txt": "Nessuno",
+    "desc": "Spacchi altissimi lungo entrambe le cosce che si aprono a ogni movimento sinuoso."
+  },
+  {
+    "id": "harem_sandali",
+    "nome": "Sandali Dorati a Lacci fino al Polpaccio",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Set: Harem",
+    "set": "harem",
+    "prezzo": 95,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "spd": 2
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +2 SPD (Set Harem)",
+    "debuff_txt": "Nessuno",
+    "desc": "Lacci dorati leggeri pensati per danzare sui tappeti o sedurre nel privé."
+  },
+  {
+    "id": "harem_velo_viso",
+    "nome": "Velo Trasparente con Catena Nasale",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "bottega",
+    "shop_cat": "Set: Harem",
+    "set": "harem",
+    "prezzo": 90,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "mag": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +1 MAG (Set Harem)",
+    "debuff_txt": "Nessuno",
+    "desc": "Copre solo le labbra lasciando gli occhi magnetici in primo piano: irresistibile al Club."
+  },
+  {
+    "id": "inf_intimo",
+    "nome": "Intimo Bianco da Infermiera con Lacci",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "ambulatorio",
+    "shop_cat": "Set: Infermiera",
+    "set": "infermiera",
+    "prezzo": 90,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "res": 2
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +2 RES (Set Infermiera)",
+    "debuff_txt": "Nessuno",
+    "desc": "Tessuto sottile bianco candido con croce cremisi cucita sul fianco: sfacciato sotto il camice aperto."
+  },
+  {
+    "id": "inf_calze",
+    "nome": "Calze Bianche Velate con Reggicalze",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "ambulatorio",
+    "shop_cat": "Set: Infermiera",
+    "set": "infermiera",
+    "prezzo": 105,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +1 SPD (Set Infermiera)",
+    "debuff_txt": "Nessuno",
+    "desc": "Calze lucide tenute alte da ganci d'acciaio chirurgico, amatissime in sala visita."
+  },
+  {
+    "id": "inf_tacchi",
+    "nome": "Scarpe Verniciate Bianche a Tacco Alto",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "ambulatorio",
+    "shop_cat": "Set: Infermiera",
+    "set": "infermiera",
+    "prezzo": 115,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "res": 2
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +2 RES (Set Infermiera)",
+    "debuff_txt": "Nessuno",
+    "desc": "Vernice lucida immacolata che slancia le gambe attorno al lettino della Cerusica."
+  },
+  {
+    "id": "inf_cuffia",
+    "nome": "Cuffietta Clinica con Croce Cremisi",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "ambulatorio",
+    "shop_cat": "Set: Infermiera",
+    "set": "infermiera",
+    "prezzo": 80,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "mag": 2,
+      "res": 2
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +2 MAG, +2 RES (Set Infermiera)",
+    "debuff_txt": "Nessuno",
+    "desc": "Il tocco finale dell'uniforme della Clinica: ispira subito obbedienza o fantasie proibite."
+  },
+  {
+    "id": "sac_veste",
+    "nome": "Veste Rituale Cremisi a Spacchi Profondi",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Set: Sacerdotessa",
+    "set": "sacerdotessa",
+    "prezzo": 210,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "mag": 4,
+      "res": 2
+    },
+    "debuff": {},
+    "buff_txt": "+5 EP, +4 MAG, +2 RES (Set Sacerdotessa)",
+    "debuff_txt": "Nessuno",
+    "desc": "Velluto rosso sangue aperto fino all'ombelico e percorso da ricami d'oro nero dell'Eclissi."
+  },
+  {
+    "id": "sac_intimo",
+    "nome": "Intimo Runico dell'Altare Profano",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Set: Sacerdotessa",
+    "set": "sacerdotessa",
+    "prezzo": 135,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "mag": 3
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +3 MAG (Set Sacerdotessa)",
+    "debuff_txt": "Nessuno",
+    "desc": "Seta nera con sigilli scarlatti che scaldano la pelle mentre incanali magia oscura."
+  },
+  {
+    "id": "sac_calze",
+    "nome": "Calze a Rete Larga con Sigilli d'Oro",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Set: Sacerdotessa",
+    "set": "sacerdotessa",
+    "prezzo": 145,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "mag": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +2 MAG (Set Sacerdotessa)",
+    "debuff_txt": "Nessuno",
+    "desc": "Avvolgono le cosce come una ragnatela preziosa pronta per i riti notturni."
+  },
+  {
+    "id": "sac_stivali",
+    "nome": "Stivali Alti di Velluto Scarlatto",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Set: Sacerdotessa",
+    "set": "sacerdotessa",
+    "prezzo": 175,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "mag": 2,
+      "def": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +2 MAG, +2 DEF (Set Sacerdotessa)",
+    "debuff_txt": "Nessuno",
+    "desc": "Allacciati fin sopra il ginocchio, perfetti per calpestare gli eretici sull'altare."
+  },
+  {
+    "id": "sac_corona",
+    "nome": "Corona di Spine Dorate dell'Eclissi",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "clandestino",
+    "shop_cat": "Set: Sacerdotessa",
+    "set": "sacerdotessa",
+    "prezzo": 160,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "mag": 4,
+      "dom": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +4 MAG, +2 Dom (Set Sacerdotessa)",
+    "debuff_txt": "Nessuno",
+    "desc": "Cinge la fronte con bagliori cremisi amplificando l'aura arcana e sensuale."
+  },
+  {
+    "id": "cors_giubba",
+    "nome": "Giubba Aperta & Corsetto da Corsara",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Set: Corsara",
+    "set": "corsara",
+    "prezzo": 145,
+    "slots": 1,
+    "buff": {
+      "atk": 3,
+      "def": 3,
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+3 ATK, +3 DEF, +3 EP (Set Corsara)",
+    "debuff_txt": "Nessuno",
+    "desc": "Cuoio salmastro con fibbie d'ottone e scollatura profonda da padrona delle chiatte."
+  },
+  {
+    "id": "cors_intimo",
+    "nome": "Intimo a Stringhe da Abbordaggio",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Set: Corsara",
+    "set": "corsara",
+    "prezzo": 85,
+    "slots": 1,
+    "buff": {
+      "spd": 2,
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+2 SPD, +3 EP (Set Corsara)",
+    "debuff_txt": "Nessuno",
+    "desc": "Pelle morbida scura allacciata sui fianchi, comoda in duello e facilissima da slacciare."
+  },
+  {
+    "id": "cors_pantaloni",
+    "nome": "Pantaloni Aderenti da Banchina",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Set: Corsara",
+    "set": "corsara",
+    "prezzo": 120,
+    "slots": 1,
+    "buff": {
+      "atk": 2,
+      "spd": 3,
+      "def": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 ATK, +3 SPD, +2 DEF (Set Corsara)",
+    "debuff_txt": "Nessuno",
+    "desc": "Fasciano cosce e fianchi lasciando piena agilità negli affondi di sciabola."
+  },
+  {
+    "id": "cors_stivali",
+    "nome": "Stivali con Risvolto da Corsara",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Set: Corsara",
+    "set": "corsara",
+    "prezzo": 130,
+    "slots": 1,
+    "buff": {
+      "atk": 2,
+      "spd": 2,
+      "def": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 ATK, +2 SPD, +2 DEF (Set Corsara)",
+    "debuff_txt": "Nessuno",
+    "desc": "Suola antiscivolo da pontile bagnato e speroni corti d'ottone brunito."
+  },
+  {
+    "id": "cors_cappello",
+    "nome": "Tricorno Nero Piumato dei Canali",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "bottega",
+    "shop_cat": "Set: Corsara",
+    "set": "corsara",
+    "prezzo": 110,
+    "slots": 1,
+    "buff": {
+      "atk": 2,
+      "ep": 3,
+      "dom": 2
+    },
+    "debuff": {},
+    "buff_txt": "+2 ATK, +3 EP, +2 Dom (Set Corsara)",
+    "debuff_txt": "Nessuno",
+    "desc": "Un simbolo di spavalderia e bottino: fa capire subito chi comanda sulla darsena."
+  },
+  {
+    "id": "sch_catene_torace",
+    "nome": "Imbracatura di Catenelle d'Argento sul Petto",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Set: Schiava",
+    "set": "schiava",
+    "prezzo": 170,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 15,
+      "lib_gen": 12
+    },
+    "debuff": {},
+    "buff_txt": "+5 EP, +15% Ctrl, +12% Sens. (Set Schiava)",
+    "debuff_txt": "Nessuno",
+    "desc": "Maglie fredde d'argento che incorniciano il petto nudo senza nascondere nulla."
+  },
+  {
+    "id": "sch_catene_cosce",
+    "nome": "Catenelle & Giarrettiere Metalliche da Cosce",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Set: Schiava",
+    "set": "schiava",
+    "prezzo": 135,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 12,
+      "lib_gen": 10
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +12% Ctrl, +10% Sens. (Set Schiava)",
+    "debuff_txt": "Nessuno",
+    "desc": "Tintinnano ad ogni passo contro la pelle calda delle cosce nude."
+  },
+  {
+    "id": "sch_sandali_catena",
+    "nome": "Sandali da Schiava con Anelli alle Caviglie",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Set: Schiava",
+    "set": "schiava",
+    "prezzo": 130,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 14
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +14% Ctrl (Set Schiava)",
+    "debuff_txt": "Nessuno",
+    "desc": "Tacchi sottili collegati a fini anelli d'acciaio pronti per il guinzaglio."
+  },
+  {
+    "id": "sch_collare_catena",
+    "nome": "Collare Largo da Esposizione con Catena Pendente",
+    "tab": "accessori",
+    "slot": "collo",
+    "shop": "clandestino",
+    "shop_cat": "Set: Schiava",
+    "set": "schiava",
+    "prezzo": 150,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "ctrl": 20
+    },
+    "debuff": {},
+    "buff_txt": "+5 EP, +20% Ctrl (Set Schiava)",
+    "debuff_txt": "Nessuno",
+    "desc": "Acciaio lucidato a specchio con catenella che scende tra il petto: pura devozione."
+  },
+  {
+    "id": "ass_corpetto",
+    "nome": "Corpetto Tattico d'Ombra a Cinghie",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Set: Assassina",
+    "set": "assassina",
+    "prezzo": 205,
+    "slots": 1,
+    "buff": {
+      "atk": 5,
+      "spd": 4,
+      "def": 3,
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+5 ATK, +4 SPD, +3 DEF, +3 EP (Set Assassina)",
+    "debuff_txt": "Nessuno",
+    "desc": "Pelle nera opaca aderentissima con foderi nascosti lungo le costole."
+  },
+  {
+    "id": "ass_intimo",
+    "nome": "Intimo Nero Senza Cuciture d'Ombra",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Set: Assassina",
+    "set": "assassina",
+    "prezzo": 115,
+    "slots": 1,
+    "buff": {
+      "spd": 3,
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+3 SPD, +3 EP (Set Assassina)",
+    "debuff_txt": "Nessuno",
+    "desc": "Leggerissimo, scuro e provocante: pensato per muoversi in silenzio assoluto."
+  },
+  {
+    "id": "ass_gambali",
+    "nome": "Gambali Aderenti con Foderi da Coscia",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Set: Assassina",
+    "set": "assassina",
+    "prezzo": 175,
+    "slots": 1,
+    "buff": {
+      "atk": 4,
+      "spd": 4,
+      "def": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 ATK, +4 SPD, +2 DEF (Set Assassina)",
+    "debuff_txt": "Nessuno",
+    "desc": "Cinghie incrociate sulle cosce scoperte ai lati per scatti fulminei."
+  },
+  {
+    "id": "ass_stivali",
+    "nome": "Stivali Silenziosi dei Tetti di Kharven",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Set: Assassina",
+    "set": "assassina",
+    "prezzo": 165,
+    "slots": 1,
+    "buff": {
+      "spd": 5,
+      "atk": 3
+    },
+    "debuff": {},
+    "buff_txt": "+5 SPD, +3 ATK (Set Assassina)",
+    "debuff_txt": "Nessuno",
+    "desc": "Suola morbida che non fa rumore nemmeno sulle assi fradice della darsena."
+  },
+  {
+    "id": "ass_maschera",
+    "nome": "Mezza Maschera in Pelle dell'Assassina",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "clandestino",
+    "shop_cat": "Set: Assassina",
+    "set": "assassina",
+    "prezzo": 140,
+    "slots": 1,
+    "buff": {
+      "atk": 4,
+      "spd": 3,
+      "ep": 3
+    },
+    "debuff": {},
+    "buff_txt": "+4 ATK, +3 SPD, +3 EP (Set Assassina)",
+    "debuff_txt": "Nessuno",
+    "desc": "Lascia scoperti gli occhi predatori e nasconde il mezzo sorriso prima del colpo."
+  },
+  {
+    "id": "coll_camicetta",
+    "nome": "Camicetta Annodata Sotto il Seno",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "bottega",
+    "shop_cat": "Set: Collegiale",
+    "set": "collegiale",
+    "prezzo": 100,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "spd": 1
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +1 SPD (Set Collegiale)",
+    "debuff_txt": "Nessuno",
+    "desc": "Cotone bianco sottile lasciato sbottonato sul petto e annodato stretto sopra l'ombelico."
+  },
+  {
+    "id": "coll_intimo",
+    "nome": "Intimo a Fiocchetti Neri dell'Accademia",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "bottega",
+    "shop_cat": "Set: Collegiale",
+    "set": "collegiale",
+    "prezzo": 75,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "lib_gen": 8
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +8% Sens. (Set Collegiale)",
+    "debuff_txt": "Nessuno",
+    "desc": "Pizzo nero con fiocchetti laterali facilissimi da sciogliere con un dito solo."
+  },
+  {
+    "id": "coll_gonna_calze",
+    "nome": "Minigonna a Pieghe & Parigine Nere",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "bottega",
+    "shop_cat": "Set: Collegiale",
+    "set": "collegiale",
+    "prezzo": 115,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "spd": 2
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +2 SPD (Set Collegiale)",
+    "debuff_txt": "Nessuno",
+    "desc": "Così corta che basta piegarsi appena per mostrare tutto quello che c'è sotto."
+  },
+  {
+    "id": "coll_scarpe",
+    "nome": "Scarpe Gotiche con Fibbia & Plateau",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "bottega",
+    "shop_cat": "Set: Collegiale",
+    "set": "collegiale",
+    "prezzo": 95,
+    "slots": 1,
+    "buff": {
+      "ep": 3,
+      "def": 1
+    },
+    "debuff": {},
+    "buff_txt": "+3 EP, +1 DEF (Set Collegiale)",
+    "debuff_txt": "Nessuno",
+    "desc": "Pelle lucida nera con cinturino stretto alla caviglia."
+  },
+  {
+    "id": "coll_fiocco",
+    "nome": "Choker in Velluto con Fiocco Cremisi",
+    "tab": "accessori",
+    "slot": "collo",
+    "shop": "bottega",
+    "shop_cat": "Set: Collegiale",
+    "set": "collegiale",
+    "prezzo": 75,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 10
+    },
+    "debuff": {},
+    "buff_txt": "+4 EP, +10% Ctrl (Set Collegiale)",
+    "debuff_txt": "Nessuno",
+    "desc": "Innocente solo in apparenza: ha un anello metallico nascosto sotto il fiocco."
+  },
+  {
+    "id": "reg_mantello_corazza",
+    "nome": "Corsetto-Corazza d'Ossidiana & Oro",
+    "tab": "vestiario",
+    "slot": "torace",
+    "shop": "clandestino",
+    "shop_cat": "Set: Reggente",
+    "set": "reggente",
+    "prezzo": 340,
+    "slots": 2,
+    "buff": {
+      "atk": 6,
+      "def": 6,
+      "ep": 6,
+      "dom": 4
+    },
+    "debuff": {},
+    "buff_txt": "+6 ATK, +6 DEF, +6 EP, +4 Dom (Set Reggente)",
+    "debuff_txt": "Nessuno",
+    "desc": "Scaglie scolpite di ossidiana lucida che modellano il torso con maestà feroce e sensuale."
+  },
+  {
+    "id": "reg_intimo",
+    "nome": "Intimo Imperiale in Seta Nera & Filigrana",
+    "tab": "vestiario",
+    "slot": "intimo",
+    "shop": "clandestino",
+    "shop_cat": "Set: Reggente",
+    "set": "reggente",
+    "prezzo": 195,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "mag": 3,
+      "dom": 2
+    },
+    "debuff": {},
+    "buff_txt": "+5 EP, +3 MAG, +2 Dom (Set Reggente)",
+    "debuff_txt": "Nessuno",
+    "desc": "Tessuto regale bordato d'oro scuro riservato ai veri sovrani di Kharven."
+  },
+  {
+    "id": "reg_pantaloni",
+    "nome": "Pantaloni Imperiali in Pelle & Maglie d'Oro",
+    "tab": "vestiario",
+    "slot": "gambe",
+    "shop": "clandestino",
+    "shop_cat": "Set: Reggente",
+    "set": "reggente",
+    "prezzo": 260,
+    "slots": 1,
+    "buff": {
+      "atk": 4,
+      "def": 5,
+      "spd": 3,
+      "ep": 4
+    },
+    "debuff": {},
+    "buff_txt": "+4 ATK, +5 DEF, +3 SPD, +4 EP (Set Reggente)",
+    "debuff_txt": "Nessuno",
+    "desc": "Aderenti e rinforzati: uniscono protezione d'élite e fascino aristocratico assoluto."
+  },
+  {
+    "id": "reg_stivali",
+    "nome": "Stivali Sovrani del Trono d'Ossidiana",
+    "tab": "vestiario",
+    "slot": "calzature",
+    "shop": "clandestino",
+    "shop_cat": "Set: Reggente",
+    "set": "reggente",
+    "prezzo": 240,
+    "slots": 1,
+    "buff": {
+      "atk": 4,
+      "def": 4,
+      "ep": 4,
+      "dom": 3
+    },
+    "debuff": {},
+    "buff_txt": "+4 ATK, +4 DEF, +4 EP, +3 Dom (Set Reggente)",
+    "debuff_txt": "Nessuno",
+    "desc": "Ogni passo impone rispetto nella sala: nati per essere baciati dai nemici sconfitti."
+  },
+  {
+    "id": "reg_diadema",
+    "nome": "Diadema Spezzato del Trono d'Ossidiana",
+    "tab": "accessori",
+    "slot": "viso",
+    "shop": "clandestino",
+    "shop_cat": "Set: Reggente",
+    "set": "reggente",
+    "prezzo": 280,
+    "slots": 1,
+    "buff": {
+      "atk": 3,
+      "mag": 5,
+      "ep": 6,
+      "dom": 5
+    },
+    "debuff": {},
+    "buff_txt": "+3 ATK, +5 MAG, +6 EP, +5 Dom (Set Reggente)",
+    "debuff_txt": "Nessuno",
+    "desc": "Una corona gotica con gemma cremisi centrale: annuncia il ritorno del vero Signore di Kharven."
+  },
+  {
+    "id": "plug_negazione_blocco",
+    "nome": "Plug a Blocco di Negazione (Acciaio)",
+    "tab": "giochi",
+    "slot": "posteriore",
+    "shop": "clandestino",
+    "shop_cat": "Set Giocattoli",
+    "toy_set": "toy_castita",
+    "prezzo": 145,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "lib_gen": 24
+    },
+    "debuff": {
+      "stress": 5
+    },
+    "buff_txt": "+4 EP, +24% Sens. (Set Castità & Negazione)",
+    "debuff_txt": "+5% Stress",
+    "desc": "Sagomato per premere costantemente sui nervi profondi mentre la gabbia nega ogni sfogo."
+  },
+  {
+    "id": "toy_anello_negazione",
+    "nome": "Anello Vibrante di Edging Controllato",
+    "tab": "giochi",
+    "slot": "giochi",
+    "shop": "clandestino",
+    "shop_cat": "Set Giocattoli",
+    "toy_set": "toy_castita",
+    "prezzo": 155,
+    "slots": 1,
+    "buff": {
+      "ep": 5,
+      "lib_gen": 26
+    },
+    "debuff": {
+      "stress": 4
+    },
+    "buff_txt": "+5 EP, +26% Sens. (Set Castità & Negazione)",
+    "debuff_txt": "+4% Stress",
+    "desc": "Impulsi ritmati che si fermano sempre un secondo prima del culmine, tenendo accesa la febbre."
+  },
+  {
+    "id": "toy_campanelli_seni",
+    "nome": "Morsetti Petplay con Campanelli d'Ottone",
+    "tab": "giochi",
+    "slot": "seni",
+    "shop": "bottega",
+    "shop_cat": "Set Giocattoli",
+    "toy_set": "toy_pet_code",
+    "prezzo": 105,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 16,
+      "lib_gen": 16
+    },
+    "debuff": {
+      "stress": 3
+    },
+    "buff_txt": "+4 EP, +16% Ctrl, +16% Sens. (Set Pet & Code)",
+    "debuff_txt": "+3% Stress",
+    "desc": "Tintinnano ad ogni passo insieme al collare e alle cavigliere, accendendo i capezzoli."
+  },
+  {
+    "id": "toy_manette_silenzio",
+    "nome": "Manette Imbottite in Lattice Nero (Privazione)",
+    "tab": "accessori",
+    "slot": "polsi",
+    "shop": "clandestino",
+    "shop_cat": "Set Giocattoli",
+    "toy_set": "toy_privazione",
+    "prezzo": 135,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 22,
+      "fuga": -30
+    },
+    "debuff": {
+      "atk": -2,
+      "stress": 5
+    },
+    "buff_txt": "+4 EP, +22% Ctrl (Set Silenzio & Privazione)",
+    "debuff_txt": "-2 ATK, +5% Stress",
+    "desc": "Chiusura silenziosa e morbida che toglie libertà ai polsi senza fare rumore."
+  },
+  {
+    "id": "toy_cavigliere_silenzio",
+    "nome": "Cavigliere in Lattice a Barra Corta",
+    "tab": "accessori",
+    "slot": "caviglie",
+    "shop": "clandestino",
+    "shop_cat": "Set Giocattoli",
+    "toy_set": "toy_privazione",
+    "prezzo": 140,
+    "slots": 1,
+    "buff": {
+      "ep": 4,
+      "ctrl": 22,
+      "fuga": -30
+    },
+    "debuff": {
+      "spd": -2,
+      "stress": 5
+    },
+    "buff_txt": "+4 EP, +22% Ctrl (Set Silenzio & Privazione)",
+    "debuff_txt": "-2 SPD, +5% Stress",
+    "desc": "Obbligano a passi piccoli e controllati amplificando il senso di resa totale."
+  },
+  {
+    "id": "toy_polsiere_dom",
+    "nome": "Polsiere da Comando con Anelli d'Oro",
+    "tab": "accessori",
+    "slot": "polsi",
+    "shop": "clandestino",
+    "shop_cat": "Set Giocattoli",
+    "toy_set": "toy_strapon",
+    "prezzo": 150,
+    "slots": 1,
+    "buff": {
+      "atk": 3,
+      "ep": 4,
+      "dom": 4,
+      "ctrl": 16
+    },
+    "debuff": {},
+    "buff_txt": "+3 ATK, +4 EP, +4 Dom, +16% Ctrl (Set Strap-on)",
+    "debuff_txt": "Nessuno",
+    "desc": "Cuoio lucido e anelli rinforzati per tenere salde redini, fruste e fianchi delle prede."
+  },
+  {
+    "id": "toy_collare_padrone",
+    "nome": "Gorgiera in Pelle & Ottone del Padrone",
+    "tab": "accessori",
+    "slot": "collo",
+    "shop": "clandestino",
+    "shop_cat": "Set Giocattoli",
+    "toy_set": "toy_strapon",
+    "prezzo": 165,
+    "slots": 1,
+    "buff": {
+      "def": 3,
+      "ep": 5,
+      "dom": 5
+    },
+    "debuff": {},
+    "buff_txt": "+3 DEF, +5 EP, +5 Dom (Set Strap-on)",
+    "debuff_txt": "Nessuno",
+    "desc": "Un collare alto da dominante che impone presenza e potenza in ogni sessione."
   }
 ]
