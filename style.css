@@ -1267,3 +1267,87 @@ body.fx-off .title-embers { display: none !important; }
   display: flex; justify-content: center; padding-top: 6px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
+
+
+/* ==========================================================================
+   KHARVEN V1.8.1 — 5-BUTTON DOCK, DOM MASTERY, WEAPONS & CHEAT PANEL
+   ========================================================================== */
+.hub-dock.dock-5 {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 6px;
+}
+.hub-dock.dock-5 .dock-btn { min-height: 46px; font-size: 11px; }
+@media (max-width: 860px) {
+  .hub-dock.dock-5 { gap: 4px; padding: 6px 6px calc(8px + env(safe-area-inset-bottom)); }
+  .hub-dock.dock-5 .dock-btn { min-height: 48px; font-size: 10.5px; }
+}
+.weapon-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10.5px; padding: 2px 7px; border-radius: 6px;
+  background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.36);
+  color: #fde68a; font-weight: 600;
+}
+.dom-bar-fill { background: linear-gradient(90deg, #b91c1c, #f59e0b) !important; }
+.cheat-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 6px; margin-top: 6px;
+}
+.cheat-grid .btn-sm { text-align: left; padding: 8px 9px; font-size: 11.5px; }
+
+
+/* ==========================================================================
+   KHARVEN V1.8.3 — FARMING, DAILY CONTRACTS, COMMISSIONS & COVO INCOME
+   ========================================================================== */
+.contract-card {
+  padding: 11px 12px; border-radius: 10px;
+  background: rgba(16, 13, 24, 0.92); border: 1px solid rgba(212, 175, 55, 0.28);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.contract-card.is-done { opacity: 0.62; border-color: rgba(52, 211, 153, 0.35); }
+.covo-income-box {
+  padding: 12px 13px; border-radius: 11px;
+  background: linear-gradient(135deg, rgba(42, 28, 12, 0.92), rgba(18, 13, 22, 0.96));
+  border: 1px solid rgba(245, 196, 81, 0.45);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.job-sel {
+  padding: 5px 8px; border-radius: 7px; border: 1px solid var(--gold-line);
+  background: rgba(9, 8, 15, 0.92); color: #fff; font-size: 11.5px;
+}
+
+
+/* ==========================================================================
+   KHARVEN V1.8.4 — SHOP SET SHOWCASE (16 CLOTHING SETS + 6 TOY SETS)
+   ========================================================================== */
+.shop-set-card {
+  padding: 12px 13px; border-radius: 11px;
+  background: linear-gradient(135deg, rgba(20, 14, 28, 0.95), rgba(11, 10, 18, 0.98));
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  display: flex; flex-direction: column; gap: 7px;
+}
+.shop-set-card.is-toy-set {
+  border-color: rgba(244, 114, 182, 0.42);
+  border-left: 3px solid #ec4899;
+}
+.shop-set-card.is-owned-all {
+  border-color: rgba(52, 211, 153, 0.55);
+}
+.set-piece-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 8px; border-radius: 7px; font-size: 11px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e5dff0;
+}
+.set-piece-chip.is-owned {
+  background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+}
+.set-piece-chip.can-buy { cursor: pointer; border-color: rgba(212, 175, 55, 0.45); }
+.set-piece-chip.can-buy:hover { background: rgba(212, 175, 55, 0.16); }
+.toy-set-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  background: rgba(236, 72, 153, 0.18); border: 1px solid rgba(244, 114, 182, 0.52);
+  color: #fbcfe8;
+}

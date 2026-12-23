@@ -160,6 +160,7 @@
   };
 
   const SLOTS_DEF = [
+    { key: 'arma',       tab: 'armi',      label: 'Arma Corpo a Corpo' },
     { key: 'torace',     tab: 'vestiario', label: 'Torace / Abito' },
     { key: 'intimo',     tab: 'vestiario', label: 'Intimo' },
     { key: 'gambe',      tab: 'vestiario', label: 'Gambe & Calze' },
@@ -187,6 +188,14 @@
   let ENCOUNTERS = null;
   let TRAINING = null;
   let SUB_MOVES = null;
+  let DOM_MOVES = null;
+  let DOM_MOVES_MAP = {};
+  let PRELUDES = {};
+  let COMBAT_LAYERS = {};
+  let SLAVES_POOL = [];
+  let DAILY_CONTRACTS = [];
+  let COMMISSIONS = [];
+  let domMoveFilter = 'tutti';
   let BOUNTIES = null;
   let CLINIC = null;
   let NIGHTLIFE = null;
@@ -295,6 +304,9 @@
       baule: [],
       mosse: STORY.mosse_base.map(m => m.id),
       pgSubTrain: { gola: 0, anale: 0, dolore: 0, bondage: 0, edging: 0, servizio: 0 },
+      pgDomTrain: { frusta: 0, strappo: 0, vincoli: 0, comando: 0, negazione: 0, possesso: 0 },
+      domMovesUnlocked: (DOM_MOVES && DOM_MOVES.moves) ? DOM_MOVES.moves.filter(m => m.reqLv === 0).map(m => m.id) : [],
+      hasSteppedOutside: false,
       subMovesUnlocked: (SUB_MOVES && SUB_MOVES.moves) ? SUB_MOVES.moves.filter(m => m.reqLv === 0).map(m => m.id) : [],
       seraSubSlipWarned: false,
       lastCombatWonAsSub: false,
@@ -499,6 +511,38 @@
       if (typeof state.pgSubTrain[k] !== 'number') state.pgSubTrain[k] = 0;
     });
     if (!Array.isArray(state.subMovesUnlocked)) state.subMovesUnlocked = [];
+    if (!state.pgDomTrain || typeof state.pgDomTrain !== 'object') {
+      state.pgDomTrain = { frusta: 0, strappo: 0, vincoli: 0, comando: 0, negazione: 0, possesso: 0 };
+    }
+    ['frusta', 'strappo', 'vincoli', 'comando', 'negazione', 'possesso'].forEach(k => {
+      if (typeof state.pgDomTrain[k] !== 'number') state.pgDomTrain[k] = 0;
+    });
+    if (!Array.isArray(state.domMovesUnlocked)) state.domMovesUnlocked = [];
+    if (DOM_MOVES && DOM_MOVES.moves && !state.domMovesUnlocked.length) {
+      DOM_MOVES.moves.filter(m => m.reqLv === 0).forEach(m => {
+        if (!state.domMovesUnlocked.includes(m.id)) state.domMovesUnlocked.push(m.id);
+      });
+    }
+    if (state.equip && typeof state.equip.arma === 'undefined') state.equip.arma = null;
+    if (!Array.isArray(state.boughtSlaves)) {
+      state.boughtSlaves = (state.prigioniere || []).filter(p => p.id && p.id.startsWith('sch_')).map(p => p.id);
+    }
+    if (!state.dailyContractsState || typeof state.dailyContractsState !== 'object') {
+      state.dailyContractsState = { day: 1, done: [], bonusClaimed: false };
+    }
+    if (!state.commissionsState || typeof state.commissionsState !== 'object') {
+      state.commissionsState = { day: 1, done: [] };
+    }
+    if (!state.coffeeState || typeof state.coffeeState !== 'object') {
+      state.coffeeState = { day: 1, count: 0 };
+    }
+    if (state.covo) {
+      if (typeof state.covo.bankOro !== 'number') state.covo.bankOro = 0;
+      if (typeof state.covo.lastIncomeDay !== 'number') state.covo.lastIncomeDay = Math.floor((state.totalMin || 0) / 1440) + 1;
+    }
+    if (typeof state.hasSteppedOutside !== 'boolean') {
+      state.hasSteppedOutside = (state.discoveredHubs || []).some(h => ['piazza_canali', 'magazzino_sale', 'bagni_cenere', 'ponte_chiuse', 'darsena_mastini'].includes(h));
+    }
     if (typeof state.seraSubSlipWarned !== 'boolean') state.seraSubSlipWarned = false;
     if (typeof state.lastCombatWonAsSub !== 'boolean') state.lastCombatWonAsSub = false;
     if (SUB_MOVES && SUB_MOVES.moves && !state.subMovesUnlocked.length) {
@@ -544,12 +588,13 @@
     const add = mins || 30;
     state.totalMin = (state.totalMin || 0) + add;
     if (!isSleeping && add > 0) {
-      const awakeDrain = Math.floor((add / 60) * 3);
+      const awakeDrain = Math.floor((add / 60) * 1);
       if (awakeDrain > 0) {
         state.stats.ene = clamp((state.stats.ene || 100) - awakeDrain, 0, state.stats.ene_max || 100);
         state.survival.stanchezza = 100 - state.stats.ene;
       }
     }
+    accrueCovoDailyIncome();
     state.clockMin = (state.clockMin + add) % 1440;
     state.cycleAccum += add;
     isClothesLockedBySera();
@@ -1147,13 +1192,33 @@
 
   // ---------------- V1.6.1 SONNO/ENERGIE (ENE), SET COMPLETI & REAZIONI VISIBILI ----------------
   const SET_DEFS = [
-    { id: 'bunny',    nome: 'Set Coniglietta (Bunny)',   minFull: 4, pieces: ['bunny_orecchie', 'bunny_body', 'bunny_intimo', 'bunny_calze', 'bunny_tacchi', 'bunny_coda_plug'], bonusTxt: '+4 EP · Mance altissime in Taverna (+Preda)' },
-    { id: 'rigger',   nome: 'Set Rigger / Shibari',      minFull: 4, pieces: ['rigger_kimono', 'rigger_intimo', 'rigger_cosce', 'rigger_sandali', 'rigger_collo'], bonusTxt: '+3 EP, +3 Dom · Rispetto nei Bassifondi (+Timore)' },
-    { id: 'mistress', nome: 'Set Dom / Mistress',        minFull: 4, pieces: ['mistress_corsetto', 'mistress_intimo', 'mistress_pantaloni', 'mistress_stivali', 'mistress_guanti'], bonusTxt: '+5 EP, +5 Dom · Sottomette clienti & passanti (+Timore)' },
-    { id: 'maid',     nome: 'Set Maid Gotica',           minFull: 4, pieces: ['maid_abito', 'maid_intimo', 'maid_calze', 'maid_scarpe', 'maid_cerchietto'], bonusTxt: '+4 EP · Servizio speciale & mance extra da Ottavia' },
-    { id: 'suora',    nome: 'Set Suora Oscura',          minFull: 4, pieces: ['suora_tunica', 'suora_intimo', 'suora_calze', 'suora_stivaletti', 'suora_velo'], bonusTxt: '+4 EP, +3 MAG · Sguardi scandalizzati in tutta Kharven' },
-    { id: 'pet',      nome: 'Set Petplay Completo',      minFull: 3, pieces: ['maschera_pet', 'guanti_zampa', 'guinzaglio_corto_pet', 'plug_coda_volpe'], bonusTxt: '+30% Controllo · Reazioni Petplay ovunque' },
-    { id: 'pony',     nome: 'Set Ponyplay Completo',     minFull: 3, pieces: ['finimenti_pony', 'briglia_morso_pony', 'paraocchi_pony', 'stivali_zoccolo_pony', 'plug_coda_equina'], bonusTxt: 'Abilita Bisacce/Basto Soma Ponyplay' }
+    // 16 SET VESTIARIO COMPLETI (7 originali + 9 nuovi)
+    { id: 'bunny',        shop: 'clandestino', kind: 'sub', nome: 'Set Coniglietta (Bunny)',       minFull: 4, pieces: ['bunny_orecchie', 'bunny_body', 'bunny_intimo', 'bunny_calze', 'bunny_tacchi', 'bunny_coda_plug'], stats: { ep: 4 }, bonusTxt: '+4 EP · Mance altissime in Taverna/Club (+Preda)' },
+    { id: 'rigger',       shop: 'bottega',     kind: 'dom', nome: 'Set Rigger / Shibari',          minFull: 4, pieces: ['rigger_kimono', 'rigger_intimo', 'rigger_cosce', 'rigger_sandali', 'rigger_collo'], stats: { ep: 4, atk: 2 }, bonusTxt: '+4 EP, +2 ATK · Rispetto nei Bassifondi (+Timore)' },
+    { id: 'mistress',     shop: 'clandestino', kind: 'dom', nome: 'Set Dom / Mistress',            minFull: 4, pieces: ['mistress_corsetto', 'mistress_intimo', 'mistress_pantaloni', 'mistress_stivali', 'mistress_guanti'], stats: { ep: 5, atk: 3 }, bonusTxt: '+5 EP, +3 ATK · Sottomette clienti & passanti (+Timore)' },
+    { id: 'maid',         shop: 'bottega',     kind: 'sub', nome: 'Set Maid Gotica',               minFull: 4, pieces: ['maid_abito', 'maid_intimo', 'maid_calze', 'maid_scarpe', 'maid_cerchietto'], stats: { ep: 4, spd: 2 }, bonusTxt: '+4 EP, +2 SPD · Servizio speciale & mance extra da Ottavia' },
+    { id: 'suora',        shop: 'clandestino', kind: 'sub', nome: 'Set Suora Oscura',              minFull: 4, pieces: ['suora_tunica', 'suora_intimo', 'suora_calze', 'suora_stivaletti', 'suora_velo'], stats: { ep: 4, mag: 3 }, bonusTxt: '+4 EP, +3 MAG · Sguardi scandalizzati in tutta Kharven' },
+    { id: 'pet',          shop: 'bottega',     kind: 'sub', nome: 'Set Petplay Completo',          minFull: 3, pieces: ['maschera_pet', 'guanti_zampa', 'guinzaglio_corto_pet', 'plug_coda_volpe'], stats: { ep: 4, def: 2 }, bonusTxt: '+4 EP, +2 DEF, +30% Ctrl · Reazioni Petplay ovunque' },
+    { id: 'pony',         shop: 'bottega',     kind: 'sub', nome: 'Set Ponyplay Completo',         minFull: 3, pieces: ['finimenti_pony', 'briglia_morso_pony', 'paraocchi_pony', 'stivali_zoccolo_pony', 'plug_coda_equina'], stats: { ep: 4, def: 3 }, bonusTxt: '+4 EP, +3 DEF · Abilita Bisacce/Basto Soma Ponyplay' },
+    { id: 'latex',        shop: 'clandestino', kind: 'sub', nome: 'Set Latex & Cerniere',          minFull: 4, pieces: ['catsuit_latex', 'latex_intimo', 'latex_calze', 'latex_stivali', 'cappuccio_latex'], stats: { ep: 6, def: 3 }, bonusTxt: '+6 EP, +3 DEF · Pelle lucida che accende Club & Commissioni' },
+    { id: 'harem',        shop: 'bottega',     kind: 'sub', nome: 'Set Cortigiana dell\'Harem',    minFull: 4, pieces: ['harem_velo_torace', 'harem_intimo', 'harem_veli_gambe', 'harem_sandali', 'harem_velo_viso'], stats: { ep: 5, spd: 3 }, bonusTxt: '+5 EP, +3 SPD · Danzatrice ipnotica (+Mance Club & Commissioni)' },
+    { id: 'infermiera',   shop: 'ambulatorio', kind: 'sub', nome: 'Set Infermiera della Clinica',  minFull: 4, pieces: ['camice_aperto', 'inf_intimo', 'inf_calze', 'inf_tacchi', 'inf_cuffia'], stats: { ep: 4, res: 3, mag: 2 }, bonusTxt: '+4 EP, +3 RES, +2 MAG · Perfetto per Clinica & Servizi Sub' },
+    { id: 'sacerdotessa', shop: 'clandestino', kind: 'dom', nome: 'Set Sacerdotessa Cremisi',      minFull: 4, pieces: ['sac_veste', 'sac_intimo', 'sac_calze', 'sac_stivali', 'sac_corona'], stats: { ep: 6, mag: 5 }, bonusTxt: '+6 EP, +5 MAG · Potenzia incantesimi d\'Ombra e Rituali' },
+    { id: 'corsara',      shop: 'bottega',     kind: 'dom', nome: 'Set Corsara dei Canali',        minFull: 4, pieces: ['cors_giubba', 'cors_intimo', 'cors_pantaloni', 'cors_stivali', 'cors_cappello'], stats: { atk: 4, spd: 4, ep: 3 }, bonusTxt: '+4 ATK, +4 SPD, +3 EP · Ideale per Lame, Spade e Incarichi' },
+    { id: 'schiava',      shop: 'clandestino', kind: 'sub', nome: 'Set Schiava in Catene',         minFull: 4, pieces: ['sch_catene_torace', 'perizoma_catene', 'sch_catene_cosce', 'sch_sandali_catena', 'sch_collare_catena'], stats: { ep: 6 }, bonusTxt: '+6 EP, +25% Ctrl · Resa massima in Subspace & Commissioni Sub' },
+    { id: 'assassina',    shop: 'clandestino', kind: 'dom', nome: 'Set Assassina d\'Ombra',        minFull: 4, pieces: ['ass_corpetto', 'ass_intimo', 'ass_gambali', 'ass_stivali', 'ass_maschera'], stats: { atk: 6, spd: 6, ep: 3 }, bonusTxt: '+6 ATK, +6 SPD, +3 EP · Colpi rapidi, fuga e letalità nei vicoli' },
+    { id: 'collegiale',   shop: 'bottega',     kind: 'sub', nome: 'Set Collegiale Gotica',         minFull: 4, pieces: ['coll_camicetta', 'coll_intimo', 'coll_gonna_calze', 'coll_scarpe', 'coll_fiocco'], stats: { ep: 4, spd: 2 }, bonusTxt: '+4 EP, +2 SPD · Provocazione innocente (+Mance Taverna & Sub)' },
+    { id: 'reggente',     shop: 'clandestino', kind: 'dom', nome: 'Set Reggente d\'Ossidiana',     minFull: 4, pieces: ['reg_mantello_corazza', 'reg_intimo', 'reg_pantaloni', 'reg_stivali', 'reg_diadema'], stats: { atk: 6, def: 5, mag: 4, ep: 7 }, bonusTxt: '+6 ATK, +5 DEF, +4 MAG, +7 EP · L\'armatura erotica del Trono' }
+  ];
+
+  // 6 SET GIOCATTOLI COMPLETI (CUMULABILI COI SET VESTIARIO!)
+  const TOY_SET_DEFS = [
+    { id: 'toy_castita',    shop: 'clandestino', nome: 'Set Castità & Negazione',           minFull: 3, pieces: ['gabbia_castita', 'pesi_capezzoli', 'plug_negazione_blocco', 'toy_anello_negazione'], stats: { ep: 5 }, bonusTxt: '+5 EP, +30% Sens. · Alimenta Subspace ed Edging a ogni turno!' },
+    { id: 'toy_clinica',    shop: 'ambulatorio', nome: 'Set Clinica & Sounding',            minFull: 3, pieces: ['sonda_estim_bipolare', 'speculum_anale', 'apribocca_metallo', 'guanti_lattice'], stats: { ep: 5, mag: 4 }, bonusTxt: '+5 EP, +4 MAG · Potenzia scariche cliniche e magie erotiche!' },
+    { id: 'toy_pet_code',   shop: 'bottega',     nome: 'Set Pet & Code',                    minFull: 3, pieces: ['plug_coda_volpe', 'guinzaglio_corto_pet', 'cavigliere_campanelli', 'toy_campanelli_seni'], stats: { ep: 4, spd: 2 }, bonusTxt: '+4 EP, +2 SPD, +25% Ctrl · Tintinnio provocante & resa Petplay' },
+    { id: 'toy_privazione', shop: 'clandestino', nome: 'Set Silenzio & Privazione',         minFull: 3, pieces: ['cappuccio_latex', 'bavaglio_oring', 'toy_manette_silenzio', 'toy_cavigliere_silenzio'], stats: { ep: 6, res: 3 }, bonusTxt: '+6 EP, +3 RES, +35% Ctrl · Ipersensibilità totale al buio!' },
+    { id: 'toy_vincoli',    shop: 'bottega',     nome: 'Set Vincoli Pesanti',               minFull: 3, pieces: ['collare_ferro', 'corde_shibari', 'cavigliere_catena', 'morsetti_capezzoli'], stats: { ep: 5, def: 4 }, bonusTxt: '+5 EP, +4 DEF, +30% Ctrl · Disciplina pesante & resistenza masochista' },
+    { id: 'toy_strapon',    shop: 'clandestino', nome: 'Set Strap-on & Dominio',            minFull: 3, pieces: ['strapon_doppio_xl', 'vibratore_farfalla', 'toy_polsiere_dom', 'toy_collare_padrone'], stats: { atk: 5, ep: 6 }, domMult: 1.18, bonusTxt: '+5 ATK, +6 EP, +18% Danni/Libido Mosse Dom!' }
   ];
 
   function activeSetOn(entity) {
@@ -1162,6 +1227,16 @@
     for (const sd of SET_DEFS) {
       const cnt = sd.pieces.filter(id => worn.has(id)).length;
       if (cnt >= sd.minFull) return { def: sd, count: cnt };
+    }
+    return null;
+  }
+
+  function activeToySetOn(entity) {
+    if (!entity || !entity.equip) return null;
+    const worn = new Set(Object.values(entity.equip).filter(Boolean));
+    for (const td of TOY_SET_DEFS) {
+      const cnt = td.pieces.filter(id => worn.has(id)).length;
+      if (cnt >= td.minFull) return { def: td, count: cnt };
     }
     return null;
   }
@@ -1271,6 +1346,276 @@
     return clamp(Math.floor((state.pgSubTrain[area] || 0) / 100), 0, 10);
   }
 
+  function pgDomLevel(area) {
+    if (!state || !state.pgDomTrain) return 0;
+    return clamp(Math.floor((state.pgDomTrain[area] || 0) / 100), 0, 10);
+  }
+
+  function playerWeaponItem() {
+    if (!state || !state.equip || !state.equip.arma) return null;
+    return CAT_MAP[state.equip.arma] || null;
+  }
+
+  function playerWeaponLabel() {
+    const w = playerWeaponItem();
+    return w ? w.nome : 'le mani nude';
+  }
+
+  function enemyWeaponItem(en) {
+    if (!en || !en.arma) return null;
+    return CAT_MAP[en.arma] || null;
+  }
+
+  function enemyWeaponLabel(en) {
+    const w = enemyWeaponItem(en);
+    return w ? w.nome : 'le mani nude';
+  }
+
+  function currentDayNumber() {
+    return Math.floor((state && state.totalMin ? state.totalMin : 0) / 1440) + 1;
+  }
+
+  // ---- PART 2: DYNAMIC COMPOSITIONAL COMBAT NARRATION ENGINE ----
+  function composePlayerProse(baseText, en, mode) {
+    const paras = [];
+    if (baseText) paras.push(baseText);
+    const L = COMBAT_LAYERS || {};
+    const N = en.nome.split(',')[0];
+    const wItem = playerWeaponItem();
+    const wCat = wItem ? (wItem.weapon_cat || 'nude') : 'nude';
+    const wName = wItem ? wItem.nome : 'le mani nude';
+
+    // 1. Weapon sensory flavor (for fisico / dom moves when weapon is relevant)
+    if ((mode === 'fisico' || mode === 'dom') && L.weapon_player && L.weapon_player[wCat] && Math.random() < 0.72) {
+      const wp = pickFreshScene(L.weapon_player[wCat], 'wp_' + wCat, { N, W: wName }, en.genere);
+      if (wp && !baseText.includes(wName)) paras.push(wp);
+    }
+
+    // 2. Dynamic target state reaction (Culmine > Legato > Esposto > Scomposto > Sbilanciato)
+    const isBound = (en.statuses || []).some(s => /Legat/i.test(s.nome));
+    let stKey = null;
+    if (en.culmine && L.target_state && L.target_state.Culmine) stKey = 'Culmine';
+    else if (isBound && L.target_state && L.target_state.Legato) stKey = 'Legato';
+    else if (en.abiti === 'Esposto' && L.target_state && L.target_state.Esposto) stKey = 'Esposto';
+    else if (en.postura === 'Sbilanciato' && L.target_state && L.target_state.Sbilanciato && Math.random() < 0.6) stKey = 'Sbilanciato';
+    else if (en.abiti === 'Scomposto' && L.target_state && L.target_state.Scomposto && Math.random() < 0.55) stKey = 'Scomposto';
+    if (stKey) {
+      const sp = pickFreshScene(L.target_state[stKey], 'ts_' + stKey, { N, W: wName }, en.genere);
+      if (sp) paras.push(sp);
+    }
+
+    // 3. Player physical condition flavor (Subspace / Nudity / Gag / Chastity)
+    const vt = vogliaTier(state.stats.libido, state.stats.libido_max);
+    let psKey = null;
+    if (vt.id === 'subspace' && L.player_state && L.player_state.Subspace && Math.random() < 0.55) psKey = 'Subspace';
+    else if (state.equip && state.equip.bocca && L.player_state && L.player_state.Gagged && Math.random() < 0.50) psKey = 'Gagged';
+    else if (state.equip && state.equip.castita && L.player_state && L.player_state.Castita && Math.random() < 0.45) psKey = 'Castita';
+    else if (state.combat && state.combat.playerClothes === 'Esposto' && L.player_state && L.player_state.Esposto && Math.random() < 0.45) psKey = 'Esposto';
+    if (psKey) {
+      const pp = pickFreshScene(L.player_state[psKey], 'ps_' + psKey, { N }, state.genere);
+      if (pp) paras.push(pp);
+    }
+    return paras.join('\n');
+  }
+
+  function composeEnemyProse(em, en, extraLines) {
+    const L = COMBAT_LAYERS || {};
+    const N = en.nome.split(',')[0];
+    const ewItem = enemyWeaponItem(en);
+    const ewCat = ewItem ? (ewItem.weapon_cat || 'nude') : 'nude';
+    const ewName = ewItem ? ewItem.nome : 'le mani nude';
+
+    let main = '';
+    if (Array.isArray(em.descs) && em.descs.length) {
+      main = pickFreshScene(em.descs, 'em_' + (em.nome || 'mv'), { N, EW: ewName }, state.genere);
+    } else {
+      main = resolveGen((em.desc || '').replace(/\{N\}/g, N).replace(/\{EW\}/g, ewName), state.genere);
+    }
+    const paras = [main];
+
+    // Add enemy weapon flavor when it's a physical/bdsm move and weapon wasn't already mentioned
+    if ((em.tipo === 'Fisico' || em.tipo === 'Vincolo') && L.weapon_enemy && L.weapon_enemy[ewCat] && !main.includes(ewName) && Math.random() < 0.65) {
+      const ewp = pickFreshScene(L.weapon_enemy[ewCat], 'ew_' + ewCat, { N, EW: ewName }, state.genere);
+      if (ewp) paras.push(ewp);
+    }
+
+    // Add player posture/nudity/subspace flavor
+    const c = state.combat;
+    let psKey = null;
+    if (c && c.playerPosture === 'Bloccato' && L.player_state && L.player_state.Bloccato && Math.random() < 0.55) psKey = 'Bloccato';
+    else if (c && c.playerPosture === 'In ginocchio' && L.player_state && L.player_state['In ginocchio'] && Math.random() < 0.55) psKey = 'In ginocchio';
+    else if (c && c.playerClothes === 'Esposto' && L.player_state && L.player_state.Esposto && Math.random() < 0.55) psKey = 'Esposto';
+    if (psKey) {
+      const pp = pickFreshScene(L.player_state[psKey], 'eps_' + psKey, { N }, state.genere);
+      if (pp) paras.push(pp);
+    }
+
+    if (extraLines && extraLines.length) paras.push(...extraLines);
+    return paras.join('\n');
+  }
+
+  // ---- PART 3: ENERGY / ACTIVITY BLOCKED HELPER & COVO PASSIVE INCOME ----
+  const COVO_JOBS = {
+    covo:      { nome: 'Riposo nel Covo (Recupero ENE)', dailyOro: 0 },
+    taverna:   { nome: 'Servizio in Taverna (+Oro/g)',    dailyOro: 32 },
+    club:      { nome: 'Spettacoli Palco Vizio (+Oro/g)', dailyOro: 46 },
+    pony:      { nome: 'Consegne Ponyplay (+Oro/g)',      dailyOro: 40 },
+    clinica:   { nome: 'Assistente Clinica (+Oro/g)',     dailyOro: 38 },
+    valore:    { nome: 'Addestramento Valore (+Obb/+Prezzo)', dailyOro: 12 }
+  };
+
+  function calcSlaveDailyYield(p) {
+    const job = COVO_JOBS[p.mansione || 'covo'] || COVO_JOBS.covo;
+    if (!job.dailyOro) return 0;
+    const obMult = 0.6 + ((p.obbedienza || 40) / 100) * 0.9;
+    const rankBonus = p.rango === 'sottomessa' ? 1.25 : 1.0;
+    const si = prisonerSetInfo(p);
+    let setBonus = 1.0;
+    if ((p.mansione === 'pony' && si.pony >= 2) || (p.mansione === 'taverna' && si.pet >= 2)) setBonus = 1.3;
+    const roomBonus = (state.covo && state.covo.stanze && state.covo.stanze.includes('stalla_pony') && p.mansione === 'pony') ? 1.2 : 1.0;
+    return Math.round(job.dailyOro * obMult * rankBonus * setBonus * roomBonus);
+  }
+
+  function calcSlaveResaleValue(p) {
+    const si = prisonerSetInfo(p);
+    const trainVal = p.trainBonusVal || 0;
+    return Math.round(100 + (p.obbedienza || 40) * 2.8 + (p.rango === 'sottomessa' ? 95 : 0) + (si.pony >= 2 ? 45 : 0) + (si.pet >= 2 ? 35 : 0) + trainVal);
+  }
+
+  function accrueCovoDailyIncome() {
+    ensureV1State();
+    if (!state.covo) return;
+    const today = currentDayNumber();
+    const lastDay = state.covo.lastIncomeDay || today;
+    if (today <= lastDay) return;
+    const daysPassed = Math.min(7, today - lastDay);
+    state.covo.lastIncomeDay = today;
+    let totalEarned = 0;
+    for (const p of (state.prigioniere || [])) {
+      const y = calcSlaveDailyYield(p);
+      if (y > 0) totalEarned += y * daysPassed;
+      if (p.mansione === 'valore') {
+        p.obbedienza = clamp((p.obbedienza || 40) + 6 * daysPassed, 0, 100);
+        p.trainBonusVal = Math.min(260, (p.trainBonusVal || 0) + 28 * daysPassed);
+      }
+    }
+    if (totalEarned > 0) {
+      state.covo.bankOro = (state.covo.bankOro || 0) + totalEarned;
+      toast('💰 Rendita Covo maturata: +' + totalEarned + ' Oro (ritira in Gestione Covo)!');
+    }
+  }
+
+  function openActivityBlockedModal(title, reason, opts) {
+    const o = opts || {};
+    const hasFood = bagQty('razioni_viaggio') > 0;
+    const canCoffee = state.stats.oro >= 12 && ((state.coffeeState && state.coffeeState.day === currentDayNumber() ? state.coffeeState.count : 0) < 3);
+    const btns = [];
+    if (o.needNight && !isNightTime()) {
+      btns.push('<button type="button" class="btn-crimson" id="ab-wait-night">🌙 Passa subito alla Sera (19:00 · 0 ENE)</button>');
+    }
+    if (o.needDay && isNightTime()) {
+      btns.push('<button type="button" class="btn-crimson" id="ab-wait-day">☀ Passa subito al Giorno (09:00 · 0 ENE)</button>');
+    }
+    if (o.needEne) {
+      if (hasFood) btns.push('<button type="button" class="btn-sm ok" id="ab-eat">🍖 Mangia Razioni (+35 ENE)</button>');
+      if (canCoffee) btns.push('<button type="button" class="btn-sm ok" id="ab-coffee">☕ Caffè Speziato (12 Oro · +35 ENE)</button>');
+      btns.push('<button type="button" class="btn-crimson" id="ab-rest">🛏 Dormi subito (+100% ENE · Gratis)</button>');
+    }
+    btns.push('<button type="button" class="btn-sm" id="ab-close">Chiudi</button>');
+
+    openModal('⚠ ' + title,
+      '<div class="m-card">' +
+        '<div class="scene-desc" style="font-size:14.5px">' + fmtProse(reason) + '</div>' +
+        '<div class="muted" style="font-size:12px">Energia attuale: <b>' + (state.stats.ene || 0) + '%</b> · Ora: <b>' + formatClock() + ' (' + currentPhaseName() + ')</b></div>' +
+      '</div>' +
+      '<div class="chip-row">' + btns.join('') + '</div>'
+    );
+    if ($('ab-close')) $('ab-close').onclick = () => closeModal();
+    if ($('ab-wait-night')) $('ab-wait-night').onclick = () => {
+      state.clockMin = 19 * 60;
+      state.phaseIdx = 2;
+      closeModal(); autoSave(); renderHud();
+      toast('🌙 È calata la sera (19:00): Sottobosco Notturno aperto!');
+      if (o.retryFn) o.retryFn();
+    };
+    if ($('ab-wait-day')) $('ab-wait-day').onclick = () => {
+      state.clockMin = 9 * 60;
+      state.phaseIdx = 0;
+      closeModal(); autoSave(); renderHud();
+      toast('☀ È spuntato il giorno (09:00): botteghe aperte!');
+      if (o.retryFn) o.retryFn();
+    };
+    if ($('ab-eat')) $('ab-eat').onclick = () => {
+      if (removeBag('razioni_viaggio', 1)) {
+        state.stats.ene = clamp((state.stats.ene || 0) + 35, 0, state.stats.ene_max || 100);
+        state.stats.hp = clamp(state.stats.hp + 25, 1, state.stats.hp_max);
+        state.survival.stanchezza = 100 - state.stats.ene;
+        closeModal(); autoSave(); renderHud();
+        toast('🍖 Energia recuperata (+35 ENE)!');
+        if (o.retryFn) o.retryFn();
+      }
+    };
+    if ($('ab-coffee')) $('ab-coffee').onclick = () => {
+      const today = currentDayNumber();
+      if (state.coffeeState.day !== today) state.coffeeState = { day: today, count: 0 };
+      if (state.stats.oro < 12 || state.coffeeState.count >= 3) return;
+      state.stats.oro -= 12;
+      state.coffeeState.count += 1;
+      state.stats.ene = clamp((state.stats.ene || 0) + 35, 0, state.stats.ene_max || 100);
+      state.survival.stanchezza = 100 - state.stats.ene;
+      closeModal(); autoSave(); renderHud();
+      toast('☕ Caffè Speziato bevuto (+35 ENE · ' + state.coffeeState.count + '/3 oggi)!');
+      if (o.retryFn) o.retryFn();
+    };
+    if ($('ab-rest')) $('ab-rest').onclick = () => {
+      advanceMinutes(420, true);
+      state.stats.hp = state.stats.hp_max;
+      state.stats.mp = state.stats.mp_max;
+      state.stats.ene = state.stats.ene_max || 100;
+      if (state.survival) state.survival.stanchezza = 0;
+      closeModal(); autoSave(); renderHud();
+      toast('🛏 Riposo completato: HP, MP ed ENE al 100%!');
+    };
+  }
+
+  function awardPgDomTrain(area, xpAmt, badges) {
+    ensureV1State();
+    if (!area || !xpAmt || typeof state.pgDomTrain[area] !== 'number') return [];
+    const prevXp = state.pgDomTrain[area] || 0;
+    const prevLv = Math.floor(prevXp / 100);
+    const nextXp = clamp(prevXp + xpAmt, 0, 1000);
+    state.pgDomTrain[area] = nextXp;
+    const nextLv = Math.floor(nextXp / 100);
+    const unlocked = [];
+
+    if (DOM_MOVES && DOM_MOVES.moves) {
+      for (const m of DOM_MOVES.moves) {
+        if (m.area === area && m.reqLv <= nextLv && !state.domMovesUnlocked.includes(m.id)) {
+          state.domMovesUnlocked.push(m.id);
+          unlocked.push(m.nome);
+        }
+      }
+    }
+    const aName = (DOM_MOVES && DOM_MOVES.areas && DOM_MOVES.areas[area]) ? DOM_MOVES.areas[area].nome : area;
+    if (nextLv > prevLv) {
+      if (badges) badges.push('👑 ' + aName.split(' ')[0] + ' Lv.' + nextLv + '!');
+      toast('👑 Maestria Dom: ' + aName + ' → Lv.' + nextLv + '!');
+    }
+    if (unlocked.length) {
+      sfx('win');
+      unlocked.forEach(nm => {
+        if (badges) badges.push('✦ Imparata Dom: ' + nm);
+      });
+      pushFeed({
+        kind: 'player',
+        title: '✦ Istinto Dom Affinato — ' + aName + ' Lv.' + nextLv,
+        text: 'Il tuo controllo sul corpo e sul respiro dell\'avversario si fa sempre più spietato. Hai sbloccato nel tab **👑 Dom / Dominio**: **' + unlocked.join(', ') + '**!',
+        badges: unlocked.map(nm => '✦ ' + nm)
+      });
+    }
+    return unlocked;
+  }
+
   function awardPgSubTrain(area, xpAmt, badges) {
     ensureV1State();
     if (!area || !xpAmt || typeof state.pgSubTrain[area] !== 'number') return [];
@@ -1373,13 +1718,14 @@
     const eqM = calcEquipMods(state.equip);
     let extra = eqM[k] || 0;
     const aSet = activeSetOn(state);
+    const aToySet = activeToySetOn(state);
+    if (aSet && aSet.def.stats && typeof aSet.def.stats[k] === 'number') extra += aSet.def.stats[k];
+    if (aToySet && aToySet.def.stats && typeof aToySet.def.stats[k] === 'number') extra += aToySet.def.stats[k];
     if (k === 'ep') {
       if (state.sera.sveglia) extra += (state.sera.fiducia >= 50 ? 3 : 1);
       extra += (currentCovoTier().ep_bonus || 0);
-      if (aSet) extra += (aSet.def.id === 'mistress' ? 5 : 4);
       if (currentStance() === 'sub') extra += 4;
     }
-    if (k === 'mag' && aSet && aSet.def.id === 'suora') extra += 3;
     let total = Math.max(1, baseVal + extra);
     if (k === 'atk' || k === 'spd') {
       total = Math.max(1, Math.round(total * energyTier(state.stats.ene).mult));
@@ -2178,6 +2524,13 @@
     }
     if (shell) shell.classList.remove('in-combat');
     if (ctabs) ctabs.classList.add('hidden');
+    if (state.activePrelude) {
+      $('panel-hub').classList.add('hidden');
+      $('panel-combat').classList.add('hidden');
+      $('panel-node').classList.remove('hidden');
+      renderActivePreludePanel();
+      return;
+    }
     if (state.activeEncounter) {
       $('panel-hub').classList.add('hidden');
       $('panel-combat').classList.add('hidden');
@@ -2231,10 +2584,16 @@
   function travelTo(hubId, skipRandom) {
     if (!STORY.hubs[hubId]) return;
     ensureV92State();
+    const prevHub = state.hub;
+    const OUTDOOR_HUBS = ['piazza_canali', 'magazzino_sale', 'bagni_cenere', 'ponte_chiuse', 'darsena_mastini'];
+    const INDOOR_HUBS = ['stanza_ottavia', 'taverna_ottavia', 'covo_sotterraneo', 'ambulatorio_cerusica'];
+    const isOutdoorArrival = OUTDOOR_HUBS.includes(hubId);
+    const isIndoorMove = INDOOR_HUBS.includes(hubId) && INDOOR_HUBS.includes(prevHub);
+    if (isOutdoorArrival) state.hasSteppedOutside = true;
     state.hub = hubId;
     if (!state.discoveredHubs.includes(hubId)) state.discoveredHubs.push(hubId);
     advanceMinutes(15);
-    if (hubId !== 'covo_sotterraneo' && hubId !== 'stanza_ottavia') { if (spendEnergy(6, true)) return; }
+    if (hubId !== 'covo_sotterraneo' && hubId !== 'stanza_ottavia') { if (spendEnergy(2, true)) return; }
     if (state.sera.sveglia) state.sera.forma = 'fata';
     const dest = STORY.hubs[hubId];
     if (dest) {
@@ -2255,7 +2614,7 @@
         addRep(0, 3);
         pushFeed({ kind: 'sera', title: 'Imbavagliat' + (state.genere === 'donna' ? 'a' : 'o') + ' in Pubblico', text: 'Entri tenendo **' + (CAT_MAP[state.equip.bocca] ? CAT_MAP[state.equip.bocca].nome : 'il bavaglio') + '** stretto tra i denti: i passanti e i mercanti si scambiano risate sporche vedendoti ridott' + (state.genere === 'donna' ? 'a' : 'o') + ' al silenzio e costrett' + (state.genere === 'donna' ? 'a' : 'o') + ' a farti capire a gesti e mugolii.', badges: ['Imbavagliato', '+3 Fama da Preda'] });
       } else if (aSet && Math.random() < 0.65) {
-        if (aSet.def.id === 'mistress' || aSet.def.id === 'rigger') {
+        if (aSet.def.kind === 'dom') {
           addRep(2, 0);
           pushFeed({ kind: 'player', title: 'Presenza da Padrone (' + aSet.def.nome + ')', text: 'Il tuo **' + aSet.def.nome + '** cattura subito ogni sguardo lungo il passaggio: gli sgherri abbassano gli occhi e un paio di mercanti si fanno da parte con rispetto evidente.', badges: ['+2 Timore', aSet.def.nome] });
         } else {
@@ -2283,10 +2642,10 @@
       if (nudeLines[hubId]) pushFeed({ kind: 'sera', title: 'Reazione alla tua Nudità', text: nudeLines[hubId], badges: ['+3 Fama da Preda'] });
     }
 
-    // Random Encounters on Travel (weighted by Timore vs Preda) OR Sera Random!
-    if (!skipRandom && hubId !== 'stanza_ottavia' && !state.activeEncounter && !state.returnJourney) {
-      if (state.sera.sveglia && maybeTriggerSeraRandom('travel')) return;
-      if (ENCOUNTERS && ENCOUNTERS.general_travel && Math.random() < 0.24) {
+    // Random Encounters on Travel: ONLY on real outdoor routes (NEVER Stanza 3 <-> Taverna <-> Covo!)
+    if (!skipRandom && !isIndoorMove && hubId !== 'stanza_ottavia' && !state.activeEncounter && !state.activePrelude && !state.returnJourney) {
+      if (state.sera.sveglia && !(prevHub === 'stanza_ottavia' && hubId === 'taverna_ottavia') && maybeTriggerSeraRandom('travel')) return;
+      if (isOutdoorArrival && state.hasSteppedOutside && ENCOUNTERS && ENCOUNTERS.general_travel && Math.random() < 0.24) {
         let pool = ENCOUNTERS.general_travel;
         if ((state.rep.preda || 0) >= 25 && Math.random() < 0.45) {
           const b = pool.find(x => x.id === 'gt_bullo_preda');
@@ -2711,7 +3070,10 @@
 
   function handlePoint(pt) {
     if (!state.donePoints.includes(pt.id)) state.donePoints.push(pt.id);
-    if (!pt.scontro_id && pt.tipo !== 'negozio') pushFeed({ kind: 'choice', text: pt.titolo });
+    const MODAL_ACTIONS = ['apri_fossa_lotte', 'apri_bisca', 'apri_club_vizio', 'apri_caccia_notte', 'apri_fiera_giorno', 'apri_corsa_pony', 'apri_mercato_schiavi', 'apri_bacheca', 'apri_covo', 'apri_prigioniere', 'apri_tenda', 'apri_incarichi', 'apri_commissioni', 'apri_baule_covo', 'shop_bottega', 'shop_clandestino', 'shop_ambulatorio', 'caffe_ottavia'];
+    if (!pt.scontro_id && pt.tipo !== 'negozio' && !MODAL_ACTIONS.includes(pt.azione)) {
+      pushFeed({ kind: 'choice', text: pt.titolo });
+    }
 
     if (pt.scontro_id) {
       openCombatIntro(pt.scontro_id);
@@ -2813,15 +3175,17 @@
       return;
     }
     if (pt.azione === 'caffe_ottavia') {
-      if ((state.totalMin || 0) - (state.lastCoffeeMin || -9999) < 1440) {
-        const remH = Math.ceil((1440 - ((state.totalMin || 0) - state.lastCoffeeMin)) / 60);
-        toast('Hai già preso il Caffè Nero oggi! Aspetta ancora ' + remH + 'h o vai a dormire.');
+      const today = currentDayNumber();
+      if (!state.coffeeState || state.coffeeState.day !== today) state.coffeeState = { day: today, count: 0 };
+      if (state.coffeeState.count >= 3) {
+        toast('Hai già bevuto 3 Caffè Speziati oggi! Riposa per recuperare completamente.');
         return;
       }
       if (state.stats.oro < 12) { toast('Servono 12 Oro!'); return; }
       state.stats.oro -= 12;
+      state.coffeeState.count += 1;
       state.lastCoffeeMin = state.totalMin || 0;
-      state.stats.ene = clamp((state.stats.ene || 0) + 25, 0, state.stats.ene_max || 100);
+      state.stats.ene = clamp((state.stats.ene || 0) + 35, 0, state.stats.ene_max || 100);
       state.survival.stanchezza = 100 - state.stats.ene;
       advanceMinutes(15, true);
       sfx('equip');
@@ -2971,7 +3335,7 @@
       return;
     }
     if (pt.azione === 'cambia_ora') {
-      advanceMinutes(180);
+      advanceMinutes(180, true);
       const nowN = isNightTime();
       const chgTxt = nowN
         ? 'Il sole scompare dietro le guglie della Corte di Velluto e le lanterne cremisi si accendono una dopo l\'altra lungo i canali. Le botteghe diurne serrano le ante, mentre nel buio dei Bassifondi si spalancano **Mercato Clandestino**, **Mercato degli Schiavi**, **Fossa delle Lotte**, **Bisca del Pegno**, **Palco del Vizio** e **Caccia Notturna**!'
@@ -2981,6 +3345,8 @@
       return;
     }
     if (pt.azione === 'apri_fossa_lotte') { openFossaLotteModal(); return; }
+    if (pt.azione === 'apri_incarichi') { openDailyContractsModal(); return; }
+    if (pt.azione === 'apri_commissioni') { openCommissionsModal(); return; }
     if (pt.azione === 'apri_bisca') { openBiscaModal(); return; }
     if (pt.azione === 'apri_club_vizio') { openClubVizioModal(); return; }
     if (pt.azione === 'apri_caccia_notte') { openCacciaNotteModal(); return; }
@@ -3084,22 +3450,107 @@
     return it;
   }
 
-  function openCombatIntro(id) {
+  function openCombatIntro(id, bonus) {
+    openCombatPrelude(id, bonus);
+  }
+
+  function buildDynamicPrelude(def) {
+    const h = STORY.hubs[state.hub];
+    const hName = h ? h.nome : 'i Bassifondi';
+    const eDesc = (def.nemici || []).map(e => {
+      const w = e.arma && CAT_MAP[e.arma] ? CAT_MAP[e.arma].nome : 'armi da strada';
+      return '**' + e.nome + '** (armat' + (e.genere === 'donna' ? 'a' : 'o') + ' di *' + w + '*)';
+    }).join(' e ');
+    return {
+      titolo: def.nome || 'Avvicinamento allo Scontro',
+      tag: 'Preludio · ' + hName,
+      intro: 'Ti fai largo nell\'aria pesante di **' + hName + '** mentre le voci intorno calano di colpo. Davanti a te si parano ' + eDesc + ', squadrando senza pudore la tua postura, il tuo collo e ogni centimetro della tua pelle.\n\n' + (def.intro_lotta || def.descrizione || 'La tensione si taglia col coltello: bastano due passi ancora perché lo scontro esploda in piena regola.'),
+      dom_prose: 'Avanzi senza concedere un centimetro di spazio, imponendo la tua voce e il tuo sguardo freddo finché la loro prima linea non esita sbilanciata!',
+      sub_prose: 'Rallenti con un sorriso provocante e le labbra socchiuse, attirando subito i loro occhi carichi di fame sul tuo corpo e accendendo la tensione erotica ancora prima del primo contatto!',
+      strike_prose: 'Tagli corto alle parole e scatti avanti per prim{o/a} brandendo **{W}**, strappando stoffa e vantaggio prima che riescano a chiudere la guardia!'
+    };
+  }
+
+  function openCombatPrelude(id, bonus) {
     const def = STORY.scontri[id];
     if (!def) return;
-    const intro = def.intro_lotta || def.descrizione;
-    const enemiesList = (def.nemici || []).map(e =>
-      '<span class="t-pill warn">' + esc(e.nome) + ' (Lv.' + e.livello + ' · ' + esc(e.ruolo || 'Nemico') + ')</span>'
-    ).join(' ');
-    openModal('⚔ ' + def.nome,
-      '<div class="m-card"><div class="scene-desc">' + fmtText(intro) + '</div></div>' +
-      '<div class="m-card"><strong>Avversari in Campo (' + (def.nemici || []).length + ')</strong><div class="chip-row">' + enemiesList + '</div></div>' +
-      '<div class="chip-row">' +
-        '<button type="button" class="btn-crimson" id="ci-go">Inizia lo Scontro! ⚔</button>' +
-        '<button type="button" class="btn-sm" id="ci-back">Indietreggia (Preparati meglio)</button>' +
-      '</div>');
-    $('ci-go').onclick = () => { closeModal(); startCombat(id); };
-    $('ci-back').onclick = () => { closeModal(); };
+    const pre = (PRELUDES && PRELUDES[id]) ? PRELUDES[id] : buildDynamicPrelude(def);
+    state.activePrelude = { id, bonus: bonus ? clone(bonus) : null, pre };
+    const eBadges = (def.nemici || []).map(e => {
+      const w = e.arma && CAT_MAP[e.arma] ? ' · ⚔ ' + CAT_MAP[e.arma].nome : '';
+      return e.nome.split(',')[0] + ' Lv.' + e.livello + w;
+    });
+    pushFeed({ kind: 'divider', text: '✦ ' + (pre.titolo || def.nome).toUpperCase() + ' ✦' });
+    pushFeed({ kind: 'story', title: pre.titolo || def.nome, tag: pre.tag || 'Preludio Scontro', text: pre.intro, badges: eBadges });
+    autoSave();
+    renderHub();
+  }
+
+  function renderActivePreludePanel() {
+    const ap = state.activePrelude;
+    if (!ap) return;
+    const def = STORY.scontri[ap.id];
+    const pre = ap.pre;
+    const wName = playerWeaponLabel();
+    $('node-choices-lbl').textContent = 'Scegli come ingaggiare — ' + (def ? def.nome : 'Scontro');
+    $('node-step-badge').textContent = 'Preludio';
+    const grid = $('node-choices-grid');
+    grid.innerHTML = '';
+
+    const opts = [
+      { key: 'dom', cls: 'is-spicy', title: '👑 Approccio Dominante & Intimidatorio', sub: '+3 Dom · Primo avversario Sbilanciato e scosso (-6 HP) · Apri col tab Dom' },
+      { key: 'sub', cls: 'is-spicy', title: '🔥 Provocazione Erotica & Sguardo da Preda', sub: '+14 Tua Voglia · +14 Libido a tutti i nemici · -3 Dom · Tensione carnale immediata' },
+      { key: 'strike', cls: '', title: '⚔ Scatto a Sorpresa con ' + wName, sub: 'Colpo d\'apertura (-10 HP al bersaglio) · Lacera gli abiti (Scomposto)' },
+      { key: 'back', cls: '', title: '← Indietreggia & Preparati Meglio', sub: ap.bonus && ap.bonus.pitMeta && ap.bonus.pitMeta.entry ? 'Rimborsa la quota (' + ap.bonus.pitMeta.entry + ' Oro) e torna all\'Hub' : 'Torna indietro senza iniziare lo scontro' }
+    ];
+
+    opts.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'node-choice-card ' + opt.cls;
+      btn.innerHTML =
+        '<span class="nc-letter">' + (LETTERS[idx] || (idx + 1)) + '</span>' +
+        '<span class="nc-body"><span class="nc-title">' + esc(opt.title) + '</span><span class="nc-sub">' + esc(opt.sub) + '</span></span>';
+      btn.onclick = () => {
+        sfx('click');
+        state.activePrelude = null;
+        if (opt.key === 'back') {
+          if (ap.bonus && ap.bonus.pitMeta && ap.bonus.pitMeta.entry) {
+            state.stats.oro += ap.bonus.pitMeta.entry;
+            toast('Quota rimborsata (+' + ap.bonus.pitMeta.entry + ' Oro).');
+          }
+          pushFeed({ kind: 'choice', text: 'Indietreggia e preparati meglio' });
+          pushFeed({ kind: 'story', title: 'Ritirata Tattica', text: 'Fai un passo indietro prima che le mani arrivino alle armi: meglio controllare la borsa, l\'equipaggiamento e l\'energia prima di tornare all\'attacco.' });
+          autoSave();
+          renderHub();
+          return;
+        }
+        const b = ap.bonus ? clone(ap.bonus) : {};
+        if (opt.key === 'dom') {
+          state.stats.dom_sub = clamp(state.stats.dom_sub + 3, -50, 50);
+          b.hp_delta = (b.hp_delta || 0) - 6;
+          b.start_unbalanced = true;
+          b.prelude_prose = (pre.dom_prose || '').replace(/\{W\}/g, wName);
+          b.prelude_choice = '👑 Approccio Dominante';
+          b.start_tab = 'dom';
+        } else if (opt.key === 'sub') {
+          state.stats.dom_sub = clamp(state.stats.dom_sub - 3, -50, 50);
+          state.stats.libido = clamp(state.stats.libido + 14, 0, state.stats.libido_max);
+          b.lib_delta = (b.lib_delta || 0) + 14;
+          b.prelude_prose = (pre.sub_prose || '').replace(/\{W\}/g, wName);
+          b.prelude_choice = '🔥 Provocazione Erotica / Sub';
+          b.start_tab = 'sub';
+        } else if (opt.key === 'strike') {
+          b.hp_delta = (b.hp_delta || 0) - 10;
+          b.strip_first = true;
+          b.prelude_prose = (pre.strike_prose || '').replace(/\{W\}/g, wName);
+          b.prelude_choice = '⚔ Scatto a Sorpresa con ' + wName;
+          b.start_tab = 'fisico';
+        }
+        startCombat(ap.id, b);
+      };
+      grid.appendChild(btn);
+    });
   }
 
   function addCombatLog(kind, text, title, badges, genere) {
@@ -3126,8 +3577,9 @@
       return {
         nome: e.nome, livello: e.livello, genere: e.genere || 'donna',
         ruolo: e.ruolo || 'Combattente',
-        abiti: e.abiti || 'Coperto',
-        postura: bonus ? 'Sbilanciato' : 'In piedi',
+        arma: e.arma || null,
+        abiti: (bonus && bonus.strip_first && idx === 0) ? downgradeClothes(e.abiti || 'Coperto') : (e.abiti || 'Coperto'),
+        postura: (bonus && (bonus.start_unbalanced || bonus.hp_delta || bonus.legato) && idx === 0) ? 'Sbilanciato' : 'In piedi',
         oggetti_nemico: e.oggetti_nemico || [],
         hp: startHp, hp_max: e.hp_max, libido: startLib, libido_max: e.libido_max,
         atk: e.atk, def: e.def, ep: e.erotic_pwr,
@@ -3153,6 +3605,7 @@
       removedClothes: [],
       lentItems: [],
       pitMeta: (bonus && bonus.pitMeta) ? clone(bonus.pitMeta) : null,
+      dailyContractMeta: (bonus && bonus.dailyContractMeta) ? clone(bonus.dailyContractMeta) : null,
       partyUnits: getActivePartyMembers().map(p => ({
         id: p.id, nome: p.nome, genere: p.genere || 'donna', rango: p.rango,
         obbedienza: p.obbedienza || 45,
@@ -3164,11 +3617,15 @@
       log: [],
       ended: null
     };
-    combatTab = (currentStance() === 'sub') ? 'sub' : 'fisico';
+    combatTab = (bonus && bonus.start_tab) ? bonus.start_tab : ((currentStance() === 'sub') ? 'sub' : 'dom');
     mobCombatTab = 'arena';
     setMobCombatTab('arena');
+    if (bonus && bonus.prelude_choice) pushFeed({ kind: 'choice', text: bonus.prelude_choice });
     pushFeed({ kind: 'divider', text: '⚔ SCONTRO · ' + def.nome + ' · TURNO 1 ⚔' });
-    pushFeed({ kind: 'story', title: def.nome, tag: 'Inizio Scontro', text: def.descrizione + (state.sera.sveglia ? '\nSera sfreccia accanto al tuo orecchio: «Scegli il bersaglio, strappa gli abiti e usa anche gli oggetti dalla Borsa se serve!»' : '') });
+    const startText = (bonus && bonus.prelude_prose)
+      ? bonus.prelude_prose
+      : (def.descrizione + (state.sera.sveglia ? '\nSera sfreccia accanto al tuo orecchio: «Scegli il bersaglio, strappa gli abiti e usa anche gli oggetti dalla Borsa se serve!»' : ''));
+    pushFeed({ kind: 'story', title: def.nome, tag: 'Inizio Scontro', text: startText });
     setMusic('combat');
     sfx('hit');
     autoSave();
@@ -3275,7 +3732,9 @@
       awardPgSubTrain(areaMap[cType] || 'servizio', 30, badges);
     }
 
-    const prose = resolveGen(cm.prose.replace(/\{N\}/g, N), en.genere);
+    const prose = (Array.isArray(cm.proses) && cm.proses.length)
+      ? pickFreshScene(cm.proses, 'ctx_' + cm.id, { N }, en.genere)
+      : resolveGen(cm.prose.replace(/\{N\}/g, N), en.genere);
     if (en.hp <= 0) { en.ko = true; badges.push(N + ' KO!'); }
     else if (wasCulm && ctxLib > 0) { en.ko = true; badges.push(N + ' SVUOTAT' + (en.genere === 'donna' ? 'A' : 'O') + ': KO!'); }
     else if (en.libido >= en.libido_max && !en.culmine) { en.culmine = true; badges.push('AL CULMINE!'); }
@@ -3399,6 +3858,7 @@
       '<span class="t-pill ' + vt.cls + '">Voglia: ' + vt.label + '</span>' +
       '<span class="t-pill ' + clCls + '">Abiti: ' + c.playerClothes + '</span>' +
       '<span class="t-pill ' + postCls + '">Postura: ' + c.playerPosture + '</span>' +
+      '<span class="weapon-pill">⚔ ' + esc(playerWeaponLabel()) + '</span>' +
       (pMods.castita ? '<span class="t-pill hot">Castità Chiusa</span>' : '') +
       (pMods.silenzio ? '<span class="t-pill danger">Imbavagliato (No Magie)</span>' : '') +
       (c.seraBuffNext ? '<span class="t-pill warn">✦ Fiamma di Sera (+40% prossima mossa)</span>' : '');
@@ -3427,7 +3887,7 @@
       if ($('sera-free')) $('sera-free').onclick = () => {
         c.seraCharge = 0;
         c.playerPosture = 'In piedi';
-        addCombatLog('sera', '**Sera** squarcia l\'aria in forma d\'ombra e spezza i vincoli attorno a te: torni **In piedi**!');
+        addCombatLog('sera', pickFreshScene(COMBAT_LAYERS.sera_support && COMBAT_LAYERS.sera_support.free, 'sr_free', {}, state.genere) || '**Sera** squarcia l\'aria in forma d\'ombra e spezza i vincoli attorno a te: torni **In piedi**!', '✦ Sera — Spezza Vincoli', ['Postura: In piedi']);
         renderCombat();
       };
       if ($('sera-distract')) $('sera-distract').onclick = () => {
@@ -3436,7 +3896,7 @@
         c.seraCharge = 0;
         en.postura = 'Sbilanciato';
         en.statuses.push({ nome: 'Shock', turni: 1 });
-        addCombatLog('sera', '**Sera** appare davanti a **' + en.nome + '** distraendol' + (en.genere === 'uomo' ? 'o' : 'a') + ': applicato **Shock (1t)** e combo interrotta!');
+        addCombatLog('sera', pickFreshScene(COMBAT_LAYERS.sera_support && COMBAT_LAYERS.sera_support.distract, 'sr_dist', { N: en.nome.split(',')[0] }, en.genere) || ('**Sera** distrae **' + en.nome + '**: Shock (1t)!'), '✦ Sera — Distrazione', ['Shock (1t)', 'Sbilanciato']);
         renderCombat();
       };
       if ($('sera-flame')) $('sera-flame').onclick = () => {
@@ -3445,7 +3905,7 @@
         c.seraCharge = 0;
         c.seraBuffNext = true;
         en.abiti = downgradeClothes(en.abiti);
-        addCombatLog('sera', '**Sera** accende il tuo Marchio (+40% alla prossima mossa) e strappa i lacci di **' + en.nome + '** → Abiti: **' + en.abiti + '**!');
+        addCombatLog('sera', pickFreshScene(COMBAT_LAYERS.sera_support && COMBAT_LAYERS.sera_support.flame, 'sr_flm', { N: en.nome.split(',')[0], CL: en.abiti }, en.genere) || ('**Sera** accende il Marchio (+40%) e slaccia **' + en.nome + '**!'), '✦ Sera — Fiamma Scarlatta', ['+40% Prossima Mossa', 'Abiti → ' + en.abiti]);
         renderCombat();
       };
       if ($('sott-help')) $('sott-help').onclick = () => {
@@ -3491,7 +3951,7 @@
         '<div class="m-row"><small>HP ' + en.hp + '/' + en.hp_max + '</small><small>LIB ' + en.libido + '/' + en.libido_max + '</small></div>' +
         '<div class="s-bar"><i class="b-hp" style="width:' + hpPct + '%"></i></div>' +
         '<div class="s-bar"><i class="b-lib" style="width:' + lbPct + '%"></i></div>' +
-        '<div class="muted" style="font-size:10.5px">Abiti: <b>' + en.abiti + '</b> · ' + en.postura + ' · Debole: ' + esc(en.debolezze.join(', ')) + (en.culmine ? ' · <b style="color:#f472b6">AL CULMINE!</b>' : '') + (stTxt ? ' · ' + esc(stTxt) : '') + '</div>';
+        '<div class="muted" style="font-size:10.5px">' + (en.arma && CAT_MAP[en.arma] ? '⚔ <b>' + esc(CAT_MAP[en.arma].nome) + '</b> · ' : '') + 'Abiti: <b>' + en.abiti + '</b> · ' + en.postura + ' · Debole: ' + esc(en.debolezze.join(', ')) + (en.culmine ? ' · <b style="color:#f472b6">AL CULMINE!</b>' : '') + (stTxt ? ' · ' + esc(stTxt) : '') + '</div>';
       card.onclick = () => { if (!en.ko) { c.targetIdx = idx; renderCombat(); } };
       eWrap.appendChild(card);
     });
@@ -3547,9 +4007,10 @@
     const tabs = document.createElement('div');
     tabs.className = 'move-tabs';
     const subUnlockedCount = (state.subMovesUnlocked || []).length;
+    const domUnlockedCount = (state.domMovesUnlocked || []).length;
     const tabDefs = currentStance() === 'sub'
-      ? [['sub', '🔥 Sub / Servizio (' + subUnlockedCount + ')'], ['erotico', 'Erotici'], ['bdsm', 'BDSM'], ['fisico', 'Fisici'], ['magia', 'Magia'], ['tattica', 'Guardia / Borsa / Fuga']]
-      : [['fisico', 'Fisici & Strappo'], ['erotico', 'Erotici'], ['bdsm', 'BDSM'], ['sub', '🔥 Sub (' + subUnlockedCount + ')'], ['magia', 'Magia'], ['tattica', 'Guardia / Borsa / Fuga']];
+      ? [['sub', '🔥 Sub / Servizio (' + subUnlockedCount + ')'], ['dom', '👑 Dom (' + domUnlockedCount + ')'], ['erotico', 'Erotici'], ['bdsm', 'BDSM'], ['fisico', 'Fisici & Arma'], ['magia', 'Magia'], ['tattica', 'Guardia / Borsa / Fuga']]
+      : [['dom', '👑 Dom / Dominio (' + domUnlockedCount + ')'], ['fisico', 'Fisici & Arma'], ['erotico', 'Erotici'], ['bdsm', 'BDSM'], ['sub', '🔥 Sub (' + subUnlockedCount + ')'], ['magia', 'Magia'], ['tattica', 'Guardia / Borsa / Fuga']];
     tabDefs.forEach(([k, lbl]) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -3615,6 +4076,47 @@
       sBtn.innerHTML = '<b style="color:#fb7185">Arrenditi e Subisci</b><small>Cedi subito il controllo ai nemici</small>';
       sBtn.onclick = () => { state.combat.ended = 'sconfitta'; addCombatLog('enemy', 'Abbassi le braccia lasciando scivolare l\'arma a terra: ti arrendi allo sguardo predatorio dei nemici.', 'Resa'); renderCombat(); };
       mGrid.appendChild(sBtn);
+    } else if (combatTab === 'dom') {
+      const areas = (DOM_MOVES && DOM_MOVES.areas) ? DOM_MOVES.areas : {};
+      const fBar = document.createElement('div');
+      fBar.className = 'sub-area-chips';
+      [['tutti', 'Tutte (' + (state.domMovesUnlocked || []).length + ')']].concat(
+        Object.entries(areas).map(([ak, av]) => [ak, av.ico + ' ' + av.nome.split(' ')[0] + ' Lv.' + pgDomLevel(ak)])
+      ).forEach(([ak, al]) => {
+        const ch = document.createElement('button');
+        ch.type = 'button';
+        ch.className = 'chip' + (domMoveFilter === ak ? ' active' : '');
+        ch.textContent = al;
+        ch.onclick = () => { domMoveFilter = ak; renderCombat(); };
+        fBar.appendChild(ch);
+      });
+      ctrl.appendChild(fBar);
+
+      const targetName = (c.enemies[c.targetIdx] && !c.enemies[c.targetIdx].ko ? c.enemies[c.targetIdx].nome : (c.enemies.find(x => !x.ko)?.nome || 'Nemico')).split(',')[0];
+      const wName = playerWeaponLabel();
+      const unlockedList = (DOM_MOVES && DOM_MOVES.moves)
+        ? DOM_MOVES.moves.filter(m => (state.domMovesUnlocked || []).includes(m.id) && (domMoveFilter === 'tutti' || m.area === domMoveFilter))
+        : [];
+      unlockedList.sort((a, b) => (b.reqLv || 0) - (a.reqLv || 0));
+      for (const m of unlockedList) {
+        const blockedByGag = gagged && m.area === 'comando';
+        const blockedByHands = areHandsBound() && (m.area === 'frusta' || m.area === 'strappo' || m.area === 'vincoli');
+        const disabled = state.stats.mp < (m.mp || 0) || blockedByGag || blockedByHands;
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'move-btn' + ((blockedByGag || blockedByHands) ? ' is-locked-move' : ''); btn.disabled = disabled;
+        const descClean = blockedByGag
+          ? '🔒 Bloccata dal Bavaglio (non puoi impartire ordini)!'
+          : (blockedByHands ? '🔒 Bloccata: hai i polsi legati!' : resolveGen(m.desc.replace(/\{N\}/g, targetName).replace(/\{W\}/g, wName)));
+        btn.innerHTML = '<b>' + esc(resolveGen(m.nome.replace(/\{N\}/g, targetName).replace(/\{W\}/g, wName))) + ' (' + (m.mp || 0) + ' MP)</b><small>' + esc(descClean) + '</small>';
+        btn.onclick = () => execCombatMove(Object.assign({ isDomMove: true }, m));
+        mGrid.appendChild(btn);
+      }
+      if (!unlockedList.length) {
+        const empty = document.createElement('div');
+        empty.className = 'muted'; empty.style.fontSize = '12px';
+        empty.textContent = 'Nessuna mossa sbloccata in questa area Dom: usa le mosse di dominio in lotta per salire di livello e sbloccarle automaticamente!';
+        mGrid.appendChild(empty);
+      }
     } else if (combatTab === 'sub') {
       const areas = (SUB_MOVES && SUB_MOVES.areas) ? SUB_MOVES.areas : {};
       const fBar = document.createElement('div');
@@ -3741,9 +4243,10 @@
       const passiveLib = Math.max(2, Math.round(pMods.lib_gen / 8));
       state.stats.libido = clamp(state.stats.libido + passiveLib, 0, state.stats.libido_max);
       const wornKey = state.equip.posteriore ? 'plug' : state.equip.castita ? 'castita' : state.equip.giochi === 'sonda_sounding' ? 'sounding' : state.equip.seni ? 'morsetti' : state.equip.viso ? 'benda' : null;
-      const wornLine = (SCENES && SCENES.combat_worn_prose && wornKey && SCENES.combat_worn_prose[wornKey])
-        ? SCENES.combat_worn_prose[wornKey]
-        : 'Gli oggetti che porti addosso pulsano contro la pelle calda a ogni scatto del tuo corpo.';
+      const rawWorn = (SCENES && SCENES.combat_worn_prose && wornKey) ? SCENES.combat_worn_prose[wornKey] : null;
+      const wornLine = Array.isArray(rawWorn)
+        ? pickFreshScene(rawWorn, 'worn_' + wornKey, {}, state.genere)
+        : (rawWorn || 'Gli oggetti che porti addosso pulsano contro la pelle calda a ogni scatto del tuo corpo.');
       addCombatLog('sera', wornLine, 'Oggetti Indosso', ['+' + passiveLib + ' Voglia']);
     }
 
@@ -3816,6 +4319,68 @@
         if (target.libido >= target.libido_max && !target.culmine) { target.culmine = true; badges.push('AL CULMINE!'); }
         addCombatLog('player', storyTxt, 'Attrezzo dalla Borsa', badges);
       }
+    } else if (m.isDomMove) {
+      const targetN = target.nome.split(',')[0];
+      const wItem = playerWeaponItem();
+      const wName = wItem ? wItem.nome : 'le mani nude';
+      const moveLabel = resolveGen(m.nome.replace(/\{N\}/g, targetN).replace(/\{W\}/g, wName));
+      pushFeed({ kind: 'choice', text: '👑 ' + moveLabel + (m.aoe ? ' (Tutti)' : ' → ' + targetN) });
+      if (m.mp) state.stats.mp = Math.max(0, state.stats.mp - m.mp);
+      const seraBoost = c.seraBuffNext ? 1.4 : 1.0;
+      c.seraBuffNext = false;
+      const targets = m.aoe ? c.enemies.filter(x => !x.ko) : [target];
+      const selfBadges = [];
+      if (m.ds) { state.stats.dom_sub = clamp(state.stats.dom_sub + m.ds, -50, 50); selfBadges.push('+' + m.ds + ' Dom'); }
+      awardPgDomTrain(m.area, 28, selfBadges);
+      const aToySetDom = activeToySetOn(state);
+      const toyDomBonus = (aToySetDom && aToySetDom.def.domMult) ? aToySetDom.def.domMult : 1.0;
+      const whipBonus = ((wItem && wItem.weapon_cat === 'fruste') ? 1.20 : 1.0) * toyDomBonus;
+      const stanceDomBonus = currentStance() === 'dom' ? 1.15 : 1.0;
+
+      for (const en of targets) {
+        const N = en.nome.split(',')[0];
+        const isWeak = en.debolezze.includes(m.tipo);
+        const mult = (isWeak ? 1.30 : 1.0) * seraBoost * stanceDomBonus * whipBonus;
+        const hpDmg = m.hp > 0 ? Math.max(2, Math.round((m.hp + effStat('atk') * 0.45 - Math.max(0, en.def - en.defDown) * 0.35) * mult)) : 0;
+        const libDmg = m.lib > 0 ? Math.max(6, Math.round((m.lib + effStat('ep') * vt.epMult * 0.52) * mult * clothesLibMult(en.abiti))) : 0;
+        const wasCulmine = en.culmine;
+        en.hp = Math.max(0, en.hp - hpDmg);
+        en.libido = Math.min(en.libido_max, en.libido + libDmg);
+        if (m.defDown) en.defDown = Math.min(6, en.defDown + m.defDown);
+        const badges = selfBadges.slice();
+        if (hpDmg > 0) badges.push('-' + hpDmg + ' HP ' + N);
+        if (libDmg > 0) badges.push('+' + libDmg + ' Libido ' + N);
+        if (isWeak) badges.push('Debolezza ' + m.tipo + '!');
+        if (m.strip && en.abiti !== 'Esposto') { en.abiti = downgradeClothes(en.abiti); badges.push('Abiti → ' + en.abiti); }
+        if (m.sbilancia) { en.postura = 'Sbilanciato'; badges.push(N + ' Sbilanciato'); }
+        if (m.stato && Math.random() * 100 < m.stato.prob) {
+          const stN = fixGender(m.stato.nome, en.genere);
+          en.statuses.push({ nome: stN, turni: m.stato.turni });
+          badges.push(stN + ' (' + m.stato.turni + 't)');
+        }
+
+        const proseRaw = pickFreshScene(m.proses || [m.prose || ''], 'dm_' + m.id, { N, W: wName }, en.genere);
+        const paras = [composePlayerProse(proseRaw, en, 'dom')];
+        if (en.hp <= 0) {
+          en.ko = true;
+          paras.push(pickFreshScene(cr.ko, 'cr_ko', { N }, en.genere));
+          badges.push(N + ' PIEGAT' + (en.genere === 'donna' ? 'A' : 'O') + ': KO!');
+        } else if (wasCulmine) {
+          en.ko = true;
+          paras.push(pickFreshScene(cr.climax_win, 'cr_clx', { N }, en.genere));
+          badges.push(N + ' SVUOTAT' + (en.genere === 'donna' ? 'A' : 'O') + ': KO!');
+        } else if (en.libido >= en.libido_max && !en.culmine) {
+          en.culmine = true;
+          paras.push(pickFreshScene(cr.culmine, 'cr_cul', { N }, en.genere));
+          badges.push('AL CULMINE!');
+        }
+        addCombatLog('player', paras.join('\n'), '👑 ' + moveLabel + ' → ' + N, badges, en.genere);
+      }
+      if (c.enemies.every(x => x.ko)) {
+        c.ended = 'vittoria';
+        addCombatLog('player', '**Vittoria di Dominio!** Hai spezzato ogni resistenza in campo imponendo la tua volontà assoluta. Prosegui a destra per la scena post-scontro.', 'Scontro Vinto');
+        renderHud(); renderCombat(); autoSave(); return;
+      }
     } else if (m.isSubMove) {
       const targetN = target.nome.split(',')[0];
       pushFeed({ kind: 'choice', text: m.nome.replace(/\{N\}/g, targetN) + (m.aoe ? ' (Tutti)' : ' → ' + targetN) });
@@ -3845,7 +4410,10 @@
         if (m.strip && en.abiti !== 'Esposto') { en.abiti = downgradeClothes(en.abiti); badges.push('Abiti → ' + en.abiti); }
         if (m.sbilancia) { en.postura = 'Sbilanciato'; badges.push(N + ' Sbilanciato'); }
 
-        const paras = [resolveGen((m.prose || '').replace(/\{N\}/g, N), en.genere)];
+        const subRaw = Array.isArray(m.proses) && m.proses.length
+          ? pickFreshScene(m.proses, 'sm_' + m.id, { N, W: playerWeaponLabel() }, en.genere)
+          : resolveGen((m.prose || '').replace(/\{N\}/g, N), en.genere);
+        const paras = [composePlayerProse(subRaw, en, 'sub')];
         if (wasCulmine) {
           en.ko = true;
           paras.push(pickFreshScene(cr.climax_win, 'cr_clx', { N }, en.genere));
@@ -3910,8 +4478,9 @@
             movePool = movePool[prevClothes] || movePool.Scomposto || movePool.Coperto;
           }
           let storyParas = [];
-          const mainProse = pickFreshScene(movePool || cm.colpo_lama, 'mv_' + m.id + '_' + prevClothes, { N }, en.genere);
-          if (mainProse) storyParas.push(mainProse);
+          const wLbl = playerWeaponLabel();
+          const mainProse = pickFreshScene(movePool || cm.colpo_lama, 'mv_' + m.id + '_' + prevClothes, { N, W: wLbl }, en.genere);
+          if (mainProse) storyParas.push(composePlayerProse(mainProse, en, m.cat));
 
           if (en.hp <= 0) {
             en.ko = true;
@@ -3956,13 +4525,18 @@
     for (const en of living) {
       const bound = en.statuses.find(s => /Legat|Shock/i.test(s.nome));
       if (bound) {
-        addCombatLog('enemy', '**' + en.nome + '** si dimena furiosamente ma è **' + fixGender(bound.nome, en.genere) + '** e non riesce a colpirti!', 'Turno di ' + en.nome.split(',')[0], ['Salta il turno']);
+        const skipTxt = pickFreshScene(COMBAT_LAYERS.enemy_bound_skip, 'en_skip', { N: en.nome.split(',')[0] }, en.genere)
+          || ('**' + en.nome + '** si dimena furiosamente ma è **' + fixGender(bound.nome, en.genere) + '** e non riesce a colpirti!');
+        addCombatLog('enemy', skipTxt, 'Turno di ' + en.nome.split(',')[0], [fixGender(bound.nome, en.genere), 'Salta il turno']);
       } else {
         const isPinned = c.playerPosture === 'Bloccato' || c.playerPosture === 'In ginocchio';
         const isCombo = isPinned && (en.ruolo === 'Provocatore' || en.ruolo === 'Arcanista' || en.ruolo === 'Boss') && en.postura !== 'Sbilanciato';
         const em = pickEnemyMoveFromLibrary(en, isBossFight);
         const N = en.nome.split(',')[0];
-        const moveDesc = resolveGen((em.desc || '').replace(/\{N\}/g, N), state.genere);
+        const ewLbl = enemyWeaponLabel(en);
+        const moveDesc = (Array.isArray(em.descs) && em.descs.length)
+          ? pickFreshScene(em.descs, 'em_' + (em.nome || 'mv'), { N, EW: ewLbl }, state.genere)
+          : resolveGen((em.desc || '').replace(/\{N\}/g, N).replace(/\{EW\}/g, ewLbl), state.genere);
 
         if (state.stats.libido >= state.stats.libido_max && !c.defending && em.tipo === 'Piacere') {
           if (currentStance() !== 'sub') {
@@ -4023,15 +4597,13 @@
           if (wornSl) {
             const wItem = CAT_MAP[state.equip[wornSl]];
             if (Math.random() < 0.45) {
-              // STRAPPATO = distrutto per sempre, devi ricomprarlo!
               state.equip[wornSl] = null;
-              extraEnemy += ' **TI STRAPPA A PEZZI ' + (wItem ? wItem.nome : 'gli abiti') + '!** (Distrutto: dovrai ricomprarlo!)';
+              extraEnemy += '\n' + (pickFreshScene(COMBAT_LAYERS.clothes_ripped, 'cl_rip', { N, ITEM: wItem ? wItem.nome : 'i tuoi abiti' }, state.genere) || ('**TI STRAPPA A PEZZI ' + (wItem ? wItem.nome : 'gli abiti') + '!** (Distrutto!)'));
             } else {
-              // SFILATO = se vinci te lo rimetti, se perdi lo perdi!
               c.removedClothes = c.removedClothes || [];
               c.removedClothes.push({ slot: wornSl, id: state.equip[wornSl] });
               state.equip[wornSl] = null;
-              extraEnemy += ' **Ti sfila ' + (wItem ? wItem.nome : 'i vestiti') + '!** (Se vinci te lo rimetti, se perdi lo perdi!)';
+              extraEnemy += '\n' + (pickFreshScene(COMBAT_LAYERS.clothes_stripped, 'cl_str', { N, ITEM: wItem ? wItem.nome : 'i tuoi abiti' }, state.genere) || ('**Ti sfila ' + (wItem ? wItem.nome : 'i vestiti') + '!**'));
             }
           } else {
             extraEnemy += ' Resti ancora più **' + c.playerClothes + '**!';
@@ -4054,7 +4626,8 @@
         else if (em.contatto === 'facesit_figa' || em.contatto === 'petto_schiacciato') awardPgSubTrain('servizio', 20, enBadges);
         else if (em.contatto === 'piegato_tavolo') awardPgSubTrain('anale', 26, enBadges);
         else if (em.contatto === 'spanking_aperto') awardPgSubTrain('dolore', 22, enBadges);
-        addCombatLog('enemy', moveDesc + (extraEnemy ? '\n' + extraEnemy.trim() : ''), (isCombo ? '🔥 COMBO · ' : '') + N + ' — ' + em.nome, enBadges);
+        const fullEnemyTxt = composeEnemyProse(em, en, extraEnemy ? [extraEnemy.trim()] : []);
+        addCombatLog('enemy', fullEnemyTxt, (isCombo ? '🔥 COMBO · ' : '') + N + ' — ' + em.nome, enBadges);
         if (en.postura === 'Sbilanciato') en.postura = 'In piedi';
       }
       en.statuses.forEach(s => { s.turni -= 1; });
@@ -4074,7 +4647,7 @@
           state.stats.mp = clamp(state.stats.mp + vtEnd.regenMp, 0, state.stats.mp_max);
           const rb = ['+' + vtEnd.regenHp + ' HP', '+' + vtEnd.regenMp + ' MP'];
           awardPgSubTrain('edging', 16, rb);
-          addCombatLog('sera', 'Il calore del **Subspace** trasforma il dolore in endorfine rigenerandoti corpo e mente!', 'Rigenerazione Subspace', rb);
+          addCombatLog('sera', pickFreshScene(COMBAT_LAYERS.subspace_regen, 'sub_reg', {}, state.genere) || 'Il calore del **Subspace** trasforma il dolore in endorfine rigenerandoti corpo e mente!', 'Rigenerazione Subspace', rb);
         }
         c.turn += 1;
         if (c.pinCooldown > 0) c.pinCooldown -= 1;
@@ -4092,8 +4665,8 @@
     const lent = (c && c.lentItems) ? c.lentItems.slice() : [];
     const remCl = (c && c.removedClothes) ? c.removedClothes.slice() : [];
     state.combat = null;
-    advanceMinutes(30);
-    spendEnergy(12, false);
+    advanceMinutes(25);
+    spendEnergy(8, false);
     setMusic('hub');
 
     state.lastCombatWonAsSub = !!(won && (currentStance() === 'sub' || (c && c.enemies && c.enemies.every(e => e.culmine || e.libido >= e.libido_max))));
@@ -4111,6 +4684,16 @@
       }
       addRep(4, 0);
       addLog('Vittoria contro ' + def.nome + '.');
+      if (c && c.dailyContractMeta) {
+        const dm = c.dailyContractMeta;
+        if (!state.dailyContractsState.done.includes(dm.id)) state.dailyContractsState.done.push(dm.id);
+        state.stats.oro += dm.oro;
+        const db = ['+' + dm.oro + ' Oro'];
+        awardXp(dm.xp, db);
+        autoSave(); renderHub();
+        setEvent('📜 Incarico Completato — ' + dm.titolo, 'Hai portato a termine l\'incarico **' + dm.titolo + '** con successo! Riscuoti subito la tua paga sonante e l\'esperienza guadagnata sul campo.', db);
+        return;
+      }
       if (c && c.pitMeta) {
         resolvePitFightResult(true, c.pitMeta);
         return;
@@ -4176,10 +4759,11 @@
     if (!target.equip) target.equip = emptyEquip();
     const mods = calcEquipMods(target.equip);
     const activeSet = activeSetOn(target);
+    const activeToySet = activeToySetOn(target);
 
     const tabsHtml =
       '<div class="m-tabs">' +
-        [['vestiario', 'Vestiario (4)'], ['accessori', 'Accessori & Vincoli (5)'], ['giochi', 'Giochi & Strap-on (5)']].map(([k, l]) =>
+        [['armi', '⚔ Armi (1)'], ['vestiario', 'Vestiario (4)'], ['accessori', 'Accessori & Vincoli (5)'], ['giochi', 'Giochi & Strap-on (5)']].map(([k, l]) =>
           '<button type="button" class="m-tab' + (equipTab === k ? ' active' : '') + '" data-eq-tab="' + k + '">' + l + '</button>'
         ).join('') +
       '</div>';
@@ -4188,7 +4772,8 @@
       '<div class="m-card">' +
         '<div class="m-row"><strong>' + esc(target.nome) + (isPg ? ' (Protagonista)' : ' (' + (target.rango === 'sottomessa' ? 'Sottomessa' : 'Prigioniera') + ')') + '</strong>' +
         (!isPg ? '<button type="button" class="btn-sm" id="btn-back-prig">← Lista Sub</button>' : '<span class="pill-gold">👗 Scorta: ' + wardrobeUsedCount() + '/' + wardrobeCapacityInfo().total + '</span>') + '</div>' +
-        (activeSet ? '<div class="owned-pill" style="align-self:flex-start">★ Set Attivo: ' + esc(activeSet.def.nome) + ' — ' + esc(activeSet.def.bonusTxt) + '</div>' : '') +
+        (activeSet ? '<div class="owned-pill" style="align-self:flex-start">👗 Set Vestiario: ' + esc(activeSet.def.nome) + ' — ' + esc(activeSet.def.bonusTxt) + '</div>' : '') +
+        (activeToySet ? '<div class="toy-set-pill" style="align-self:flex-start">🔥 Set Giocattoli: ' + esc(activeToySet.def.nome) + ' — ' + esc(activeToySet.def.bonusTxt) + '</div>' : '') +
         '<div class="buff-txt">Buff: +' + mods.def + ' DEF · +' + mods.atk + ' ATK · +' + mods.mag + ' MAG · +' + mods.ep + ' EP · +' + mods.ctrl + '% Ctrl · +' + mods.lib_gen + '% Sens.</div>' +
         '<div class="debuff-txt">Debuff: +' + mods.stress + '% Stress · ' + (mods.spd < 0 ? mods.spd + ' SPD · ' : '') + (mods.castita ? 'Castità Chiusa · ' : '') + (mods.silenzio ? 'Imbavagliato' : 'Voce libera') + '</div>' +
         '<div class="shop-search-row"><input type="text" id="eq-search-in" class="shop-search-in" placeholder="Filtra i tuoi oggetti posseduti (es. bunny, lattice, stivali)..." value="' + esc(equipQuery) + '"></div>' +
@@ -4212,7 +4797,21 @@
       '</div>';
     }).filter(Boolean).join('');
 
-    const setsBarHtml = setCards ? '<div class="m-card"><strong>✦ Set Completi BDSM &amp; Tema</strong><div class="set-quick-grid">' + setCards + '</div></div>' : '';
+    const toySetCards = TOY_SET_DEFS.map(td => {
+      const ownedPieces = td.pieces.filter(ownedInInvOrTarget);
+      if (ownedPieces.length < 2) return '';
+      const complete = ownedPieces.length >= td.minFull;
+      return '<div class="set-quick-card' + (complete ? ' is-complete' : '') + '" style="border-color:rgba(244,114,182,0.45)">' +
+        '<div class="m-row"><strong>🔥 ' + esc(td.nome) + '</strong><span class="toy-set-pill">' + ownedPieces.length + '/' + td.pieces.length + '</span></div>' +
+        '<div class="muted" style="font-size:10.5px">' + esc(td.bonusTxt) + '</div>' +
+        (complete
+          ? '<button type="button" class="btn-sm pink" data-wear-toyset="' + td.id + '">🔥 Applica Set Giocattoli (' + ownedPieces.length + ' pezzi)</button>'
+          : '<span class="muted" style="font-size:10.5px">Servono almeno ' + td.minFull + ' pezzi per il bonus Set Giocattoli</span>') +
+      '</div>';
+    }).filter(Boolean).join('');
+    const setsBarHtml = (setCards || toySetCards)
+      ? '<div class="m-card"><strong>✦ Set Completi Posseduti (Vestiario + Giocattoli cumulabili!)</strong><div class="set-quick-grid">' + setCards + toySetCards + '</div></div>'
+      : '';
 
     const q = (equipQuery || '').trim().toLowerCase();
     const slots = SLOTS_DEF.filter(s => s.tab === equipTab);
@@ -4234,7 +4833,7 @@
       '</div>';
     }).join('') + '</div>';
 
-    openModal((isPg ? 'Modifica PG' : 'Modifica ' + target.nome.split(',')[0]) + ' — 14 Slot', tabsHtml + summaryHtml + setsBarHtml + cardsHtml);
+    openModal((isPg ? 'Modifica PG' : 'Modifica ' + target.nome.split(',')[0]) + ' — 15 Slot', tabsHtml + summaryHtml + setsBarHtml + cardsHtml);
 
     if ($('btn-back-prig')) $('btn-back-prig').onclick = () => openPrisonersModal();
     if ($('eq-search-in')) $('eq-search-in').onchange = (e) => openEquipModal(targetType, targetId, e.target.value);
@@ -4242,6 +4841,27 @@
     $('modal-body').querySelectorAll('[data-ask-help]').forEach(b => { b.onclick = () => openAskHelpModal(b.dataset.askHelp); });
 
     // One-Tap Equip Complete Set!
+    $('modal-body').querySelectorAll('[data-wear-toyset]').forEach(b => b.onclick = () => {
+      if (isPg && areHandsBound()) { toast('⛓ Hai le mani bloccate! Fatti prima liberare.'); return; }
+      const td = TOY_SET_DEFS.find(x => x.id === b.dataset.wearToyset);
+      if (!td) return;
+      let equippedN = 0;
+      for (const pid of td.pieces) {
+        const it = CAT_MAP[pid];
+        if (!it) continue;
+        if (target.equip[it.slot] === pid) { equippedN++; continue; }
+        if (isPg && it.slot === 'castita' && state.chastityKeyHolder) continue;
+        if (bagQty(pid) > 0 && removeBag(pid, 1)) {
+          if (target.equip[it.slot]) addBag(target.equip[it.slot], 1);
+          target.equip[it.slot] = pid;
+          equippedN++;
+        }
+      }
+      sfx('equip');
+      toast('🔥 Applicato ' + td.nome + ' (' + equippedN + ' pezzi)!');
+      autoSave(); renderHud(); openEquipModal(targetType, targetId);
+    });
+
     $('modal-body').querySelectorAll('[data-wear-set]').forEach(b => b.onclick = () => {
       if (isPg && areHandsBound()) { toast('⛓ Hai le mani bloccate! Fatti prima liberare.'); return; }
       if (isPg && isClothesLockedBySera()) { toast('✦ Sigillo di Nudità di Sera attivo!'); return; }
@@ -5335,7 +5955,7 @@
   // 1. LA FOSSA DELLE LOTTE CLANDESTINE (5 UNIQUE CHAMPIONS + 4 FIGHT MODES + SUB RING FIGHT!)
   function openFossaLotteModal() {
     ensureV1State();
-    if (!isNightTime()) { toast('La Fossa delle Lotte apre solo di notte (18:00–05:59)!'); return; }
+    if (!isNightTime()) { openActivityBlockedModal('La Fossa è Chiusa di Giorno', 'La **Fossa delle Lotte Clandestine** apre solo la notte (**18:00–05:59**).', { needNight: true, retryFn: openFossaLotteModal }); return; }
     if (!NIGHTLIFE) return;
     const champs = NIGHTLIFE.pit_champions || [];
     const clearedN = champs.filter(ch => hasFlag(ch.flag)).length;
@@ -5348,15 +5968,21 @@
         '<div class="muted" style="font-size:12px">Sotto i magazzini del porto, sabbia rossa, bracieri e scommettitori assetati di sangue e carne. <b>Attenzione:</b> se perdi nella Fossa, il vincitore e la folla si prendono il <b>pegno sul tuo corpo</b> in mezzo all\'arena!</div>' +
       '</div>';
 
+    const lvS = state.stats.lv || 1;
+    const pFree = 75 + lvS * 18, xFree = 55 + lvS * 14;
+    const pNaked = 105 + lvS * 22, xNaked = 70 + lvS * 16;
+    const pDuo = 145 + lvS * 28, xDuo = 105 + lvS * 22;
+    const pHand = 165 + lvS * 32, xHand = 115 + lvS * 24;
     const quickHtml =
-      '<div class="m-card"><strong>Incontri Rapidi a Scommessa (Scegli la Categoria)</strong>' +
+      '<div class="m-card"><strong>⚔ Tabellone Ripetibile della Fossa (Scalato al tuo Lv.' + lvS + ' · Farm Oro &amp; EXP)</strong>' +
         '<div class="pit-grid">' +
-          '<div class="pit-card"><div class="m-row"><strong>Incontro Libero (1 vs 1)</strong><span class="pill-gold">Posta 25 → Vinci 60 Oro</span></div><div class="muted" style="font-size:11.5px">Duello diretto nella sabbia contro un Gladiatore dei Vicoli.</div><button type="button" class="btn-crimson" data-pit-q="free"' + (state.stats.oro < 25 ? ' disabled' : '') + '>Combatti (25 Oro)</button></div>' +
-          '<div class="pit-card"><div class="m-row"><strong>🔥 Lotta Svestita (No-Abiti!)</strong><span class="pill-gold">Posta 30 → Vinci 85 Oro</span></div><div class="muted" style="font-size:11.5px">Entrambi nudi e unti d\'olio contro Mila l\'Oliata! Perfetta anche per il Percorso SUB.</div><button type="button" class="btn-crimson" data-pit-q="naked"' + (state.stats.oro < 30 ? ' disabled' : '') + '>Entra Nudo (30 Oro)</button></div>' +
-          '<div class="pit-card"><div class="m-row"><strong>⛓ Handicap in Vincoli (×3!)</strong><span class="pill-gold">Posta 35 → Vinci 125 Oro!</span></div><div class="muted" style="font-size:11.5px">Inizi Bloccato nella sabbia! Se riesci a ribaltare lo scontro triplichi la posta (+6 Timore).</div><button type="button" class="btn-sm pink" data-pit-q="handicap"' + (state.stats.oro < 35 ? ' disabled' : '') + '>Sfida in Vincoli (35 Oro)</button></div>' +
-          '<div class="pit-card"><div class="m-row"><strong>⛓ Manda una Tua Sub sul Ring!</strong><span class="pill-gold">Scommessa 30 → 75 Oro</span></div><div class="muted" style="font-size:11.5px">Fai lottare nella sabbia una tua Prigioniera/Sottomessa (usa Forza, Magia e HP Clinici!).</div>' +
+          '<div class="pit-card"><div class="m-row"><strong>Incontro Libero (1 vs 1)</strong><span class="pill-gold">Posta 20 → +' + pFree + ' Oro · +' + xFree + ' XP</span></div><div class="muted" style="font-size:11.5px">Duello diretto nella sabbia scalato sul tuo livello attuale.</div><button type="button" class="btn-crimson" data-pit-q="free"' + (state.stats.oro < 20 ? ' disabled' : '') + '>Combatti (20 Oro)</button></div>' +
+          '<div class="pit-card"><div class="m-row"><strong>🔥 Lotta Svestita nell\'Olio (1 vs 1)</strong><span class="pill-gold">Posta 25 → +' + pNaked + ' Oro · +' + xNaked + ' XP</span></div><div class="muted" style="font-size:11.5px">Nudi e unti d\'olio nella sabbia! Ottimo per farmare Maestrie Dom &amp; Sub.</div><button type="button" class="btn-crimson" data-pit-q="naked"' + (state.stats.oro < 25 ? ' disabled' : '') + '>Entra Nudo (25 Oro)</button></div>' +
+          '<div class="pit-card"><div class="m-row"><strong>⚔ Coppia della Fossa (1 vs 2)</strong><span class="pill-gold">Posta 30 → +' + pDuo + ' Oro · +' + xDuo + ' XP</span></div><div class="muted" style="font-size:11.5px">Affronta due gladiatori insieme nella sabbia: paga pesante e tanta EXP!</div><button type="button" class="btn-crimson" data-pit-q="duo"' + (state.stats.oro < 30 ? ' disabled' : '') + '>Sfida Coppia (30 Oro)</button></div>' +
+          '<div class="pit-card"><div class="m-row"><strong>⛓ Handicap in Vincoli (×3!)</strong><span class="pill-gold">Posta 35 → +' + pHand + ' Oro · +' + xHand + ' XP</span></div><div class="muted" style="font-size:11.5px">Inizi Bloccato nella sabbia! Se ribalti lo scontro incassi il triplo (+6 Timore).</div><button type="button" class="btn-sm pink" data-pit-q="handicap"' + (state.stats.oro < 35 ? ' disabled' : '') + '>Sfida in Vincoli (35 Oro)</button></div>' +
+          '<div class="pit-card"><div class="m-row"><strong>⛓ Manda una Tua Sub sul Ring!</strong><span class="pill-gold">Scommessa 30 → +95 Oro</span></div><div class="muted" style="font-size:11.5px">Fai lottare una tua Prigioniera/Sottomessa (Forza, Magia e potenziamenti Clinici).</div>' +
             (fightSubs.length
-              ? '<div class="chip-row">' + fightSubs.slice(0, 3).map(p => '<button type="button" class="btn-sm ok" data-pit-sub="' + p.id + '"' + (state.stats.oro < 30 ? ' disabled' : '') + '>' + esc(p.nome.split(',')[0]) + ' (30 Oro)</button>').join('') + '</div>'
+              ? '<div class="chip-row">' + fightSubs.slice(0, 4).map(p => '<button type="button" class="btn-sm ok" data-pit-sub="' + p.id + '"' + (state.stats.oro < 30 ? ' disabled' : '') + '>' + esc(p.nome.split(',')[0]) + ' (30 Oro)</button>').join('') + '</div>'
               : '<span class="muted" style="font-size:11px">Serve almeno una Sub non Sfinita.</span>') +
           '</div>' +
         '</div>' +
@@ -5382,17 +6008,31 @@
     openModal('⚔ La Fossa delle Lotte Clandestine', headHtml + champsHtml + quickHtml);
 
     $('modal-body').querySelectorAll('[data-pit-q]').forEach(b => b.onclick = () => {
-      if ((state.stats.ene || 0) < 20) { toast('💤 Sei troppo Esausto (ENE < 20%) per scendere nella Fossa!'); return; }
+      if ((state.stats.ene || 0) < 10) { openActivityBlockedModal('Energia Bassa per la Fossa', 'Servono almeno **10% ENE** per scendere nella sabbia della Fossa.', { needEne: true, retryFn: openFossaLotteModal }); return; }
       const mode = b.dataset.pitQ;
-      const cfg = mode === 'naked'
-        ? { scontro: 'fossa_quick_naked', entry: 30, prize: 85, xp: 55, mode: 'naked', title: 'Lotta Svestita della Fossa' }
-        : mode === 'handicap'
-          ? { scontro: 'fossa_quick_1', entry: 35, prize: 125, xp: 70, mode: 'handicap', title: 'Sfida in Vincoli (×3)' }
-          : { scontro: 'fossa_quick_1', entry: 25, prize: 60, xp: 45, mode: 'free', title: 'Incontro Libero della Fossa' };
+      let cfg;
+      if (mode === 'naked') {
+        cfg = { scontro: 'fossa_quick_naked', entry: 25, prize: pNaked, xp: xNaked, mode: 'naked', title: 'Lotta Svestita della Fossa', scaleLv: lvS };
+      } else if (mode === 'handicap') {
+        cfg = { scontro: 'fossa_quick_1', entry: 35, prize: pHand, xp: xHand, mode: 'handicap', title: 'Sfida in Vincoli (×3)', scaleLv: lvS };
+      } else if (mode === 'duo') {
+        const duoId = 'fossa_quick_duo_dyn';
+        STORY.scontri[duoId] = {
+          id: duoId, nome: 'Coppia della Fossa (1 vs 2)',
+          descrizione: 'Due gladiatori assetati di sangue scendono insieme nella sabbia rossa per accerchiarti davanti agli scommettitori urlanti!',
+          nemici: [
+            { nome: 'Drago, Gladiatore della Fossa', livello: lvS, genere: 'uomo', ruolo: 'Bloccante', arma: 'arma_cestus_arena', abiti: 'Scomposto', hp_max: 40 + lvS * 12, libido_max: 48 + lvS * 8, atk: 10 + lvS * 2, def: 6 + lvS, erotic_pwr: 10 + lvS * 2, debolezze: ['Piacere', 'Vincolo'], resistenze: [] },
+            { nome: 'Vix, Frustatrice dell\'Arena', livello: lvS, genere: 'donna', ruolo: 'Provocatore', arma: 'arma_frusta_serpente', abiti: 'Scomposto', hp_max: 34 + lvS * 10, libido_max: 44 + lvS * 8, atk: 9 + lvS * 2, def: 5 + lvS, erotic_pwr: 12 + lvS * 2, debolezze: ['Fisico', 'Vincolo'], resistenze: [] }
+          ]
+        };
+        cfg = { scontro: duoId, entry: 30, prize: pDuo, xp: xDuo, mode: 'duo', title: 'Coppia della Fossa (1 vs 2)', scaleLv: lvS };
+      } else {
+        cfg = { scontro: 'fossa_quick_1', entry: 20, prize: pFree, xp: xFree, mode: 'free', title: 'Incontro Libero della Fossa', scaleLv: lvS };
+      }
       if (state.stats.oro < cfg.entry) return;
       state.stats.oro -= cfg.entry;
       closeModal();
-      startCombat(cfg.scontro, { pitMeta: cfg });
+      openCombatPrelude(cfg.scontro, { pitMeta: cfg });
     });
 
     $('modal-body').querySelectorAll('[data-pit-champ]').forEach(b => b.onclick = () => {
@@ -5401,8 +6041,8 @@
       if (!ch || state.stats.oro < ch.entry_oro) return;
       state.stats.oro -= ch.entry_oro;
       closeModal();
-      startCombat(ch.scontro_id, {
-        pitMeta: { mode: ch.rank === 2 ? 'naked' : 'champ', champId: ch.id, flag: ch.flag, prize: ch.prize_oro, xp: ch.xp, title: ch.nome, capturable: ch.capturable, trofeo: ch.trofeo || null }
+      openCombatPrelude(ch.scontro_id, {
+        pitMeta: { entry: ch.entry_oro, mode: ch.rank === 2 ? 'naked' : 'champ', champId: ch.id, flag: ch.flag, prize: ch.prize_oro, xp: ch.xp, title: ch.nome, capturable: ch.capturable, trofeo: ch.trofeo || null }
       });
     });
 
@@ -5517,8 +6157,8 @@
   // 2. LA BISCA DEL PEGNO CORPORALE (ONLY NIGHT!)
   function openBiscaModal() {
     ensureV1State();
-    if (!isNightTime()) { toast('La Bisca Clandestina apre solo di notte (18:00–05:59)!'); return; }
-    if ((state.stats.ene || 0) < 15) { toast('💤 Sei troppo Esausto per sederti al tavolo dei dadi! Dormi prima.'); return; }
+    if (!isNightTime()) { openActivityBlockedModal('Bisca Clandestina Chiusa', 'La **Bisca del Pegno Corporale** apre solo la sera e la notte (**18:00–05:59**).', { needNight: true, retryFn: openBiscaModal }); return; }
+    if ((state.stats.ene || 0) < 10) { openActivityBlockedModal('Troppo Esausto per la Bisca', 'Ti servono almeno **10% ENE** per sederti al tavolo dei dadi truccati. Recupera energia subito qui sotto:', { needEne: true, retryFn: openBiscaModal }); return; }
     const spareClothes = (state.wardrobe || []).filter(w => w.qty > 0 && CAT_MAP[w.id]);
     const partySubs = getActivePartyMembers();
 
@@ -5605,17 +6245,18 @@
   // 3. IL PALCO DEL VIZIO — CLUB SOTTERRANEO (ONLY NIGHT!)
   function openClubVizioModal() {
     ensureV1State();
-    if (!isNightTime()) { toast('Il Palco del Vizio apre solo di notte (18:00–05:59)!'); return; }
+    if (!isNightTime()) { openActivityBlockedModal('Palco del Vizio Chiuso', 'Il **Palco del Vizio** apre solo dalle **18:00 alle 05:59**.', { needNight: true, retryFn: openClubVizioModal }); return; }
     const elapsed = (state.totalMin || 0) - (state.lastClubMin || -9999);
-    if (elapsed < 180) {
-      toast('Sei appena uscito dal Club: torna fra ' + Math.ceil((180 - elapsed) / 60) + 'h.');
+    if (elapsed < 60) {
+      openActivityBlockedModal('Cambio Turno sul Palco', 'Sei appena sceso dal **Palco del Vizio**: il prossimo spettacolo inizia fra **' + (60 - elapsed) + ' minuti** (fai un giro o un incarico nel frattempo!).', {});
       return;
     }
-    if ((state.stats.ene || 0) < 18) { toast('💤 Sei troppo Esausto per entrare nel Club! Dormi prima.'); return; }
+    if ((state.stats.ene || 0) < 10) { openActivityBlockedModal('Troppo Esausto per il Club', 'Ti servono almeno **10% ENE** per salire sul Palco del Vizio. Recupera energia subito:', { needEne: true, retryFn: openClubVizioModal }); return; }
 
     const aSet = activeSetOn(state);
     const partySubs = getActivePartyMembers();
-    const setBonusOro = aSet ? (aSet.def.id === 'bunny' || aSet.def.id === 'maid' || aSet.def.id === 'suora' ? 80 : 70) : (isPlayerNakedOrHalf() ? 65 : 42);
+    const aToyClub = activeToySetOn(state);
+    const setBonusOro = (aSet ? (aSet.def.kind === 'sub' ? 95 : 85) : (isPlayerNakedOrHalf() ? 68 : 48)) + (aToyClub ? 25 : 0);
 
     const html =
       '<div class="m-card">' +
@@ -5687,17 +6328,17 @@
   // 4. RONDA & CACCIA NOTTURNA NEI VICOLI (ONLY NIGHT!)
   function openCacciaNotteModal() {
     ensureV1State();
-    if (!isNightTime()) { toast('La Caccia Notturna è attiva solo dopo le 18:00!'); return; }
+    if (!isNightTime()) { openActivityBlockedModal('Vicoli Tranquilli di Giorno', 'La **Ronda & Caccia Notturna** è attiva solo dopo le **18:00**.', { needNight: true, retryFn: openCacciaNotteModal }); return; }
     const elapsed = (state.totalMin || 0) - (state.lastNightHuntMin || -9999);
-    if (elapsed < 120) {
-      toast('Hai appena battuto i vicoli notturni: torna fra ' + Math.ceil((120 - elapsed) / 60) + 'h.');
+    if (elapsed < 60) {
+      openActivityBlockedModal('Vicoli Appena Battuti', 'Hai appena completato una ronda notturna: lascia calmare le acque ancora **' + (60 - elapsed) + ' minuti**.', {});
       return;
     }
-    if ((state.stats.ene || 0) < 18) { toast('💤 Sei troppo Esausto per andare a caccia di notte! Dormi prima.'); return; }
+    if ((state.stats.ene || 0) < 10) { openActivityBlockedModal('Troppo Esausto per la Ronda', 'Ti servono almeno **10% ENE** per battere i vicoli di notte. Recupera energia:', { needEne: true, retryFn: openCacciaNotteModal }); return; }
     if (!NIGHTLIFE || !NIGHTLIFE.night_hunts || !NIGHTLIFE.night_hunts.length) return;
     state.lastNightHuntMin = state.totalMin || 0;
-    advanceMinutes(35);
-    spendEnergy(12, false);
+    advanceMinutes(30);
+    spendEnergy(6, false);
     const pool = NIGHTLIFE.night_hunts.filter(e => !(e.id === 'nh_tetto_sera' && !state.sera.sveglia));
     const pick = pool[Math.floor(Math.random() * pool.length)];
     startRandomEncounter(pick);
@@ -6416,24 +7057,63 @@
     if (typeof catFilter === 'string') currentShopCat = catFilter;
     if (typeof queryStr === 'string') currentShopQuery = queryStr;
     const allItems = CATALOG.filter(it => it.shop === shopId);
-    const cats = ['Tutti'].concat(Array.from(new Set(allItems.map(i => i.shop_cat || 'Altro'))));
-    if (!cats.includes(currentShopCat)) currentShopCat = 'Tutti';
+    const shopClothSets = SET_DEFS.filter(sd => sd.shop === shopId);
+    const shopToySets = TOY_SET_DEFS.filter(td => td.shop === shopId);
+    const hasAnySets = shopClothSets.length + shopToySets.length > 0;
+
+    const rawCats = Array.from(new Set(allItems.map(i => i.shop_cat || 'Altro')));
+    const cats = (hasAnySets ? ['✦ Set Completi', 'Tutti'] : ['Tutti']).concat(rawCats);
+    if (!cats.includes(currentShopCat)) currentShopCat = hasAnySets ? '✦ Set Completi' : 'Tutti';
     const q = (currentShopQuery || '').trim().toLowerCase();
-    const items = allItems.filter(it =>
-      (currentShopCat === 'Tutti' || (it.shop_cat || 'Altro') === currentShopCat) &&
-      (!q || (it.nome + ' ' + it.desc).toLowerCase().includes(q))
-    );
     const discPct = Math.round((1 - shopDiscountMult()) * 100);
 
     const tabsHtml = '<div class="m-tabs">' + cats.map(c =>
       '<button type="button" class="m-tab' + (currentShopCat === c ? ' active' : '') + '" data-scat="' + esc(c) + '">' + esc(c) + '</button>'
     ).join('') + '</div>';
 
-    const searchRow = '<div class="shop-search-row"><input type="text" id="shop-search-in" class="shop-search-in" placeholder="Cerca tra ' + allItems.length + ' articoli (es. corsetto, stivali, corda, lattice)..." value="' + esc(currentShopQuery) + '"></div>';
+    const searchRow = '<div class="shop-search-row"><input type="text" id="shop-search-in" class="shop-search-in" placeholder="Cerca tra ' + allItems.length + ' articoli o set (es. latex, frusta, harem, spada)..." value="' + esc(currentShopQuery) + '"></div>';
     const wUsedS = wardrobeUsedCount(), wCapS = wardrobeCapacityInfo().total;
-    const html = '<div class="m-card"><div class="m-row"><strong>Oro: ' + state.stats.oro + (discPct > 0 ? ' (-' + discPct + '% Timore)' : '') + '</strong><span class="pill-gold">👗 Scorta: ' + wUsedS + '/' + wCapS + ' · 🎒 ' + bagUsedSlots() + '/' + bagCapacityInfo().total + ' sl</span></div>' + (wUsedS === 0 ? '<div class="wardrobe-warn">⚠ 0 Vestiti di scorta in Borsa!</div>' : '') + searchRow + '</div>' +
-      tabsHtml +
-      items.map(it => {
+    const topCard = '<div class="m-card"><div class="m-row"><strong>Oro: ' + state.stats.oro + (discPct > 0 ? ' (-' + discPct + '% Timore)' : '') + '</strong><span class="pill-gold">👗 Scorta: ' + wUsedS + '/' + wCapS + ' · 🎒 ' + bagUsedSlots() + '/' + bagCapacityInfo().total + ' sl</span></div>' + (wUsedS === 0 ? '<div class="wardrobe-warn">⚠ 0 Vestiti di scorta in Borsa!</div>' : '') + searchRow + '</div>';
+
+    let bodyHtml = '';
+    if (currentShopCat === '✦ Set Completi') {
+      const renderSetCard = (sd, isToy) => {
+        if (q && !(sd.nome + ' ' + sd.bonusTxt + ' ' + sd.pieces.map(id => CAT_MAP[id] ? CAT_MAP[id].nome : '').join(' ')).toLowerCase().includes(q)) return '';
+        const ownedIds = sd.pieces.filter(pid => countOwnedEverywhere(pid) > 0);
+        const missingIds = sd.pieces.filter(pid => countOwnedEverywhere(pid) === 0);
+        const missingCost = missingIds.reduce((acc, pid) => acc + (CAT_MAP[pid] ? effectivePrice(CAT_MAP[pid].prezzo) : 0), 0);
+        const fullOwned = missingIds.length === 0;
+        const piecesHtml = sd.pieces.map(pid => {
+          const it = CAT_MAP[pid];
+          if (!it) return '';
+          const own = countOwnedEverywhere(pid) > 0;
+          const pr = effectivePrice(it.prezzo);
+          return own
+            ? '<span class="set-piece-chip is-owned">✓ ' + esc(it.nome) + ' (' + esc(it.slot) + ')</span>'
+            : '<button type="button" class="set-piece-chip can-buy" data-buy="' + pid + '"' + (state.stats.oro < pr ? ' disabled' : '') + '>+ ' + esc(it.nome) + ' · ' + pr + ' Oro</button>';
+        }).join('');
+        return '<div class="shop-set-card' + (isToy ? ' is-toy-set' : '') + (fullOwned ? ' is-owned-all' : '') + '">' +
+          '<div class="m-row"><strong>' + (isToy ? '🔥 ' : '👗 ') + esc(sd.nome) + '</strong><span class="' + (isToy ? 'toy-set-pill' : 'pill-gold') + '">' + ownedIds.length + '/' + sd.pieces.length + ' pezzi (min ' + sd.minFull + ')</span></div>' +
+          '<div class="buff-txt">Bonus Set: ' + esc(sd.bonusTxt) + '</div>' +
+          '<div class="chip-row">' + piecesHtml + '</div>' +
+          (fullOwned
+            ? '<span class="owned-pill" style="align-self:flex-start">✓ Set Completo Posseduto! Indossalo da PG → Set Completi</span>'
+            : '<div><button type="button" class="' + (isToy ? 'btn-sm pink' : 'btn-crimson') + '" data-buy-set="' + sd.id + '" data-buy-set-toy="' + (isToy ? '1' : '0') + '"' + (state.stats.oro < missingCost ? ' disabled' : '') + '>Compra ' + missingIds.length + ' pezzi mancanti (' + missingCost + ' Oro)</button></div>') +
+        '</div>';
+      };
+
+      const clothHtml = shopClothSets.map(sd => renderSetCard(sd, false)).filter(Boolean).join('');
+      const toyHtml = shopToySets.map(td => renderSetCard(td, true)).filter(Boolean).join('');
+      bodyHtml =
+        (clothHtml ? '<div class="m-card"><strong>👗 Set Vestiario Completi in questo negozio (' + shopClothSets.length + ')</strong><div class="muted" style="font-size:11.5px">Tocca un singolo pezzo o compra tutti i pezzi mancanti in un colpo solo!</div></div>' + clothHtml : '') +
+        (toyHtml ? '<div class="m-card"><strong>🔥 Set Giocattoli Completi — Cumulabili coi Vestiti! (' + shopToySets.length + ')</strong><div class="muted" style="font-size:11.5px">I Set Giocattoli si sommano al tuo Set Vestiario per raddoppiare i bonus!</div></div>' + toyHtml : '');
+      if (!bodyHtml) bodyHtml = '<div class="m-card">Nessun set corrisponde alla ricerca.</div>';
+    } else {
+      const items = allItems.filter(it =>
+        (currentShopCat === 'Tutti' || (it.shop_cat || 'Altro') === currentShopCat) &&
+        (!q || (it.nome + ' ' + it.desc).toLowerCase().includes(q))
+      );
+      bodyHtml = items.map(it => {
         const ownedAll = countOwnedEverywhere(it.id);
         const curWornId = (state.equip && it.slot && state.equip[it.slot]) ? state.equip[it.slot] : null;
         const curWorn = curWornId ? CAT_MAP[curWornId] : null;
@@ -6451,9 +7131,46 @@
           '<div><button type="button" class="btn-sm" data-buy="' + it.id + '"' + (state.stats.oro < effectivePrice(it.prezzo) ? ' disabled' : '') + '>' + (ownedAll > 0 ? 'Compra un altro (' + effectivePrice(it.prezzo) + ' Oro)' : 'Compra (' + effectivePrice(it.prezzo) + ' Oro)') + '</button></div>' +
         '</div>';
       }).join('');
-    openModal(title, html);
+    }
+
+    openModal(title, topCard + tabsHtml + bodyHtml);
     if ($('shop-search-in')) $('shop-search-in').onchange = (e) => openShopModal(shopId, title, currentShopCat, e.target.value);
     $('modal-body').querySelectorAll('[data-scat]').forEach(b => b.onclick = () => openShopModal(shopId, title, b.dataset.scat, currentShopQuery));
+    $('modal-body').querySelectorAll('[data-buy-set]').forEach(b => b.onclick = () => {
+      const isToy = b.dataset.buySetToy === '1';
+      const sd = (isToy ? TOY_SET_DEFS : SET_DEFS).find(x => x.id === b.dataset.buySet);
+      if (!sd) return;
+      const missingIds = sd.pieces.filter(pid => countOwnedEverywhere(pid) === 0 && CAT_MAP[pid]);
+      if (!missingIds.length) return;
+      const cost = missingIds.reduce((acc, pid) => acc + effectivePrice(CAT_MAP[pid].prezzo), 0);
+      if (state.stats.oro < cost) { toast('Oro insufficiente! Servono ' + cost + ' Oro.'); return; }
+      // Check wardrobe & gear bag space; overflow goes safely to Baule del Covo so player is never blocked buying a Set!
+      let boughtN = 0, sentBaule = 0;
+      state.stats.oro -= cost;
+      for (const pid of missingIds) {
+        const it = CAT_MAP[pid];
+        if (isWardrobeItem(pid)) {
+          if (wardrobeUsedCount() < wardrobeCapacityInfo().total) addBag(pid, 1);
+          else {
+            const ex = state.baule.find(x => x.id === pid);
+            if (ex) ex.qty += 1; else state.baule.push({ id: pid, qty: 1 });
+            sentBaule++;
+          }
+        } else {
+          const w = itemWeight(pid);
+          if (bagUsedSlots() + w <= bagCapacityInfo().total) addBag(pid, 1);
+          else {
+            const ex = state.baule.find(x => x.id === pid);
+            if (ex) ex.qty += 1; else state.baule.push({ id: pid, qty: 1 });
+            sentBaule++;
+          }
+        }
+        boughtN++;
+      }
+      sfx('win');
+      toast('✦ Acquistato ' + sd.nome + ' (' + boughtN + ' pezzi' + (sentBaule ? ', ' + sentBaule + ' nel Baule Covo' : '') + ')!');
+      autoSave(); renderHud(); openShopModal(shopId, title, currentShopCat, currentShopQuery);
+    });
     $('modal-body').querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
       const it = CAT_MAP[b.dataset.buy];
       const price = effectivePrice(it.prezzo);
@@ -6476,7 +7193,7 @@
       addBag(it.id, 1);
       sfx('equip');
       toast('Acquistato: ' + it.nome);
-      autoSave(); renderHud(); openShopModal(shopId, title, currentShopCat);
+      autoSave(); renderHud(); openShopModal(shopId, title, currentShopCat, currentShopQuery);
     });
   }
 
@@ -6525,6 +7242,7 @@
       return '<div class="m-card"><div class="m-row"><strong>' + esc(it.nome) + ' ×' + b.qty + '</strong><span class="pill-muted" style="display:inline-flex">' + esc(it.slot) + (bagModalTab === 'vestiti' ? ' · 1 capo' : ' · ' + itemWeight(it.id) + ' sl') + '</span></div>' +
         '<div class="buff-txt">' + esc(it.buff_txt) + '</div><div class="muted" style="font-size:11.5px">' + esc(it.desc) + '</div>' +
         (it.slot === 'consumabile' ? '<div><button type="button" class="btn-sm ok" data-use-b="' + it.id + '">Usa ora</button></div>' : '') +
+        (it.slot === 'arma' ? '<div><button type="button" class="btn-sm ok" data-wear-now="' + it.id + '">⚔ Impugna Arma</button></div>' : '') +
         (bagModalTab === 'vestiti' ? '<div><button type="button" class="btn-sm ok" data-wear-now="' + it.id + '">Indossa ora</button></div>' : '') +
       '</div>';
     }).join('') : '<div class="m-card">' + (bagModalTab === 'vestiti' ? 'Nessun vestito di scorta. Comprane di ricambio alla Bottega!' : 'La tua Borsa attrezzi è vuota.') + '</div>';
@@ -6543,8 +7261,8 @@
       if (!removeBag(id, 1)) return;
       if (state.equip[it.slot]) addBag(state.equip[it.slot], 1);
       state.equip[it.slot] = id;
-      sfx('equip'); toast('Indossato: ' + it.nome);
-      autoSave(); renderHud(); openBagModal('vestiti');
+      sfx('equip'); toast((it.slot === 'arma' ? 'Impugnata: ' : 'Indossato: ') + it.nome);
+      autoSave(); renderHud(); openBagModal(it.slot === 'arma' ? 'oggetti' : 'vestiti');
     });
     $('modal-body').querySelectorAll('[data-use-b]').forEach(b => b.onclick = () => {
       const id = b.dataset.useB;
@@ -6605,7 +7323,46 @@
       '</div>';
     }).join('') + '</div>';
 
-    openModal('🏰 Gestione Covo · ' + curT.nome, tiersHtml + furnHtml + roomsHtml);
+    accrueCovoDailyIncome();
+    const dailyTot = (state.prigioniere || []).reduce((acc, p) => acc + calcSlaveDailyYield(p), 0);
+    const bank = state.covo.bankOro || 0;
+    const jobsHtml =
+      '<div class="covo-income-box">' +
+        '<div class="m-row"><strong>💰 Rendita Giornaliera del Covo &amp; Mansioni Schiavi</strong><span class="pill-gold">Stima: +' + dailyTot + ' Oro / giorno</span></div>' +
+        '<div class="m-row"><span class="muted" style="font-size:12px">Cassa maturata da ritirare: <b style="color:#fde68a">' + bank + ' Oro</b></span>' +
+          '<button type="button" class="btn-crimson" id="covo-collect-oro"' + (bank <= 0 ? ' disabled' : '') + '>💰 Ritira ' + bank + ' Oro</button>' +
+        '</div>' +
+        ((state.prigioniere && state.prigioniere.length)
+          ? state.prigioniere.map(p => {
+              const curJob = p.mansione || 'covo';
+              const y = calcSlaveDailyYield(p);
+              const rVal = calcSlaveResaleValue(p);
+              return '<div class="set-row"><div><b>' + esc(p.nome.split(',')[0]) + '</b> <span class="pill-muted">Obb. ' + (p.obbedienza || 40) + '% · Valore ' + rVal + ' Oro</span>' +
+                '<div class="muted" style="font-size:10.5px">Resa attuale: <b>+' + y + ' Oro/giorno</b>' + (curJob === 'valore' ? ' (+6% Obb. & +28 Oro valore/giorno!)' : '') + '</div></div>' +
+                '<select class="job-sel" data-sub-job="' + p.id + '">' +
+                  Object.entries(COVO_JOBS).map(([jk, jv]) => '<option value="' + jk + '"' + (curJob === jk ? ' selected' : '') + '>' + esc(jv.nome) + '</option>').join('') +
+                '</select>' +
+              '</div>';
+            }).join('')
+          : '<div class="muted" style="font-size:11.5px">Acquista schiavi al Mercato Notturno o cattura avversari per assegnarli a mansioni redditizie!</div>') +
+      '</div>';
+
+    openModal('🏰 Gestione Covo · ' + curT.nome, jobsHtml + tiersHtml + furnHtml + roomsHtml);
+    if ($('covo-collect-oro')) $('covo-collect-oro').onclick = () => {
+      if ((state.covo.bankOro || 0) <= 0) return;
+      const got = state.covo.bankOro;
+      state.covo.bankOro = 0;
+      state.stats.oro += got;
+      sfx('win'); toast('💰 Ritirati +' + got + ' Oro dalla cassa del Covo!');
+      autoSave(); renderHud(); openCovoModal();
+    };
+    $('modal-body').querySelectorAll('[data-sub-job]').forEach(sel => sel.onchange = () => {
+      const p = (state.prigioniere || []).find(x => x.id === sel.dataset.subJob);
+      if (!p) return;
+      p.mansione = sel.value;
+      toast(p.nome.split(',')[0] + ' → ' + (COVO_JOBS[sel.value] ? COVO_JOBS[sel.value].nome : sel.value));
+      autoSave(); openCovoModal();
+    });
 
     $('modal-body').querySelectorAll('[data-buy-covo]').forEach(b => b.onclick = () => {
       const t = (STORY.covi_tiers || []).find(x => x.id === b.dataset.buyCovo);
@@ -6791,6 +7548,19 @@
             '• <b>-9..+9 (SWITCH):</b> stile bilanciato libero di oscillare.<br>' +
             '• <b>D/S ≤ -10 (SUB):</b> <b>Curva Inversa!</b> Freddo (0–25%) sei fragile (+30% danni), in <b>Subspace (66–99%)</b> hai +55% EP, -30% danni e rigeneri HP/MP; al <b>100% non perdi mai</b> ma gestisci Edging/Controllo Orgasmo!' +
           '</div>' +
+        '</div>' +
+        '<div class="m-card">' +
+          '<div class="m-row"><strong>👑 6 Barre Maestria DOM del Protagonista</strong><span class="pill-gold">Mosse Dom: ' + (state.domMovesUnlocked || []).length + ' / ' + ((DOM_MOVES && DOM_MOVES.moves) ? DOM_MOVES.moves.length : 48) + '</span></div>' +
+          '<div class="sub-train-grid">' + Object.entries((DOM_MOVES && DOM_MOVES.areas) ? DOM_MOVES.areas : {}).map(([ak, av]) => {
+            const xp = (state.pgDomTrain && state.pgDomTrain[ak]) || 0;
+            const lv = clamp(Math.floor(xp / 100), 0, 10);
+            const pct = lv >= 10 ? 100 : (xp % 100);
+            return '<div class="sub-train-box">' +
+              '<div class="m-row"><strong>' + av.ico + ' ' + esc(av.nome) + '</strong><span class="pill-gold">Lv.' + lv + '/10</span></div>' +
+              '<div class="s-bar"><i class="b-hp dom-bar-fill" style="width:' + pct + '%"></i></div>' +
+              '<div class="muted" style="font-size:10.5px">' + esc(av.desc) + '</div>' +
+            '</div>';
+          }).join('') + '</div>' +
         '</div>' +
         '<div class="m-card">' +
           '<div class="m-row"><strong>🔥 6 Barre Allenamento SUB del Protagonista</strong><span class="pill-gold">Mosse Sub: ' + totUnlocked + ' / ' + totMoves + '</span></div>' +
@@ -7320,49 +8090,80 @@
   }
 
   // ---------------- MERCATO NOTTURNO DEGLI SCHIAVI (18:00-05:59) ----------------
+  function getDailySlaveOfferings() {
+    ensureV1State();
+    const pool = (SLAVES_POOL && SLAVES_POOL.length) ? SLAVES_POOL : (STORY.mercato_schiavi || []);
+    const bought = new Set(state.boughtSlaves || []);
+    const owned = new Set((state.prigioniere || []).map(p => p.id));
+    const available = pool.filter(s => !bought.has(s.id) && !owned.has(s.id));
+    if (!available.length) return { shown: [], remaining: 0, total: pool.length };
+    // Deterministic daily shuffle using day number
+    const day = currentDayNumber();
+    const scored = available.map(s => {
+      let h = day * 2654435761;
+      for (let i = 0; i < s.id.length; i++) h = Math.imul(h ^ s.id.charCodeAt(i), 1597334677);
+      return { s, score: (h >>> 0) };
+    });
+    scored.sort((a, b) => a.score - b.score);
+    return { shown: scored.slice(0, 5).map(x => x.s), remaining: available.length, total: pool.length };
+  }
+
   function openSlaveMarketModal() {
+    ensureV1State();
     if (!isNightTime()) {
-      openModal('Mercato Notturno Chiuso', '<div class="m-card">Il Mercato Notturno degli Schiavi apre solo dalle **18:00 alle 05:59** (Sera/Notte). Ora sono le **' + formatClock() + '**. Usa **Attendi il Cambio di Luce** in Piazza!</div>');
+      openActivityBlockedModal('Mercato Notturno Chiuso', 'Il **Mercato Notturno degli Schiavi** apre solo dalle **18:00 alle 05:59**. Ogni notte arrivano 5 nuovi prigionieri diversi dal circuito dei Bassifondi!', { needNight: true, retryFn: openSlaveMarketModal });
       return;
     }
     const tier = currentCovoTier();
-    const buyHtml = '<div class="m-card"><strong>Acquista Sottomessi / Prigionieri (Oro: ' + state.stats.oro + ' · Posti Covo: ' + state.prigioniere.length + '/' + tier.cap + ')</strong>' +
-      (STORY.mercato_schiavi || []).map(s => {
-        const already = state.prigioniere.some(p => p.id === s.id);
-        const full = state.prigioniere.length >= tier.cap;
-        return '<div class="set-row"><div><b>' + esc(s.nome) + '</b> <span class="pill-muted">' + esc(s.archetipo) + '</span><div class="muted" style="font-size:11px">' + esc(s.note) + '</div></div>' +
-          '<button type="button" class="btn-crimson" data-buy-sch="' + s.id + '"' + (already || full || state.stats.oro < s.prezzo ? ' disabled' : '') + '>' + (already ? 'Già tuo' : full ? 'Covo pieno' : 'Compra (' + s.prezzo + ' Oro)') + '</button>' +
-        '</div>';
-      }).join('') + '</div>';
+    const offer = getDailySlaveOfferings();
+    const dayN = currentDayNumber();
+
+    const buyListHtml = offer.shown.length
+      ? offer.shown.map(s => {
+          const full = state.prigioniere.length >= tier.cap;
+          return '<div class="set-row"><div><b>' + esc(s.nome) + '</b> <span class="pill-muted">' + esc(s.archetipo) + ' · ' + (s.genere === 'donna' ? '♀' : '♂') + '</span>' +
+            '<div class="muted" style="font-size:11px">' + esc(s.note) + '</div>' +
+            '<div class="muted" style="font-size:10.5px">FOR ' + s.forza + ' · MAG ' + s.magia + ' · Obb. ' + s.obbedienza + '% · ' + esc(s.ruolo) + '</div></div>' +
+            '<button type="button" class="btn-crimson" data-buy-sch="' + s.id + '"' + (full || state.stats.oro < s.prezzo ? ' disabled' : '') + '>' + (full ? 'Covo pieno' : 'Compra (' + s.prezzo + ' Oro)') + '</button>' +
+          '</div>';
+        }).join('')
+      : '<div class="muted" style="font-size:12px">Hai già acquistato tutti i 30 schiavi unici del circuito notturno di Kharven!</div>';
+
+    const buyHtml = '<div class="m-card">' +
+      '<div class="m-row"><strong>⛓ Bancarella Notturna — Giorno ' + dayN + ' (Oro: ' + state.stats.oro + ' · Posti Covo: ' + state.prigioniere.length + '/' + tier.cap + ')</strong><span class="pill-gold">Unici rimasti: ' + offer.remaining + '/' + offer.total + '</span></div>' +
+      '<div class="muted" style="font-size:11px">Ogni giorno la selezione ruota automaticamente con nuovi volti. Chi hai già acquistato non comparirà mai più in vendita!</div>' +
+      buyListHtml + '</div>';
 
     const ransomHtml = (state.capturedCompanions && state.capturedCompanions.length)
       ? '<div class="m-card" style="border-left-color:var(--crimson-hi)"><strong>⛓ Tue Compagne Catturate in Vendita! (Riscatto)</strong>' +
         state.capturedCompanions.map(c => '<div class="set-row"><div><b>' + esc(c.nome) + '</b><div class="muted" style="font-size:11px">Catturata dopo una sconfitta! Riscattala per riportarla nel Covo.</div></div><button type="button" class="btn-crimson" data-ransom="' + c.id + '"' + (state.stats.oro < 80 ? ' disabled' : '') + '>Riscatta (80 Oro)</button></div>').join('') +
       '</div>'
       : '';
-    const sellHtml = ransomHtml + '<div class="m-card"><strong>Vendi i tuoi Prigionieri (Gli oggetti indosso tornano in Borsa!)</strong>' +
+
+    const sellHtml = ransomHtml + '<div class="m-card"><strong>💰 Vendi i tuoi Prigionieri (Addestrali nel Covo per aumentare fino a 2.5× il valore!)</strong>' +
       (state.prigioniere.length
         ? state.prigioniere.map(p => {
-            const si = prisonerSetInfo(p);
-            const val = Math.round(90 + (p.obbedienza || 40) * 2.5 + (p.rango === 'sottomessa' ? 75 : 0) + (si.pony >= 2 ? 40 : 0) + (si.pet >= 2 ? 30 : 0));
-            return '<div class="set-row"><div><b>' + esc(p.nome) + '</b> <span class="pill-muted">Obb. ' + p.obbedienza + '%</span></div><button type="button" class="btn-sm danger" data-sell-sch="' + p.id + '" data-sell-val="' + val + '">Vendi (+' + val + ' Oro)</button></div>';
+            const val = calcSlaveResaleValue(p);
+            return '<div class="set-row"><div><b>' + esc(p.nome) + '</b> <span class="pill-muted">Obb. ' + p.obbedienza + '% · ' + (p.rango === 'sottomessa' ? '★ Sottomessa' : 'Prigioniera') + '</span></div><button type="button" class="btn-sm danger" data-sell-sch="' + p.id + '" data-sell-val="' + val + '">Vendi (+' + val + ' Oro)</button></div>';
           }).join('')
         : '<div class="muted" style="font-size:12px">Non hai prigionieri da vendere.</div>') + '</div>';
 
     openModal('⛓ Mercato Notturno degli Schiavi (' + formatClock() + ')', buyHtml + sellHtml);
+
     $('modal-body').querySelectorAll('[data-buy-sch]').forEach(b => b.onclick = () => {
-      const s = (STORY.mercato_schiavi || []).find(x => x.id === b.dataset.buySch);
+      const pool = (SLAVES_POOL && SLAVES_POOL.length) ? SLAVES_POOL : (STORY.mercato_schiavi || []);
+      const s = pool.find(x => x.id === b.dataset.buySch);
       if (!s || state.stats.oro < s.prezzo || state.prigioniere.length >= tier.cap) return;
       state.stats.oro -= s.prezzo;
+      if (!state.boughtSlaves.includes(s.id)) state.boughtSlaves.push(s.id);
       const eq = emptyEquip();
       Object.assign(eq, s.equip_init || {});
       state.prigioniere.push({
         id: s.id, nome: s.nome, archetipo: s.archetipo, genere: s.genere,
         forza: s.forza, magia: s.magia, obbedienza: s.obbedienza, stress: s.stress,
-        rango: s.rango, mansione: 'covo', ruolo: s.ruolo, note: s.note, equip: eq
+        rango: s.rango, mansione: 'taverna', ruolo: s.ruolo, note: s.note, equip: eq, trainBonusVal: 0
       });
-      sfx('win'); toast('Acquistato: ' + s.nome);
-      addLog('Acquistato al Mercato Notturno: ' + s.nome + '.');
+      sfx('win'); toast('Acquistato: ' + s.nome + ' (assegnato subito a Rendita Taverna!)');
       autoSave(); renderHud(); openSlaveMarketModal();
     });
     $('modal-body').querySelectorAll('[data-ransom]').forEach(b => b.onclick = () => {
@@ -7373,24 +8174,219 @@
       p.stress = clamp((p.stress || 0) + 15, 0, 100);
       state.prigioniere.push(p);
       sfx('win'); toast('Riscattata: ' + p.nome + '!');
-      addLog('Hai riscattato ' + p.nome + ' al Mercato Notturno (-80 Oro).');
       autoSave(); renderHud(); openSlaveMarketModal();
     });
     $('modal-body').querySelectorAll('[data-sell-sch]').forEach(b => b.onclick = () => {
       const idx = state.prigioniere.findIndex(x => x.id === b.dataset.sellSch);
       if (idx < 0) return;
-      const val = Number(b.dataset.sellVal || 100);
+      const val = parseInt(b.dataset.sellVal, 10) || 120;
       const p = state.prigioniere.splice(idx, 1)[0];
-      const ret = unequipAllToBag(p);
+      state.party = (state.party || []).filter(id => id !== p.id);
+      if (p.equip) Object.values(p.equip).filter(Boolean).forEach(iid => addBag(iid, 1));
       state.stats.oro += val;
-      sfx('equip');
-      toast('Venduto per +' + val + ' Oro' + (ret ? ' (' + ret + ' oggetti tornati in Borsa!)' : ''));
-      addLog('Venduto ' + p.nome + ' al Mercato Notturno (+' + val + ' Oro).');
+      sfx('win'); toast('Venduto ' + p.nome.split(',')[0] + ' per +' + val + ' Oro! (Oggetti tornati in Borsa)');
       autoSave(); renderHud(); openSlaveMarketModal();
     });
   }
 
-  // CRONACA, SALVA & MOD MODAL
+  // ---- FARMING 1: INCARICHI GIORNALIERI (3 CONTRATTI/GIORNO SCALATI AL LIVELLO) ----
+  function getTodayDailyContracts() {
+    ensureV1State();
+    const today = currentDayNumber();
+    if (!state.dailyContractsState || state.dailyContractsState.day !== today) {
+      state.dailyContractsState = { day: today, done: [], bonusClaimed: false };
+    }
+    const list = DAILY_CONTRACTS || [];
+    if (!list.length) return [];
+    const scored = list.map(dc => {
+      let h = today * 1103515245 + 12345;
+      for (let i = 0; i < dc.id.length; i++) h = Math.imul(h ^ dc.id.charCodeAt(i), 2246822519);
+      return { dc, score: (h >>> 0) };
+    });
+    scored.sort((a, b) => a.score - b.score);
+    return scored.slice(0, 3).map(x => x.dc);
+  }
+
+  function openDailyContractsModal() {
+    ensureV1State();
+    const today = currentDayNumber();
+    const todays = getTodayDailyContracts();
+    const doneIds = state.dailyContractsState.done || [];
+    const lv = state.stats.lv || 1;
+    const doneCount = todays.filter(c => doneIds.includes(c.id)).length;
+
+    const head =
+      '<div class="m-card">' +
+        '<div class="m-row"><strong>📜 Incarichi Giornalieri — Giorno ' + today + '</strong><span class="pill-gold">Completati: ' + doneCount + '/3</span></div>' +
+        '<div class="muted" style="font-size:12px">3 contratti nuovi ogni giorno scalati automaticamente al tuo <b>Lv.' + lv + '</b>. Completa tutti e 3 per incassare il <b>Bonus Giornaliero (+150 Oro &amp; +120 XP)</b>!</div>' +
+        (doneCount >= 3 && !state.dailyContractsState.bonusClaimed
+          ? '<button type="button" class="btn-crimson" id="dc-claim-bonus">🏆 Riscuoti Bonus 3/3 (+150 Oro &amp; +120 XP)</button>'
+          : (state.dailyContractsState.bonusClaimed ? '<span class="owned-pill">✓ Bonus Giornaliero 3/3 già riscosso oggi!</span>' : '')) +
+      '</div>';
+
+    const cards = todays.map(dc => {
+      const done = doneIds.includes(dc.id);
+      const oro = Math.round(dc.oro_base + lv * 22);
+      const xp = Math.round(dc.xp_base + lv * 18);
+      return '<div class="contract-card' + (done ? ' is-done' : '') + '">' +
+        '<div class="m-row"><strong>' + esc(dc.titolo) + '</strong><span class="pill-gold">+' + oro + ' Oro · +' + xp + ' XP</span></div>' +
+        '<div class="muted" style="font-size:11px">Zona: <b>' + esc(dc.zona) + '</b> · Nemici: ' + dc.nemici.length + ' (Lv.' + lv + ')</div>' +
+        '<div style="font-size:12.5px">' + esc(dc.desc) + '</div>' +
+        (done
+          ? '<span class="owned-pill">✓ Completato oggi</span>'
+          : '<button type="button" class="btn-crimson" data-dc-go="' + dc.id + '">⚔ Accetta Incarico (8 ENE)</button>') +
+      '</div>';
+    }).join('');
+
+    openModal('📜 Incarichi Giornalieri (Farm Oro & EXP)', head + cards);
+
+    if ($('dc-claim-bonus')) $('dc-claim-bonus').onclick = () => {
+      state.dailyContractsState.bonusClaimed = true;
+      state.stats.oro += 150;
+      awardXp(120);
+      sfx('win'); toast('🏆 Bonus 3/3 riscosso: +150 Oro & +120 XP!');
+      autoSave(); renderHud(); openDailyContractsModal();
+    };
+    $('modal-body').querySelectorAll('[data-dc-go]').forEach(b => b.onclick = () => {
+      if ((state.stats.ene || 0) < 10) {
+        openActivityBlockedModal('Energia Bassa per l\'Incarico', 'Ti servono almeno **10% ENE** per partire per un incarico giornaliero.', { needEne: true, retryFn: openDailyContractsModal });
+        return;
+      }
+      const dc = todays.find(x => x.id === b.dataset.dcGo);
+      if (!dc) return;
+      const oro = Math.round(dc.oro_base + lv * 22);
+      const xp = Math.round(dc.xp_base + lv * 18);
+      const dynId = 'daily_' + dc.id;
+      STORY.scontri[dynId] = {
+        id: dynId,
+        nome: dc.titolo,
+        descrizione: dc.intro,
+        nemici: dc.nemici.map(e => ({
+          nome: e.nome, livello: lv, genere: e.genere || 'donna', ruolo: e.ruolo || 'Combattente',
+          arma: e.arma || 'arma_coltello_vicolo', abiti: e.abiti || 'Coperto',
+          hp_max: Math.round((dc.nemici.length > 1 ? 30 : 42) + lv * 11),
+          libido_max: Math.round((dc.nemici.length > 1 ? 42 : 52) + lv * 8),
+          atk: 8 + lv * 2, def: 4 + lv, erotic_pwr: 10 + lv * 2,
+          debolezze: e.debolezze || ['Piacere'], resistenze: e.resistenze || []
+        }))
+      };
+      PRELUDES[dynId] = {
+        titolo: dc.titolo,
+        tag: 'Incarico Giornaliero · ' + dc.zona,
+        intro: dc.intro,
+        dom_prose: 'Entri in scena senza esitare, imponendo la tua autorità fin dal primo passo: il bersaglio vacilla già sbilanciato!',
+        sub_prose: 'Ti avvicini con uno sguardo lucido e provocante che accende immediatamente la tensione carnale dell\'incarico!',
+        strike_prose: 'Senza perdere tempo in discorsi, scatti avanti brandendo **{W}** aprendo abiti e difese al primo colpo!'
+      };
+      closeModal();
+      openCombatPrelude(dynId, { dailyContractMeta: { id: dc.id, titolo: dc.titolo, oro, xp } });
+    });
+  }
+
+  // ---- FARMING 2: SESSIONI & SPETTACOLI SU COMMISSIONE DOM / SUB ----
+  function openCommissionsModal(modeTab) {
+    ensureV1State();
+    const today = currentDayNumber();
+    if (!state.commissionsState || state.commissionsState.day !== today) {
+      state.commissionsState = { day: today, done: [] };
+    }
+    const tab = modeTab || (currentStance() === 'sub' ? 'sub' : 'dom');
+    const aSet = activeSetOn(state);
+    const doneIds = state.commissionsState.done || [];
+    const list = (COMMISSIONS || []).filter(c => c.mode === tab);
+
+    const tabsHtml = '<div class="m-tabs">' +
+      '<button type="button" class="m-tab' + (tab === 'dom' ? ' active' : '') + '" data-ctab="dom">👑 Commissioni DOM (' + (COMMISSIONS || []).filter(c => c.mode === 'dom').length + ')</button>' +
+      '<button type="button" class="m-tab' + (tab === 'sub' ? ' active' : '') + '" data-ctab="sub">🔥 Servizi SUB (' + (COMMISSIONS || []).filter(c => c.mode === 'sub').length + ')</button>' +
+    '</div>';
+
+    const headHtml = '<div class="m-card">' +
+      '<div class="m-row"><strong>Sessioni Private &amp; Spettacoli su Commissione</strong><span class="pill-gold">' + (aSet ? '★ Set Bonus: ' + esc(aSet.def.nome) : 'Indossa un Set per +30% Oro!') + '</span></div>' +
+      '<div class="muted" style="font-size:12px">Clienti privati pagano <b>Oro alto + EXP + Maestrie Dom/Sub (+48–55 XP)</b>. Ogni giorno le richieste si rinnovano!</div>' +
+    '</div>';
+
+    const cardsHtml = list.map(cm => {
+      const done = doneIds.includes(cm.id);
+      const hasSetMatch = aSet && (cm.set_bonus || []).includes(aSet.def.id);
+      const lvMaster = tab === 'dom' ? pgDomLevel(cm.area) : pgSubLevel(cm.area);
+      const estOro = Math.round(cm.oro * (1 + lvMaster * 0.08) * (hasSetMatch ? 1.3 : 1.0));
+      return '<div class="contract-card' + (done ? ' is-done' : '') + '">' +
+        '<div class="m-row"><strong>' + esc(cm.titolo) + '</strong><span class="pill-gold">~' + estOro + ' Oro · +' + cm.xp + ' XP · +' + cm.mastery_xp + ' ' + esc(cm.area.toUpperCase()) + '</span></div>' +
+        '<div class="muted" style="font-size:11px">Cliente: <b>' + esc(cm.cliente) + '</b>' + (hasSetMatch ? ' · <b style="color:#fde68a">★ +30% Bonus Set Attivo!</b>' : '') + '</div>' +
+        (done
+          ? '<span class="owned-pill">✓ Sessione svolta oggi</span>'
+          : '<button type="button" class="btn-crimson" data-com-open="' + cm.id + '">Apri Sessione (10 ENE)</button>') +
+      '</div>';
+    }).join('');
+
+    openModal('👑🔥 Sessioni su Commissione (Oro & Maestrie)', tabsHtml + headHtml + cardsHtml);
+    $('modal-body').querySelectorAll('[data-ctab]').forEach(b => b.onclick = () => openCommissionsModal(b.dataset.ctab));
+    $('modal-body').querySelectorAll('[data-com-open]').forEach(b => b.onclick = () => {
+      if ((state.stats.ene || 0) < 10) {
+        openActivityBlockedModal('Troppo Esausto per la Sessione', 'Servono almeno **10% ENE** per una sessione su commissione.', { needEne: true, retryFn: () => openCommissionsModal(tab) });
+        return;
+      }
+      const cm = (COMMISSIONS || []).find(x => x.id === b.dataset.comOpen);
+      if (!cm) return;
+      const hasSetMatch = aSet && (cm.set_bonus || []).includes(aSet.def.id);
+      const lvMaster = cm.mode === 'dom' ? pgDomLevel(cm.area) : pgSubLevel(cm.area);
+      const baseOro = Math.round(cm.oro * (1 + lvMaster * 0.08) * (hasSetMatch ? 1.3 : 1.0));
+
+      openModal('✦ ' + cm.titolo,
+        '<div class="m-card">' +
+          '<div class="m-row"><strong>' + esc(cm.cliente) + '</strong><span class="pill-gold">' + (cm.mode === 'dom' ? '👑 DOM' : '🔥 SUB') + ' · Maestria ' + esc(cm.area.toUpperCase()) + '</span></div>' +
+          '<div class="scene-desc" style="font-size:15px">' + fmtProse(cm.intro) + '</div>' +
+        '</div>' +
+        '<div class="m-card"><strong>Scegli come condurre la sessione</strong><div class="chip-row">' +
+          cm.scelte.map((sc, idx) => '<button type="button" class="btn-crimson" data-com-pick="' + idx + '">' + esc(sc.label) + '</button>').join('') +
+        '</div></div>'
+      );
+      $('modal-body').querySelectorAll('[data-com-pick]').forEach(pb => pb.onclick = () => {
+        const sc = cm.scelte[parseInt(pb.dataset.comPick, 10)];
+        if (!sc) return;
+        const pay = Math.round(baseOro * (sc.oro_m || 1.0));
+        state.commissionsState.done.push(cm.id);
+        state.stats.oro += pay;
+        state.stats.dom_sub = clamp(state.stats.dom_sub + (sc.ds || 0), -50, 50);
+        advanceMinutes(45);
+        spendEnergy(8, false);
+        const badges = ['+' + pay + ' Oro'];
+        awardXp(cm.xp, badges);
+        if (cm.mode === 'dom') awardPgDomTrain(cm.area, cm.mastery_xp, badges);
+        else awardPgSubTrain(cm.area, cm.mastery_xp, badges);
+        if (hasSetMatch) badges.push('★ Bonus Set +30%');
+        closeModal();
+        sfx('win');
+        setEvent(cm.titolo + ' — Completata', sc.prose, badges);
+        autoSave(); renderHud();
+      });
+    });
+  }
+
+  function openViaggioModal() {
+    if (!state) { openMenuModal(); return; }
+    const quickGrid =
+      '<div class="quick-menu-grid">' +
+        '<button type="button" class="qm-btn" id="qm-mappa"><b>🗺</b><span>Mappa &amp; Viaggi</span></button>' +
+        '<button type="button" class="qm-btn" id="qm-tenda"><b>⛺</b><span>Tenda &amp; Riposo</span></button>' +
+        '<button type="button" class="qm-btn" id="qm-coll"><b>🏆</b><span>Galleria &amp; Trofei</span></button>' +
+        '<button type="button" class="qm-btn" id="qm-rep"><b>⚖</b><span>Reputazione</span></button>' +
+        '<button type="button" class="qm-btn" id="qm-guide"><b>?</b><span>Guida Tattica</span></button>' +
+      '</div>';
+    const w = playerWeaponItem();
+    const statusBox =
+      '<div class="m-card">' +
+        '<div class="m-row"><strong>📍 Posizione &amp; Assetto Attuale</strong><span class="pill-gold">' + esc(formatClock()) + ' · ' + esc(currentPhaseName()) + '</span></div>' +
+        '<div class="muted" style="font-size:12px">Hub: <b>' + esc(STORY.hubs[state.hub] ? STORY.hubs[state.hub].nome : state.hub) + '</b> · Arma: <b>' + esc(w ? w.nome : 'Mani nude') + '</b> · Stance: <b>' + esc(stanceLabel(currentStance())) + '</b></div>' +
+      '</div>';
+    openModal('🗺 Viaggio, Tenda, Reputazione & Galleria', quickGrid + statusBox);
+    if ($('qm-mappa')) $('qm-mappa').onclick = () => openMapModal();
+    if ($('qm-tenda')) $('qm-tenda').onclick = () => openTendaModal();
+    if ($('qm-coll')) $('qm-coll').onclick = () => openCollectiblesModal('galleria');
+    if ($('qm-rep')) $('qm-rep').onclick = () => openRepModal();
+    if ($('qm-guide')) $('qm-guide').onclick = () => openGuideModal();
+  }
+
   function openMenuModal() {
     let slots = {};
     try { slots = JSON.parse(localStorage.getItem(SAVE_SLOTS) || '{}'); } catch (_) {}
@@ -7402,25 +8398,6 @@
       '</div></div>';
     }).join('');
 
-    const modHtml = state ? '<div class="m-card"><strong>Menu Mod Rapido (Test)</strong><div class="chip-row">' +
-      '<button type="button" class="btn-sm" data-mod="oro">+500 Oro</button>' +
-      '<button type="button" class="btn-sm" data-mod="hp">Full HP/MP</button>' +
-      '<button type="button" class="btn-sm" data-mod="lv">+1 Livello</button>' +
-      '<button type="button" class="btn-sm" data-mod="kit">Kit Tenda + Oggetti</button>' +
-      '<button type="button" class="btn-sm ok" id="btn-ingame-settings">⚙ Impostazioni (Video/Audio)</button><button type="button" class="btn-sm" id="btn-export-save">⬇ Esporta .JSON</button><button type="button" class="btn-sm" id="btn-import-save">⬆ Importa .JSON</button><input type="file" id="in-import-file" accept=".json" class="hidden"><button type="button" class="btn-sm danger" id="btn-back-title">Schermata Principale</button>' +
-    '</div></div>' : '';
-
-    const logHtml = state ? '<div class="m-card"><strong>Cronaca Recente</strong><div class="muted" style="font-size:12px;line-height:1.5">' +
-      state.cronaca.slice(0, 15).map(l => '• ' + esc(l)).join('<br>') + '</div></div>' : '';
-
-    const quickGrid = state ? '<div class="quick-menu-grid">' +
-      '<button type="button" class="qm-btn" id="qm-mappa"><b>🗺</b><span>Mappa &amp; Viaggi</span></button>' +
-      '<button type="button" class="qm-btn" id="qm-tenda"><b>⛺</b><span>Tenda &amp; Riposo</span></button>' +
-      '<button type="button" class="qm-btn" id="qm-coll"><b>🏆</b><span>Galleria &amp; Trofei</span></button>' +
-      '<button type="button" class="qm-btn" id="qm-rep"><b>⚖</b><span>Reputazione</span></button>' +
-      '<button type="button" class="qm-btn" id="qm-set"><b>⚙</b><span>Impostazioni</span></button>' +
-      '<button type="button" class="qm-btn" id="qm-guide"><b>?</b><span>Guida Tattica</span></button>' +
-    '</div>' : '';
     const sbSess = sbGetSession();
     const cloudHtml = sbSess && sbSess.user
       ? '<div class="cloud-card">' +
@@ -7429,7 +8406,8 @@
           '<div class="chip-row">' +
             '<button type="button" class="btn-sm ok" id="cl-push">⬆ Salva su Cloud</button>' +
             '<button type="button" class="btn-sm" id="cl-pull">⬇ Scarica da Cloud</button>' +
-            '<button type="button" class="btn-sm" id="cl-open-acc">Profilo</button><button type="button" class="btn-sm danger" id="cl-logout">Esci</button>' +
+            '<button type="button" class="btn-sm" id="cl-open-acc">Profilo</button>' +
+            '<button type="button" class="btn-sm danger" id="cl-logout">Esci</button>' +
           '</div>' +
         '</div>'
       : '<div class="cloud-card">' +
@@ -7440,10 +8418,38 @@
           '<div class="chip-row">' +
             '<button type="button" class="btn-crimson" id="cl-login">Accedi</button>' +
             '<button type="button" class="btn-sm ok" id="cl-signup">Registrati</button>' +
+            '<button type="button" class="btn-sm" id="cl-open-acc-full">Recupera Password</button>' +
           '</div>' +
           '<div class="cloud-status" id="cl-status"></div>' +
         '</div>';
-    openModal('Menu, Cloud, Galleria & Salva', quickGrid + cloudHtml + '<div class="m-card"><strong>Slot Manuali</strong>' + slotHtml + '</div>' + modHtml + logHtml);
+
+    const sysHtml = state ? '<div class="m-card"><strong>⚙ Sistema &amp; File di Salvataggio</strong><div class="chip-row">' +
+      '<button type="button" class="btn-sm ok" id="btn-ingame-settings">⚙ Impostazioni (Video/Audio)</button>' +
+      '<button type="button" class="btn-sm" id="btn-export-save">⬇ Esporta .JSON</button>' +
+      '<button type="button" class="btn-sm" id="btn-import-save">⬆ Importa .JSON</button>' +
+      '<input type="file" id="in-import-file" accept=".json" class="hidden">' +
+      '<button type="button" class="btn-sm danger" id="btn-back-title">Schermata Principale</button>' +
+    '</div></div>' : '';
+
+    const cheatHtml = state ? '<div class="m-card"><strong>⚡ Pannello Cheat &amp; Test Rapido</strong><div class="cheat-grid">' +
+      '<button type="button" class="btn-sm" data-mod="oro">💰 +500 Oro</button>' +
+      '<button type="button" class="btn-sm" data-mod="oro2500">💎 +2.500 Oro</button>' +
+      '<button type="button" class="btn-sm ok" data-mod="hp">❤ Full HP/MP/ENE 100%</button>' +
+      '<button type="button" class="btn-sm" data-mod="clean">🔓 Azzera Voglia &amp; Vincoli</button>' +
+      '<button type="button" class="btn-sm" data-mod="lv">⭐ +1 Livello</button>' +
+      '<button type="button" class="btn-sm" data-mod="dom_xp">👑 +100 XP tutte Maestrie Dom</button>' +
+      '<button type="button" class="btn-sm" data-mod="sub_xp">🔥 +100 XP tutte Maestrie Sub</button>' +
+      '<button type="button" class="btn-sm" data-mod="phase">🌓 Giorno ↔ Notte</button>' +
+      '<button type="button" class="btn-sm" data-mod="nextday">📅 +1 Giorno (Rotazioni &amp; Rendite)</button>' +
+      '<button type="button" class="btn-sm" data-mod="hubs">🗺 Sblocca Tutti gli Hub</button>' +
+      '<button type="button" class="btn-sm" data-mod="kit">🎒 Kit Tenda &amp; Attrezzi</button>' +
+      '<button type="button" class="btn-sm" data-mod="weapons">⚔ Kit 5 Armi (1/cat.)</button>' +
+      '<button type="button" class="btn-sm" data-mod="testsets">👗 Kit Set (Latex + Strap-on)</button>' +
+      '<button type="button" class="btn-sm pink" data-mod="sera_max">✦ Max Fiducia &amp; Dom Sera</button>' +
+    '</div></div>' : '';
+
+    openModal('☰ Sistema, Cloud, Salvataggi & Cheat', cloudHtml + '<div class="m-card"><strong>💾 Slot Manuali</strong>' + slotHtml + '</div>' + sysHtml + cheatHtml);
+
     if ($('cl-login')) $('cl-login').onclick = async () => {
       const em = ($('cl-email').value || '').trim(), pw = $('cl-pass').value || '';
       if (!em || pw.length < 6) { toast('Inserisci email valida e password di almeno 6 caratteri.'); return; }
@@ -7473,13 +8479,8 @@
     if ($('cl-push')) $('cl-push').onclick = async () => { await cloudPush(false); if ($('cl-status')) $('cl-status').textContent = 'Stato: ' + cloudStatusText; };
     if ($('cl-pull')) $('cl-pull').onclick = async () => { await cloudPull(false); };
     if ($('cl-open-acc')) $('cl-open-acc').onclick = () => { closeModal(); openAccountScreen('profile'); };
+    if ($('cl-open-acc-full')) $('cl-open-acc-full').onclick = () => { closeModal(); openAccountScreen('recover'); };
     if ($('cl-logout')) $('cl-logout').onclick = () => { sbSetSession(null); cloudStatusText = 'Disconnesso'; toast('Disconnesso dal Cloud.'); openMenuModal(); };
-    if ($('qm-mappa')) $('qm-mappa').onclick = () => openMapModal();
-    if ($('qm-tenda')) $('qm-tenda').onclick = () => openTendaModal();
-    if ($('qm-guide')) $('qm-guide').onclick = () => openGuideModal();
-    if ($('qm-coll')) $('qm-coll').onclick = () => openCollectiblesModal('galleria');
-    if ($('qm-rep')) $('qm-rep').onclick = () => openRepModal();
-    if ($('qm-set')) $('qm-set').onclick = () => openSettingsModal();
 
     $('modal-body').querySelectorAll('[data-sv]').forEach(b => b.onclick = () => {
       slots[b.dataset.sv] = clone(state);
@@ -7489,15 +8490,62 @@
     });
     $('modal-body').querySelectorAll('[data-ld]').forEach(b => b.onclick = () => {
       state = clone(slots[b.dataset.ld]);
-      autoSave(); closeModal(); enterGame(); toast('Caricato Slot ' + b.dataset.ld);
+      ensureV1State();
+      autoSave(); closeModal(); enterGame();
+      toast('Caricato Slot ' + b.dataset.ld);
     });
     $('modal-body').querySelectorAll('[data-mod]').forEach(b => b.onclick = () => {
       const m = b.dataset.mod;
-      if (m === 'oro') state.stats.oro += 500;
-      if (m === 'hp') { state.stats.hp = state.stats.hp_max; state.stats.mp = state.stats.mp_max; }
-      if (m === 'lv') awardXp(state.stats.xpNext);
-      if (m === 'kit') { ['zaino_rinforzato', 'corda_guinzaglio', 'corda_guinzaglio', 'tenda_viaggio', 'busto_rigido', 'finimenti_pony', 'bisacce_pony_doppie', 'maschera_pet', 'guanti_zampa', 'speculum_vaginale', 'speculum_anale', 'kit_enema', 'sonda_sounding', 'apribocca_metallo'].forEach(id => addBag(id, 1)); }
-      autoSave(); renderHud(); toast('Mod applicata!');
+      if (m === 'oro') { state.stats.oro += 500; toast('+500 Oro!'); }
+      else if (m === 'oro2500') { state.stats.oro += 2500; toast('+2.500 Oro!'); }
+      else if (m === 'hp') {
+        state.stats.hp = state.stats.hp_max;
+        state.stats.mp = state.stats.mp_max;
+        state.stats.ene = state.stats.ene_max || 100;
+        if (state.survival) { state.survival.stanchezza = 0; state.survival.sazieta = 100; state.survival.igiene = 100; }
+        toast('Full HP, MP, ENE 100%!');
+      } else if (m === 'clean') {
+        state.stats.libido = 0;
+        state.chastityKeyHolder = null;
+        if (state.sera) state.sera.clothesLock = null;
+        ['bocca', 'polsi', 'caviglie', 'castita'].forEach(sl => {
+          if (state.equip[sl]) { addBag(state.equip[sl], 1); state.equip[sl] = null; }
+        });
+        toast('Voglia azzerata e vincoli rimossi!');
+      } else if (m === 'lv') { awardXp(state.stats.xpNext); }
+      else if (m === 'dom_xp') {
+        ['frusta', 'strappo', 'vincoli', 'comando', 'negazione', 'possesso'].forEach(a => awardPgDomTrain(a, 100));
+        toast('👑 +100 XP a tutte le 6 Maestrie Dom!');
+      } else if (m === 'sub_xp') {
+        ['gola', 'anale', 'dolore', 'bondage', 'edging', 'servizio'].forEach(a => awardPgSubTrain(a, 100));
+        toast('🔥 +100 XP a tutte le 6 Maestrie Sub!');
+      } else if (m === 'phase') {
+        state.clockMin = isNightTime() ? (11 * 60) : (22 * 60);
+        state.phaseIdx = isNightTime() ? 3 : 1;
+        toast(isNightTime() ? '🌙 Impostato su Notte (22:00)' : '☀ Impostato su Giorno (11:00)');
+      } else if (m === 'nextday') {
+        advanceMinutes(1440, true);
+        toast('📅 Avanzato al Giorno ' + currentDayNumber() + '! Mercato Schiavi, Incarichi e Rendite Covo aggiornati!');
+      } else if (m === 'hubs') {
+        Object.keys(STORY.hubs || {}).forEach(hid => { if (!state.discoveredHubs.includes(hid)) state.discoveredHubs.push(hid); });
+        state.hasSteppedOutside = true;
+        toast('🗺 Tutti gli Hub sbloccati sulla Mappa!');
+      } else if (m === 'kit') {
+        ['zaino_rinforzato', 'corda_guinzaglio', 'corda_guinzaglio', 'tenda_viaggio', 'busto_rigido', 'finimenti_pony', 'bisacce_pony_doppie', 'maschera_pet', 'guanti_zampa', 'speculum_vaginale', 'speculum_anale', 'kit_enema', 'sonda_sounding', 'apribocca_metallo'].forEach(id => addBag(id, 1));
+        toast('🎒 Kit Tenda & Attrezzi aggiunto!');
+      } else if (m === 'weapons') {
+        ['arma_daga_velluto', 'arma_sciabola_corsara', 'arma_scettro_ottone', 'arma_flogger_code', 'arma_artigli_ombra'].forEach(id => addBag(id, 1));
+        toast('⚔ Kit 5 Armi (1 per categoria) aggiunto in Borsa!');
+      } else if (m === 'testsets') {
+        ['catsuit_latex', 'latex_intimo', 'latex_calze', 'latex_stivali', 'cappuccio_latex', 'strapon_doppio_xl', 'vibratore_farfalla', 'toy_polsiere_dom', 'toy_collare_padrone'].forEach(id => addBag(id, 1));
+        toast('👗 Set Latex + 🔥 Set Strap-on aggiunti! Indossali da PG!');
+      } else if (m === 'sera_max') {
+        state.sera.sveglia = true;
+        state.sera.fiducia = 100;
+        state.sera.dominio = 100;
+        toast('✦ Sera al 100% Fiducia e Dominio!');
+      }
+      autoSave(); renderHud(); if (!state.combat) renderHub();
     });
     if ($('btn-ingame-settings')) $('btn-ingame-settings').onclick = () => { openSettingsModal(); };
     if ($('btn-export-save')) $('btn-export-save').onclick = () => {
@@ -7599,18 +8647,24 @@
     document.addEventListener('keydown', unlockOnce);
 
     try {
-      const [catR, stR, scR, ndR, emR, encR, trR, smR, bnR, clR, nlR] = await Promise.all([
-        fetch('data/catalog.json?v=1.7.2'),
-        fetch('data/story_ch1.json?v=1.7.2'),
-        fetch('data/scenes.json?v=1.7.2'),
-        fetch('data/story_nodes.json?v=1.7.2'),
-        fetch('data/enemy_moves.json?v=1.7.2'),
-        fetch('data/encounters.json?v=1.7.2'),
-        fetch('data/training.json?v=1.7.2'),
-        fetch('data/sub_moves.json?v=1.7.2'),
-        fetch('data/bounties.json?v=1.7.2'),
-        fetch('data/clinic_procedures.json?v=1.7.2'),
-        fetch('data/nightlife.json?v=1.7.2')
+      const [catR, stR, scR, ndR, emR, encR, trR, smR, dmR, prR, clLayR, slvR, dcR, comR, bnR, clR, nlR] = await Promise.all([
+        fetch('data/catalog.json?v=1.8.4'),
+        fetch('data/story_ch1.json?v=1.8.4'),
+        fetch('data/scenes.json?v=1.8.4'),
+        fetch('data/story_nodes.json?v=1.8.4'),
+        fetch('data/enemy_moves.json?v=1.8.4'),
+        fetch('data/encounters.json?v=1.8.4'),
+        fetch('data/training.json?v=1.8.4'),
+        fetch('data/sub_moves.json?v=1.8.4'),
+        fetch('data/dom_moves.json?v=1.8.4'),
+        fetch('data/preludes.json?v=1.8.4'),
+        fetch('data/combat_layers.json?v=1.8.4'),
+        fetch('data/slaves_pool.json?v=1.8.4'),
+        fetch('data/daily_contracts.json?v=1.8.4'),
+        fetch('data/commissions.json?v=1.8.4'),
+        fetch('data/bounties.json?v=1.8.4'),
+        fetch('data/clinic_procedures.json?v=1.8.4'),
+        fetch('data/nightlife.json?v=1.8.4')
       ]);
       CATALOG = await catR.json();
       CATALOG.forEach(it => { CAT_MAP[it.id] = it; });
@@ -7623,6 +8677,14 @@
       SUB_MOVES = await smR.json();
       SUB_MOVES_MAP = {};
       (SUB_MOVES.moves || []).forEach(m => { SUB_MOVES_MAP[m.id] = m; });
+      DOM_MOVES = await dmR.json();
+      DOM_MOVES_MAP = {};
+      (DOM_MOVES.moves || []).forEach(m => { DOM_MOVES_MAP[m.id] = m; });
+      PRELUDES = await prR.json();
+      COMBAT_LAYERS = await clLayR.json();
+      SLAVES_POOL = await slvR.json();
+      DAILY_CONTRACTS = await dcR.json();
+      COMMISSIONS = await comR.json();
       BOUNTIES = await bnR.json();
       if (BOUNTIES && BOUNTIES.nodes) Object.assign(NODES, BOUNTIES.nodes);
       if (BOUNTIES && BOUNTIES.scontri) Object.assign(STORY.scontri, BOUNTIES.scontri);
@@ -7712,6 +8774,7 @@
       else if (m === 'borsa') openBagModal();
       else if (m === 'mappa') openMapModal();
       else if (m === 'collezionabili') openCollectiblesModal('galleria');
+      else if (m === 'viaggio') openViaggioModal();
       else if (m === 'menu') openMenuModal();
     });
 
