@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#06060b" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>KHARVEN v1.8.4 · Il Trono d'Ossidiana</title>
-  <link rel="stylesheet" href="style.css?v=1.8.4" />
+  <title>KHARVEN v2.0 · Il Trono d'Ossidiana</title>
+  <link rel="stylesheet" href="style.css?v=2.0.0" />
 </head>
 <body class="res-full">
   <div class="bg-atmosphere" aria-hidden="true"></div>
@@ -18,7 +18,7 @@
     <div class="title-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <header class="title-hero">
-      <div class="title-badge">DARK GOTHIC RPG · VERSIONE 1.8.4 · EDIZIONE COMPLETA (16+6 SET, 50 ARMI, DOM/SUB)</div>
+      <div class="title-badge">DARK GOTHIC RPG · VERSIONE 2.0 · EDIZIONE COMPLETA (CNC, SERA DEMONIACA, 40 SET, 24 PIERCING, 5 PROPRIETÀ & 4 DUNGEON)</div>
       <h1 class="title-logo">KHARVEN</h1>
       <p class="title-tagline">Il Trono d'Ossidiana</p>
     </header>
@@ -155,7 +155,7 @@
   <section id="screen-start" class="screen-start hidden">
     <div class="start-card">
       <div class="start-crest">⚔</div>
-      <div class="start-eyebrow">CREAZIONE PROTAGONISTA · KHARVEN v1.8.4</div>
+      <div class="start-eyebrow">CREAZIONE PROTAGONISTA · KHARVEN v2.0</div>
       <h1 class="start-title">KHARVEN</h1>
       <p class="start-sub">Il Trono d'Ossidiana — La Camera di Ottavia</p>
 
@@ -174,14 +174,15 @@
 
         <div class="form-grid-2">
           <div class="form-row">
-            <label>Genere</label>
-            <div class="seg" data-seg="genere">
+            <label>Genere (Anatomia Reale)</label>
+            <div class="seg seg-3" data-seg="genere">
               <button type="button" class="seg-opt active" data-val="uomo">Uomo</button>
               <button type="button" class="seg-opt" data-val="donna">Donna</button>
+              <button type="button" class="seg-opt" data-val="futa">Futa</button>
             </div>
           </div>
           <div class="form-row">
-            <label>Inclinazione</label>
+            <label>Inclinazione (Stance)</label>
             <div class="seg seg-3" data-seg="orientamento">
               <button type="button" class="seg-opt" data-val="dom">Dom</button>
               <button type="button" class="seg-opt active" data-val="switch">Switch</button>
@@ -191,12 +192,29 @@
         </div>
 
         <div class="form-row">
-          <label>Classe / Volontà Iniziale</label>
-          <div class="class-grid" id="class-grid">
+          <label>Attrazione Sessuale (adatta Sera, PNG, Clienti &amp; Mercato)</label>
+          <div class="seg seg-3" data-seg="attrazione">
+            <button type="button" class="seg-opt active" data-val="etero">Etero</button>
+            <button type="button" class="seg-opt" data-val="bisex">Bisex</button>
+            <button type="button" class="seg-opt" data-val="gay">Gay</button>
+          </div>
+        </div>
+
+        <div class="form-row v2-pref-box">
+          <label class="v2-chk"><input type="checkbox" id="in-cnc" /> <span><b>Consenso CNC / Entrambi i Generi</b> <small>Se attivo, nemici di genere non preferito forzano atti sessuali (soprattutto in sconfitta). Se spento, solo botte/armi/BDSM non sessuale.</small></span></label>
+          <label class="v2-chk"><input type="checkbox" id="in-allow-femboy" checked /> <span><b>Includi Femboy / Sissy</b> <small>Sblocca archetipi Femboy al mercato e il percorso di femminilizzazione.</small></span></label>
+          <label class="v2-chk"><input type="checkbox" id="in-allow-futa" /> <span><b>Includi Futa</b> <small>Seno, pene e palle (senza vagina) per PNG, schiave e forma di Sera.</small></span></label>
+        </div>
+
+        <div class="form-row">
+          <label>Classe / Volontà Iniziale (6 Classi)</label>
+          <div class="class-grid class-grid-6" id="class-grid">
             <button type="button" class="cls-card active" data-cls="ombra"><b>Ombra dei Canali</b><span>Agilità &amp; Seduzione</span></button>
             <button type="button" class="cls-card" data-cls="cavaliere"><b>Cavaliere d'Ossidiana</b><span>Forza &amp; Armatura</span></button>
             <button type="button" class="cls-card" data-cls="arcanista"><b>Arcanista del Marchio</b><span>Magia &amp; Vincoli</span></button>
             <button type="button" class="cls-card" data-cls="devoto"><b>Devoto delle Catene</b><span>Alto EP &amp; BDSM</span></button>
+            <button type="button" class="cls-card" data-cls="inquisitore"><b>Inquisitore del Ferro</b><span>Dominio &amp; Timore</span></button>
+            <button type="button" class="cls-card" data-cls="cortigiano"><b id="cls-cort-lbl">Cortigiano / Sissy</b><span id="cls-cort-sub">Carisma &amp; Mance</span></button>
           </div>
           <div id="cls-detail-box" class="cls-detail-box"></div>
         </div>
@@ -213,6 +231,22 @@
   <!-- ================= MAIN RPG HUB SHELL ================= -->
   <div id="screen-game" class="hub-shell hidden">
     <header class="hub-topbar">
+      <!-- MOBILE-ONLY COMPACT 1-ROW HUD (TAP TO EXPAND FULL DRAWER) -->
+      <div id="mob-hud-mini" class="mob-hud-mini" role="button" tabindex="0" aria-label="Tocca per espandere tutte le barre">
+        <div class="mhm-left">
+          <strong id="mhm-name">Vesper</strong>
+          <span id="mhm-lv" class="mhm-lv">Lv.1</span>
+          <span id="mhm-time" class="mhm-time">22:30</span>
+        </div>
+        <div class="mhm-stats">
+          <span class="mhm-pill is-hp">❤ <b id="mhm-hp">100</b></span>
+          <span class="mhm-pill is-lib">🔥 <b id="mhm-lib">0</b></span>
+          <span class="mhm-pill is-ene">⚡ <b id="mhm-ene">100%</b></span>
+          <span class="mhm-pill is-oro">🪙 <b id="mhm-oro">35</b></span>
+        </div>
+        <span id="mhm-chev" class="mhm-chev">▾</span>
+      </div>
+
       <div class="top-id-row">
         <div class="top-pg">
           <strong id="hud-name">Vesper</strong>
@@ -222,6 +256,7 @@
         <div class="top-loc">
           <span id="hud-time" class="pill-gold">22:30 · Notte</span>
           <span id="hud-place" class="hud-place-txt">Stanza 3</span>
+          <button type="button" id="btn-skills-pill" class="pill-pa" title="Ramo Abilità Dinamico (Lv.50) &amp; Punti Abilità">⚡ PA 0</button>
           <button type="button" id="btn-rep-pill" class="pill-rep" title="Reputazione Bassifondi: Timore vs Fama da Preda">⚔ 0 · 🔥 0</button>
           <button type="button" id="btn-toggle-stats" class="btn-mobile-fold" title="Mostra/Nascondi Barre">▾</button>
           <button type="button" id="btn-guide-hint" class="btn-hint-q" title="Indizi e Guida: cosa fare adesso">?</button>
@@ -248,7 +283,8 @@
       </div>
     </header>
 
-    <!-- MOBILE-ONLY COMBAT TAB SWITCHER -->
+    <!-- MOBILE-ONLY SINGLE-SCREEN PINNED ENEMY STRIP (ZERO TAB SWITCHING!) -->
+    <div id="mob-enemy-strip" class="mob-enemy-strip hidden" aria-label="Bersagli dello scontro"></div>
     <div id="mob-combat-tabs" class="mob-combat-tabs hidden">
       <button type="button" class="mct-btn active" data-mct="arena">⚔ Arena &amp; Mosse</button>
       <button type="button" class="mct-btn" data-mct="log">📜 Cronaca Lotta</button>
@@ -286,6 +322,10 @@
         </div>
 
         <div id="panel-combat" class="panel-combat hidden">
+          <div id="mob-deck-bar" class="mob-deck-bar">
+            <span id="mob-deck-summary" class="mob-deck-summary">⚔ Comandi · Turno 1</span>
+            <button type="button" id="btn-mob-deck-toggle" class="btn-mob-deck-toggle">▾ Riduci Comandi</button>
+          </div>
           <div class="arena-head">
             <strong id="arena-title">Scontro</strong>
             <span id="arena-turn" class="pill-gold">Turno 1</span>
@@ -327,7 +367,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="audio.js?v=1.8.4"></script>
-  <script src="engine.js?v=1.8.4"></script>
+  <script src="audio.js?v=2.0.0"></script>
+  <script src="engine.js?v=2.0.0"></script>
 </body>
 </html>
