@@ -1,0 +1,629 @@
+{
+  "items": [
+    {
+      "id": "pa",
+      "nome": "Prince Albert (PA)",
+      "anat": "male",
+      "costo": 95,
+      "dolore": 24,
+      "healHours": 18,
+      "ep": 4,
+      "res": 1,
+      "estremo": false,
+      "tags": [
+        "castita_pa",
+        "catena",
+        "lucchetto"
+      ],
+      "desc": "Anello classico che attraversa l'uretra ed esce sotto la base del glande. Indispensabile per la Gabbia PA e i blocchi anti-erezione.",
+      "scene": [
+        "{V} appoggia la pinza sterile sul glande freddo di {T}, disinfetta con un batuffolo gelido che strappa subito un sussulto e allinea la cannula metallica dritta dentro l'uretra.",
+        "«Un respiro profondo… adesso.» L'ago cavo trapassa la carne sensibile con una fitta bruciante e netta: **{T}** inarca la schiena con un gemito roco mentre le lacrime di dolore e adrenalina velano gli occhi.",
+        "L'anello pesante d'acciaio scatta chiuso con un clic metallico. La punta pulsa bollente e hypersensibile: *stato **Fresco (18h)** — niente gabbia PA, catene o pesi finché non guarisce!*"
+      ]
+    },
+    {
+      "id": "reverse_pa",
+      "nome": "Reverse Prince Albert",
+      "anat": "male",
+      "costo": 110,
+      "dolore": 28,
+      "healHours": 20,
+      "ep": 4,
+      "res": 1,
+      "estremo": false,
+      "tags": [
+        "catena"
+      ],
+      "desc": "Esce dalla parte superiore del glande anziché sotto: sensibilità altissima e stimolo costante.",
+      "scene": [
+        "{V} tende la pelle superiore del glande con guanti in lattice nero, inserisce il tubo guida freddo nell'uretra e misura il punto esatto con freddezza chirurgica.",
+        "Un lampo acuto di fuoco taglia la cima del glande quando l'ago emerge: le mani di **{T}** afferrano il bordo del lettino fino a sbiancare le nocche in un grido strozzato.",
+        "L'anello curva verso l'alto scintillando contro il rosso vivo della pelle. *Stato **Fresco (20h)**: la zona pulsa ad ogni respiro.*"
+      ]
+    },
+    {
+      "id": "frenum",
+      "nome": "Frenum (Frenulo)",
+      "anat": "male",
+      "costo": 70,
+      "dolore": 18,
+      "healHours": 14,
+      "ep": 3,
+      "res": 0,
+      "estremo": false,
+      "tags": [
+        "catena"
+      ],
+      "desc": "Barra trasversale sotto il frenulo: aumenta la stimolazione diretta in qualsiasi rapporto o gabbia stretta.",
+      "scene": [
+        "{V} solleva il glande scoprendo il sottile filetto di pelle inferiore, lo blocca tra le punte strette della pinza e avverte: «Resta immobile.»",
+        "Il pizzico gelido diventa una fitta bruciante quando l'ago sfreccia attraverso il frenulo; **{T}** stringe i denti trattenendo un gemito secco.",
+        "La sbarra d'acciaio lucida si fissa con due sfere fredde contro la carne calda. *Stato **Fresco (14h)**.*"
+      ]
+    },
+    {
+      "id": "frenum_ladder",
+      "nome": "Frenum Ladder (Scala Multipla)",
+      "anat": "male",
+      "costo": 135,
+      "dolore": 34,
+      "healHours": 20,
+      "ep": 5,
+      "res": 2,
+      "estremo": false,
+      "tags": [
+        "catena"
+      ],
+      "desc": "Tre barre parallele in fila lungo la parte inferiore dell'asta: estetica brutale e sfregamento continuo.",
+      "scene": [
+        "{V} traccia tre segni viola precisi lungo l'asta inferiore di {T} con un pennino chirurgico e prepara tre aghi sterili in fila sul vassoio d'acciaio.",
+        "Primo scatto — un sibilo roco. Secondo — le gambe di **{T}** tremano forte. Terzo — la serie brucia tutta insieme come un marchio di fuoco vivo sotto la pelle!",
+        "Tre barre brillano ordinate in scala lungo il membro gonfio e arrossato. *Stato **Fresco (20h)**.*"
+      ]
+    },
+    {
+      "id": "ampallang",
+      "nome": "Ampallang (Orizzontale — Estremo)",
+      "anat": "male",
+      "costo": 180,
+      "dolore": 48,
+      "healHours": 24,
+      "ep": 7,
+      "res": 3,
+      "estremo": true,
+      "tags": [
+        "catena",
+        "lucchetto"
+      ],
+      "desc": "Piercing estremo orizzontale che attraversa tutto lo spessore del glande. Dolore devastante, prestigio massimo nei bassifondi.",
+      "scene": [
+        "Lo sguardo di {V} si fa serio mentre mostra l'ago lungo e spesso sul vassoio: «Questo non lo regge chiunque.» Le cinghie del lettino vengono serrate strette attorno ai fianchi e ai polsi di **{T}**.",
+        "L'ago affonda lateralmente attraversando tutto il cuore del glande: una scarica bianca di dolore feroce fa spezzare la voce di **{T}** in un urlo strozzato seguito da un tremito violento lungo tutta la spina dorsale.",
+        "La lunga barra chirurgica emerge da entrambi i lati e viene bloccata con sfere pesanti. Il respiro è rotto, la fronte fradicia di sudore — e il rispetto per chi sopravvive a un Ampallang è leggendario. *Stato **Fresco (24h)**.*"
+      ]
+    },
+    {
+      "id": "apadravya",
+      "nome": "Apadravya (Verticale — Estremo)",
+      "anat": "male",
+      "costo": 185,
+      "dolore": 50,
+      "healHours": 24,
+      "ep": 7,
+      "res": 3,
+      "estremo": true,
+      "tags": [
+        "catena",
+        "lucchetto"
+      ],
+      "desc": "Attraversa il glande in verticale da sopra a sotto passando per l'uretra: uno dei piercing più duri ed estremi esistenti.",
+      "scene": [
+        "{V} blocca la testa del membro tra due fasce morbide, posiziona il tubo guida interno e appoggia l'ago verticale al centro esatto della corona di **{T}**.",
+        "Una fitta fulminea spezza l'aria quando l'acciaio attraversa sia la parte alta sia il fondo passando dritto nell'uretra! **{T}** si inarca contro le cinghie con gli occhi spalancati tra shock puro ed endorfine impazzite.",
+        "Le due sfere superiori e inferiori si avvitano con lentezza glaciale. Il membro pulsa ardente e immensamente sensibile. *Stato **Fresco (24h)**.*"
+      ]
+    },
+    {
+      "id": "dydoe",
+      "nome": "Dydoe (Corona del Glande)",
+      "anat": "male",
+      "costo": 90,
+      "dolore": 22,
+      "healHours": 16,
+      "ep": 3,
+      "res": 1,
+      "estremo": false,
+      "tags": [],
+      "desc": "Doppio anello sul bordo prominente della corona: sensibilità esplosiva ad ogni tocco o sfregamento.",
+      "scene": [
+        "{V} stringe con cura il rilievo della corona scoprendo il margine più sensibile e segna i due punti simmetrici sul bordo rosso.",
+        "Due fitte rapide e incisive strappano a **{T}** una coppia di gemiti corti e soffocati mentre il calore sale fino alle orecchie.",
+        "I due anelli dorati incorniciano la corona pulsante. *Stato **Fresco (16h)**.*"
+      ]
+    },
+    {
+      "id": "hafada",
+      "nome": "Hafada (Scroto — Pesi & Catene)",
+      "anat": "male",
+      "costo": 80,
+      "dolore": 20,
+      "healHours": 14,
+      "ep": 3,
+      "res": 1,
+      "estremo": false,
+      "tags": [
+        "pesi",
+        "catena",
+        "lucchetto"
+      ],
+      "desc": "Attraversa la pelle elastica dello scroto: ideale per agganciare pesi pendenti, catene o la trazione verso il PA.",
+      "scene": [
+        "{V} afferra lo scroto teso tra le dita inguantate, pizzica il lembo di pelle giusto e ci chiude sopra la pinza forata.",
+        "L'ago passa netto strappando un bruciore vivo e immediato; **{T}** chiude le gambe di riflesso contro la mano ferma di {V}.",
+        "Un anello robusto luccica pronto per reggere future catene e pesi metallici. *Stato **Fresco (14h)**.*"
+      ]
+    },
+    {
+      "id": "lorum",
+      "nome": "Lorum (Base Inferiore)",
+      "anat": "male",
+      "costo": 75,
+      "dolore": 19,
+      "healHours": 14,
+      "ep": 3,
+      "res": 0,
+      "estremo": false,
+      "tags": [
+        "catena"
+      ],
+      "desc": "Alla radice inferiore dell'asta dove incontra lo scroto: ottimo punto di ancoraggio nascosto e sexy.",
+      "scene": [
+        "{V} solleva l'asta contro il ventre di **{T}**, stende la pelle alla base inferiore e segna la linea trasversale.",
+        "Lo scatto rapido dell'ago provoca un sussulto profondo e un bruciore sordo che si irradia subito tra le cosce.",
+        "La barra curva resta ben aderente alla pelle calda. *Stato **Fresco (14h)**.*"
+      ]
+    },
+    {
+      "id": "guiche",
+      "nome": "Guiche (Perineo — Pesi Pendenti)",
+      "anat": "male",
+      "costo": 105,
+      "dolore": 26,
+      "healHours": 18,
+      "ep": 4,
+      "res": 2,
+      "estremo": false,
+      "tags": [
+        "pesi",
+        "catena",
+        "lucchetto"
+      ],
+      "desc": "Piercing intimo sul perineo dietro i testicoli: regge pesi pendenti e permette il blocco anti-erezione collegato al PA.",
+      "scene": [
+        "{V} blocca le gambe di **{T}** alte sulle staffe ginecologiche esponendo il perineo teso tra lo scroto e l'anello anale, poi stringe la pinza fredda sul rafe centrale.",
+        "Il dolore è acuto e profondo come una scossa elettrica fino al coccige: **{T}** morde le labbra mentre l'ago lascia spazio al grosso anello metallico.",
+        "L'acciaio pesa subito a ogni minimo movimento delle cosce. *Stato **Fresco (18h)**: niente pesi né blocco PA finché non guarisce!*"
+      ]
+    },
+    {
+      "id": "vch",
+      "nome": "VCH (Cappuccio Verticale Clitoride)",
+      "anat": "female",
+      "costo": 90,
+      "dolore": 22,
+      "healHours": 14,
+      "ep": 5,
+      "res": 0,
+      "estremo": false,
+      "tags": [
+        "catena",
+        "scudo"
+      ],
+      "desc": "Piercing verticale nel cappuccio sopra il clitoride: amplifica ogni carezza e funge da ancora principale per lo Scudo di Castità.",
+      "scene": [
+        "{V} fa scorrere una barra liscia sotto il cappuccio delicato del clitoride di **{T}** sulle staffe aperte, sollevandolo appena: «Senti il freddo? Non muovere il bacino.»",
+        "La punta dell'ago buca il tessuto sottile in un battito fulmineo: **{T}** lancia un grido insieme doloroso ed elettrificato quando l'acciaio sfiora il nervo sottostante.",
+        "Una barra curva con sfera lucida poggia proprio sopra il clitoride pulsante. *Stato **Fresco (14h)**: indispensabile per lo Scudo di Castità una volta guarito!*"
+      ]
+    },
+    {
+      "id": "hch",
+      "nome": "HCH (Cappuccio Orizzontale)",
+      "anat": "female",
+      "costo": 95,
+      "dolore": 24,
+      "healHours": 16,
+      "ep": 4,
+      "res": 1,
+      "estremo": false,
+      "tags": [
+        "catena"
+      ],
+      "desc": "Anello orizzontale che abbraccia il cappuccio clitorideo: incornicia il centro del piacere con una spinta continua.",
+      "scene": [
+        "{V} tende di lato la piega sopra il clitoride di **{T}** e chiude la pinza piatta lasciando scoperto solo il percorso orizzontale.",
+        "Una fitta pungente e viva attraversa il basso ventre quando l'ago passa netto: il petto di **{T}** si solleva affannoso contro le cinghie.",
+        "L'anello d'acciaio brillante riposa caldo e sensibile sopra il cappuccio arrossato. *Stato **Fresco (16h)**.*"
+      ]
+    },
+    {
+      "id": "christina",
+      "nome": "Christina (Pube)",
+      "anat": "female",
+      "costo": 85,
+      "dolore": 19,
+      "healHours": 16,
+      "ep": 3,
+      "res": 0,
+      "estremo": false,
+      "tags": [
+        "catena"
+      ],
+      "desc": "Piercing verticale sul pube: ottimo aggancio per la catena a Y dai capezzoli e dall'ombelico.",
+      "scene": [
+        "{V} disinfetta il triangolo morbido del pube sopra le labbra di **{T}** e applica una forte trazione sulla pelle.",
+        "La perforazione scende netta ma profonda, strappando a **{T}** un lungo sospiro caldo e un bruciore vivace.",
+        "La gemma cremisi sulla cima del pube brilla già pronta per future catene. *Stato **Fresco (16h)**.*"
+      ]
+    },
+    {
+      "id": "triangle",
+      "nome": "Triangle (Sotto il Clitoride)",
+      "anat": "female",
+      "costo": 155,
+      "dolore": 40,
+      "healHours": 22,
+      "ep": 6,
+      "res": 2,
+      "estremo": true,
+      "tags": [
+        "catena"
+      ],
+      "desc": "Passa in profondità dietro/sotto il clitoride: dolore intenso in clinica ma piacere stratosferico ad ogni spinta.",
+      "scene": [
+        "{V} controlla con dita esperte la profondità dei tessuti alla base del clitoride di **{T}**: «Questo entra davvero sotto, stringi i denti.»",
+        "L'ago spinge in profondità tra le radici nervose più intense del corpo femminile: **{T}** trema dalla testa ai piedi emettendo un gemito spezzato di puro shock sensoriale.",
+        "L'anello profondo abbraccia tutta la base del clitoride pulsante. *Stato **Fresco (22h)**.*"
+      ]
+    },
+    {
+      "id": "inner_labia",
+      "nome": "Inner Labia (Piccole Labbra — Lucchetto)",
+      "anat": "female",
+      "costo": 80,
+      "dolore": 21,
+      "healHours": 14,
+      "ep": 4,
+      "res": 1,
+      "estremo": false,
+      "tags": [
+        "lucchetto",
+        "scudo",
+        "catena"
+      ],
+      "desc": "Anelli sulle piccole labbra: una volta guariti permettono il Lucchetto Labiale e ancorano lo Scudo di Castità.",
+      "scene": [
+        "{V} divarica con delicatezza fredda le piccole labbra arrossate di **{T}** e segna i punti simmetrici esattamente uno di fronte all'altro.",
+        "Due punture brucianti e rapidissime attraversano la carne umida facendo chiudere le cosce di **{T}** contro la mano che la tiene aperta.",
+        "I due anelli gemelli si sfiorano già pronti ad accogliere catenelle, lucchetti o lo Scudo di Castità. *Stato **Fresco (14h)**.*"
+      ]
+    },
+    {
+      "id": "outer_labia",
+      "nome": "Outer Labia (Grandi Labbra — Scudo & Pesi)",
+      "anat": "female",
+      "costo": 90,
+      "dolore": 23,
+      "healHours": 16,
+      "ep": 4,
+      "res": 2,
+      "estremo": false,
+      "tags": [
+        "lucchetto",
+        "pesi",
+        "scudo",
+        "catena"
+      ],
+      "desc": "Anelli robusti sulle grandi labbra: tengono chiusi i lucchetti pesanti e ancorano stabilmente lo Scudo di Castità.",
+      "scene": [
+        "{V} stira le grandi labbra verso l'esterno con le pinze forate mentre la pelle di **{T}** rabbrividisce all'aria fredda della sala.",
+        "L'ago di calibro spesso entra prima a sinistra poi a destra: due fitte calde e pesanti fanno serrare i pugni a **{T}** con il respiro spezzato.",
+        "Due anelli d'acciaio spessi pendono ormai pronti per lucchetti e pesi. *Stato **Fresco (16h)**.*"
+      ]
+    },
+    {
+      "id": "fourchette",
+      "nome": "Fourchette (Posteriore)",
+      "anat": "female",
+      "costo": 85,
+      "dolore": 22,
+      "healHours": 16,
+      "ep": 3,
+      "res": 1,
+      "estremo": false,
+      "tags": [
+        "catena"
+      ],
+      "desc": "Sul margine posteriore tra ingresso vaginale e perineo: sensibilità netta ad ogni penetrazione.",
+      "scene": [
+        "{V} solleva ancora di più le ginocchia di **{T}** sulle staffe illuminando il bordo teso alla base dell'ingresso vaginale.",
+        "Il passaggio dell'ago strappa un bruciore acuto e secco proprio dove la pelle è più tesa, facendo sussultare il bacino di **{T}**.",
+        "La sbarra curva lucente resta nascosta proprio sotto l'ingresso umido. *Stato **Fresco (16h)**.*"
+      ]
+    },
+    {
+      "id": "princess_albertina",
+      "nome": "Princess Albertina (Uretrale)",
+      "anat": "female",
+      "costo": 160,
+      "dolore": 42,
+      "healHours": 22,
+      "ep": 6,
+      "res": 2,
+      "estremo": true,
+      "tags": [
+        "catena",
+        "scudo"
+      ],
+      "desc": "Attraversa la parete tra uretra e ingresso vaginale: necessario per lo Scudo di Castità Uretrale.",
+      "scene": [
+        "{V} introduce una sonda sottile di guida nell'uretra di **{T}**, facendole sentire una pressione strana e invadente prima ancora di avvicinare l'ago.",
+        "Una scarica acutissima attraversa l'interno quando l'ago trapassa la sottile parete verso la vagina: **{T}** ansima forte con le guance infiammate dal dolore.",
+        "L'anello lucido pende dall'uretra verso l'ingresso umido. *Stato **Fresco (22h)**.*"
+      ]
+    },
+    {
+      "id": "isabella",
+      "nome": "Isabella (Profondo — Estremo)",
+      "anat": "female",
+      "costo": 190,
+      "dolore": 50,
+      "healHours": 24,
+      "ep": 8,
+      "res": 3,
+      "estremo": true,
+      "tags": [
+        "catena"
+      ],
+      "desc": "Piercing rarissimo ed estremo che passa dietro l'asta del clitoride ed esce in profondità dentro la vagina.",
+      "scene": [
+        "Tutta la sala si fa silenziosa mentre {V} stringe la cinghia di sicurezza sulla vita di **{T}**: «È la prova più dura dell'Ambulatorio. Respira piano.»",
+        "La fitta profonda e sconvolgente lascia **{T}** senza voce per un secondo pieno prima che un gemito lungo e tremante esploda nell'aria calda: il corpo freme tutto tra dolore acuto ed endorfine violentissime.",
+        "La lunga barra chirurgica resta sigillata in profondità: un trofeo estremo che fa impazzire chiunque sappia cosa significhi portarlo. *Stato **Fresco (24h)**.*"
+      ]
+    },
+    {
+      "id": "clit_direct",
+      "nome": "Clitoride Diretto (Estremo)",
+      "anat": "female",
+      "costo": 175,
+      "dolore": 52,
+      "healHours": 24,
+      "ep": 8,
+      "res": 2,
+      "estremo": true,
+      "tags": [
+        "catena"
+      ],
+      "desc": "Fora direttamente la punta del clitoride (non il cappuccio): intensità di dolore ed eccitazione oltre ogni limite umano.",
+      "scene": [
+        "{V} scopre delicatamente la perla rossa e gonfia del clitoride di **{T}**, la fissa con una minuscola pinza di precisione e trattiene il respiro insieme a lei.",
+        "Quando l'ago tocca e fora il centro puro di mille terminazioni nervose, la schiena di **{T}** si inarca come colpita da un fulmine: un urlo roco e lacrime bollenti mentre tutto il corpo trema in spasmi.",
+        "Il sottile anello d'oro nero luccica attorno al glande clitorideo ipersensibile. *Stato **Fresco (24h)**.*"
+      ]
+    },
+    {
+      "id": "capezzoli",
+      "nome": "Capezzoli (Coppia — Pesi & Catene)",
+      "anat": "unisex",
+      "costo": 75,
+      "dolore": 24,
+      "healHours": 14,
+      "ep": 4,
+      "res": 1,
+      "estremo": false,
+      "tags": [
+        "pesi",
+        "catena"
+      ],
+      "desc": "Coppia di piercing sui capezzoli: permette catene tese Capezzolo↔Capezzolo, pesi pendenti e catena a Y verso l'ombelico.",
+      "scene": [
+        "{V} sfiora i capezzoli di **{T}** con alcool freddo finché non si induriscono tesi, poi stringe prima il sinistro nella pinza d'acciaio: «Guarda me, non in basso.»",
+        "Primo scatto — un brivido bruciante si propaga fino al basso ventre; poi subito il destro, ancora più acuto mentre la pelle già pulsa bollente! **{T}** ansima con le spalle tese e il petto lucido di sudore.",
+        "Due barre d'acciaio brillano fiere sui capezzoli ormai arrossati e ipersensibili. *Stato **Fresco (14h)**.*"
+      ]
+    },
+    {
+      "id": "lingua",
+      "nome": "Lingua (Potenzia Gola & Orale)",
+      "anat": "unisex",
+      "costo": 70,
+      "dolore": 20,
+      "healHours": 12,
+      "ep": 4,
+      "res": 0,
+      "estremo": false,
+      "tags": [],
+      "desc": "Barra metallica lucida sulla lingua: aumenta sensibilmente l'efficacia di tutte le mosse orali/gola e le mance in servizio.",
+      "scene": [
+        "{V} afferra la lingua di **{T}** con una garza sterile tirandola in fuori e serra la pinza forata proprio al centro della carne umida.",
+        "La fitta rapida fa sgorgare subito saliva calda e lacrime involontarie agli occhi di **{T}** mentre la sfera inferiore scorre dentro la bocca.",
+        "Il clic freddo del metallo contro i denti rende ogni parola appena più sexy e ogni futura leccata molto più intensa. *Stato **Fresco (12h)**.*"
+      ]
+    },
+    {
+      "id": "septum",
+      "nome": "Setto Nasale (Septum — Guinzaglio)",
+      "anat": "unisex",
+      "costo": 65,
+      "dolore": 22,
+      "healHours": 12,
+      "ep": 3,
+      "res": 1,
+      "estremo": false,
+      "tags": [
+        "guinzaglio",
+        "catena"
+      ],
+      "desc": "Anello robusto nel setto nasale: simbolo di proprietà Pet/Hucow, agganciabile direttamente al collare o ai capezzoli!",
+      "scene": [
+        "{V} inserisce la pinza a tubo dentro le narici di **{T}** afferrando il sottile lembo morbido davanti alla cartilagine.",
+        "La puntura secca strappa uno starnuto trattenuto e occhi lucidi all'istante: «Tieni la testa ferma, ci siamo.»",
+        "Un anello lucido da toro o pet brilla tra le labbra e il naso, già pronto per un guinzaglio corto. *Stato **Fresco (12h)**.*"
+      ]
+    },
+    {
+      "id": "ombelico",
+      "nome": "Ombelico ad Anello (Snodo Catena a Y)",
+      "anat": "unisex",
+      "costo": 60,
+      "dolore": 16,
+      "healHours": 12,
+      "ep": 3,
+      "res": 0,
+      "estremo": false,
+      "tags": [
+        "catena"
+      ],
+      "desc": "Elegante anello d'acciaio o oro sull'ombelico: funge da snodo centrale per la Catena a Y che unisce capezzoli e inguine.",
+      "scene": [
+        "{V} pizzica la piega superiore dell'ombelico di **{T}**, la tende verso l'alto e chiude la pinza metallica con gesto sicuro.",
+        "L'ago scorre netto strappando solo una fitta breve e calda lungo il ventre piatto.",
+        "L'anello pendente luccica sul respiro affannoso di **{T}**. *Stato **Fresco (12h)**.*"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "link_nipple_chain",
+      "nome": "Catena Tesa Capezzolo ↔ Capezzolo",
+      "req": [
+        "capezzoli"
+      ],
+      "anat": "unisex",
+      "ep": 3,
+      "lib_gen": 12,
+      "desc": "Collega entrambi i capezzoli con una catenella d'argento che tira ad ogni respiro."
+    },
+    {
+      "id": "link_nipple_weights",
+      "nome": "Pesi Pendenti ai Capezzoli",
+      "req": [
+        "capezzoli"
+      ],
+      "anat": "unisex",
+      "ep": 4,
+      "lib_gen": 16,
+      "pain": 4,
+      "desc": "Piccoli pesi d'acciaio appesi ai piercing ai capezzoli: trazione masochista costante."
+    },
+    {
+      "id": "link_y_chain",
+      "nome": "Catena a Y (Capezzoli ↔ Ombelico ↔ Inguine)",
+      "req": [
+        "capezzoli",
+        "ombelico"
+      ],
+      "reqAny": [
+        "pa",
+        "reverse_pa",
+        "vch",
+        "christina"
+      ],
+      "anat": "unisex",
+      "ep": 7,
+      "lib_gen": 24,
+      "desc": "Una catena sensuale a tre punte che unisce tutto il busto fino all'inguine: ogni passo è una scossa elettrica!"
+    },
+    {
+      "id": "link_septum_collar",
+      "nome": "Catena Setto Nasale ↔ Collare",
+      "req": [
+        "septum"
+      ],
+      "reqCollar": true,
+      "anat": "unisex",
+      "ep": 3,
+      "ctrl": 16,
+      "desc": "Trazione umiliante dal naso al collare (richiede un Collare indosso): perfetta per Pet e Hucow."
+    },
+    {
+      "id": "link_septum_nipples",
+      "nome": "Catena Setto Nasale ↔ Capezzoli",
+      "req": [
+        "septum",
+        "capezzoli"
+      ],
+      "anat": "unisex",
+      "ep": 5,
+      "ctrl": 18,
+      "lib_gen": 14,
+      "desc": "Costringe a tenere la schiena inarcata o subire uno strattone diretto ai capezzoli."
+    },
+    {
+      "id": "link_pa_guiche",
+      "nome": "Blocco Anti-Erezione (PA / Apadravya ↔ Guiche)",
+      "req": [
+        "guiche"
+      ],
+      "reqAny": [
+        "pa",
+        "apadravya"
+      ],
+      "anat": "male",
+      "ep": 5,
+      "ctrl": 25,
+      "lib_gen": 20,
+      "desc": "Catenella corta tesa dal glande al perineo: rende dolorosa e impossibile ogni erezione!"
+    },
+    {
+      "id": "link_pa_hafada",
+      "nome": "Trazione Scrotale (PA ↔ Hafada)",
+      "req": [
+        "pa",
+        "hafada"
+      ],
+      "anat": "male",
+      "ep": 4,
+      "lib_gen": 18,
+      "desc": "Tira costantemente verso il basso l'anello del PA e lo scroto ad ogni passo."
+    },
+    {
+      "id": "link_hafada_weights",
+      "nome": "Pesi Scrotali sugli Hafada",
+      "req": [
+        "hafada"
+      ],
+      "anat": "male",
+      "ep": 4,
+      "lib_gen": 16,
+      "desc": "Piccoli pesi lucidi agganciati allo scroto che oscillano ad ogni movimento."
+    },
+    {
+      "id": "link_guiche_weight",
+      "nome": "Peso Pendente sul Guiche",
+      "req": [
+        "guiche"
+      ],
+      "anat": "male",
+      "ep": 4,
+      "lib_gen": 16,
+      "desc": "Peso d'acciaio sul perineo che tira i nervi profondi ogni volta che cammini."
+    },
+    {
+      "id": "link_labia_padlock",
+      "nome": "Lucchetto Labiale Diretto (Sigillo Vaginale)",
+      "reqAny": [
+        "inner_labia",
+        "outer_labia"
+      ],
+      "anat": "female",
+      "ep": 5,
+      "ctrl": 30,
+      "lib_gen": 20,
+      "isPadlock": true,
+      "desc": "Chiude direttamente le labbra con un lucchetto lucido, lasciando libero soltanto il posteriore!"
+    }
+  ]
+}

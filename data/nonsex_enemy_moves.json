@@ -1,0 +1,189 @@
+{
+  "uomo_nonsex": [
+    {
+      "nome": "Gancio Brutale al Costato",
+      "tipo": "Fisico",
+      "hp": 12,
+      "lib": 0,
+      "contatto": null,
+      "desc": "{N} carica un gancio secco con **{EW}** che ti fa scricchiolare le costole e ti strappa il fiato.",
+      "descs": [
+        "{N} chiude la distanza e ti scarica un colpo pesante al fianco usando **{EW}**: il dolore è asciutto e brutale, spingendoti indietro col respiro corto.",
+        "Con forza da rissa di vicolo, **{N}** ti sbatte **{EW}** contro il costato lasciandoti intorpidit{o/a} e fuori ritmo."
+      ]
+    },
+    {
+      "nome": "Catena & Presa ai Polsi",
+      "tipo": "Vincolo",
+      "hp": 8,
+      "lib": 0,
+      "contatto": "vincolo_muro",
+      "stato": {
+        "nome": "Legato",
+        "turni": 1,
+        "prob": 60
+      },
+      "desc": "{N} ti avvolge i polsi con cinghie e catene fredde schiacciandoti contro il muro senza alcuno spazio per reagire.",
+      "descs": [
+        "**{N}** ti torce entrambe le braccia dietro la schiena e chiude una maglia pesante sui tuoi polsi, inchiodandoti contro la pietra fredda.",
+        "Con rapidità da carceriere, **{N}** serra la presa e ti blocca i polsi con un laccio stretto di cuoio: «Resta fermo, bastardo!»"
+      ]
+    },
+    {
+      "nome": "Sferzata di Cuoio sulla Schiena",
+      "tipo": "Vincolo",
+      "hp": 10,
+      "lib": 4,
+      "contatto": "spanking_aperto",
+      "desc": "{N} abbatte una frustata secca sulla tua schiena lasciandoti un segno rosso bollente senza sfiorare l'intimità.",
+      "descs": [
+        "Uno schiocco brutale di **{EW}** morde le tue scapole strappando stoffa e fiato: «Alzati se hai ancora fiato!»",
+        "**{N}** fa fischiare il cuoio lungo il tuo dorso con crudeltà secca, lasciandoti la pelle in fiamme."
+      ]
+    },
+    {
+      "nome": "Stivale Pesante sulla Spalla",
+      "tipo": "Vincolo",
+      "hp": 11,
+      "lib": 0,
+      "contatto": "guinzaglio_stretto",
+      "desc": "{N} ti spinge giù e ti schiaccia la spalla a terra con la suola fangosa dello stivale: umiliazione pura e zero pietà.",
+      "descs": [
+        "Una spinta feroce ti manda sulle ginocchia, subito bloccato dallo stivale di **{N}** che ti preme tra le scapole: «Stai giù nel fango.»",
+        "**{N}** ti calcia dietro le ginocchia facendoti crollare, poi appoggia il tacco pesante sul tuo collo costringendoti ad abbassare la testa."
+      ]
+    },
+    {
+      "nome": "Cinturata & Strappo degli Abiti",
+      "tipo": "Fisico",
+      "hp": 9,
+      "lib": 3,
+      "contatto": null,
+      "desc": "{N} aggancia gli abiti e tira con forza strappandoti la stoffa di dosso prima di colpirti col piatto di **{EW}**.",
+      "descs": [
+        "**{N}** afferra la tua camicia e la lacera di netto per umiliarti e spezzarti la difesa, lasciandoti scoperto all'aria fredda.",
+        "Con un gesto brusco **{N}** taglia cinghie e bottoni usando **{EW}**, poi ti spinge via ridendo."
+      ]
+    },
+    {
+      "nome": "Bavaglio & Testata Secca",
+      "tipo": "Vincolo",
+      "hp": 10,
+      "lib": 0,
+      "contatto": null,
+      "stato": {
+        "nome": "Shock",
+        "turni": 1,
+        "prob": 40
+      },
+      "desc": "{N} ti afferra per il bavero e ti molla una spallata brutale seguita da una stretta di cuoio sulla bocca per zittirti.",
+      "descs": [
+        "Un urto pesante di **{N}** ti annebbia la vista per un attimo mentre ti stringe il bavaglio ruvido attorno alla mascella: «Zitto!»",
+        "**{N}** ti schiaccia contro il legno tenendoti la testa ferma con un ghigno feroce: nessun atto sessuale, solo forza bruta e disciplina."
+      ]
+    },
+    {
+      "nome": "Spazzata di Ferro alle Caviglie",
+      "tipo": "Fisico",
+      "hp": 13,
+      "lib": 0,
+      "contatto": null,
+      "desc": "{N} fa roteare **{EW}** rasoterra colpendoti agli stinchi e facendoti battere pesantemente i gomiti a terra.",
+      "descs": [
+        "Un colpo basso con **{EW}** ti sega l'appoggio: cadi duro sul selciato mentre **{N}** avanza per finire il lavoro.",
+        "**{N}** mira deciso alle gambe con **{EW}**, spezzandoti l'equilibrio in un tonfo secco."
+      ]
+    },
+    {
+      "nome": "Serrata al Collare Spezzato",
+      "tipo": "Vincolo",
+      "hp": 9,
+      "lib": 0,
+      "contatto": "guinzaglio_stretto",
+      "desc": "{N} infila due dita nel ferro del tuo collare strattonandoti in avanti fino a toglierti il respiro.",
+      "descs": [
+        "Il metallo del collare ti schiaccia la trachea quando **{N}** lo afferra con rabbia trascinandoti a terra davanti a sé.",
+        "**{N}** tira secco sul collare spezzato facendoti incespicare sui gomiti: puro dominio fisico e zero scampo."
+      ]
+    }
+  ],
+  "donna_nonsex": [
+    {
+      "nome": "Frustata Secca sulle Spalle",
+      "tipo": "Vincolo",
+      "hp": 10,
+      "lib": 3,
+      "contatto": "spanking_aperto",
+      "desc": "{N} fa fischiare **{EW}** colpendoti secca sulla schiena e sui fianchi con precisione spietata.",
+      "descs": [
+        "Un sibilo rapido di **{EW}** ti lascia una striscia rovente sulle spalle: **{N}** sorride fredda tenendo la distanza.",
+        "**{N}** colpisce con crudeltà secca usando **{EW}**, lasciandoti senza fiato e con la pelle in fiamme."
+      ]
+    },
+    {
+      "nome": "Legatura Rapida ai Polsi",
+      "tipo": "Vincolo",
+      "hp": 7,
+      "lib": 0,
+      "contatto": "vincolo_muro",
+      "stato": {
+        "nome": "Legato",
+        "turni": 1,
+        "prob": 60
+      },
+      "desc": "{N} fa scorrere la fune stretta sui tuoi polsi bloccandoti le braccia dietro la schiena con abilità fulminea.",
+      "descs": [
+        "In due giri veloci **{N}** serra i tuoi polsi dietro i reni immobilizzandoti contro il muro: «Impara a tenere ferme le mani.»",
+        "Le cinghie di **{N}** si chiudono strette sui tuoi polsi togliendoti subito ogni leva per contrattaccare."
+      ]
+    },
+    {
+      "nome": "Calcio Rotante & Spazzata",
+      "tipo": "Fisico",
+      "hp": 12,
+      "lib": 0,
+      "contatto": null,
+      "desc": "{N} ruota sugli stivali e ti scarica un calcio secco sul fianco seguendolo con un colpo di **{EW}**.",
+      "descs": [
+        "Lo stivale ferrato di **{N}** ti centra in pieno costato mandandoti a barcollare contro le casse.",
+        "Con agilità feroce **{N}** ti spazza via le caviglie facendoti crollare sulle ginocchia."
+      ]
+    },
+    {
+      "nome": "Tacco sulla Schiena",
+      "tipo": "Vincolo",
+      "hp": 9,
+      "lib": 0,
+      "contatto": "guinzaglio_stretto",
+      "desc": "{N} ti inchioda pancia a terra premendoti lo stivale tra le scapole con freddezza aristocratica.",
+      "descs": [
+        "«Giù, e non provare a rialzarti.» Il tacco di **{N}** ti preme duro sulla schiena bloccandoti sul pavimento umido.",
+        "**{N}** ti sottomette fisicamente col peso dello stivale sul dorso, lasciandoti a respirare la polvere."
+      ]
+    },
+    {
+      "nome": "Schiaffo Secco & Disarmo",
+      "tipo": "Fisico",
+      "hp": 10,
+      "lib": 0,
+      "contatto": null,
+      "desc": "{N} ti colpisce il volto col dorso della mano guantata mentre colpisce l'arma con **{EW}**.",
+      "descs": [
+        "Uno schiocco secco sulla guancia ti gira la testa di lato mentre **{N}** ti fissa con puro disprezzo.",
+        "Con rapidità letale **{N}** ti colpisce al viso e alle braccia, spezzando subito la tua guardia."
+      ]
+    },
+    {
+      "nome": "Fendente Taglia-Stoffa",
+      "tipo": "Fisico",
+      "hp": 10,
+      "lib": 2,
+      "contatto": null,
+      "desc": "{N} scatta di lato con **{EW}** recidendoti lacci e cuciture per indebolire la tua difesa.",
+      "descs": [
+        "Il colpo chirurgico di **{N}** squarcia gli abiti sulle tue spalle lasciandoti esposto all'aria fredda e ai suoi colpi.",
+        "**{N}** lacera le tue protezioni con un sorriso tagliente, senza scendere mai in giochi sessuali."
+      ]
+    }
+  ]
+}

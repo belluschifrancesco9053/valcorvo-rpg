@@ -479,7 +479,7 @@
       },
       {
         "id": "mag_rossa_sconfitta_sera",
-        "titolo": "Implora Sera (Fata Oscura) di aiutarti a scappare!",
+        "titolo": "Implora Sera (Demone del Marchio) di aiutarti a scappare!",
         "sub": "Non è gratis: in base al suo Mood può pretendere un favore, lasciarti un sigillo sui vestiti o rifiutare!",
         "effetti": {
           "hard_escape": {
@@ -698,7 +698,7 @@
       },
       {
         "id": "ponte_cattura_guardia_sera",
-        "titolo": "Implora Sera (Fata Oscura) di aiutarti a scappare!",
+        "titolo": "Implora Sera (Demone del Marchio) di aiutarti a scappare!",
         "sub": "Non è gratis: in base al suo Mood può pretendere un favore, lasciarti un sigillo sui vestiti o rifiutare!",
         "effetti": {
           "hard_escape": {
@@ -1006,7 +1006,7 @@
       },
       {
         "id": "bagni_sconfitta_sera",
-        "titolo": "Implora Sera (Fata Oscura) di aiutarti a scappare!",
+        "titolo": "Implora Sera (Demone del Marchio) di aiutarti a scappare!",
         "sub": "Non è gratis: in base al suo Mood può pretendere un favore, lasciarti un sigillo sui vestiti o rifiutare!",
         "effetti": {
           "hard_escape": {
@@ -1119,7 +1119,7 @@
       },
       {
         "id": "boss_marrok_sconfitta_sera",
-        "titolo": "Implora Sera (Fata Oscura) di aiutarti a scappare!",
+        "titolo": "Implora Sera (Demone del Marchio) di aiutarti a scappare!",
         "sub": "Non è gratis: in base al suo Mood può pretendere un favore, lasciarti un sigillo sui vestiti o rifiutare!",
         "effetti": {
           "hard_escape": {

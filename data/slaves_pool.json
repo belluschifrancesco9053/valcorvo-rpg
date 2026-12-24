@@ -15,7 +15,8 @@
     "equip_init": {
       "gambe": "calze_rete",
       "castita": "gabbia_castita"
-    }
+    },
+    "carattere": "Timida"
   },
   {
     "id": "sch_kuro",
@@ -34,7 +35,8 @@
       "viso": "maschera_pet",
       "polsi": "guanti_zampa",
       "posteriore": "plug_coda_volpe"
-    }
+    },
+    "carattere": "Masochista"
   },
   {
     "id": "sch_elena",
@@ -53,7 +55,8 @@
       "torace": "finimenti_pony",
       "bocca": "briglia_morso_pony",
       "posteriore": "plug_coda_equina"
-    }
+    },
+    "carattere": "Stoica"
   },
   {
     "id": "sch_mira",
@@ -71,7 +74,8 @@
     "equip_init": {
       "torace": "camice_aperto",
       "collo": "collare_ferro"
-    }
+    },
+    "carattere": "Ribelle"
   },
   {
     "id": "sch_selene",
@@ -89,7 +93,8 @@
     "equip_init": {
       "torace": "suora_tunica",
       "viso": "suora_velo"
-    }
+    },
+    "carattere": "Timida"
   },
   {
     "id": "sch_dante",
@@ -107,7 +112,8 @@
     "equip_init": {
       "collo": "collare_ferro",
       "polsi": "manette_acciaio"
-    }
+    },
+    "carattere": "Stoica"
   },
   {
     "id": "sch_kiara",
@@ -126,7 +132,8 @@
       "torace": "bunny_body",
       "viso": "bunny_orecchie",
       "posteriore": "bunny_coda_plug"
-    }
+    },
+    "carattere": "Provocante"
   },
   {
     "id": "sch_milo",
@@ -144,7 +151,8 @@
     "equip_init": {
       "gambe": "calze_rete",
       "collo": "collare_ferro"
-    }
+    },
+    "carattere": "Timida"
   },
   {
     "id": "sch_iris",
@@ -162,7 +170,8 @@
     "equip_init": {
       "torace": "maid_abito",
       "viso": "maid_cerchietto"
-    }
+    },
+    "carattere": "Timida"
   },
   {
     "id": "sch_branko",
@@ -180,7 +189,8 @@
     "equip_init": {
       "torace": "finimenti_pony",
       "bocca": "briglia_morso_pony"
-    }
+    },
+    "carattere": "Stoica"
   },
   {
     "id": "sch_nina",
@@ -199,7 +209,8 @@
       "viso": "maschera_pet",
       "collo": "guinzaglio_corto_pet",
       "gambe": "ginocchiere_pet"
-    }
+    },
+    "carattere": "Masochista"
   },
   {
     "id": "sch_valerio",
@@ -216,7 +227,8 @@
     "note": "Fino a ieri prestava denaro ai mercanti; oggi è venduto col collare e sa far fruttare ogni moneta.",
     "equip_init": {
       "collo": "collare_ferro"
-    }
+    },
+    "carattere": "Timida"
   },
   {
     "id": "sch_vera",
@@ -234,7 +246,8 @@
     "equip_init": {
       "torace": "mistress_corsetto",
       "polsi": "manette_acciaio"
-    }
+    },
+    "carattere": "Ribelle"
   },
   {
     "id": "sch_tobia",
@@ -252,7 +265,8 @@
     "equip_init": {
       "collo": "guinzaglio_corto_pet",
       "posteriore": "plug_coda_volpe"
-    }
+    },
+    "carattere": "Masochista"
   },
   {
     "id": "sch_clelia",
@@ -269,7 +283,8 @@
     "note": "Fianchi ipnotici e catenelle d'argento sulla pelle ambrata: incanta tutta la sala in tre minuti.",
     "equip_init": {
       "intimo": "perizoma_catene"
-    }
+    },
+    "carattere": "Provocante"
   },
   {
     "id": "sch_soren",
@@ -286,7 +301,8 @@
     "note": "Conosce unguenti afrodisiaci e tonici da banco: utilissimo nella Sala Clinica del Covo.",
     "equip_init": {
       "torace": "camice_aperto"
-    }
+    },
+    "carattere": "Stoica"
   },
   {
     "id": "sch_gaia",
@@ -303,7 +319,8 @@
     "note": "Cicatrici sottili sulle cosce e cuore da leonessa: imbattibile nelle sfide della Fossa.",
     "equip_init": {
       "torace": "imbracatura_cuoio"
-    }
+    },
+    "carattere": "Ribelle"
   },
   {
     "id": "sch_nico",
@@ -321,7 +338,8 @@
     "equip_init": {
       "torace": "catsuit_latex",
       "castita": "gabbia_castita"
-    }
+    },
+    "carattere": "Provocante"
   },
   {
     "id": "sch_greta",
@@ -338,7 +356,8 @@
     "note": "Mani d'oro sul cuoio e sulla seta, ma trema tutta appena le stringi un corsetto stretto.",
     "equip_init": {
       "torace": "corsetto_cuoio"
-    }
+    },
+    "carattere": "Timida"
   },
   {
     "id": "sch_alessio",
@@ -356,7 +375,8 @@
     "equip_init": {
       "polsi": "manette_acciaio",
       "bocca": "bavaglio_sfera"
-    }
+    },
+    "carattere": "Ribelle"
   },
   {
     "id": "sch_noemi",
@@ -374,7 +394,8 @@
     "equip_init": {
       "torace": "finimenti_pony",
       "posteriore": "plug_coda_equina"
-    }
+    },
+    "carattere": "Stoica"
   },
   {
     "id": "sch_yuri",
@@ -392,7 +413,8 @@
     "equip_init": {
       "torace": "rigger_kimono",
       "collo": "rigger_collo"
-    }
+    },
+    "carattere": "Masochista"
   },
   {
     "id": "sch_amara",
@@ -410,7 +432,8 @@
     "equip_init": {
       "torace": "suora_tunica",
       "collo": "collare_ferro"
-    }
+    },
+    "carattere": "Stoica"
   },
   {
     "id": "sch_rocco",
@@ -427,7 +450,8 @@
     "note": "Braccia d'acciaio e collare pesante: incassa colpi spaventosi senza battere ciglio.",
     "equip_init": {
       "collo": "collare_ferro"
-    }
+    },
+    "carattere": "Stoica"
   },
   {
     "id": "sch_bianca",
@@ -445,7 +469,8 @@
     "equip_init": {
       "torace": "camice_aperto",
       "intimo": "perizoma_pizzo"
-    }
+    },
+    "carattere": "Provocante"
   },
   {
     "id": "sch_liam",
@@ -463,7 +488,8 @@
     "equip_init": {
       "viso": "bunny_orecchie",
       "posteriore": "bunny_coda_plug"
-    }
+    },
+    "carattere": "Timida"
   },
   {
     "id": "sch_sasha",
@@ -481,7 +507,8 @@
     "equip_init": {
       "torace": "corazza_canale",
       "polsi": "manette_acciaio"
-    }
+    },
+    "carattere": "Ribelle"
   },
   {
     "id": "sch_matteo",
@@ -499,7 +526,8 @@
     "equip_init": {
       "collo": "collare_ferro",
       "castita": "gabbia_castita"
-    }
+    },
+    "carattere": "Ribelle"
   },
   {
     "id": "sch_morgana",
@@ -517,7 +545,8 @@
     "equip_init": {
       "torace": "catsuit_latex",
       "intimo": "perizoma_catene"
-    }
+    },
+    "carattere": "Provocante"
   },
   {
     "id": "sch_elias",
@@ -535,6 +564,341 @@
     "equip_init": {
       "intimo": "perizoma_catene",
       "collo": "collare_ferro"
+    },
+    "carattere": "Provocante"
+  },
+  {
+    "id": "sch_dalia",
+    "nome": "Dalia, Hucow della Darsena",
+    "archetipo": "Hucow",
+    "genere": "donna",
+    "carattere": "Provocante",
+    "prezzo": 235,
+    "forza": 11,
+    "magia": 10,
+    "obbedienza": 74,
+    "stress": 8,
+    "rango": "prigioniera",
+    "ruolo": "Stalla Hucow / Cortile",
+    "lactating": true,
+    "note": "Curve generose, campanaccio al collo e Siero di Lattazione già attivo: produce Latte Caldo fin dal primo giorno!",
+    "equip_init": {
+      "collo": "hcw_campanaccio"
+    }
+  },
+  {
+    "id": "sch_marco",
+    "nome": "Marco, Toro da Mungitura",
+    "archetipo": "Toro Hucow",
+    "genere": "uomo",
+    "carattere": "Stoica",
+    "prezzo": 240,
+    "forza": 17,
+    "magia": 8,
+    "obbedienza": 64,
+    "stress": 12,
+    "rango": "prigioniera",
+    "ruolo": "Stalla Hucow / Fossa",
+    "note": "Fisico scolpito abituato alla cavallina e al milker: fonte abbondante di Essenza Maschile.",
+    "equip_init": {
+      "torace": "hcb_harness"
+    }
+  },
+  {
+    "id": "sch_ettore",
+    "nome": "Ettore, Ex-Ufficiale Caduto",
+    "archetipo": "Militare Sub",
+    "genere": "uomo",
+    "carattere": "Ribelle",
+    "prezzo": 265,
+    "forza": 18,
+    "magia": 9,
+    "obbedienza": 46,
+    "stress": 18,
+    "rango": "prigioniera",
+    "ruolo": "Scorta / Fossa / Disciplina",
+    "note": "Fiero ex-capitano finito in debito: piegarlo con frusta e gabbia dà un gusto impagabile.",
+    "equip_init": {}
+  },
+  {
+    "id": "sch_claudio",
+    "nome": "Claudio, Servo Incatenato",
+    "archetipo": "Prigioniero",
+    "genere": "uomo",
+    "carattere": "Masochista",
+    "prezzo": 185,
+    "forza": 14,
+    "magia": 10,
+    "obbedienza": 76,
+    "stress": 10,
+    "rango": "prigioniera",
+    "ruolo": "Covo / Cortile",
+    "note": "Adora il peso del ferro e le frustate: più lo punisci più sorride lucido di Subspace.",
+    "equip_init": {
+      "collo": "prg_collare"
+    }
+  },
+  {
+    "id": "sch_flavio",
+    "nome": "Flavio, Gimp Silenzioso",
+    "archetipo": "Gimp",
+    "genere": "uomo",
+    "carattere": "Stoica",
+    "prezzo": 250,
+    "forza": 15,
+    "magia": 12,
+    "obbedienza": 82,
+    "stress": 6,
+    "rango": "prigioniera",
+    "ruolo": "Salone VIP / Mobili Umani",
+    "note": "Addestrato a stare immobile per ore come sgabello o poggiapiedi vivo nel Salone Privé.",
+    "equip_init": {
+      "viso": "cappuccio_latex"
+    }
+  },
+  {
+    "id": "sch_samuele",
+    "nome": "Samuele, Pup Obbediente",
+    "archetipo": "Pet Umano",
+    "genere": "uomo",
+    "carattere": "Timida",
+    "prezzo": 195,
+    "forza": 13,
+    "magia": 11,
+    "obbedienza": 79,
+    "stress": 9,
+    "rango": "prigioniera",
+    "ruolo": "Petplay / Taverna",
+    "note": "Si mette subito a quattro zampe al primo fischio, scodinzolando col plug ben stretto.",
+    "equip_init": {
+      "collo": "pup_collare",
+      "posteriore": "plug_coda_volpe"
+    }
+  },
+  {
+    "id": "sch_angel",
+    "nome": "Angel, Sissy Principessa in Pizzo",
+    "archetipo": "Femboy",
+    "genere": "uomo",
+    "carattere": "Provocante",
+    "prezzo": 255,
+    "forza": 8,
+    "magia": 16,
+    "obbedienza": 85,
+    "stress": 6,
+    "rango": "prigioniera",
+    "ruolo": "Club VIP / Mungitura Prostatica",
+    "fem": 85,
+    "note": "Viso d'angelo, gabbietta rosa perlato e parigine di pizzo: incassa mance folli sul Palco e viene solo prostatico!",
+    "equip_init": {
+      "castita": "gabbia_fb_micro_rosa",
+      "gambe": "fbp_calze"
+    }
+  },
+  {
+    "id": "sch_noah",
+    "nome": "Noah, Camerierina Sissy",
+    "archetipo": "Femboy",
+    "genere": "uomo",
+    "carattere": "Timida",
+    "prezzo": 215,
+    "forza": 9,
+    "magia": 13,
+    "obbedienza": 80,
+    "stress": 8,
+    "rango": "prigioniera",
+    "ruolo": "Taverna / Salone VIP",
+    "fem": 72,
+    "note": "Arrossisce ogni volta che gli sollevi il grembiulino da maid mostrando la gabbietta trasparente.",
+    "equip_init": {
+      "torace": "fbm_abito",
+      "castita": "gabbia_fb_cristallo"
+    }
+  },
+  {
+    "id": "sch_kiki",
+    "nome": "Kiki, Coniglietto del Privé",
+    "archetipo": "Femboy",
+    "genere": "uomo",
+    "carattere": "Masochista",
+    "prezzo": 240,
+    "forza": 10,
+    "magia": 15,
+    "obbedienza": 77,
+    "stress": 9,
+    "rango": "prigioniera",
+    "ruolo": "Club / Cortile / Cavallina",
+    "fem": 78,
+    "note": "Tacchi vertiginosi, orecchie lucide e una resistenza assurda alla Fuck Machine e allo spanking.",
+    "equip_init": {
+      "viso": "fbb_orecchie",
+      "castita": "gabbia_fb_cuore"
+    }
+  },
+  {
+    "id": "sch_leo",
+    "nome": "Leo, Collegiale Sissy Ribelle",
+    "archetipo": "Femboy",
+    "genere": "uomo",
+    "carattere": "Ribelle",
+    "prezzo": 225,
+    "forza": 11,
+    "magia": 14,
+    "obbedienza": 55,
+    "stress": 14,
+    "rango": "prigioniera",
+    "ruolo": "Sissy Walk / Covo",
+    "fem": 65,
+    "note": "Fa il duro finché non gli chiudi il lucchetto della gabbia e non lo mandi in minigonna davanti agli ospiti.",
+    "equip_init": {
+      "gambe": "fbc_gonna",
+      "castita": "gabbia_fb_micro_nera"
+    }
+  },
+  {
+    "id": "sch_lilith",
+    "nome": "Lilith, Cortigiana Futa della Corte",
+    "archetipo": "Futa Cortigiana",
+    "genere": "futa",
+    "carattere": "Provocante",
+    "prezzo": 310,
+    "forza": 14,
+    "magia": 18,
+    "obbedienza": 74,
+    "stress": 8,
+    "rango": "prigioniera",
+    "ruolo": "Club VIP / Essenza Pregiata",
+    "note": "Seno prosperoso e membro teso sempre pronto: versatile sia da dominante in Sessione Privata sia sulla cavallina.",
+    "equip_init": {
+      "torace": "harem_velo_torace"
+    }
+  },
+  {
+    "id": "sch_astra",
+    "nome": "Astra, Valchiria Futa dell'Arena",
+    "archetipo": "Futa Gladiatrice",
+    "genere": "futa",
+    "carattere": "Ribelle",
+    "prezzo": 340,
+    "forza": 20,
+    "magia": 13,
+    "obbedienza": 52,
+    "stress": 15,
+    "rango": "prigioniera",
+    "ruolo": "Scorta / Fossa / Dominio",
+    "note": "Alta, muscolosa e focosa: in scorta fa strage di nemici e in alcova sa sia prendere sia sottomettere.",
+    "equip_init": {
+      "torace": "corazza_canale"
+    }
+  },
+  {
+    "id": "sch_chloe",
+    "nome": "Chloe, Hucow Futa da Mungitura",
+    "archetipo": "Futa Hucow",
+    "genere": "futa",
+    "carattere": "Timida",
+    "prezzo": 325,
+    "forza": 12,
+    "magia": 15,
+    "obbedienza": 80,
+    "stress": 7,
+    "rango": "prigioniera",
+    "ruolo": "Stalla Hucow (Latte + Essenza!)",
+    "lactating": true,
+    "note": "Il sogno di ogni alchimista: produce sia **Latte Caldo Hucow** dal seno sia **Essenza Pregiata** sulla cavallina!",
+    "equip_init": {
+      "collo": "hcw_campanaccio"
+    }
+  },
+  {
+    "id": "sch_raven",
+    "nome": "Raven, Mistress Futa in Latex",
+    "archetipo": "Futa Dominante",
+    "genere": "futa",
+    "carattere": "Stoica",
+    "prezzo": 350,
+    "forza": 17,
+    "magia": 16,
+    "obbedienza": 60,
+    "stress": 10,
+    "rango": "prigioniera",
+    "ruolo": "Sessione Sub / Club VIP",
+    "note": "Perfetta se vuoi farti legare e dominare da una Futa in Sessione Privata modalità Sub, oppure piegarla in castità!",
+    "equip_init": {
+      "torace": "catsuit_latex"
+    }
+  },
+  {
+    "id": "sch_zoe",
+    "nome": "Zoe, Coniglietta Futa in Gabbietta",
+    "archetipo": "Futa Coniglietta",
+    "genere": "futa",
+    "carattere": "Masochista",
+    "prezzo": 295,
+    "forza": 11,
+    "magia": 16,
+    "obbedienza": 82,
+    "stress": 7,
+    "rango": "prigioniera",
+    "ruolo": "Club / Mungitura Prostatica",
+    "note": "Gode da impazzire quando resta chiusa in gabbietta trasparente sotto il body da coniglietta!",
+    "equip_init": {
+      "torace": "bunny_body",
+      "castita": "gabbia_fb_cristallo"
+    }
+  },
+  {
+    "id": "sch_medea",
+    "nome": "Medea, Sacerdotessa Futa dell'Eclissi",
+    "archetipo": "Futa Arcanista",
+    "genere": "futa",
+    "carattere": "Stoica",
+    "prezzo": 330,
+    "forza": 13,
+    "magia": 21,
+    "obbedienza": 66,
+    "stress": 10,
+    "rango": "prigioniera",
+    "ruolo": "Scorta Magica / Rituali",
+    "note": "Incantatrice del sangue che unisce potere arcano e desiderio bruciante in ogni sessione.",
+    "equip_init": {
+      "torace": "sac_veste"
+    }
+  },
+  {
+    "id": "sch_naomi",
+    "nome": "Naomi, Bambola Futa di Porcellana",
+    "archetipo": "Futa Doll",
+    "genere": "futa",
+    "carattere": "Timida",
+    "prezzo": 305,
+    "forza": 10,
+    "magia": 17,
+    "obbedienza": 86,
+    "stress": 6,
+    "rango": "prigioniera",
+    "ruolo": "Salone VIP / Cortile #5",
+    "note": "Silenziosa e scolpita come una statua vivente: i nobili pagano oro sonante per ammirarla in cortile.",
+    "equip_init": {
+      "viso": "dll_maschera"
+    }
+  },
+  {
+    "id": "sch_vyra",
+    "nome": "Vyra, Corsara Futa dei Moli",
+    "archetipo": "Futa Corsara",
+    "genere": "futa",
+    "carattere": "Provocante",
+    "prezzo": 315,
+    "forza": 16,
+    "magia": 14,
+    "obbedienza": 68,
+    "stress": 11,
+    "rango": "prigioniera",
+    "ruolo": "Scorta / Taverna / Cortile",
+    "note": "Lingua lunga, stivali alti e fame inesauribile: pronta a tutto sia in battaglia sia tra le lenzuola.",
+    "equip_init": {
+      "torace": "cors_giubba"
     }
   }
 ]

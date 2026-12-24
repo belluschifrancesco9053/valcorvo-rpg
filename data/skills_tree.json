@@ -1,0 +1,759 @@
+{
+  "class_passives": {
+    "ombra": {
+      "nome": "Passo d'Ombra dei Vicoli",
+      "desc": "+10% Fuga dagli scontri multipli, +2 SPD e +10% danni con Lame e Guanti."
+    },
+    "cavaliere": {
+      "nome": "Baluardo d'Ossidiana",
+      "desc": "+15% HP massimi effettivi, -12% danni fisici subiti e +10% danni con Spade e Mazze."
+    },
+    "arcanista": {
+      "nome": "Eco del Marchio Spezzato",
+      "desc": "+2 MP rigenerati a fine turno, +15% efficacia Magie d'Ombra e -15% resistenza nemica."
+    },
+    "devoto": {
+      "nome": "Estasi della Catena",
+      "desc": "+3 EP base, +12% Libido inflitta con mosse BDSM/Vincoli e +10% efficacia Fruste."
+    },
+    "inquisitore": {
+      "nome": "Sentenza del Ferro",
+      "desc": "+3 Dom iniziali nei preludi, +15% probabilità di Vincolo/Bavaglio e +20% Timore guadagnato."
+    },
+    "cortigiano": {
+      "nome": "Grazia Proibita",
+      "desc": "+25% mance in Taverna/Club/Commissioni, +3 EP e bonus adattivo allo stile (Sissy / Seduttrice / Libertino)."
+    }
+  },
+  "branches": [
+    {
+      "slot": "b1",
+      "variants": {
+        "acciaio": {
+          "id": "acciaio",
+          "nome": "Acciaio & Impatto",
+          "ico": "⚔",
+          "desc": "Padronanza di tutte le 5 categorie d'arma, rottura guardia e strappo abiti.",
+          "nodes": [
+            {
+              "id": "acc_1",
+              "tier": 1,
+              "cost": 1,
+              "req": null,
+              "nome": "Presa Ferma",
+              "desc": "+4 ATK base e +10% efficacia per spezzare le prese nemiche.",
+              "fx": {
+                "atk": 4,
+                "breakFree": 10
+              }
+            },
+            {
+              "id": "acc_2",
+              "tier": 2,
+              "cost": 1,
+              "req": "acc_1",
+              "nome": "Filo che Lacera",
+              "desc": "+20% probabilità extra di strappare/danneggiare gli abiti avversari con attacchi fisici.",
+              "fx": {
+                "ripBonus": 20,
+                "atk": 3
+              }
+            },
+            {
+              "id": "acc_3",
+              "tier": 3,
+              "cost": 1,
+              "req": "acc_2",
+              "nome": "Contrattacco in Guardia",
+              "desc": "Quando usi Guardia & Respiro, riduci il danno di un ulteriore 15% e recuperi +6 MP extra.",
+              "fx": {
+                "guardMp": 6,
+                "def": 3
+              }
+            },
+            {
+              "id": "acc_4",
+              "tier": 4,
+              "cost": 2,
+              "req": "acc_3",
+              "nome": "Maestro d'Armi dei Bassifondi",
+              "desc": "+18% danni fisici con qualsiasi arma equipaggiata e +4 SPD.",
+              "fx": {
+                "weaponDmgPct": 18,
+                "spd": 4
+              }
+            },
+            {
+              "id": "acc_k",
+              "tier": 5,
+              "cost": 3,
+              "req": "acc_4",
+              "keystone": true,
+              "nome": "KEYSTONE: Carne di Ferro",
+              "desc": "PRO: -30% danni HP subiti e +8 ATK · CONTRO: -15% sensibilità/EP in lotta.",
+              "fx": {
+                "dmgTakenPct": -30,
+                "atk": 8,
+                "epPct": -15
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "b2",
+      "variants": {
+        "stile_dom": {
+          "id": "stile_dom",
+          "nome": "Padrone & Disciplina",
+          "ico": "👑",
+          "desc": "Dominio puro, vincoli più lunghi, fruste, strap-on e Timore in città.",
+          "nodes": [
+            {
+              "id": "dom_1",
+              "tier": 1,
+              "cost": 1,
+              "req": null,
+              "nome": "Voce d'Autorità",
+              "desc": "+12% danni/libido sulle mosse Dom e +25% Timore guadagnato dagli scontri.",
+              "fx": {
+                "domDmgPct": 12,
+                "timorePct": 25
+              }
+            },
+            {
+              "id": "dom_2",
+              "tier": 2,
+              "cost": 1,
+              "req": "dom_1",
+              "nome": "Nodi Serrati",
+              "desc": "I tuoi vincoli e bavagli hanno +1 turno di durata (60% prob.) e +3 Dom base.",
+              "fx": {
+                "bindExtend": 60,
+                "dom": 3
+              }
+            },
+            {
+              "id": "dom_3",
+              "tier": 3,
+              "cost": 1,
+              "req": "dom_2",
+              "nome": "Schiocco Sovrano",
+              "desc": "+20% danni e Libido con Fruste, Scudisci, Catene e Strap-on.",
+              "fx": {
+                "whipStraponPct": 20,
+                "ep": 3
+              }
+            },
+            {
+              "id": "dom_4",
+              "tier": 4,
+              "cost": 2,
+              "req": "dom_3",
+              "nome": "Ombra del Keyholder",
+              "desc": "-12% prezzi in tutti i negozi e +15% paga nelle Commissioni Dom.",
+              "fx": {
+                "shopDisc": 12,
+                "commDomPct": 15
+              }
+            },
+            {
+              "id": "dom_k",
+              "tier": 5,
+              "cost": 3,
+              "req": "dom_4",
+              "keystone": true,
+              "nome": "KEYSTONE: Pugno di Ferro",
+              "desc": "PRO: +30% danni/libido Dom e +5 DEF · CONTRO: -20% bonus difensivo in Subspace.",
+              "fx": {
+                "domDmgPct": 30,
+                "def": 5,
+                "subPenalty": 20
+              }
+            }
+          ]
+        },
+        "stile_sub": {
+          "id": "stile_sub",
+          "nome": "Resa & Masochismo",
+          "ico": "🔥",
+          "desc": "Subspace precoce, castità a lungo termine, piercing e rigenerazione dal dolore.",
+          "nodes": [
+            {
+              "id": "sub_1",
+              "tier": 1,
+              "cost": 1,
+              "req": null,
+              "nome": "Respiro Caldo",
+              "desc": "Entri in Subspace già dal 55% di Voglia (anziché 66%) e +3 EP.",
+              "fx": {
+                "earlySub": 11,
+                "ep": 3
+              }
+            },
+            {
+              "id": "sub_2",
+              "tier": 2,
+              "cost": 1,
+              "req": "sub_1",
+              "nome": "Endorfine Scarlatte",
+              "desc": "+8 HP e +4 MP rigenerati extra a fine turno quando sei in Subspace.",
+              "fx": {
+                "subRegenHp": 8,
+                "subRegenMp": 4
+              }
+            },
+            {
+              "id": "sub_3",
+              "tier": 3,
+              "cost": 1,
+              "req": "sub_2",
+              "nome": "Febbre della Gabbia",
+              "desc": "+2 EP per ogni giorno consecutivo chiuso in castità (fino a +12 EP) e +20% XP Sub.",
+              "fx": {
+                "chastityDayEp": 2,
+                "subXpPct": 20
+              }
+            },
+            {
+              "id": "sub_4",
+              "tier": 4,
+              "cost": 2,
+              "req": "sub_3",
+              "nome": "Dolore in Estasi",
+              "desc": "Converte i piercing/colpi subiti in EP bonus e +15% paga Commissioni Sub.",
+              "fx": {
+                "pierceEp": 15,
+                "commSubPct": 15
+              }
+            },
+            {
+              "id": "sub_k",
+              "tier": 5,
+              "cost": 3,
+              "req": "sub_4",
+              "keystone": true,
+              "nome": "KEYSTONE: Dipendenza dal Filo",
+              "desc": "PRO: +45% EP e cura extra in Subspace · CONTRO: +25% danni subiti quando sei Freddo (0–25% Voglia).",
+              "fx": {
+                "subEpPct": 45,
+                "subRegenHp": 6,
+                "coldDmgTaken": 25
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "b3",
+      "variants": {
+        "seduzione_std": {
+          "id": "seduzione_std",
+          "nome": "Seduzione & Carisma",
+          "ico": "💋",
+          "desc": "Potere erotico, mance in Taverna/Club e fuga dalle celle tramite seduzione.",
+          "nodes": [
+            {
+              "id": "sed_1",
+              "tier": 1,
+              "cost": 1,
+              "req": null,
+              "nome": "Sguardo Magnetico",
+              "desc": "+4 EP base e +10% Libido inflitta con mosse Erotiche.",
+              "fx": {
+                "ep": 4,
+                "eroticPct": 10
+              }
+            },
+            {
+              "id": "sed_2",
+              "tier": 2,
+              "cost": 1,
+              "req": "sed_1",
+              "nome": "Fascino Notturno",
+              "desc": "+25% mance ed Oro guadagnati al Palco del Vizio, Taverna e Bisca.",
+              "fx": {
+                "tipsPct": 25
+              }
+            },
+            {
+              "id": "sed_3",
+              "tier": 3,
+              "cost": 1,
+              "req": "sed_2",
+              "nome": "Pelle Esposta",
+              "desc": "Quando combatti Scomposto o Nudo ottieni +20% EP e +3 SPD.",
+              "fx": {
+                "exposedEpPct": 20,
+                "spd": 3
+              }
+            },
+            {
+              "id": "sed_4",
+              "tier": 4,
+              "cost": 2,
+              "req": "sed_3",
+              "nome": "Lingua di Velluto",
+              "desc": "+30% probabilità di sedurre guardie/carcerieri per uscire da trappole o celle.",
+              "fx": {
+                "seduceEscape": 30,
+                "ep": 4
+              }
+            },
+            {
+              "id": "sed_k",
+              "tier": 5,
+              "cost": 3,
+              "req": "sed_4",
+              "keystone": true,
+              "nome": "KEYSTONE: Magnetismo Proibito",
+              "desc": "PRO: +35% Libido erotica e +40% mance · CONTRO: -10% DEF fisica.",
+              "fx": {
+                "eroticPct": 35,
+                "tipsPct": 40,
+                "defPct": -10
+              }
+            }
+          ]
+        },
+        "seduzione_sissy": {
+          "id": "seduzione_sissy",
+          "nome": "Seduzione, Sissy & Palco",
+          "ico": "🎀",
+          "desc": "Ramo mutato dallo stile Femboy/Sissy: tacchi, pizzi, gabbiette ed esposizione.",
+          "nodes": [
+            {
+              "id": "sis_1",
+              "tier": 1,
+              "cost": 1,
+              "req": null,
+              "nome": "Passo sui Tacchi",
+              "desc": "+5 EP e +3 SPD quando indossi calzature alte, parigine o Set Femboy/Sub.",
+              "fx": {
+                "ep": 5,
+                "sissySpd": 3
+              }
+            },
+            {
+              "id": "sis_2",
+              "tier": 2,
+              "cost": 1,
+              "req": "sis_1",
+              "nome": "Gioiello del Privé",
+              "desc": "+35% Oro in Club, Commissioni Sub e Sissy Walk.",
+              "fx": {
+                "tipsPct": 35,
+                "sissyWalkPct": 35
+              }
+            },
+            {
+              "id": "sis_3",
+              "tier": 3,
+              "cost": 1,
+              "req": "sis_2",
+              "nome": "Orgoglio della Gabbietta",
+              "desc": "Se porti una gabbia di castità guadagni +6 EP e +4 HP rigenerati in Subspace.",
+              "fx": {
+                "cageEp": 6,
+                "subRegenHp": 4
+              }
+            },
+            {
+              "id": "sis_4",
+              "tier": 4,
+              "cost": 2,
+              "req": "sis_3",
+              "nome": "Orgasmo Hands-Free",
+              "desc": "Le mosse di gola/anale/edging guadagnano +25% potenza e +35% seduzione in cella.",
+              "fx": {
+                "sissyMovePct": 25,
+                "seduceEscape": 35
+              }
+            },
+            {
+              "id": "sis_k",
+              "tier": 5,
+              "cost": 3,
+              "req": "sis_4",
+              "keystone": true,
+              "nome": "KEYSTONE: Regina di Velluto",
+              "desc": "PRO: +45% EP e +50% mance · CONTRO: -20% ATK fisico puro.",
+              "fx": {
+                "epPct": 45,
+                "tipsPct": 50,
+                "atkPct": -20
+              }
+            }
+          ]
+        },
+        "seduzione_futa": {
+          "id": "seduzione_futa",
+          "nome": "Carisma & Sovranità Futa",
+          "ico": "⚧",
+          "desc": "Dualità Futa: potenza erotica doppia, essenza pregiata e versatilità Dom/Sub.",
+          "nodes": [
+            {
+              "id": "fut_1",
+              "tier": 1,
+              "cost": 1,
+              "req": null,
+              "nome": "Dono Doppio",
+              "desc": "+5 EP e +12% efficacia sia su mosse Dom che Sub.",
+              "fx": {
+                "ep": 5,
+                "domDmgPct": 12,
+                "subMovePct": 12
+              }
+            },
+            {
+              "id": "fut_2",
+              "tier": 2,
+              "cost": 1,
+              "req": "fut_1",
+              "nome": "Essenza Pregiata",
+              "desc": "+30% valore di vendita di Essenza/Sperma e Latte Futa nel Covo/Laboratorio.",
+              "fx": {
+                "fluidValPct": 30
+              }
+            },
+            {
+              "id": "fut_3",
+              "tier": 3,
+              "cost": 1,
+              "req": "fut_2",
+              "nome": "Sguardo della Tentatrice",
+              "desc": "+25% mance al Club/Taverna e +3 MAG.",
+              "fx": {
+                "tipsPct": 25,
+                "mag": 3
+              }
+            },
+            {
+              "id": "fut_4",
+              "tier": 4,
+              "cost": 2,
+              "req": "fut_3",
+              "nome": "Dominio & Resa",
+              "desc": "+20% Libido inflitta e +15% efficacia per spezzare le prese.",
+              "fx": {
+                "eroticPct": 20,
+                "breakFree": 15
+              }
+            },
+            {
+              "id": "fut_k",
+              "tier": 5,
+              "cost": 3,
+              "req": "fut_4",
+              "keystone": true,
+              "nome": "KEYSTONE: Sovranità Carnale",
+              "desc": "PRO: +30% EP e +5 ATK/MAG · CONTRO: +20% Voglia subita per turno.",
+              "fx": {
+                "epPct": 30,
+                "atk": 5,
+                "mag": 5,
+                "selfLibTaken": 20
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "b4",
+      "variants": {
+        "marchio": {
+          "id": "marchio",
+          "nome": "Marchio d'Ossidiana & Sera",
+          "ico": "✦",
+          "desc": "Magia oscura, vincoli d'ombra e potenziamento di Sera (Succubus/Incubus/Futa).",
+          "nodes": [
+            {
+              "id": "mar_1",
+              "tier": 1,
+              "cost": 1,
+              "req": null,
+              "nome": "Vene d'Ossidiana",
+              "desc": "+15 MP massimi e +4 MAG.",
+              "fx": {
+                "mpMax": 15,
+                "mag": 4
+              }
+            },
+            {
+              "id": "mar_2",
+              "tier": 2,
+              "cost": 1,
+              "req": "mar_1",
+              "nome": "Richiamo Demoniaco",
+              "desc": "Sera guadagna +25% bonus Fiducia/Dominio e la sua forma grande potenzia i tuoi EP (+3).",
+              "fx": {
+                "seraBondPct": 25,
+                "seraEp": 3
+              }
+            },
+            {
+              "id": "mar_3",
+              "tier": 3,
+              "cost": 1,
+              "req": "mar_2",
+              "nome": "Mente Sigillata",
+              "desc": "+4 RES e -30% effetto di gas afrodisiaco/trappole magiche nei Dungeon.",
+              "fx": {
+                "res": 4,
+                "trapRes": 30
+              }
+            },
+            {
+              "id": "mar_4",
+              "tier": 4,
+              "cost": 2,
+              "req": "mar_3",
+              "nome": "Carezza della Coda",
+              "desc": "Le azioni di supporto di Sera in lotta curano anche +15 HP e +10 MP.",
+              "fx": {
+                "seraHeal": 15,
+                "seraMp": 10
+              }
+            },
+            {
+              "id": "mar_k",
+              "tier": 5,
+              "cost": 3,
+              "req": "mar_4",
+              "keystone": true,
+              "nome": "KEYSTONE: Patto con Sera",
+              "desc": "PRO: Sera è pronta 1 turno prima in lotta e +25% MAG · CONTRO: usare Sera costa 8 MP.",
+              "fx": {
+                "seraFast": 1,
+                "magPct": 25,
+                "seraCostMp": 8
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "b5",
+      "variants": {
+        "covo": {
+          "id": "covo",
+          "nome": "Signore del Covo & Alchimia",
+          "ico": "🏰",
+          "desc": "Gestione proprietà, rendite Cortile #5, fluidi, alchimia, addestramento e capienza.",
+          "nodes": [
+            {
+              "id": "cov_1",
+              "tier": 1,
+              "cost": 1,
+              "req": null,
+              "nome": "Zaino da Mercante",
+              "desc": "+5 slot Borsa attrezzi e +4 slot Vestiti di Scorta (utile per Fuck Machine/Sucker portatili!).",
+              "fx": {
+                "bagBonus": 5,
+                "wardBonus": 4
+              }
+            },
+            {
+              "id": "cov_2",
+              "tier": 2,
+              "cost": 1,
+              "req": "cov_1",
+              "nome": "Occhio del Mercante",
+              "desc": "+20% rendita giornaliera delle Sub e +20% prezzo vendita fluidi (Sperma/Latte/Squirt).",
+              "fx": {
+                "covoYieldPct": 20,
+                "fluidValPct": 20
+              }
+            },
+            {
+              "id": "cov_3",
+              "tier": 3,
+              "cost": 1,
+              "req": "cov_2",
+              "nome": "Mani Esperte",
+              "desc": "+25% velocità addestramento Sub e -25% stress se forzi a secco senza lubrificante.",
+              "fx": {
+                "trainPct": 25,
+                "dryStressRed": 25
+              }
+            },
+            {
+              "id": "cov_4",
+              "tier": 4,
+              "cost": 2,
+              "req": "cov_3",
+              "nome": "Distillatore Maestro",
+              "desc": "+1 dose bonus nel Laboratorio Alchemico e +25% incassi Cortile #5.",
+              "fx": {
+                "alchemyBonus": 1,
+                "yardYieldPct": 25
+              }
+            },
+            {
+              "id": "cov_k",
+              "tier": 5,
+              "cost": 3,
+              "req": "cov_4",
+              "keystone": true,
+              "nome": "KEYSTONE: Impero Sotterraneo",
+              "desc": "PRO: +40% rendite Covo/Cortile e +8 slot Borsa · CONTRO: +2 ENE consumata in lotta.",
+              "fx": {
+                "covoYieldPct": 40,
+                "yardYieldPct": 40,
+                "bagBonus": 8,
+                "combatEneAdd": 2
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slot": "b6",
+      "variants": {
+        "sopravvivenza_cnc": {
+          "id": "sopravvivenza_cnc",
+          "nome": "Sopravvivenza & Tabù",
+          "ico": "⛓",
+          "desc": "Per chi accetta il CNC o la vita Switch: resistere a trappole, sconfitte e vincoli.",
+          "nodes": [
+            {
+              "id": "cnc_1",
+              "tier": 1,
+              "cost": 1,
+              "req": null,
+              "nome": "Nervi d'Acciaio",
+              "desc": "-20% perdita d'oro e stress in seguito a sconfitte o sequenze CNC.",
+              "fx": {
+                "defeatLossRed": 20,
+                "res": 2
+              }
+            },
+            {
+              "id": "cnc_2",
+              "tier": 2,
+              "cost": 1,
+              "req": "cnc_1",
+              "nome": "Rabbia sull'Orlo",
+              "desc": "+18% danni contro nemici Sbilanciati, Legati o Bloccati.",
+              "fx": {
+                "vsBoundPct": 18
+              }
+            },
+            {
+              "id": "cnc_3",
+              "tier": 3,
+              "cost": 1,
+              "req": "cnc_2",
+              "nome": "Scassinatore Istintivo",
+              "desc": "+25% successo per liberarsi da trappole Dungeon, Fabbro e fughe dalle celle.",
+              "fx": {
+                "trapEsc": 25,
+                "breakFree": 12
+              }
+            },
+            {
+              "id": "cnc_4",
+              "tier": 4,
+              "cost": 2,
+              "req": "cnc_3",
+              "nome": "Resilienza Proibita",
+              "desc": "+25 HP massimi e -20% penalità di meteo estremo (Pioggia/Nebbia/Caldo).",
+              "fx": {
+                "hpMax": 25,
+                "weatherRed": 20
+              }
+            },
+            {
+              "id": "cnc_k",
+              "tier": 5,
+              "cost": 3,
+              "req": "cnc_4",
+              "keystone": true,
+              "nome": "KEYSTONE: Spirito Indomabile",
+              "desc": "PRO: Quando scendi sotto il 35% HP ottieni +35% ATK/EP · CONTRO: -10% mance passive.",
+              "fx": {
+                "lowHpSurge": 35,
+                "tipsPct": -10
+              }
+            }
+          ]
+        },
+        "presenza_volonta": {
+          "id": "presenza_volonta",
+          "nome": "Presenza & Volontà",
+          "ico": "🛡",
+          "desc": "Forza marziale e tempra mentale contro ogni avversario nei Bassifondi.",
+          "nodes": [
+            {
+              "id": "pre_1",
+              "tier": 1,
+              "cost": 1,
+              "req": null,
+              "nome": "Tempra dei Moli",
+              "desc": "+20 HP massimi e +2 DEF.",
+              "fx": {
+                "hpMax": 20,
+                "def": 2
+              }
+            },
+            {
+              "id": "pre_2",
+              "tier": 2,
+              "cost": 1,
+              "req": "pre_1",
+              "nome": "Colpo Deciso",
+              "desc": "+15% danni fisici e magici contro nemici con cui non usi mosse sessuali.",
+              "fx": {
+                "nonSexDmgPct": 15
+              }
+            },
+            {
+              "id": "pre_3",
+              "tier": 3,
+              "cost": 1,
+              "req": "pre_2",
+              "nome": "Passo Saldo",
+              "desc": "-20% penalità Meteo e -20% consumo ENE in viaggio.",
+              "fx": {
+                "weatherRed": 20,
+                "travelEneRed": 20
+              }
+            },
+            {
+              "id": "pre_4",
+              "tier": 4,
+              "cost": 2,
+              "req": "pre_3",
+              "nome": "Volontà d'Acciaio",
+              "desc": "+4 RES e +4 DEF permanenti.",
+              "fx": {
+                "res": 4,
+                "def": 4
+              }
+            },
+            {
+              "id": "pre_k",
+              "tier": 5,
+              "cost": 3,
+              "req": "pre_4",
+              "keystone": true,
+              "nome": "KEYSTONE: Campione di Kharven",
+              "desc": "PRO: +30 HP, +6 ATK, +6 DEF · CONTRO: -15% crescita XP Sub.",
+              "fx": {
+                "hpMax": 30,
+                "atk": 6,
+                "def": 6,
+                "subXpPct": -15
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

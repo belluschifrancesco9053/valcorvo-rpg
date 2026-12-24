@@ -6,7 +6,8 @@
     "impatto": "Impatto & Dolore",
     "edging": "Edging & Orgasmo",
     "pet": "Petplay & Ponyplay",
-    "medical": "Clinico & Medical"
+    "medical": "Clinico & Medical",
+    "sissy": "Femboy / Sissy & Prostatica"
   },
   "sub_profiles": {
     "prig_nira": {
@@ -462,6 +463,72 @@
       "elasticZone": "anale",
       "unlockMove": "sub_double_anal",
       "desc": "12 STEP AL LIMITE ASSOLUTO: due calibri insieme nello stesso anello anale! Richiede Anale Lv.7+, Asservimento 75%+, Fallo Alchemico XL (+ secondo Fallo o Strap-on Doppio se PG Donna), alta Elasticità e almeno 2 boccette di Lubrificante!"
+    },
+    {
+      "id": "femboy_sissy",
+      "nome": "🎀 Addestramento Femboy, Tacchi & Portamento",
+      "area": "sissy",
+      "steps": 5,
+      "energyCost": 18,
+      "minAreaLv": 0,
+      "minAsserv": 20,
+      "needsLube": false,
+      "reqTools": [],
+      "reqStraponIfFemale": false,
+      "furnitureId": null,
+      "basePain": 8,
+      "elasticZone": null,
+      "unlockMove": null,
+      "anatOnly": "male",
+      "femGain": 18,
+      "desc": "Addestra un uomo/Femboy a muoversi sui tacchi, posare in gabbietta e servire in abiti Sissy (+18% Fem & +Valore!)."
+    },
+    {
+      "id": "prostate_cage",
+      "nome": "🔒 Mungitura Prostatica Hands-Free (in Gabbietta)",
+      "area": "sissy",
+      "steps": 6,
+      "energyCost": 24,
+      "minAreaLv": 1,
+      "minAsserv": 35,
+      "needsLube": true,
+      "reqTools": [
+        "dildo_base",
+        "plug_piccolo",
+        "fm_compatta",
+        "fm_pesante",
+        "fm_doppia"
+      ],
+      "reqStraponIfFemale": false,
+      "furnitureId": null,
+      "basePain": 16,
+      "elasticZone": "anale",
+      "unlockMove": null,
+      "anatOnly": "male",
+      "femGain": 15,
+      "desc": "Porta un uomo o Futa chiuso in castità all'orgasmo prostatico hands-free (+Check Lubrificante 3/5 & +Essenza!)."
+    },
+    {
+      "id": "fuck_machine_auto",
+      "nome": "⚙ Sessione Automatica con Fuck Machine (0 ENE PG!)",
+      "area": "anale",
+      "steps": 6,
+      "energyCost": 26,
+      "minAreaLv": 0,
+      "minAsserv": 25,
+      "needsLube": true,
+      "reqTools": [
+        "fm_compatta",
+        "fm_pesante",
+        "fm_doppia"
+      ],
+      "reqStraponIfFemale": false,
+      "furnitureId": null,
+      "basePain": 18,
+      "elasticZone": "anale",
+      "unlockMove": null,
+      "pgEneFree": true,
+      "desc": "Lega la Sub davanti alla tua **Fuck Machine** (da Borsa o Baule): allena Elasticità & Anale senza stancare il PG! (Check Lubrificante 3/5)."
     }
   ],
   "step_prose": {
@@ -525,6 +592,14 @@
       "Dopo lo svuotamento clinico, afferri la sonda uretrale d'argento immersa nell'olio e la guidi con mano fermissima in profondità, strappando un brivido elettrico lungo tutto il bacino.",
       "Alterni metallo gelido e pressione profonda sui nervi interni (prostata / punto G), trasformando la vulnerabilità clinica in un'onda continua di resa e calore.",
       "Referto completato: il corpo di **{P}** è completamente aperto, obbediente e condizionato agli strumenti clinici!"
+    ],
+    "sissy": [
+      "Fai infilare a **{P}** tacchi lucidi e intimo sottile davanti allo specchio, correggendo la postura delle spalle e la curva della schiena con uno schiocco leggero sul fianco: «Pancia dentro, fianchi morbidi… guardati bene.»",
+      "Imponi a **{P}** di camminare avanti e indietro lungo la stanza sui tacchi alti con la schiena inarcata e gli occhi bassi, imparando a fermarsi in ginocchio al solo schiocco delle tue dita.",
+      "Fai sollevare l'orlo a **{P}** per esporre la gabbietta o l'inguine depilato allo specchio, costringendol{o/a} a ripetere con voce morbida e arresa il proprio ruolo di Sissy obbediente.",
+      "Posizioni **{P}** a quattro zampe sul cuscino imbottito e inizi a stimolare lentamente la prostata dall'interno tenendo il davanti completamente negato: un brivido lungo le percorre la schiena mentre geme sorpres{o/a}.",
+      "Il ritmo interno sulla prostata si fa preciso e implacabile: senza poter toccare il membro chiuso davanti, le cosce di **{P}** tremano violente finché le prime gocce di piacere liquido non colano sul pavimento.",
+      "L'**orgasmo prostatico hands-free** esplode travolgendo **{P}** da capo a piedi! Crolla sui gomiti scoss{o/a} da spasmi profondi e continui mentre il davanti resta sigillato e umiliato: condizionamento Sissy perfetto!"
     ]
   },
   "sub_voices": {
@@ -666,5 +741,107 @@
     "Senza concederle neppure un secondo per riprendere fiato, stringi ancora più forte la presa e la trascini subito nel passaggio successivo!",
     "Ignori il suo sussulto e spingi oltre con una determinazione spietata, fondendo i due stadi in un unico assalto continuo:",
     "Prima che i suoi muscoli possano richiudersi o riorganizzarsi, forzi il ritmo di un altro grado senza pietà:"
-  ]
+  ],
+  "characters": {
+    "Ribelle": {
+      "ico": "⚡",
+      "desc": "Fiera e provocatoria: morde il freno, resiste a secco ma crolla in modo spettacolare quando la pieghi.",
+      "dry_block": [
+        "**{P}** serra con furia ogni muscolo e ti respinge col bacino ringhiando tra i denti: «Scordatelo a secco, bastardo! Usa l'olio o ti stacco un dito!» L'attrito secco blocca completamente il tentativo: impossibile andare oltre!",
+        "La carne asciutta oppone un muro rigido e bollente: **{P}** ti fissa con rabbia feroce contraendosi al massimo finché non sei costretto a fermarti prima di strapparla. **Blocco a secco (3 su 5)!**",
+        "Senza una goccia di lubrificante il passaggio resta serrato come ferro: **{P}** impreca sputando a terra mentre il bruciore blocca lo step."
+      ],
+      "dry_forced": [
+        "Nonostante le imprecazioni furiose di **{P}** forzi lo stesso a secco strappandole un ringhio rotto di puro dolore: l'attrito è brutale e brucia vivo, ma la spinta passa piegando la sua resistenza!",
+        "**{P}** ti graffia le braccia mentre spingi dentro a secco contro la morsa stretta: il dolore esplode feroce ma la sua spavalderia si spezza in un gemito strozzato!"
+      ],
+      "lube_ok": [
+        "L'olio caldo scioglie la resistenza di **{P}**: prova ancora a tenerti lo sguardo fiero, ma i fianchi cedono docili al passaggio scivoloso.",
+        "Con la pelle lucida di lubrificante **{P}** non può più fare muro: sbuffa rabbiosa ma si apre con un brivido inconfessabile."
+      ],
+      "gel_peak": [
+        "Il **Gel Afrodisiaco Caldo** manda in cortocircuito l'orgoglio di **{P}**: il calore le fa tremare le cosce in tre secondi trasformando gli insulti in gemiti rochi!"
+      ]
+    },
+    "Timida": {
+      "ico": "🌸",
+      "desc": "Arrossisce facilmente, piagnucola al dolore a secco ma risponde dolcemente se la scaldi con cura.",
+      "dry_block": [
+        "**{P}** trattiene il fiato con gli occhi subito lucidi di lacrime, stringendosi involontariamente tutta: «A-aspetta, fa troppo male così asciutto… non entra, ti prego…» L'attrito ti costringe a fermarti: **Blocco a secco (3 su 5)!**",
+        "Il corpo teso di **{P}** si chiude di riflesso appena sente il contatto asciutto e bruciante: trema così forte da impedirti di avanzare oltre senza lubrificante!",
+        "Senza olio la pelle delicata oppone una resistenza immediata e **{P}** sussulta coprendosi il viso: impossibile proseguire lo step a secco."
+      ],
+      "dry_forced": [
+        "**{P}** scoppia in un singhiozzo spezzato quando forzi a secco oltre la soglia stretta: stringe le lenzuola con forza mentre il bruciore duro la piega completamente al tuo ritmo.",
+        "Con sola saliva e pressione lenta ma implacabile superi la chiusura tremante di **{P}**, lasciandola ansante e sconvolta dal contrasto tra male e calore."
+      ],
+      "lube_ok": [
+        "Appena sente il lubrificante tiepido, le spalle di **{P}** si sciolgono in un sospiro riconoscente e ti lascia guidare il ritmo con docilità tremante.",
+        "L'olio liscio trasforma la paura di **{P}** in un gemito morbido e arrossito mentre si apre piano sotto le tue dita."
+      ],
+      "gel_peak": [
+        "Il **Gel Afrodisiaco Caldo** fa avvampare **{P}** fin sulle orecchie: copre la bocca con la mano stupita da quanto il suo corpo si sciolga subito di desiderio!"
+      ]
+    },
+    "Masochista": {
+      "ico": "🔥",
+      "desc": "Adora il bruciore e la durezza: sopporta meglio il dolore e si accende nel Subspace.",
+      "dry_block": [
+        "Perfino **{P}**, che pure sorride al bruciore, si contrae di scatto per il puro attrito meccanico a secco: «Nghh… ci ho provato, ma senza olio non scivola proprio!» **Blocco a secco (3 su 5)!**",
+        "La pelle asciutta fa troppo attrito e frena la spinta sul bordo: **{P}** ansima delusa mordendosi il labbro, chiedendoti almeno una goccia di lubrificante per andare fino in fondo.",
+        "Il corpo si impunta a secco nonostante gli occhi lucidi di **{P}**: lo step si arresta sul nascere."
+      ],
+      "dry_forced": [
+        "Quando spingi a secco contro l'attrito feroce, **{P}** inarca la schiena con un grido roco a metà tra dolore puro ed estasi masochista: «Sì— così fa male sul serio… non fermarti!»",
+        "La penetrazione forzata a secco incendia ogni nervo di **{P}**, trasformando il bruciore vivo in una vampata immediata di Subspace!"
+      ],
+      "lube_ok": [
+        "Col lubrificante **{P}** scivola a fondo con un gemito profondo e appagato, chiedendoti subito un ritmo più duro.",
+        "L'olio rende la corsa profonda e implacabile: **{P}** trema estasiata ad ogni affondo pieno."
+      ],
+      "gel_peak": [
+        "Il **Gel Afrodisiaco Caldo** accende il sangue di **{P}** come benzina: brucia e gode allo stesso tempo in un Subspace travolgente!"
+      ]
+    },
+    "Provocante": {
+      "ico": "💋",
+      "desc": "Sfacciata e affamata di sesso: stuzzica durante tutta la sessione e punta subito al culmine.",
+      "dry_block": [
+        "**{P}** si volta sopra la spalla con una smorfia infastidita mentre si contrae sul colpo asciutto: «Ehi! Sono vogliosa, mica fatta di pietra… metti un po' d'olio se vuoi andare fino in fondo!» **Blocco a secco (3 su 5)!**",
+        "L'attrito a secco spezza il ritmo bollente: **{P}** scivola via di mezzo palmo sbuffando impaziente, bloccando l'avanzamento.",
+        "Senza lubrificante il passaggio resta frenato e **{P}** ti guarda con sfida sporca: «O mi ungi bene o qui non si passa!»"
+      ],
+      "dry_forced": [
+        "**{P}** impreca forte e poi scoppia in un gemito sporco e graffiante quando forzi a secco fino dentro: «Ah— stronzo brutale… adesso però finisci quello che hai iniziato!»",
+        "Spingi oltre la stretta asciutta strappando a **{P}** un sussulto selvaggio che si mescola subito alla sua fame carnale."
+      ],
+      "lube_ok": [
+        "Ben lubrificata, **{P}** spinge addirittura indietro i fianchi incontro a te con un sorriso umido e osceno.",
+        "L'olio scorre caldo e **{P}** geme forte elogiando il tuo ritmo senza alcun pudore."
+      ],
+      "gel_peak": [
+        "Al contatto col **Gel Afrodisiaco Caldo**, **{P}** impazzisce di voglia allargandosi da sola davanti a te: «Più veloce! Sfondami adesso!»"
+      ]
+    },
+    "Stoica": {
+      "ico": "🛡",
+      "desc": "Fredda, disciplinata e silenziosa: incassa con respiro regolare, rara a spezzarsi ma solidissima.",
+      "dry_block": [
+        "**{P}** non grida ma la muscolatura rigida e asciutta blocca fisicamente l'avanzamento come una morsa d'acciaio. «Senza lubrificante il tessuto non cede, {Signore/Signora}.» **Blocco a secco (3 su 5)!**",
+        "Il suo autocontrollo non basta contro la fisica dell'attrito secco: dopo un tentativo teso devi arretrare senza aver completato lo step.",
+        "La resistenza asciutta impedisce la progressione mentre **{P}** regola il respiro in silenzio immobile."
+      ],
+      "dry_forced": [
+        "**{P}** serra la mascella senza emettere un grido mentre forzi a secco oltre la barriera stretta: solo le gocce di sudore sulla tempia e il tremito delle cosce rivelano quanto sia stato brutale.",
+        "Sotto la spinta forzata a secco il respiro calmo di **{P}** si spezza finalmente in un gemito corto e involontario."
+      ],
+      "lube_ok": [
+        "Col lubrificante **{P}** rilassa metodicamente i muscoli al tuo comando, permettendo un'esecuzione pulita e profonda.",
+        "L'olio permette a **{P}** di accogliere ogni centimetro con disciplina impeccabile e un brivido contenuto."
+      ],
+      "gel_peak": [
+        "Perfino la compostezza di ferro di **{P}** vacilla sotto l'onda rovente del **Gel Afrodisiaco Caldo**: le sue dita si stringono sul legno con un sospiro roco."
+      ]
+    }
+  }
 }

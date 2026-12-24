@@ -1,0 +1,122 @@
+{
+  "cnc_uomo": {
+    "titolo": "Sconfitta CNC — Dominio Forzato",
+    "phases": [
+      {
+        "head": "Fase 1/4 · Disarmo & Blocco",
+        "text": "Le tue forze cedono di schianto: **{N}** ti strappa via **{W}** gettandolo lontano e ti inchioda entrambi i polsi dietro la schiena con uno strattone feroce. Con l'altra mano ti afferra lo scollo degli abiti ormai {COND_ABITI} e li tira aperti senza pietà finché la tua pelle sudata non resta esposta al freddo. «È finita, {straniero/straniera}. Adesso sei mia preda.»",
+        "btn": "Subisci la Fase 2 →"
+      },
+      {
+        "head": "Fase 2/4 · Dominazione Forzata (CNC)",
+        "text": "**{N}** ti sbatte sulle ginocchia tirandoti i capelli indietro finché non ti ritrovi costrett{o/a} davanti al suo inguine scoperto. Ignora ogni tua protesta e ti impone il proprio ritmo duro e spietato: prima ti forza le labbra attorno al suo sesso caldo usando la bocca come un trofeo, poi ti rovescia in avanti sulle casse stringendoti i fianchi fino a lasciarti senza fiato né dignità, mentre il tabù e il calore del corpo ti attraversano contro la tua stessa volontà.",
+        "btn": "Continua alla Fase 3 →"
+      },
+      {
+        "head": "Fase 3/4 · Marchio, Gabbia & Umiliazione",
+        "text": "Quando si stacca ansante con un sorriso arrogante, **{N}** fa scattare una **gabbia o cinghia di castità** (se compatibile) — tenendone la **chiave** stretta nel pugno — e ti lascia un ultimo schiocco umiliante sulla guancia. Ti svuota parte delle monete dalla borsa (**-{LOST_GOLD} Oro**, la cassa del Covo resta al sicuro!) e ride mentre i tuoi abiti finiscono in disordine sul pavimento.",
+        "btn": "Ultima Fase (Rilascio / Fuga) →"
+      },
+      {
+        "head": "Fase 4/4 · Abbandono & Sopravvivenza",
+        "text": "La notte è fredda quando **{N}** ti spinge fuori verso i vicoli umidi: «La prossima volta porta l'oro senza farmi perdere tempo… e ricordati chi tiene la chiave adesso.» Con i muscoli indolenziti e il battito ancora in gola riesci comunque a rialzarti: **non è la fine**, ma un debito amaro da vendicare."
+      }
+    ]
+  },
+  "cnc_donna": {
+    "titolo": "Sconfitta CNC — Sottomissione Forzata",
+    "phases": [
+      {
+        "head": "Fase 1/4 · Disarmo & Spogliazione",
+        "text": "Appena cadi sui gomiti **{N}** ti calcia via **{W}**, ti lega stretti i polsi e ti strappa di dosso ciò che resta degli abiti ({COND_ABITI}). Ti afferra il mento col tacco dello stivale guardandoti dall'alto: «Finalmente stai al tuo posto… adesso ti insegno io le buone maniere.»",
+        "btn": "Subisci la Fase 2 →"
+      },
+      {
+        "head": "Fase 2/4 · Dominazione & Piacere Forzato (CNC)",
+        "text": "**{N}** ti rovescia sulla schiena tenendoti il petto bloccato col ginocchio e scende a cavalcioni sul tuo viso, soffocando ogni tua parola tra le sue cosce bollenti e costringendoti a servirla col respiro corto. Poco dopo estrae uno strumento di cuoio e ti disciplina senza tregua, alternando frustate roventi sulle natiche a prese di dominio che ti strappano gemiti rochi contro il tuo stesso orgoglio.",
+        "btn": "Continua alla Fase 3 →"
+      },
+      {
+        "head": "Fase 3/4 · Chiusura & Tributo",
+        "text": "Soddisfatta del tuo respiro spezzato, **{N}** ti stringe un vincolo di castità (o un lucchetto di umiliazione) trattenendo la **chiave** sul proprio fianco. Ti confisca **{LOST_GOLD} Oro** dalla borsa personale lasciando però al sicuro la cassa nel tuo Covo.",
+        "btn": "Ultima Fase (Rilascio / Fuga) →"
+      },
+      {
+        "head": "Fase 4/4 · Ritorno nell'Ombra",
+        "text": "Con un ultimo calcio leggero ti ordina di sparire dalla sua vista: ti trascini via nei vicoli bui con i segni rossi sulla pelle e la rabbia che già ribolle nel sangue. Tornerai più forte."
+      }
+    ]
+  },
+  "cnc_futa": {
+    "titolo": "Sconfitta CNC — Possesso Demoniaco/Futa",
+    "phases": [
+      {
+        "head": "Fase 1/4 · Cattura & Nudo Completo",
+        "text": "**{N}** ti disarma con un solo gesto, ti spoglia fino all'ultima stringa ({COND_ABITI}) e ti blocca i polsi con presa implacabile mentre il suo corpo sinuoso e dotato si preme caldo contro la tua schiena.",
+        "btn": "Subisci la Fase 2 →"
+      },
+      {
+        "head": "Fase 2/4 · Doppio Dominio Forzato (CNC)",
+        "text": "Ti costringe prima in ginocchio a prendere il suo membro teso fino in fondo alla gola, poi ti solleva per i fianchi e ti prende con spinte profonde e possenti mentre il suo seno bollente ti preme sulle scapole. Ogni resistenza si scioglie in un vortice crudo di umiliazione e fuoco.",
+        "btn": "Continua alla Fase 3 →"
+      },
+      {
+        "head": "Fase 3/4 · Pegno & Chiave",
+        "text": "Stremat{o/a} e lucido di sudore, subisci anche il furto di **{LOST_GOLD} Oro** dalla tua borsa personale — e un sigillo di castità chiuso a chiave finché non ti guadagnerai la libertà.",
+        "btn": "Ultima Fase (Rilascio / Fuga) →"
+      },
+      {
+        "head": "Fase 4/4 · Sopravvivenza",
+        "text": "**{N}** ti lascia scivolare giù sul selciato con un sorriso sporco: ti rialzi a fatica, determinato a ribaltare i ruoli al prossimo incontro."
+      }
+    ]
+  },
+  "nonsex_uomo": {
+    "titolo": "Sconfitta — Punizione BDSM (Non Sessuale)",
+    "phases": [
+      {
+        "head": "Fase 1/4 · Atterramento & Disarmo",
+        "text": "**{N}** ti abbatte con un colpo netto di **{EW}**, ti strappa via **{W}** e ti blocca i polsi dietro la schiena con manette e cinghie pesanti. Nessun gioco carnale: nei suoi occhi c'è solo crudeltà da strada e voglia di darti una lezione indimenticabile.",
+        "btn": "Prosegui (Fase 2) →"
+      },
+      {
+        "head": "Fase 2/4 · Frusta, Catene & Stivale",
+        "text": "Ti trascina in ginocchio contro la parete e ti colpisce ripetutamente sulla schiena e sulle spalle con **{EW}** e frustate secche finché i muscoli non ti bruciano come fuoco vivo. Infine ti appoggia lo stivale fangoso tra le scapole inchiodandoti al pavimento: «Non provare mai più ad alzare la mano su di me.»",
+        "btn": "Prosegui (Fase 3) →"
+      },
+      {
+        "head": "Fase 3/4 · Umiliazione & Saccheggio",
+        "text": "Davanti ai presenti **{N}** ti strappa parte degli abiti ({COND_ABITI}) lasciandoti infreddolit{o/a} e coperto di lividi, ti fruga la borsa prendendo **{LOST_GOLD} Oro** (i risparmi nel Covo sono al sicuro!) e ti toglie il fiato con un'ultima spinta.",
+        "btn": "Ultima Fase (Ritirata) →"
+      },
+      {
+        "head": "Fase 4/4 · Rialzarsi dai Vicoli",
+        "text": "Ti scioglie appena un laccio lento e ti getta fuori dalla porta. Ti rimetti in piedi con le costole dolenti e i denti stretti: **nessuna resa definitiva**, preparati meglio e torna a regolare i conti."
+      }
+    ]
+  },
+  "nonsex_donna": {
+    "titolo": "Sconfitta — Disciplina Brutale (Non Sessuale)",
+    "phases": [
+      {
+        "head": "Fase 1/4 · Disarmo & Vincoli",
+        "text": "**{N}** ti calcia via **{W}**, ti inchioda a terra con una presa ferrea e serra le tue braccia con corde spesse. Il suo sguardo è gelido e calcolatore: niente eros, solo punizione pura.",
+        "btn": "Prosegui (Fase 2) →"
+      },
+      {
+        "head": "Fase 2/4 · Disciplina di Ferro",
+        "text": "Con precisione spietata **{N}** fa fischiare **{EW}** su schiena, cosce e fianchi finché non senti la pelle andare a fuoco, poi ti schiaccia il viso contro la pietra fredda col tacco dello stivale: «Così impari la differenza tra coraggio e arroganza.»",
+        "btn": "Prosegui (Fase 3) →"
+      },
+      {
+        "head": "Fase 3/4 · Spogliazione & Tributo",
+        "text": "Ti confisca **{LOST_GOLD} Oro** dalla borsa personale (la cassa nel Covo resta intatta), ti lacera gli abiti esterni ({COND_ABITI}) e ti lascia legato quel tanto che basta da umiliarti davanti ai testimoni.",
+        "btn": "Ultima Fase (Ritirata) →"
+      },
+      {
+        "head": "Fase 4/4 · Via Libera",
+        "text": "Un taglio di lama allenta la corda e ti caccia nei vicoli scuri: dolorante ma vivo, pronto a rientrare alla base e riprenderti tutto."
+      }
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "stations": [
+    {
+      "id": "alcova",
+      "reqRoom": null,
+      "nome": "🛏 Alcova di Velluto / Letto",
+      "desc": "Lenzuola scure, cuscini e anelli nascosti alla testiera."
+    },
+    {
+      "id": "croce",
+      "reqRoom": "stanza_bdsm",
+      "nome": "⛓ Croce di Sant'Andrea & Panca",
+      "desc": "Cinghie ai polsi e caviglie per frusta, spanking e uso in piedi."
+    },
+    {
+      "id": "cavallina",
+      "reqRoom": "stalla_hucow",
+      "nome": "🐄 Cavallina a 4 Zampe (Hucow & FM)",
+      "desc": "Schiena dritta, natiche alte, coppa di vetro e supporto Fuck Machine!"
+    },
+    {
+      "id": "lettino",
+      "reqRoom": "sala_clinica",
+      "nome": "🩺 Lettino Clinico con Staffe",
+      "desc": "Acciaio freddo, lampada bianca, speculum, pompe e sonde."
+    },
+    {
+      "id": "shibari",
+      "reqRoom": "sala_shibari",
+      "nome": "🪢 Travi & Corde Shibari",
+      "desc": "Sospensione parziale in canapa rossa per controllo totale."
+    },
+    {
+      "id": "vapore",
+      "reqRoom": "bagno_turco",
+      "nome": "♨ Bagno Turco / Pietra Calda Umida",
+      "desc": "Pelle scivolosa di vapore e olio caldo tra le panche di marmo."
+    },
+    {
+      "id": "sospensione",
+      "reqRoom": "camera_sospensioni",
+      "nome": "⛓ Imbracatura Sospesa a Mezz'Aria",
+      "desc": "Accesso totale a 360 gradi senza alcun punto d'appoggio."
+    },
+    {
+      "id": "vip",
+      "reqRoom": "salone_vip",
+      "nome": "🛋 Salone Privé VIP & Specchi",
+      "desc": "Divani scarlatti, tappeti spessi e pareti a specchio."
+    },
+    {
+      "id": "cortile",
+      "reqRoom": "cortile_esposizione",
+      "nome": "🏛 Cortile d'Esposizione (Lanterne)",
+      "desc": "All'aperto tra gogna, palo e siepi del tuo giardino privato."
+    },
+    {
+      "id": "tenda",
+      "reqRoom": "OUTDOOR",
+      "nome": "⛺ Tenda da Spedizione",
+      "desc": "Tappeti da campo, lanterne basse e intimità sul sentiero."
+    }
+  ],
+  "actions_dom": {
+    "orale": {
+      "nome": "💋 Orale, Gola Profonda & Servizio",
+      "needsLube": false,
+      "steps": [
+        "Fai scivolare **{T}** in ginocchio davanti a te in **{ST}**, afferrandol{o/a} per la nuca con presa ferma mentre il suo sguardo sale carico d'attesa.{WORN_NOTE}",
+        "Spingi il ritmo più a fondo nella gola calda di **{T}**, guidando la testa con mano sicura mentre saliva e respiri rotti riempiono l'aria tra un affondo e l'altro.",
+        "Rallenti un secondo per farti leccare lento e poi torni a spingere fino a strappare a **{T}** gemiti umidi, lacrime agli occhi e una resa assoluta al tuo piacere.",
+        "Soddisfatt{o/a} del servizio, sollevi il mento lucido di **{T}** facendoti guardare negli occhi mentre riprende fiato con la bocca ancora arrossata."
+      ]
+    },
+    "penetrazione": {
+      "nome": "🔥 Penetrazione, Possesso & Anale",
+      "needsLube": true,
+      "steps": [
+        "Posizioni **{T}** a dovere su **{ST}**, divaricandole i fianchi con mani decise per esporre completamente la pelle calda e tesa.{WORN_NOTE}",
+        "Avanzi lento superando la prima resistenza: senti il corpo di **{T}** stringersi e poi aprirsi al tuo ritmo mentre le tue dita affondano nei fianchi sudati.",
+        "Aumenti la profondità e la cadenza con spinte piene e sonore che fanno vibrare **{ST}**, strappando a **{T}** una sequenza di gemiti rochi e spezzati.",
+        "Tieni **{T}** schiacciat{o/a} contro di te fino all'ultimo spasmo, lasciandol{o/a} tremante, aperta e completamente segnata dal tuo possesso!"
+      ]
+    },
+    "bdsm": {
+      "nome": "⛓ Frusta, Spanking & Disciplina",
+      "needsLube": false,
+      "steps": [
+        "Fai scorrere prima il cuoio freddo lungo le spalle e le cosce scoperte di **{T}** bloccata su **{ST}**, lasciando salire l'attesa a ogni secondo di silenzio.{WORN_NOTE}",
+        "Il primo schiocco secco risuona netto nella stanza accendendo una striscia cremisi sulle natiche di **{T}**, seguito subito da una carezza lenta che confonde dolore e calore.",
+        "Alterni colpi calibrati, prese strette sul collare e sussurri sporchi all'orecchio finché il respiro di **{T}** non scivola in pieno Subspace tremante.",
+        "Fermi il braccio ammirando i segni rossi sulla pelle calda mentre **{T}** sussurra un «Grazie, mio padrone» con la voce rotta."
+      ]
+    },
+    "fm_cavallina": {
+      "nome": "⚙ Fuck Machine & Mungitura Live",
+      "needsLube": true,
+      "needsFm": true,
+      "steps": [
+        "Sistemi **{T}** a quattro zampe su **{ST}**, posizioni il telaio della **Fuck Machine** dietro i fianchi nudi e agganci la coppa graduata di raccolta.{WORN_NOTE}",
+        "Accendi il pistone a velocità **Lenta → Ritmata**: ogni spinta meccanica scivola dentro con precisione implacabile facendo oscillare il corpo teso di **{T}**.",
+        "Spingi il regolatore su **Estrema**! Il motore martella in profondità senza un attimo di pausa finché **{T}** non perde ogni freno tra schiocchi umidi e grida strozzate.",
+        "Lo spasmo finale riempie la fiala di raccolta (**+1 Fluido Pregiato in Cantina!**) mentre spegni la macchina lasciando **{T}** molle e fradicia di sudore."
+      ]
+    },
+    "orgasmo": {
+      "nome": "🔒 Controllo Orgasmo (Edging / Concedi / Rovinato)",
+      "needsLube": false,
+      "steps": [
+        "Porti le dita esperte direttamente sui nervi più esposti di **{T}** su **{ST}**, costruendo un'onda di piacere lenta e inarrestabile.{WORN_NOTE}",
+        "Appena il bacino di **{T}** inizia a tremare sull'orlo del culmine, rallenti di colpo tenendol{o/a} sospes{o/a} sul filo finché non ti supplica con voce rotta!",
+        "Decidi tu la sorte del suo orgasmo: concedi la liberazione esplosiva oppure la lasci bruciare in un edging spietato che moltiplica la sua devozione!",
+        "Con gli occhi lucidi e il petto che si alza a scatti, **{T}** resta completamente in balia di ogni tuo prossimo ordine."
+      ]
+    },
+    "gruppo": {
+      "nome": "👥 Azione di Gruppo (Sub ↔ Sub / Sera)",
+      "needsLube": false,
+      "needsGroup": true,
+      "steps": [
+        "Chiami **{T}** e **{T2}** una accanto all'altra in **{ST}**, ordinando loro di spogliarsi a vicenda sotto il tuo sguardo attento.{COMPLICI_NOTE}",
+        "Su tuo comando **{T}** e **{T2}** si intrecciano in un servizio sincronizzato — bocche, mani e fianchi che lavorano insieme prima l'una sull'altra e poi entrambi su di te!",
+        "Mentre guidi una delle due da dietro, costringi l'altra a guardare da vicino e a raccogliere ogni gemito con baci sporchi e carezze voraci.",
+        "La stanza odora di sudore e desiderio puro: **{T}** e **{T2}** restano abbracciate ansimando ai tuoi piedi, legate ormai da una complicità profonda!"
+      ]
+    }
+  },
+  "actions_sub": {
+    "sub_bound": {
+      "nome": "⛓ Fatti Legare & Usare sulla Postazione",
+      "steps": [
+        "**{DOM}** non ti lascia margine: fa scattare le cinghie attorno ai tuoi polsi e caviglie su **{ST}**, spogliandoti fino a lasciarti del tutto espost{o/a} sotto le sue mani calde.{SERA_TAIL}",
+        "Senza fretta **{DOM}** sceglie un gioco dal tuo Baule e inizia a stuzzicare ogni tuo punto scoperto, ridendo piano ogni volta che il tuo respiro si spezza.",
+        "Il ritmo diventa travolgente: tra frustate calibrate, morsi sul collo e spinte profonde vieni trascinat{o/a} dritto nel cuore bollente del Subspace.",
+        "Quando **{DOM}** ti sfiora finalmente il viso sudato, sei molle, arres{o/a} e carico di endorfine!"
+      ]
+    },
+    "sub_fm": {
+      "nome": "⚙ Subisci Cavallina & Fuck Machine (Controllata da {DOM})",
+      "steps": [
+        "**{DOM}** ti blocca a quattro zampe sulla postazione e allinea dietro di te il pistone lucido d'olio della **Fuck Machine**, stringendoti una mano tra i capelli: «Non muoverti, adesso vediamo quanto reggi.»",
+        "Al primo scatto del motore senti il fallo spingere lento e profondo dentro di te mentre **{DOM}** ti stuzzica il davanti negandoti ogni sfogo.",
+        "**{DOM}** gira la manopola al massimo! Ogni affondo della macchina ti strappa gemiti rochi e incontrollabili finché le gambe non tremano senza più forza.",
+        "Solo quando sei sul punto di perdere i sensi **{DOM}** ferma il pistone raccogliendo il tuo fluido nella fiala graduata con un sorriso soddisfatto!"
+      ]
+    },
+    "sub_edging": {
+      "nome": "🔒 Edging Estremo & Negazione della Chiave",
+      "steps": [
+        "**{DOM}** fa tintinnare la chiave di castità davanti ai tuoi occhi prima di legarti le braccia sopra la testa su **{ST}**.",
+        "Con lingua, dita e vibrazioni mirate ti porta in pochi minuti sull'orlo esatto del culmine — e poi si ferma di colpo soffiandoti freddo sulla pelle bollente!",
+        "Ti fa ripetere il ciclo tre volte di fila finché non ti ritrovi a implorare senza più un briciolo di orgoglio.",
+        "Alla fine **{DOM}** ti lascia tremare nel Subspace con un bacio possessivo sulla bocca: «Così impari a chi appartiene il tuo piacere.»"
+      ]
+    }
+  },
+  "sub_drama": {
+    "complici": {
+      "titolo": "💞 Complicità Nata nel Covo!",
+      "prose": "Rientrando nei corridoi del tuo Covo sorprendi **{A}** e **{B}** sedute vicine a scambiarsi carezze e sussurri complici. Quando ti vedono non si ritraggono — anzi, si inginocchiano insieme davanti a te: da oggi sono **Complici** (+25% bonus quando le usi insieme in Sessione Privata o in scorta!)."
+    },
+    "gelosia": {
+      "titolo": "💢 Scena di Gelosia tra le tue Sub!",
+      "prose": "**{A}** ti blocca nel corridoio con lo sguardo lucido di rabbia e gelosia, lanciando un'occhiata velenosa verso **{B}**: «Porti sempre lei in alcova e nel cortile… io cosa ci sto a fare qui dentro, a prendere polvere?!»"
+    },
+    "rivolta": {
+      "titolo": "⚡ Principio di Rivolta nel Covo!",
+      "prose": "Lo stress accumulato esplode: **{A}** *(Ribelle)* ha rovesciato il vassoio del cibo e sta aizzando le altre Sub con voce alta e sprezzante! Se non intervieni subito la disciplina dell'intero Covo rischia di incrinarsi."
+    }
+  }
+}

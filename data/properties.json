@@ -1,0 +1,400 @@
+{
+  "tiers": [
+    {
+      "id": "sotterraneo",
+      "rank": 0,
+      "nome": "1 · Cantina della Lanterna Spenta",
+      "npc": "Ottavia",
+      "npc_where": "Taverna della Lanterna Spenta",
+      "costo": 0,
+      "cap": 3,
+      "bonus_oro": 1.0,
+      "stress_red": 10,
+      "ep_bonus": 0,
+      "req_txt": "Gratuita dopo il debito con Ottavia/Ottavio.",
+      "unlocks": [
+        "celle",
+        "alcova"
+      ],
+      "desc": "Cantina blindata sotto la taverna. Capienza: 3 Sub. Spazi base: Celle, Baule, Alcova semplice."
+    },
+    {
+      "id": "magazzino_darsena",
+      "rank": 1,
+      "nome": "2 · Magazzino Blindato della Darsena",
+      "npc": "Mastro Bardo, Sensale dei Moli",
+      "npc_where": "Piazza dei Canali",
+      "costo": 320,
+      "cap": 5,
+      "bonus_oro": 1.2,
+      "stress_red": 14,
+      "ep_bonus": 1,
+      "req_txt": "Nessun requisito extra · Permuta 100% dalla sede precedente!",
+      "unlocks": [
+        "celle",
+        "alcova",
+        "stanza_bdsm",
+        "stalla_hucow",
+        "sala_specchi"
+      ],
+      "desc": "Magazzino rinforzato sul porto (5 Sub, +1 EP). Sblocca: **Sala Impatto & Frusta**, **Stalla Hucow & Cavallina**, **Sala Specchi & Camerino**!"
+    },
+    {
+      "id": "casa_pietra",
+      "rank": 2,
+      "nome": "3 · Casa di Pietra sui Canali",
+      "npc": "Notaio Ferri",
+      "npc_where": "Fiera dei Mercanti (Giorno) / Piazza",
+      "costo": 680,
+      "cap": 8,
+      "bonus_oro": 1.4,
+      "stress_red": 18,
+      "ep_bonus": 2,
+      "req_txt": "Almeno Lv.3 o 15 Reputazione totale · Permuta 100%!",
+      "req": {
+        "lv_or_rep": [
+          3,
+          15
+        ]
+      },
+      "unlocks": [
+        "celle",
+        "alcova",
+        "stanza_bdsm",
+        "stalla_hucow",
+        "sala_specchi",
+        "sala_clinica",
+        "sala_shibari",
+        "bagno_turco",
+        "laboratorio_alchemico"
+      ],
+      "desc": "Dimora fortificata sui canali (8 Sub, +2 EP). Aggiunge: **Sala Clinica Privata**, **Sala Shibari**, **Bagno Turco / Vapore**, **Laboratorio Alchemico**!"
+    },
+    {
+      "id": "villa_lanterne",
+      "rank": 3,
+      "nome": "4 · Villa delle Lanterne Cremisi",
+      "npc": "Tenutaria del Palco del Vizio",
+      "npc_where": "Palco del Vizio (Notte)",
+      "costo": 1250,
+      "cap": 12,
+      "bonus_oro": 1.65,
+      "stress_red": 24,
+      "ep_bonus": 3,
+      "req_txt": "Almeno 25 Timore/Preda o Lv.5 · Permuta 100%!",
+      "req": {
+        "lv_or_rep": [
+          5,
+          25
+        ]
+      },
+      "unlocks": [
+        "celle",
+        "alcova",
+        "stanza_bdsm",
+        "stalla_hucow",
+        "sala_specchi",
+        "sala_clinica",
+        "sala_shibari",
+        "bagno_turco",
+        "laboratorio_alchemico",
+        "camera_sospensioni",
+        "celle_isolamento",
+        "salone_vip"
+      ],
+      "desc": "Residenza proibita con cortile interno (12 Sub, +3 EP). Aggiunge: **Camera delle Sospensioni**, **Celle d'Isolamento** e **Salone Privé VIP (Mobili Umani)**!"
+    },
+    {
+      "id": "tenuta_ossidiana",
+      "rank": 4,
+      "nome": "5 · La Tenuta d'Ossidiana",
+      "npc": "Emissario della Corte di Velluto",
+      "npc_where": "Piazza dei Canali (Notte)",
+      "costo": 2200,
+      "cap": 20,
+      "bonus_oro": 2.0,
+      "stress_red": 32,
+      "ep_bonus": 5,
+      "req_txt": "Almeno Lv.7 o 45 Reputazione o Marrok sconfitto · Permuta 100%!",
+      "req": {
+        "lv_or_rep": [
+          7,
+          45
+        ],
+        "or_flag": "capitolo_1_completato"
+      },
+      "unlocks": [
+        "celle",
+        "alcova",
+        "stanza_bdsm",
+        "stalla_hucow",
+        "sala_specchi",
+        "sala_clinica",
+        "sala_shibari",
+        "bagno_turco",
+        "laboratorio_alchemico",
+        "camera_sospensioni",
+        "celle_isolamento",
+        "salone_vip",
+        "cortile_esposizione"
+      ],
+      "desc": "La più grande residenza dei Bassifondi (20 Sub, +5 EP, ×2 rendite). Include TUTTE le stanze più l'esclusivo **Giardino & Cortile d'Esposizione**!"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "stanza_bdsm",
+      "reqRank": 0,
+      "costo": 110,
+      "ico": "⛓",
+      "nome": "Sala Impatto & Frusta",
+      "desc": "+2 EP permanente, -10% Dolore negli addestramenti e postazione Croce/Panca."
+    },
+    {
+      "id": "alcova",
+      "reqRank": 0,
+      "costo": 120,
+      "ico": "🛏",
+      "nome": "Alcova di Velluto",
+      "desc": "Recupero Energie & -Stress accelerato per le Sub a riposo."
+    },
+    {
+      "id": "stalla_hucow",
+      "reqRank": 1,
+      "costo": 180,
+      "ico": "🐄",
+      "nome": "Stalla Hucow, Pet & Cavallina",
+      "desc": "Installa la Cavallina a 4 zampe per mungitura Sperma/Latte/Squirt + Fuck Machine!"
+    },
+    {
+      "id": "sala_specchi",
+      "reqRank": 1,
+      "costo": 130,
+      "ico": "🪞",
+      "nome": "Sala Specchi, Manichini & Cucito",
+      "desc": "3 Manichini 1-clic per Set, Specchio reattivo e riparazione GRATIS degli abiti strappati."
+    },
+    {
+      "id": "sala_clinica",
+      "reqRank": 2,
+      "costo": 150,
+      "ico": "🩺",
+      "nome": "Sala Clinica Privata",
+      "desc": "50 Procedure con -35% Oro, Visite Sub gratis, Siero Lattazione & Pompe."
+    },
+    {
+      "id": "sala_shibari",
+      "reqRank": 2,
+      "costo": 165,
+      "ico": "🪢",
+      "nome": "Sala Shibari & Corde",
+      "desc": "Travi e anelli a soffitto: +20% efficacia legature e postazione sospensioni."
+    },
+    {
+      "id": "bagno_turco",
+      "reqRank": 2,
+      "costo": 175,
+      "ico": "♨",
+      "nome": "Bagno Turco / Sala Vapore",
+      "desc": "Lava & olia PG/Sub: Igiene 100%, -25 Stress, +15% elasticità pre-allenamento."
+    },
+    {
+      "id": "laboratorio_alchemico",
+      "reqRank": 2,
+      "costo": 195,
+      "ico": "⚗",
+      "nome": "Laboratorio Alchemico & Fluidi",
+      "desc": "Vendi Sperma/Latte/Squirt a prezzi alti o distilla Lubrificanti, Gel e Siero Lattazione!"
+    },
+    {
+      "id": "camera_sospensioni",
+      "reqRank": 3,
+      "costo": 280,
+      "ico": "⛓",
+      "nome": "Camera delle Sospensioni",
+      "desc": "+3 EP permanente e -15% Dolore su Fisting/Doppio Anale."
+    },
+    {
+      "id": "celle_isolamento",
+      "reqRank": 3,
+      "costo": 220,
+      "ico": "🔒",
+      "nome": "Celle d'Isolamento & Gabbie",
+      "desc": "Chiudi una Sub ribelle per 6h o 12h: spezza l'orgoglio e alza Obbedienza."
+    },
+    {
+      "id": "salone_vip",
+      "reqRank": 3,
+      "costo": 310,
+      "ico": "🛋",
+      "nome": "Salone Privé VIP (Mobili Umani)",
+      "desc": "Usa Sub come sgabelli, poggiapiedi e tavolini vivi per clienti VIP (+Oro alto!)."
+    },
+    {
+      "id": "cortile_esposizione",
+      "reqRank": 4,
+      "costo": 0,
+      "ico": "🏛",
+      "nome": "Giardino & Cortile d'Esposizione",
+      "desc": "[Tenuta #5] 6 strutture esterne per esporre o far usare le tue Sub (o te stesso!) con offerte dei nobili!"
+    }
+  ],
+  "fluids": {
+    "essenza_prostatica": {
+      "nome": "Essenza Prostatica Pregiata (da Gabbietta/Futa)",
+      "baseVal": 145,
+      "ico": "💎"
+    },
+    "essenza_sperma": {
+      "nome": "Fiala di Sperma / Essenza Maschile",
+      "baseVal": 88,
+      "ico": "🧪"
+    },
+    "latte_hucow": {
+      "nome": "Bottiglia di Latte Caldo Hucow",
+      "baseVal": 64,
+      "ico": "🥛"
+    },
+    "squirt_nettare": {
+      "nome": "Coppa di Squirt / Nettare Femminile",
+      "baseVal": 48,
+      "ico": "💧"
+    }
+  },
+  "alchemy_recipes": [
+    {
+      "id": "rec_lube_alc",
+      "nome": "Distilla Lubrificante Alchemico (6 Dosi)",
+      "outId": "lubrificante_alchemico",
+      "outQty": 1,
+      "req": {
+        "squirt_nettare": 1,
+        "latte_hucow": 1
+      },
+      "desc": "Trasforma 1 Squirt + 1 Latte in Lubrificante Alchemico da 6 dosi."
+    },
+    {
+      "id": "rec_gel_caldo",
+      "nome": "Distilla Gel Afrodisiaco Caldo (3 Dosi)",
+      "outId": "lub_gel_afrodisiaco",
+      "outQty": 1,
+      "req": {
+        "essenza_sperma": 1,
+        "squirt_nettare": 1
+      },
+      "desc": "Trasforma 1 Sperma + 1 Squirt in Gel Afrodisiaco Caldo ad alta resa."
+    },
+    {
+      "id": "rec_olio_caldo",
+      "nome": "Distilla Olio Afrodisiaco di Kharven (×2)",
+      "outId": "olio_caldo",
+      "outQty": 2,
+      "req": {
+        "latte_hucow": 2
+      },
+      "desc": "Distilla 2 bottiglie di Latte Hucow in 2 fiale di Olio Afrodisiaco."
+    },
+    {
+      "id": "rec_siero_lac",
+      "nome": "Sintetizza Elisir di Lattazione (+150 Oro / Uso)",
+      "outId": "pozione_cura",
+      "outQty": 2,
+      "req": {
+        "essenza_prostatica": 1,
+        "latte_hucow": 1
+      },
+      "bonusGold": 90,
+      "desc": "Ricetta rara da 1 Essenza Prostatica + 1 Latte: 2 Fiale Cura +90 Oro di scarti pregiati."
+    }
+  ],
+  "courtyard_structures": [
+    {
+      "id": "cy_gogna",
+      "nome": "Gogna in Legno di Quercia",
+      "costo": 120,
+      "viewOro": 45,
+      "useOro": 115,
+      "desc": "Testa e polsi bloccati in piedi, posteriore totalmente esposto ai visitatori del giardino."
+    },
+    {
+      "id": "cy_palo",
+      "nome": "Palo della Vergogna nel Giardino",
+      "costo": 140,
+      "viewOro": 50,
+      "useOro": 125,
+      "desc": "Corpo legato in verticale a braccia alte al centro del vialetto tra le siepi."
+    },
+    {
+      "id": "cy_gabbia",
+      "nome": "Gabbia Sospesa d'Acciaio",
+      "costo": 190,
+      "viewOro": 65,
+      "useOro": 145,
+      "desc": "Appesa ad altezza d'uomo: dondola ad ogni tocco e schiocco dei clienti."
+    },
+    {
+      "id": "cy_croce",
+      "nome": "Croce di Sant'Andrea da Cortile",
+      "costo": 220,
+      "viewOro": 75,
+      "useOro": 165,
+      "desc": "Braccia e gambe divaricate a X sotto le lanterne rosse del cortile."
+    },
+    {
+      "id": "cy_cavalletto",
+      "nome": "Cavalletto Aperto con Staffe",
+      "costo": 260,
+      "viewOro": 85,
+      "useOro": 195,
+      "desc": "Spalancata supina ad altezza fianchi per l'uso immediato da parte dei nobili."
+    },
+    {
+      "id": "cy_fm_cortile",
+      "nome": "Stazione Fuck Machine da Cortile",
+      "costo": 360,
+      "viewOro": 110,
+      "useOro": 245,
+      "desc": "Pistone pubblico azionabile a monete dai clienti: incassi folli e spettacolo continuo!"
+    }
+  ],
+  "courtyard_reports": {
+    "view": [
+      "Per ore una fila ordinata di mercanti e nobili mascherati ha passeggiato attorno a **{P}** legat{o/a} su **{ST}**: commenti osceni, palpatine lente sulle cosce e monete lasciate nel vassoio d'ottone hanno reso la giornata proficua senza sfinirl{o/a}.",
+      "Sotto gli archi del giardino **{P}** ha arrossito fino al collo mentre decine di occhi studiavano ogni centimetro esposto su **{ST}**, tra fischi ammirati e generosi biglietti d'ingresso."
+    ],
+    "use": [
+      "Il cortile è rimasto pieno fino a notte fonda: quattro clienti facoltosi si sono alternati su **{P}** bloccata su **{ST}**, usando bocca e fianchi senza freno tra schiocchi umidi e gemiti strozzati che hanno attirato ancora più spettatori paganti!",
+      "Una serata sfrenata attorno a **{ST}**: un mercante ha pagato extra per far girare la pelle di **{P}** rossa di schiaffi prima di prenderl{o/a} a fondo davanti a due nobili eccitati che si sono subito messi in coda col borsello aperto!",
+      "Quando rientri nel giardino trovi **{P}** ancora lucente di sudore e umori su **{ST}**, col fiato corto e le cosce tremanti: la cassa dei biglietti d'uso trabocca d'oro sonante!"
+    ]
+  },
+  "noble_offers": [
+    {
+      "id": "no_triple_use",
+      "titolo": "Capriccio del Visconte Mascherato (×3 Oro!)",
+      "pay": 260,
+      "stress": 22,
+      "ob": 4,
+      "desc": "Un visconte della Corte offre **260 Oro sull'unghia** per un'ora privata sul cortile con **{P}** (bavaglio, frustino e uso completo davanti ai suoi due ospiti).",
+      "prose": "Il Visconte fa svuotare la zona per sessanta minuti di disciplina e possesso spietato su **{P}**: tra gemiti ovattati dal bavaglio e applausi compiaciuti, a fine ora lascia cadere un sacchetto gonfio di **260 monete d'oro** nella tua mano!"
+    },
+    {
+      "id": "no_milking_show",
+      "titolo": "Spettacolo di Mungitura Pubblica (×3 Oro!)",
+      "pay": 290,
+      "stress": 18,
+      "ob": 5,
+      "desc": "Tre alchimisti ricchi offrono **290 Oro** + 1 fiala bonus per guardare **{P}** venire munto/a a vista nel cortile!",
+      "prose": "Tra le lanterne del giardino monti le pompe su **{P}** davanti agli occhi avidi degli ospiti: ogni spasmo e ogni goccia raccolta nella coppa di vetro strappa ovazioni e **290 Oro** immediati!"
+    },
+    {
+      "id": "no_wax_spank",
+      "titolo": "Sfida Cera Calda & Spanking Pubblico",
+      "pay": 220,
+      "stress": 20,
+      "ob": 6,
+      "desc": "Una dama sadica paga **220 Oro** per colare cera cremisi sulla schiena di **{P}** espost{o/a} sulla struttura.",
+      "prose": "Goccia dopo goccia la cera cremisi disegna scie bollenti sulla pelle nuda di **{P}** legat{o/a} in giardino: i suoi brividi e gemiti conquistano la dama che paga sull'unghia **220 Oro**!"
+    }
+  ]
+}

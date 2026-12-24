@@ -634,9 +634,9 @@
       },
       {
         "id": "gal_sera_vendetta",
-        "titolo": "La Rivolta di Sera (Fata Oscura)",
+        "titolo": "La Rivolta di Sera (Demone del Marchio)",
         "file": "gallery_09.jpg",
-        "desc": "Quando la Fata Oscura decide di prendere il comando e legarti con i suoi giocattoli."
+        "desc": "Quando Sera in forma demoniaca decide di prendere il comando e legarti con i suoi giocattoli."
       },
       {
         "id": "gal_pet_pony",
@@ -1682,7 +1682,7 @@
         },
         {
           "id": "st3_reliquia",
-          "titolo": "Il Marchio Spezzato (Risveglia Sera, la Fata Oscura)",
+          "titolo": "Il Marchio Spezzato (Risveglia Sera, il demone del Marchio)",
           "sottotitolo": "Ali scure e scintille cremisi pulsano dentro il ferro al tuo collo",
           "tipo": "png",
           "azione": "risveglia_sera"
@@ -1753,6 +1753,13 @@
             "richiede_flag": "rissa_taverna_vinta"
           },
           "azione": "ottavia_privato"
+        },
+        {
+          "id": "tav_relazione_ottavia",
+          "titolo": "💋 Oltre il Bancone con Ottavia (Relazione a 3 Gradi)",
+          "sottotitolo": "Scene intime progressive a 3 fasi con Ottavia/Ottavio (+sconti & +3 EP permanenti)",
+          "tipo": "evento",
+          "azione": "relazione_ottavia"
         },
         {
           "id": "tav_caffe",
@@ -1857,6 +1864,13 @@
             "solo_notte": true
           },
           "azione": "shop_clandestino"
+        },
+        {
+          "id": "pz_fabbro",
+          "titolo": "🔨 Fabbro & Serraturiere Clandestino (Solo Notte)",
+          "sottotitolo": "Taglia lucchetti/gabbie altrui (con rischio!) o compra lucchetti a tempo e catene",
+          "tipo": "negozio",
+          "azione": "apri_fabbro"
         },
         {
           "id": "pz_mercato_schiavi",
@@ -1980,6 +1994,48 @@
             "richiede_flag": "magazzino_ripulito"
           },
           "azione": "avvia_rotta_darsena"
+        },
+        {
+          "id": "pz_venditore_2",
+          "titolo": "🏠 Mastro Bardo — Acquista Proprietà #2 (Magazzino Darsena)",
+          "sottotitolo": "5 Sub, Stalla Hucow & Cavallina, Sala Specchi · Permuta 100%!",
+          "tipo": "png",
+          "azione": "buy_prop_magazzino_darsena"
+        },
+        {
+          "id": "pz_venditore_3",
+          "titolo": "🏛 Notaio Ferri — Acquista Proprietà #3 (Casa di Pietra)",
+          "sottotitolo": "8 Sub, Clinica Privata, Bagno Turco, Laboratorio Alchemico · Permuta 100%!",
+          "tipo": "png",
+          "azione": "buy_prop_casa_pietra"
+        },
+        {
+          "id": "pz_venditore_5",
+          "titolo": "👑 Emissario della Corte — Acquista Proprietà #5 (Tenuta d'Ossidiana)",
+          "sottotitolo": "20 Sub, TUTTE le stanze + Giardino & Cortile d'Esposizione · Permuta 100%!",
+          "tipo": "png",
+          "azione": "buy_prop_tenuta_ossidiana"
+        },
+        {
+          "id": "pz_asta",
+          "titolo": "🔨 Asta Clandestina dei Bassifondi (Ogni 4 Giorni)",
+          "sottotitolo": "Compra Reliquie Esclusive & Schiavi Rari, oppure metti all'Asta una tua Sub con rilanci!",
+          "tipo": "negozio",
+          "azione": "apri_asta"
+        },
+        {
+          "id": "pz_sissy_walk",
+          "titolo": "🎀 Sissy Walk — Passeggiata Esposta col Telecomando",
+          "sottotitolo": "Attraversa la Piazza in tacchi/pizzo/gabbietta tra sguardi e vibrazioni (+Oro, +Fem, +XP Sub)",
+          "tipo": "evento",
+          "azione": "apri_sissy_walk"
+        },
+        {
+          "id": "pz_dungeons",
+          "titolo": "🗝 Dungeon dei Bassifondi (4 Spedizioni Uniche One-Shot · Lv.1–50)",
+          "sottotitolo": "Stanze a bivi, trappole BDSM, celle, Reliquie Esclusive e Boss (+PA)! Scompaiono se ripuliti",
+          "tipo": "scontro",
+          "azione": "apri_dungeons"
         },
         {
           "id": "pz_taverna",
@@ -2212,6 +2268,62 @@
           "azione": "dormi_covo"
         },
         {
+          "id": "covo_stalla_hucow",
+          "titolo": "🐄 Stalla Hucow & Cavallina a 4 Zampe (Mungitura Fluidi)",
+          "sottotitolo": "Lega Sub o PG sulla cavallina + Fuck Machine: raccogli Sperma, Latte Hucow e Squirt!",
+          "tipo": "evento",
+          "azione": "apri_stalla_hucow",
+          "reqRoom": "stalla_hucow"
+        },
+        {
+          "id": "covo_lab_alchemico",
+          "titolo": "⚗ Laboratorio Alchemico & Cantina Fluidi",
+          "sottotitolo": "Vendi Sperma > Latte > Squirt oppure distilla Lubrificanti, Gel Afrodisiaco ed Elisir",
+          "tipo": "negozio",
+          "azione": "apri_lab_alchemico",
+          "reqRoom": "laboratorio_alchemico"
+        },
+        {
+          "id": "covo_bagno_turco",
+          "titolo": "♨ Bagno Turco / Sala Vapore Privata",
+          "sottotitolo": "Lava e olia PG e Sub: Igiene 100%, -25 Stress e +15% Elasticità pre-allenamento",
+          "tipo": "evento",
+          "azione": "apri_bagno_turco",
+          "reqRoom": "bagno_turco"
+        },
+        {
+          "id": "covo_sala_specchi",
+          "titolo": "🪞 Sala Specchi, Manichini 1-Clic & Cucito Gratis",
+          "sottotitolo": "Salva 3 Manichini Set, guarda il commento live allo specchio e ripara abiti GRATIS",
+          "tipo": "esamina",
+          "azione": "apri_sala_specchi",
+          "reqRoom": "sala_specchi"
+        },
+        {
+          "id": "covo_celle_iso",
+          "titolo": "🔒 Celle d'Isolamento & Gabbie (Spezza Ribelli)",
+          "sottotitolo": "Chiudi una Sub ribelle per 6h o 12h: resoconto finale con calo orgoglio e +Obbedienza",
+          "tipo": "evento",
+          "azione": "apri_celle_iso",
+          "reqRoom": "celle_isolamento"
+        },
+        {
+          "id": "covo_salone_vip",
+          "titolo": "🛋 Salone Privé VIP — Mobili Umani",
+          "sottotitolo": "Esponi Sub come sgabelli, poggiapiedi e tavolini vivi per clienti VIP ad alta paga",
+          "tipo": "evento",
+          "azione": "apri_salone_vip",
+          "reqRoom": "salone_vip"
+        },
+        {
+          "id": "covo_cortile_5",
+          "titolo": "🏛 Giardino & Cortile d'Esposizione (Tenuta #5)",
+          "sottotitolo": "6 strutture esterne (Solo Sguardi / Uso Pubblico), Offerte Nobili ×3, entra o fatti legare!",
+          "tipo": "evento",
+          "azione": "apri_cortile_5",
+          "reqRoom": "cortile_esposizione"
+        },
+        {
           "id": "covo_esci",
           "titolo": "Risali alla Taverna di Ottavia",
           "sottotitolo": "Torna alla Lanterna Spenta",
@@ -2274,6 +2386,20 @@
           "azione": "clinic_catalog_amb"
         },
         {
+          "id": "amb_piercing",
+          "titolo": "💎 Studio Piercing Intimi & BDSM (24 Tipi · PG & Sub)",
+          "sottotitolo": "PA, Reverse PA, Ampallang, VCH, Labia, Capezzoli, Septum… con scenetta dolore e stato Fresco 12–24h",
+          "tipo": "png",
+          "azione": "apri_piercing_studio"
+        },
+        {
+          "id": "amb_siero_fem",
+          "titolo": "🥛🎀 Siero Lattazione, Pompe & Studio Femminilizzazione",
+          "sottotitolo": "Siero Hucow permanente, Pompe a Vuoto (Seno/Clito/Cazzo) e servizi Sissy/Femboy (PG & Sub)",
+          "tipo": "png",
+          "azione": "apri_clinic_services"
+        },
+        {
           "id": "amb_shop",
           "titolo": "Catalogo Clinico (Speculum, Enema, Sounding, Apribocca)",
           "sottotitolo": "Acquista strumenti Medical Play per te, per le prigioniere e per il Covo",
@@ -2288,9 +2414,16 @@
           "azione": "medical_dom_ambulatorio"
         },
         {
+          "id": "amb_relazione_vespera",
+          "titolo": "💋 Fuori Orario con Vespera (Relazione a Fasi)",
+          "sottotitolo": "Avanza nella relazione privata con Vespera/Vespero (3 gradi, scene a fasi & bonus permanenti)",
+          "tipo": "evento",
+          "azione": "relazione_vespera"
+        },
+        {
           "id": "amb_visita_sub",
-          "titolo": "Sali sulle Staffe come Paziente Libero (Sub · +Oro/Cure)",
-          "sottotitolo": "Visita libera da paziente sulle staffe di Vespera (Cooldown 4h)",
+          "titolo": "🔒 Affidati alla Visita da Sub (Zero Controllo · A Sorpresa!)",
+          "sottotitolo": "Legato sulle staffe: decide tutto Vespera/Vespero (o Sera!) tra strumenti, pompe e castità",
           "tipo": "png",
           "azione": "medical_sub_ambulatorio"
         },
@@ -2309,33 +2442,143 @@
   "covi_tiers": [
     {
       "id": "sotterraneo",
-      "nome": "Il Sotterraneo di Ottavia",
+      "rank": 0,
+      "nome": "1 · Cantina della Lanterna Spenta",
+      "npc": "Ottavia",
+      "npc_where": "Taverna della Lanterna Spenta",
       "costo": 0,
       "cap": 3,
       "bonus_oro": 1.0,
       "stress_red": 10,
       "ep_bonus": 0,
-      "desc": "Cantina blindata sotto la Lanterna Spenta. Gratuita dopo aver saldato il debito con Ottavia. Capienza: 3 prigioniere/sottomesse."
+      "req_txt": "Gratuita dopo il debito con Ottavia/Ottavio.",
+      "unlocks": [
+        "celle",
+        "alcova"
+      ],
+      "desc": "Cantina blindata sotto la taverna. Capienza: 3 Sub. Spazi base: Celle, Baule, Alcova semplice."
+    },
+    {
+      "id": "magazzino_darsena",
+      "rank": 1,
+      "nome": "2 · Magazzino Blindato della Darsena",
+      "npc": "Mastro Bardo, Sensale dei Moli",
+      "npc_where": "Piazza dei Canali",
+      "costo": 320,
+      "cap": 5,
+      "bonus_oro": 1.2,
+      "stress_red": 14,
+      "ep_bonus": 1,
+      "req_txt": "Nessun requisito extra · Permuta 100% dalla sede precedente!",
+      "unlocks": [
+        "celle",
+        "alcova",
+        "stanza_bdsm",
+        "stalla_hucow",
+        "sala_specchi"
+      ],
+      "desc": "Magazzino rinforzato sul porto (5 Sub, +1 EP). Sblocca: **Sala Impatto & Frusta**, **Stalla Hucow & Cavallina**, **Sala Specchi & Camerino**!"
     },
     {
       "id": "casa_pietra",
-      "nome": "Casa di Pietra sui Canali",
-      "costo": 280,
-      "cap": 6,
-      "bonus_oro": 1.25,
-      "stress_red": 15,
-      "ep_bonus": 1,
-      "desc": "Dimora fortificata con molo privato sui Bassifondi: fino a 6 prigioniere/sottomesse, +25% rendita passiva e +1 EP permanente."
+      "rank": 2,
+      "nome": "3 · Casa di Pietra sui Canali",
+      "npc": "Notaio Ferri",
+      "npc_where": "Fiera dei Mercanti (Giorno) / Piazza",
+      "costo": 680,
+      "cap": 8,
+      "bonus_oro": 1.4,
+      "stress_red": 18,
+      "ep_bonus": 2,
+      "req_txt": "Almeno Lv.3 o 15 Reputazione totale · Permuta 100%!",
+      "req": {
+        "lv_or_rep": [
+          3,
+          15
+        ]
+      },
+      "unlocks": [
+        "celle",
+        "alcova",
+        "stanza_bdsm",
+        "stalla_hucow",
+        "sala_specchi",
+        "sala_clinica",
+        "sala_shibari",
+        "bagno_turco",
+        "laboratorio_alchemico"
+      ],
+      "desc": "Dimora fortificata sui canali (8 Sub, +2 EP). Aggiunge: **Sala Clinica Privata**, **Sala Shibari**, **Bagno Turco / Vapore**, **Laboratorio Alchemico**!"
     },
     {
-      "id": "palazzetto_velluto",
-      "nome": "Palazzetto di Velluto",
-      "costo": 650,
+      "id": "villa_lanterne",
+      "rank": 3,
+      "nome": "4 · Villa delle Lanterne Cremisi",
+      "npc": "Tenutaria del Palco del Vizio",
+      "npc_where": "Palco del Vizio (Notte)",
+      "costo": 1250,
       "cap": 12,
-      "bonus_oro": 1.6,
-      "stress_red": 25,
+      "bonus_oro": 1.65,
+      "stress_red": 24,
       "ep_bonus": 3,
-      "desc": "Residenza nobiliare al confine con la Corte di Velluto: fino a 12 prigioniere/sottomesse, +60% rendita, -25% Stress/ciclo e +3 EP permanenti."
+      "req_txt": "Almeno 25 Timore/Preda o Lv.5 · Permuta 100%!",
+      "req": {
+        "lv_or_rep": [
+          5,
+          25
+        ]
+      },
+      "unlocks": [
+        "celle",
+        "alcova",
+        "stanza_bdsm",
+        "stalla_hucow",
+        "sala_specchi",
+        "sala_clinica",
+        "sala_shibari",
+        "bagno_turco",
+        "laboratorio_alchemico",
+        "camera_sospensioni",
+        "celle_isolamento",
+        "salone_vip"
+      ],
+      "desc": "Residenza proibita con cortile interno (12 Sub, +3 EP). Aggiunge: **Camera delle Sospensioni**, **Celle d'Isolamento** e **Salone Privé VIP (Mobili Umani)**!"
+    },
+    {
+      "id": "tenuta_ossidiana",
+      "rank": 4,
+      "nome": "5 · La Tenuta d'Ossidiana",
+      "npc": "Emissario della Corte di Velluto",
+      "npc_where": "Piazza dei Canali (Notte)",
+      "costo": 2200,
+      "cap": 20,
+      "bonus_oro": 2.0,
+      "stress_red": 32,
+      "ep_bonus": 5,
+      "req_txt": "Almeno Lv.7 o 45 Reputazione o Marrok sconfitto · Permuta 100%!",
+      "req": {
+        "lv_or_rep": [
+          7,
+          45
+        ],
+        "or_flag": "capitolo_1_completato"
+      },
+      "unlocks": [
+        "celle",
+        "alcova",
+        "stanza_bdsm",
+        "stalla_hucow",
+        "sala_specchi",
+        "sala_clinica",
+        "sala_shibari",
+        "bagno_turco",
+        "laboratorio_alchemico",
+        "camera_sospensioni",
+        "celle_isolamento",
+        "salone_vip",
+        "cortile_esposizione"
+      ],
+      "desc": "La più grande residenza dei Bassifondi (20 Sub, +5 EP, ×2 rendite). Include TUTTE le stanze più l'esclusivo **Giardino & Cortile d'Esposizione**!"
     }
   ],
   "mercato_schiavi": [

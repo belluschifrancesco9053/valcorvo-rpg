@@ -280,7 +280,7 @@
           "id": "rv8_ubbidisci",
           "titolo": "Ubbidisci al sussurro sporco di Sera davanti ai passanti (+5 Fiducia Sera, +15 MP)",
           "sub": "+30 Voglia · +7 Preda · Sera soddisfatta ti ricarica di energia",
-          "esito": "Ti blocchi a mezzo passo dalla luce della lanterna obbedendo all'ordine malizioso della Fata Oscura: fai scorrere le dita sull'inguine bollente lasciandoti sfuggire un gemito roco proprio mentre i mercanti si voltano di colpo fissandoti sbalorditi.\n\nSera esplode in una risata estasiata al tuo orecchio, riversandoti nelle vene una carica di magia calda (+15 MP) e avvolgendoti poi in un velo d'ombra fino alla svolta successiva.",
+          "esito": "Ti blocchi a mezzo passo dalla luce della lanterna obbedendo all'ordine malizioso delSera in forma demoniaca: fai scorrere le dita sull'inguine bollente lasciandoti sfuggire un gemito roco proprio mentre i mercanti si voltano di colpo fissandoti sbalorditi.\n\nSera esplode in una risata estasiata al tuo orecchio, riversandoti nelle vene una carica di magia calda (+15 MP) e avvolgendoti poi in un velo d'ombra fino alla svolta successiva.",
           "eff": {
             "sera_fiducia": 5,
             "libido": 30,
@@ -291,7 +291,7 @@
         },
         {
           "id": "rv8_ribella",
-          "titolo": "«Chiudi il becco, fata!» — Rifiuta l'ordine e tira dritto",
+          "titolo": "«Chiudi la bocca, demone!» — Rifiuta l'ordine e tira dritto",
           "sub": "+4 Timore · Sera si vendica col Sigillo di Nudità a tempo!",
           "esito": "Stringi i denti ricacciando indietro l'onda di calore senza fermarti di un solo passo. Sera sibila stizzita sul tuo orecchio e schiocca le dita sul Collare Spezzato: «Ah sì? Allora divertiti a restare senza vestiti finché non mi passa la voglia!»",
           "eff": {

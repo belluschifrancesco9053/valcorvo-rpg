@@ -12,7 +12,11 @@
       "mistress",
       "rigger",
       "corsara",
-      "reggente"
+      "reggente",
+      "leather_master",
+      "carceriere",
+      "militare",
+      "rigger_uomo"
     ],
     "intro": "Nel privé caldo illuminato da candele rosse, **Lorenzo** si slaccia già la camicia con le mani che tremano dall'attesa: «Tutta la settimana comando decine di facchini... stasera voglio solo piegarmi sul divano e sentire il bruciore della tua frusta finché non perdo il conto.»",
     "scelte": [
@@ -43,7 +47,10 @@
       "rigger",
       "mistress",
       "assassina",
-      "reggente"
+      "reggente",
+      "rigger_uomo",
+      "inquisitore",
+      "carceriere"
     ],
     "intro": "**Beatrice** lascia cadere il mantello di pelliccia rivelando solo un corsetto stretto e calze di seta: «Legami finché non posso muovere nemmeno un dito. Voglio sentire la canapa mordere il petto e restare completamente alla tua mercé.»",
     "scelte": [
@@ -74,7 +81,11 @@
       "mistress",
       "suora",
       "sacerdotessa",
-      "reggente"
+      "reggente",
+      "inquisitore",
+      "sacerdote",
+      "nobile_velluto",
+      "militare"
     ],
     "intro": "Dietro la porta sprangata del privé, il temuto **Magistrato Corrado** si toglie la toga pesante e ti guarda con una fame umiliata: «Di giorno emetto condanne... stanotte voglio stare ai tuoi piedi, baciarti gli stivali e ubbidire a ogni tua parola oscena.»",
     "scelte": [
@@ -105,7 +116,10 @@
       "mistress",
       "bunny",
       "latex",
-      "harem"
+      "harem",
+      "nobile_velluto",
+      "leather_master",
+      "cultista"
     ],
     "intro": "**Camilla** è già stesa nuda sul divano di velluto con gli occhi lucidi: «Nessuno riesce a tenermi sul filo per più di cinque minuti. Pagherò oro sonante se sai portarmi tre volte sull'orlo senza lasciarmi venire...»",
     "scelte": [
@@ -136,7 +150,10 @@
       "mistress",
       "rigger",
       "corsara",
-      "latex"
+      "latex",
+      "capitano_canali",
+      "gladiatore_fossa",
+      "leather_master"
     ],
     "intro": "Una coppia benestante dei canali ha prenotato la sala a specchi: «Vogliamo che ci spogli davanti agli specchi, ci ispezioni senza pudore e ci dica esattamente quanto siamo indecenti...»",
     "scelte": [
@@ -167,7 +184,11 @@
       "mistress",
       "pony",
       "assassina",
-      "reggente"
+      "reggente",
+      "gladiatore_fossa",
+      "leather_master",
+      "inquisitore",
+      "sacerdote"
     ],
     "intro": "**Valeria**, abituata a guidare squadre di mercenari, chiude a chiave la porta e ti guarda sfidante: «Ho bisogno di qualcuno abbastanza forte da buttarmi sul letto, bloccarmi i polsi sopra la testa e prendermi finché non dimentico il mio grado.»",
     "scelte": [
@@ -199,7 +220,12 @@
       "maid",
       "suora",
       "collegiale",
-      "schiava"
+      "schiava",
+      "fb_principessa",
+      "fb_maid",
+      "fb_bunny",
+      "fb_novizio",
+      "pup_uomo"
     ],
     "intro": "**Capitano Drako** siede sulla poltrona di pelle scura con un bicchiere di rum in mano e le gambe larghe: «Niente chiacchiere stasera. Inginocchiati qui in mezzo, apri bene quella bocca e fammi vedere perché parlano tutti di te.»",
     "scelte": [
@@ -230,7 +256,13 @@
       "bunny",
       "maid",
       "harem",
-      "collegiale"
+      "collegiale",
+      "fb_maid",
+      "fb_principessa",
+      "fb_collegiale",
+      "human_furniture",
+      "hucow_vacca",
+      "hucow_toro"
     ],
     "intro": "Quattro mercanti ubriachi di vino speziato hanno prenotato la saletta riservata: vogliono qualcuno che versi da bere in ginocchio, si lasci palpare senza protestare e offra carezze sotto il tavolo.",
     "scelte": [
@@ -262,7 +294,11 @@
       "bunny",
       "suora",
       "schiava",
-      "latex"
+      "latex",
+      "prigioniero",
+      "gimp_enclosure",
+      "pup_uomo",
+      "fb_goth"
     ],
     "intro": "**Mistress Morgana** fa schioccare una canna sottile contro il proprio stivale lucido: «Il mio sub abituale è svenuto dopo dieci minuti. Se reggi la mia sessione di frusta e spanking senza chiedere pietà, ti pago come una star del palco.»",
     "scelte": [
@@ -294,7 +330,12 @@
       "pony",
       "rigger",
       "schiava",
-      "latex"
+      "latex",
+      "prigioniero",
+      "gimp_enclosure",
+      "doll_vivente",
+      "fb_latex",
+      "human_furniture"
     ],
     "intro": "**Maestro Kuroda** cerca un corpo elastico e coraggioso da sospendere in mezzo alla sala privata davanti a una dozzina di mecenati mascherati: «Niente vestiti, solo corde di canapa rossa e il tuo respiro sospeso a mezz'aria.»",
     "scelte": [
@@ -326,7 +367,12 @@
       "maid",
       "pet",
       "infermiera",
-      "harem"
+      "harem",
+      "fb_bunny",
+      "fb_latex",
+      "fb_principessa",
+      "hucow_vacca",
+      "hucow_toro"
     ],
     "intro": "Un cliente facoltoso ha preparato olio caldo profumato, cuscini bassi e una generosa somma d'oro: cerca qualcuno capace di accoglierlo profondamente da dietro con fame e controllo impeccabile.",
     "scelte": [
@@ -358,7 +404,11 @@
       "suora",
       "maid",
       "infermiera",
-      "sacerdotessa"
+      "sacerdotessa",
+      "fb_principessa",
+      "fb_collegiale",
+      "fb_goth",
+      "doll_vivente"
     ],
     "intro": "Tre nobili mascherati siedono a semicerchio attorno a un divano rosso: vogliono guardarti portare te stess{o/a} sull'orlo dell'orgasmo sotto i loro ordini, fermandoti ogni volta che schioccano le dita.",
     "scelte": [

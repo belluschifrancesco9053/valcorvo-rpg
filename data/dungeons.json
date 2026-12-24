@@ -1,0 +1,466 @@
+{
+  "weather_types": [
+    {
+      "id": "limpido",
+      "nome": "Cielo Limpido",
+      "ico": "🌙",
+      "dayIco": "☀",
+      "spdPen": 0,
+      "eneExtra": 0,
+      "libTurn": 0,
+      "accPen": 0,
+      "desc": "Aria ferma sui canali: nessuna penalità in viaggio o in lotta."
+    },
+    {
+      "id": "pioggia",
+      "nome": "Pioggia Battente",
+      "ico": "🌧",
+      "dayIco": "🌧",
+      "spdPen": 2,
+      "eneExtra": 2,
+      "libTurn": 0,
+      "accPen": 5,
+      "desc": "Pietre scivolose (-2 SPD in lotta, +2 ENE viaggio) e abiti sottili trasparenti (+Preda in piazza!)."
+    },
+    {
+      "id": "nebbia",
+      "nome": "Nebbia Fitta dei Canali",
+      "ico": "🌫",
+      "dayIco": "🌫",
+      "spdPen": 1,
+      "eneExtra": 1,
+      "libTurn": 0,
+      "accPen": 12,
+      "desc": "Visibilità ridotta (-12% fuga/precisione) e più probabilità di imboscate e controlli delle guardie al ponte."
+    },
+    {
+      "id": "caldo",
+      "nome": "Caldo Afoso",
+      "ico": "🔥",
+      "dayIco": "🔥",
+      "spdPen": 0,
+      "eneExtra": 3,
+      "libTurn": 4,
+      "accPen": 0,
+      "desc": "Umidità soffocante (+3 ENE spesa in viaggio e +4 Voglia a turno in combattimento!)."
+    }
+  ],
+  "dungeons": [
+    {
+      "id": "dg_fogne_mastini",
+      "nome": "Dungeon 1 · Le Fogne dei Mastini",
+      "lvRec": "Lv. 1–12",
+      "lvNum": 3,
+      "desc": "Cunicoli umidi sotto il molo usati dai Mastini per nascondere prigionieri e contrabbando. (Spedizione Unica One-Shot · +1 PA & Reliquia!)",
+      "relicDrop": "rel_frusta_mastini",
+      "goldWin": 260,
+      "xpWin": 220,
+      "rooms": [
+        {
+          "type": "fight",
+          "titolo": "Sala delle Grate Arrugginite",
+          "text": "Due sentinelle dei Mastini sorvegliano il passaggio con catene e randelli nel buio umido.",
+          "nemici": [
+            {
+              "nome": "Ratto delle Fogne",
+              "genere": "uomo",
+              "ruolo": "Bloccante",
+              "arma": "arma_randello_quercia",
+              "abiti": "Scomposto"
+            },
+            {
+              "nome": "Lina la Scorticatrice",
+              "genere": "donna",
+              "ruolo": "Provocatore",
+              "arma": "arma_coltello_vicolo",
+              "abiti": "Scomposto"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "trapKind": "vincoli",
+          "titolo": "Corridoio dei Lacci a Scatto",
+          "text": "Un filo teso nell'acqua bassa fa scattare un meccanismo di **vincoli e cinghie** d'acciaio appeso alle travi!"
+        },
+        {
+          "type": "cell",
+          "titolo": "Cella Clandestina dei Canali",
+          "text": "Dietro una grata di ferro trovi una giovane prigioniera legata a un palo, tremante e seminuda.",
+          "slaveReward": {
+            "id": "dg_sub_elisa",
+            "nome": "Elisa, Prigioniera delle Fogne",
+            "archetipo": "Ribelle",
+            "genere": "donna",
+            "forza": 13,
+            "magia": 11,
+            "obbedienza": 68,
+            "stress": 16,
+            "rango": "prigioniera",
+            "carattere": "Timida",
+            "ruolo": "Covo / Cortile",
+            "note": "Liberata dalle Fogne dei Mastini: riconoscente e facile da addestrare."
+          }
+        },
+        {
+          "type": "camp",
+          "titolo": "Nicchia Asciutta delle Condotte",
+          "text": "Una vecchia stanza di manutenzione asciutta dove puoi montare la tua **Tenda**, riposare o usare **Fuck Machine / Sucker portatili** prima del Boss!"
+        },
+        {
+          "type": "boss",
+          "titolo": "Tana del Guardiano delle Fogne",
+          "text": "**Kragh il Carceriere delle Fogne** emerge dal vapore facendo strisciare la sua catena chiodata sul cemento bagnato: «Carne fresca fino a quaggiù? Qui non si esce interi!»",
+          "nemici": [
+            {
+              "nome": "Kragh, Carceriere delle Fogne",
+              "genere": "uomo",
+              "ruolo": "Boss",
+              "arma": "arma_catena_addestratore",
+              "abiti": "Coperto"
+            },
+            {
+              "nome": "Seraia, Agente delle Fogne",
+              "genere": "donna",
+              "ruolo": "Provocatore",
+              "arma": "arma_frusta_serpente",
+              "abiti": "Scomposto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dg_cripta_eclissi",
+      "nome": "Dungeon 2 · La Cripta dell'Eclissi",
+      "lvRec": "Lv. 10–25",
+      "lvNum": 12,
+      "desc": "Santuario sepolto dove i cultisti conducono rituali di castità e incensi afrodisiaci. (One-Shot · +1 PA & Reliquia!)",
+      "relicDrop": "rel_gabbia_oro",
+      "goldWin": 520,
+      "xpWin": 480,
+      "rooms": [
+        {
+          "type": "fight",
+          "titolo": "Navata delle Candele Nere",
+          "text": "Due accoliti dell'Eclissi emergono dalle colonne con fruste rituali e incenso denso.",
+          "nemici": [
+            {
+              "nome": "Sorella Nyx, Accolita",
+              "genere": "donna",
+              "ruolo": "Arcanista",
+              "arma": "arma_canna_bambu",
+              "abiti": "Scomposto"
+            },
+            {
+              "nome": "Fratello Vorn, Flagellante",
+              "genere": "uomo",
+              "ruolo": "Bloccante",
+              "arma": "arma_gatto_nove_code",
+              "abiti": "Coperto"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "trapKind": "gas",
+          "titolo": "Camera dei Turiboli Violacei",
+          "text": "Appena oltrepassi l'arco, ugelli nascosti sprigionano una nube densa di **gas afrodisiaco dell'Eclissi**!"
+        },
+        {
+          "type": "chest",
+          "titolo": "Reliquiario Sigillato",
+          "text": "Un altare d'ossidiana custodisce un cofanetto carico d'oro e oli alchemici pregiati!",
+          "gold": 190,
+          "item": "lub_gel_afrodisiaco"
+        },
+        {
+          "type": "camp",
+          "titolo": "Sagrestia Abbandonata",
+          "text": "Un rifugio sicuro dietro la tenda di velluto: accampa la **Tenda** o usa i tuoi macchinari portatili!"
+        },
+        {
+          "type": "fight",
+          "titolo": "Sala del Confessionale",
+          "text": "Una coppia di inquisitrici dell'Eclissi ti sbarra l'accesso all'altare centrale.",
+          "nemici": [
+            {
+              "nome": "Madre Valyra, Inquisitrice",
+              "genere": "donna",
+              "ruolo": "Arcanista",
+              "arma": "arma_scudiscio_mistress",
+              "abiti": "Coperto"
+            }
+          ]
+        },
+        {
+          "type": "boss",
+          "titolo": "Altare del Marchio Spezzato",
+          "text": "**Gran Sacerdotessa Morwen** ti attende nuda sotto un mantello di velluto scarlatto brandendo il suo flagello runico: «Il tuo collare appartiene al nostro altare!»",
+          "nemici": [
+            {
+              "nome": "Morwen, Gran Sacerdotessa",
+              "genere": "donna",
+              "ruolo": "Boss",
+              "arma": "arma_frusta_serpente",
+              "abiti": "Scomposto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dg_prigioni_corte",
+      "nome": "Dungeon 3 · Le Prigioni della Corte",
+      "lvRec": "Lv. 22–38",
+      "lvNum": 24,
+      "desc": "Segrete di marmo nero sotto il quartiere alto, piene di celle, trappole meccaniche e guardie d'élite. (One-Shot · +1 PA & Reliquia!)",
+      "relicDrop": "rel_lama_velluto",
+      "goldWin": 920,
+      "xpWin": 950,
+      "rooms": [
+        {
+          "type": "fight",
+          "titolo": "Posto di Guardia delle Segrete",
+          "text": "Due guardiani corazzati della Corte sguainano le lame appena ti vedono oltre la sbarra.",
+          "nemici": [
+            {
+              "nome": "Capitano Cassio, Secondino",
+              "genere": "uomo",
+              "ruolo": "Bloccante",
+              "arma": "arma_spada_mercenario",
+              "abiti": "Coperto"
+            },
+            {
+              "nome": "Guardiana Sybil",
+              "genere": "donna",
+              "ruolo": "Provocatore",
+              "arma": "arma_stocco_velluto",
+              "abiti": "Coperto"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "trapKind": "vincoli",
+          "titolo": "Ponte delle Manette Automatiche",
+          "text": "Le piastre del pavimento cedono facendo scattare **catene e gabbie a molla** dalle pareti di marmo!"
+        },
+        {
+          "type": "cell",
+          "titolo": "Cella Dorata d'Isolamento",
+          "text": "In una gabbia d'ottone lucido trovi un prigioniero aristocratico addestrato nei salotti della Corte.",
+          "slaveReward": {
+            "id": "dg_sub_julian",
+            "nome": "Julian, Nobile Femboy della Corte",
+            "archetipo": "Femboy",
+            "genere": "uomo",
+            "forza": 14,
+            "magia": 19,
+            "obbedienza": 78,
+            "stress": 12,
+            "rango": "prigioniera",
+            "carattere": "Provocante",
+            "ruolo": "Club VIP / Cortile",
+            "note": "Salvataggio dalle Prigioni della Corte: raffinato, espertissimo e di valore altissimo."
+          }
+        },
+        {
+          "type": "camp",
+          "titolo": "Stanza del Carceriere Capo",
+          "text": "Un locale isolato con un grande letto di cuoio: riposa o monta i tuoi macchinari portatili prima del Boss!"
+        },
+        {
+          "type": "trap",
+          "trapKind": "gas",
+          "titolo": "Camera di Decompressione Profumata",
+          "text": "Vapore denso di **gas afrodisiaco** satura il corridoio per indebolire gli intrusi!"
+        },
+        {
+          "type": "boss",
+          "titolo": "Sala della Bilancia & Gogna",
+          "text": "**Il Maestro Carceriere Orlov** e la sua assistente **Lady Kestrel** chiudono le porte d'acciaio dietro di te: «Nessuno viola le Prigioni della Corte senza finire in catene!»",
+          "nemici": [
+            {
+              "nome": "Orlov, Maestro Carceriere",
+              "genere": "uomo",
+              "ruolo": "Boss",
+              "arma": "arma_mazza_chiodata",
+              "abiti": "Coperto"
+            },
+            {
+              "nome": "Lady Kestrel, Boia",
+              "genere": "donna",
+              "ruolo": "Provocatore",
+              "arma": "arma_scudiscio_mistress",
+              "abiti": "Scomposto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dg_sotterranei_velluto",
+      "nome": "Dungeon 4 · I Sotterranei di Velluto (Endgame)",
+      "lvRec": "Lv. 35–50",
+      "lvNum": 36,
+      "desc": "Il cuore proibito sotto il palazzo della Corte di Velluto: la sfida suprema verso il Livello 50. (One-Shot · +2 PA & Reliquia Suprema!)",
+      "relicDrop": "rel_mantello_trono",
+      "goldWin": 1800,
+      "xpWin": 2100,
+      "rooms": [
+        {
+          "type": "fight",
+          "titolo": "Atrio degli Specchi Cremisi",
+          "text": "Le guardie d'ombra del Circolo Interno emergono dagli specchi neri.",
+          "nemici": [
+            {
+              "nome": "Duellante di Velluto",
+              "genere": "donna",
+              "ruolo": "Provocatore",
+              "arma": "arma_katana_ombra",
+              "abiti": "Coperto"
+            },
+            {
+              "nome": "Bruto del Circolo",
+              "genere": "uomo",
+              "ruolo": "Bloccante",
+              "arma": "arma_guanti_catene",
+              "abiti": "Coperto"
+            }
+          ]
+        },
+        {
+          "type": "trap",
+          "trapKind": "gas",
+          "titolo": "Galleria dell'Estasi Nera",
+          "text": "Una nebbia rovente di essenza pura di Succubus ti investe in pieno volto!"
+        },
+        {
+          "type": "chest",
+          "titolo": "Tesoro del Circolo Interno",
+          "text": "Una cassaforte di velluto aperta con forza rivela monete d'oro e reliquie rare!",
+          "gold": 480,
+          "item": "lub_gel_afrodisiaco"
+        },
+        {
+          "type": "trap",
+          "trapKind": "vincoli",
+          "titolo": "Sala delle Catene Viventi",
+          "text": "Catene runiche pendono dal soffitto scattando come fruste appena passi al centro!"
+        },
+        {
+          "type": "camp",
+          "titolo": "Alcova Segreta del Trono",
+          "text": "Ultimo punto di sosta prima del Gran Custode: ricarica energie, cura e prepara l'equipaggiamento!"
+        },
+        {
+          "type": "fight",
+          "titolo": "Anticamera della Corona",
+          "text": "La coppia di campioni scelti della Corte blocca le porte doppie d'ossidiana.",
+          "nemici": [
+            {
+              "nome": "Mistress Evelyne, Campionessa",
+              "genere": "donna",
+              "ruolo": "Boss",
+              "arma": "arma_gatto_nove_code",
+              "abiti": "Scomposto"
+            }
+          ]
+        },
+        {
+          "type": "boss",
+          "titolo": "Sala del Trono Sommerso",
+          "text": "**Lord Malakor, Reggente del Sottosuolo** si alza dal trono d'ossidiana circondato da fiamme fredde: «Se vuoi reclamare Kharven, piega prima me!»",
+          "nemici": [
+            {
+              "nome": "Lord Malakor, Reggente",
+              "genere": "uomo",
+              "ruolo": "Boss",
+              "arma": "arma_katana_ombra",
+              "abiti": "Coperto"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auction_relics": [
+    {
+      "id": "rel_gabbia_diamante",
+      "baseBid": 390,
+      "nome": "Gabbietta Imperiale in Oro & Cristallo (Reliquia)"
+    },
+    {
+      "id": "rel_frusta_regina",
+      "baseBid": 460,
+      "nome": "Frusta della Regina Cremisi (Reliquia)"
+    },
+    {
+      "id": "rel_scudo_ossidiana",
+      "baseBid": 440,
+      "nome": "Scudo di Castità d'Ossidiana (Reliquia)"
+    }
+  ],
+  "auction_slaves": [
+    {
+      "id": "auc_celeste",
+      "nome": "Celeste, Nobildonna Caduta (Asta)",
+      "archetipo": "Cortigiana",
+      "genere": "donna",
+      "carattere": "Ribelle",
+      "baseBid": 420,
+      "forza": 14,
+      "magia": 19,
+      "obbedienza": 62,
+      "stress": 12,
+      "rango": "prigioniera",
+      "ruolo": "Cortile VIP / Club",
+      "note": "Esclusiva dell'Asta Clandestina: lineamenti aristocratici e valore di resa doppio!"
+    },
+    {
+      "id": "auc_saphir",
+      "nome": "Saphir, Femboy d'Oro della Corte (Asta)",
+      "archetipo": "Femboy",
+      "genere": "uomo",
+      "carattere": "Provocante",
+      "baseBid": 440,
+      "forza": 11,
+      "magia": 18,
+      "obbedienza": 84,
+      "stress": 6,
+      "rango": "prigioniera",
+      "ruolo": "Club VIP / Mungitura Prostatica",
+      "note": "Esclusivo dell'Asta: addestrato fin dall'inizio alla castità e ai tacchi alti!"
+    },
+    {
+      "id": "auc_nyra",
+      "nome": "Nyra, Valchiria Futa dell'Arena (Asta)",
+      "archetipo": "Gladiatrice",
+      "genere": "futa",
+      "carattere": "Stoica",
+      "baseBid": 490,
+      "forza": 20,
+      "magia": 15,
+      "obbedienza": 58,
+      "stress": 14,
+      "rango": "prigioniera",
+      "ruolo": "Scorta / Fossa / Essenza Pregiata",
+      "note": "Esclusiva dell'Asta: Futa possente, imbattibile in Fossa e fonte di Essenza Pregiata!"
+    }
+  ],
+  "sissy_walk_steps": [
+    {
+      "head": "Fase 1/3 · L'Uscita sui Tacchi in Piazza",
+      "text": "Metti piede sul selciato affollato della Piazza dei Canali con le gambe scoperte, la minigonna o il pizzo che svolazza ad ogni passo e il **vibratore o gabbietta** che pulsa nascosto tra le cosce. Il telecomando scatta al primo livello mentre due scaricatori si voltano a fischiare: «Ehi bambolina… guarda che gambe!»"
+    },
+    {
+      "head": "Fase 2/3 · Il Ponte & la Vibrazione al Massimo",
+      "text": "Proprio a metà del ponte, circondat{o/a} da mercanti e passanti curiosi, il controllo remoto sale di colpo al massimo! Le ginocchia ti tremano sui tacchi alti mentre devi mantenere il sorriso, il passo ondeggiante e la schiena inarcata soffocando un gemito bollente davanti a tutti."
+    },
+    {
+      "head": "Fase 3/3 · Arrivo alla Lanterna tra Mance & Sguardi",
+      "text": "Raggiungi la fine del percorso col cuore in gola, le guance scarlatte e un'onda di Subspace lungo tutta la schiena. I testimoni divertiti ti infilano monete d'oro nello scollo e applaudono lo spettacolo spudorato!"
+    }
+  ]
+}

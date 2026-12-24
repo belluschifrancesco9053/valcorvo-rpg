@@ -1,0 +1,152 @@
+{
+  "lactation": {
+    "id": "siero_lattazione",
+    "nome": "Siero Alchemico di Lattazione (Hucow)",
+    "costo": 165,
+    "desc": "Attiva la produzione permanente di **Latte Caldo Hucow** (su PG o qualsiasi Sub, donna, uomo o Futa!). Abilita la mungitura del latte in Stalla Hucow e con la Pompa Seno.",
+    "scene": [
+      "**{V}** riscalda tra i palmi una fiala di liquido perlaceo denso e sistema **{T}** sul lettino clinico a petto scoperto.",
+      "Con due iniezioni calibrate vicino ai tessuti mammari e l'applicazione immediata delle coppe a vuoto, un calore profondo si diffonde nel petto di **{T}**, facendolo gonfiare e fremere di una sensibilità completamente nuova.",
+      "Dopo pochi minuti di suzione ritmata le prime gocce bianche e tiepide imperlano i capezzoli tesi: **Siero di Lattazione attivo in modo permanente!**"
+    ]
+  },
+  "pumps": [
+    {
+      "id": "pump_seno",
+      "nome": "Seduta Pompa a Vuoto: Seno & Capezzoli",
+      "anat": "unisex",
+      "costo": 75,
+      "ep": 3,
+      "yieldBonus": 20,
+      "desc": "Rigonfia e ipersensibilizza petto e capezzoli (+3 EP perm., +20% resa Latte Hucow).",
+      "prose": "**{V}** applica i grandi cilindri trasparenti sul petto oliato di **{T}** e aziona la leva a vuoto: i capezzoli si tendono lunghi e turgidi dentro il vetro mentre un'ondata di calore elettrico scende fino all'inguine."
+    },
+    {
+      "id": "pump_clito",
+      "nome": "Seduta Pompa a Vuoto: Clitoride",
+      "anat": "female",
+      "costo": 85,
+      "ep": 4,
+      "yieldBonus": 25,
+      "desc": "Rigonfiamento clitorideo intenso (+4 EP perm., +25% resa Squirt/Nettare).",
+      "prose": "La coppetta trasparente aderisce perfetta sul clitoride di **{T}**; a ogni pompata la carne pulsa rossa e ipersensibile strappando sussulti continui sulle staffe."
+    },
+    {
+      "id": "pump_cazzo",
+      "nome": "Seduta Pompa a Vuoto / Milker: Cazzo",
+      "anat": "male",
+      "costo": 90,
+      "ep": 4,
+      "yieldBonus": 25,
+      "desc": "Ingrossamento e stimolo vascolare (+4 EP perm., +25% resa Sperma/Essenza).",
+      "prose": "Il cilindro graduato oliato avvolge il membro di **{T}**, tirandolo lungo e gonfio a ogni colpo di pompa finché il battito caldo non riempie tutta la sala."
+    }
+  ],
+  "feminization": [
+    {
+      "id": "fem_trucco",
+      "nome": "Trucco Gotico & Sguardo Sissy",
+      "costo": 45,
+      "femGain": 12,
+      "ep": 2,
+      "desc": "Kajal nero, labbra lucide e ciglia marcate (+12% Femminilizzazione, +2 EP).",
+      "prose": "Davanti allo specchio illuminato, le dita esperte tracciano linee scure attorno agli occhi di **{T}** e lucidano le labbra: lo sguardo allo specchio cambia all'istante diventando irresistibilmente androgino e provocante."
+    },
+    {
+      "id": "fem_ceretta",
+      "nome": "Ceretta Integrale & Pelle di Seta",
+      "costo": 60,
+      "femGain": 15,
+      "ep": 2,
+      "desc": "Pelle completamente liscia dalla gola alle caviglie (+15% Femminilizzazione, +2 EP).",
+      "prose": "Strappo dopo strappo la cera calda lascia la pelle di **{T}** liscia, lucida d'olio profumato e dieci volte più sensibile allo sfregamento di calze a rete e pizzi."
+    },
+    {
+      "id": "fem_tacchi",
+      "nome": "Smalto Cremisi & Corso sui Tacchi Alti",
+      "costo": 75,
+      "femGain": 18,
+      "ep": 3,
+      "desc": "Insegna a ondeggiare i fianchi sui tacchi senza inciampare (+18% Femminilizzazione, +3 EP, +1 SPD).",
+      "prose": "Per un'ora intera **{T}** percorre la sala su tacchi alti e stretti tenendo le spalle indietro e il bacino sinuoso finché ogni passo non diventa pura seduzione."
+    },
+    {
+      "id": "fem_parrucca",
+      "nome": "Parrucca di Seta & Acconciatura Femboy",
+      "costo": 85,
+      "femGain": 20,
+      "ep": 3,
+      "desc": "Chioma lunga morbida e profumata per il look Sissy/Femboy completo (+20% Femminilizzazione, +3 EP).",
+      "prose": "I capelli morbidi incorniciano il volto truccato di **{T}**: perfino i vecchi habitué della Taverna farebbero fatica a distogliere lo sguardo."
+    },
+    {
+      "id": "fem_siero_curve",
+      "nome": "Siero Alchemico di Curve Morbide (Reversibile)",
+      "costo": 150,
+      "femGain": 30,
+      "ep": 5,
+      "desc": "Rimodella temporaneamente/reversibilmente pelle, fianchi e lineamenti (+30% Femminilizzazione, +5 EP).",
+      "prose": "Un elisir rosato e dolce scorre caldo nelle vene di **{T}**: la vita si affina appena, i fianchi e le natiche diventano più pieni e morbidi e la voce si addolcisce. *(Reversibile in qualsiasi momento da Vespera/Vespero!)*"
+    }
+  ],
+  "relations": {
+    "ottavia": [
+      {
+        "stage": 1,
+        "titolo": "Oltre il Bancone — Primo Avvicinamento",
+        "steps": [
+          "A locale quasi vuoto **{O}** chiude a chiave la porta pesante della Lanterna Spenta, appoggia due bicchieri di liquore scuro sul tavolo del retrobottega e ti guarda con una luce nuova negli occhi: «Finora abbiamo parlato solo di debiti e risse… è ora di conoscerci sul serio.»",
+          "Le dita calde di **{O}** ti sfiorano il bordo del collare spezzato mentre il suo respiro caldo al rum e spezie ti arriva sulle labbra. Senza fretta la distanza sparisce in un bacio lento, profondo e sporco che vi lascia entrambi col fiato corto.",
+          "Tra le casse di vino e il legno tiepido del retrobottega vi concedete un primo incontro bollente fatto di mani sicure, morsi sul collo e promesse sussurrate: da stanotte il vostro legame è diventato molto più intimo."
+        ]
+      },
+      {
+        "stage": 2,
+        "titolo": "Notte Chiusa nella Stanza Privata",
+        "steps": [
+          "**{O}** ti trascina su per le scale fin nella sua camera personale sopra la taverna, lontana dagli occhi dei clienti, gettando via il grembiule da lavoro con un sorriso predatorio.",
+          "La tensione accumulata esplode senza più freni: abiti slacciati in fretta, pelle sudata contro pelle calda, comandi bassi e gemiti soffocati contro i cuscini scuri mentre vi alternate tra dominio e resa fino a perdere la cognizione dell'ora.",
+          "Quando restate stesi a riprendere fiato sotto le lenzuola disfatte, **{O}** ti passa le dita tra i capelli: «Con te qui dentro la Lanterna Spenta non è più solo una taverna…» (+10% sconto caffè/servizi & relazione al Grado 2!)"
+        ]
+      },
+      {
+        "stage": 3,
+        "titolo": "Patto di Velluto & Chiavi Condivise",
+        "steps": [
+          "Nel cuore della notte **{O}** ti accoglie indossando solo seta scura e un sorriso carico di complicità assoluta, posando sul tavolo un mazzo di chiavi d'ottone e una boccetta d'olio bollente.",
+          "Vi concedete una sessione lunga e spietatamente passionale fatta di vincoli morbidi, carezze lente fino all'edging estremo e possesso totale: ogni tocco è ormai calibrato alla perfezione sui vostri punti più sensibili.",
+          "Alla fine **{O}** appoggia la fronte alla tua con il cuore che batte forte: il vostro legame ha raggiunto il livello massimo (**Alleato Intimo · +3 EP permanenti!**)."
+        ]
+      }
+    ],
+    "vespera": [
+      {
+        "stage": 1,
+        "titolo": "Fuori Orario in Ambulatorio",
+        "steps": [
+          "Dopo l'ultimo paziente **{V}** abbassa le tende nere sulle finestre dell'Ambulatorio, sfila finalmente i guanti in lattice uno alla volta e ti osserva senza la solita maschera di freddezza: «Hai una resistenza affascinante. Resta ancora un momento.»",
+          "Sul bordo del lettino ancora tiepido **{V}** ti poggia due dita sotto il mento studiando il battito sul tuo collo con un mezzo sorriso curioso, poi preme le labbra calde sulle tue trasformando l'esame clinico in un bacio intenso.",
+          "Le mani che di giorno impugnano aghi e speculum sanno accarezzare con una precisione chirurgica devastante: esci dall'Ambulatorio con le guance infiammate e una nuova intesa segreta con **{V}**."
+        ]
+      },
+      {
+        "stage": 2,
+        "titolo": "Esperimento Privato a Porte Chiuse",
+        "steps": [
+          "**{V}** chiude il chiavistello dell'archivio privato dietro l'Ambulatorio dove le lampade gettano una luce ambrata sui vasi alchemici: «Stasera niente registri e nessun paziente. Solo noi due.»",
+          "Senza fretta sperimentate oli riscaldanti, sfioramenti sulle zone più nervose e giochi di potere raffinati dove la freddezza clinica di **{V}** si scioglie in gemiti rochi e sguardo lucido di puro desiderio.",
+          "Quando ricomponete gli abiti **{V}** ti concede un sorriso raro e sincero: «Non mi annoi mai.» (**Relazione Vespera/Vespero Grado 2 · -10% extra sulle procedure!**)"
+        ]
+      },
+      {
+        "stage": 3,
+        "titolo": "Complicità Assoluta della Cerusica",
+        "steps": [
+          "Nello studio privato illuminato da candele bianche **{V}** ti accoglie già svestit{o/a} a metà con un camice aperto e il respiro caldo, lasciando cadere ogni distanza professionale.",
+          "La notte scorre tra baci profondi, giochi sensoriali controllati al millimetro e un culmine travolgente condiviso sul divano di pelle nera, finché entrambi non restate senza fiato.",
+          "All'alba **{V}** ti affida la chiave secondaria dello studio: **Legame Massimo raggiunto (+3 MAG & +3 EP permanenti!)**."
+        ]
+      }
+    ]
+  }
+}

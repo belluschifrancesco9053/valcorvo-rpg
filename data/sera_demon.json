@@ -1,0 +1,60 @@
+{
+  "forms": {
+    "succubus": {
+      "smallLabel": "Piccola Succubus",
+      "bigLabel": "Succubus Demoniaca",
+      "ico": "🦇",
+      "genere": "donna",
+      "smallDesc": "Una piccola Succubus cremisi posata sulla tua spalla: corna lucide, ali membranose strette e una coda sottile con punta a cuore che ti accarezza la nuca.",
+      "bigDesc": "Alta, sinuosa e scolpita nella notte: pelle calda, corna ricurve d'ossidiana, ali membranose spalancate, occhi di brace e una **coda prensile** viva che si muove con volontà propria.",
+      "tailProse": [
+        "La coda prensile di **Sera** ti scivola silenziosa attorno al polso e risale fino alla gola calda mentre le sue ali ti chiudono la luce.",
+        "Con un sorriso di brace, **Sera** avvolge la coda attorno alla tua coscia tirandoti verso di lei e facendoti sentire la punta calda premere tra le gambe."
+      ]
+    },
+    "incubus": {
+      "smallLabel": "Piccolo Incubus",
+      "bigLabel": "Incubus Demoniaco",
+      "ico": "🦇",
+      "genere": "uomo",
+      "smallDesc": "Un piccolo Incubus scuro appollaiato sul tuo collare: corna affilate, ghigno arrogante e una coda nervosa che si attorciglia intorno al metallo spezzato.",
+      "bigDesc": "Possente, magnetico e predatorio: spalle scolpite, corna nere ricurve, grandi ali membranose da pipistrello, artigli lucidi e una **coda prensile** pesante che serra e guida ogni tua mossa.",
+      "tailProse": [
+        "La coda robusta di **Sera** ti avvolge i fianchi da dietro schiacciandoti contro il suo petto bollente mentre il suo ghigno demoniaco ti sfiora l'orecchio.",
+        "**Sera** disegna con gli artigli una riga fredda lungo la tua schiena mentre la punta della coda scivola senza pudore fra le tue cosce."
+      ]
+    },
+    "futa": {
+      "smallLabel": "Piccola Succubus Futa",
+      "bigLabel": "Demonessa Futa",
+      "ico": "🦇",
+      "genere": "futa",
+      "smallDesc": "Sulla spalla brilla una piccola demonessa dai tratti sinuosi, seno florido e uno sguardo sporco che tradisce il suo doppio dono proibito.",
+      "bigDesc": "Visione demoniaca a grandezza naturale: seno pieno e caldo, vita sottile, corna ricurve, grandi ali d'ombra, **coda prensile** e un **membro demoniaco duro e caldo** (senza vagina), pronto a dominare o farsi mungere.",
+      "tailProse": [
+        "Mentre il suo sesso bollente ti preme contro la pancia, la **coda prensile** di **Sera** ti afferra i polsi sopra la testa stringendoti nell'ombra delle sue ali.",
+        "**Sera** agita piano le ali cremisi e usa la coda lunga per sollevarti il mento e farti guardare dritto il suo membro pulsante e i suoi occhi di brace."
+      ]
+    }
+  },
+  "shift_prose": {
+    "succubus": "Un lampo scarlatto avvolge la spalla: la carne d'ombra si riplasma con un fruscio d'ali e **Sera** riappare come **Succubus** dagli occhi di brace, arricciandosi attorno al tuo collo con la coda a cuore: «Avevo voglia di queste forme stasera, tesoro.»",
+    "incubus": "Fumo di zolfo dolce scivola dal Marchio Spezzato: le spalle si allargano, le corna si incurvano e **Sera** assume la forma di **Incubus** con un ringhio divertito che ti fa vibrare la gola: «Guarda un po'… così hai qualcosa di più grosso a cui ubbidire.»",
+    "futa": "Un brivido rovente corre lungo il collare spezzato mentre **Sera** si lascia crescere un seno florido e, sotto i fianchi sinuosi, un membro demoniaco teso e caldo. La sua coda schiocca nell'aria: «Stasera avevo voglia del meglio di entrambi i mondi… non abbassare gli occhi.»"
+  },
+  "big_grow_prose": "L'aria si fa densa di cenere dolce e braci viola: **Sera** balza giù dalla tua spalla e in un solo respiro cresce fino a **grandezza naturale**! Grandi ali membranose si aprono oscurando le lanterne, corna lucide sfiorano le travi, gli artigli scintillano e la **coda prensile** serpeggia viva verso di te.",
+  "battle_support": {
+    "free": [
+      "**Sera** si ingrandisce in un boato scarlatto, apre le ali demoniache e con la **coda prensile** e gli artigli squarcia i vincoli che ti inchiodavano! Torni **In piedi** mentre ti ringhia all'orecchio: «Nessuno ti tiene legat{o/a} senza il mio permesso!»",
+      "Il tuo Marchio brucia: la forma demoniaca di **Sera** si avventa sul tuo aggressore spazzandolo indietro con un colpo d'ala e sciogliendo ogni presa attorno ai tuoi polsi!"
+    ],
+    "distract": [
+      "**Sera** assume taglia umana in un lampo di brace, pianta i piedi davanti a **{N}** e gli avvolge la gola con la **coda prensile** soffiandogli fumo viola negli occhi: **Shock (1t)** e combo interrotta!",
+      "Ridendo con gli occhi accesi di fuoco, **Sera** sfiora il petto di **{N}** con gli artigli demoniaci distraendol{o/a} completamente: **{N}** vacilla **Sbilanciato** in **Shock (1t)**!"
+    ],
+    "flame": [
+      "**Sera** ti cinge il petto da dietro con la sua coda calda accendendo il Marchio (**+40% prossima mossa**), poi con una frustata d'ala lacera i vestiti di **{N}** (**Abiti → {CL}**)!",
+      "Un bacio di brace di **Sera** ti incendia le braccia (**+40%**) mentre la sua coda scatta avanti strappando lacci e fibbie addosso a **{N}** (**Abiti → {CL}**)!"
+    ]
+  }
+}

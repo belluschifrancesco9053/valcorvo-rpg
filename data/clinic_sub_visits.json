@@ -1,0 +1,134 @@
+{
+  "scenarios": [
+    {
+      "id": "sub_vis_speculum",
+      "anat": "female",
+      "who": "vespera",
+      "tag": "Ispezione Profonda & Speculum",
+      "title": "Controllo Intimo Forzato sulle Staffe",
+      "phases": [
+        "Senza chiederti un solo parere, **{V}** fa scattare le cinghie di cuoio attorno alle tue caviglie e ai tuoi polsi, alzando le staffe d'acciaio fino a spalancarti completamente sotto la lampada fredda. «Qui sul lettino non decidi tu, paziente. Stai ferma e respira.»",
+        "Con un tintinnio secco, **{V}** sceglie dal carrello lo **speculum vaginale in acciaio** lucido di olio gelido, lo introduce lento e gira la vite tacca dopo tacca finché le pareti interne non vibrano aperte alla luce cruda. Ogni tuo sussulto viene annotato sul registro con calma clinica.",
+        "Mentre resti aperta e indifesa, **{V}** passa un tampone tiepido di unguento afrodisiaco proprio sui nervi esposti e applica la **pompa clitoridea** facendoti gonfiare e tremare sulle cinghie mentre il tuo respiro diventa un gemito continuo.",
+        "Solo quando i tuoi fianchi sussultano ormai vicini al culmine **{V}** sfila gli strumenti con un sorriso freddo, ti slaccia le caviglie e ti lascia scivolare giù dal lettino con le gambe molli e un piccolo compenso clinico in mano."
+      ],
+      "effects": {
+        "oro": 48,
+        "libido": 38,
+        "hp": 18,
+        "subArea": "edging",
+        "subXp": 45,
+        "fem": 0
+      }
+    },
+    {
+      "id": "sub_vis_prostate_cage",
+      "anat": "male",
+      "who": "vespera",
+      "tag": "Sounding & Mungitura Prostatica",
+      "title": "Esame Prostatico & Sonda Uretrale",
+      "phases": [
+        "Appena ti sdrai, **{V}** serra le cinghie sui tuoi polsi e blocca le gambe alte sulle staffe d'acciaio senza lasciarti scegliere nulla: «Niente domande oggi. Voglio verificare la tua reazione alla pressione interna e alla negazione.»",
+        "Senti il freddo improvviso del gel sull'inguine prima che **{V}** faccia scivolare con precisione glaciale una **sonda uretrale d'argento** millimetro dopo millimetro, strappandoti un sibilo teso mentre il bacino si irrigidisce contro le cinghie.",
+        "Senza togliere la sonda, **{V}** unge due dita guantate in lattice nero e affonda lento nel tuo posteriore trovando subito la prostata: la pressione ritmata e profonda ti fa fremere dalla testa ai piedi mentre il liquido trasparente scivola lungo l'acciaio.",
+        "A fine seduta **{V}** sfila lentamente la sonda lasciandoti ansimare sul lettino lucido di sudore: «Ottima risposta muscolare.» Ti porge il compenso da soggetto clinico mentre le ginocchia ti tremano ancora."
+      ],
+      "effects": {
+        "oro": 55,
+        "libido": 42,
+        "hp": 16,
+        "subArea": "anale",
+        "subXp": 50,
+        "canLockChastity": true
+      }
+    },
+    {
+      "id": "sub_vis_sera_intrusion",
+      "anat": "any",
+      "who": "both",
+      "tag": "Intrusione di Sera Demoniaca!",
+      "title": "Visita a Quattro Mani con Sera",
+      "phases": [
+        "Le cinghie del lettino sono appena state strette da **{V}** quando una scia di braci viola scivola dal tuo collare: **Sera** cresce a **grandezza naturale** con corna ricurve, grandi ali membranose e un sorriso vorace! «Non vorrai divertirti senza di me, {V}?»",
+        "Mentre **{V}** prepara gli elettrodi freddi di **E-Stim** sul tuo petto e sull'interno cosce, la **coda prensile** di **Sera** ti avvolge la gola e ti spinge un bavaglio tra i denti riducendoti a mugolii umidi e impotenti.",
+        "Scosse calibratissime di E-Stim ti fanno inarcare contro le cinghie mentre **Sera** ti soffia fiato caldo sull'orecchio e guida la mano di **{V}** ancora più a fondo tra le tue gambe: non hai alcun controllo, puoi solo subire l'onda di Subspace che vi travolge tutti e tre!",
+        "Quando ti liberano il viso hai gli occhi lucidi e il corpo in fiamme. **Sera** ti lecca la guancia prima di rimpicciolirsi sul collare, mentre **{V}** annota i parametri entusiasta e ti consegna la paga della seduta."
+      ],
+      "effects": {
+        "oro": 65,
+        "libido": 48,
+        "hp": 22,
+        "subArea": "dolore",
+        "subXp": 55,
+        "seraFid": 8,
+        "seraDom": 6,
+        "canLockChastity": true
+      }
+    },
+    {
+      "id": "sub_vis_cavallina_fm",
+      "anat": "any",
+      "who": "both",
+      "tag": "Test Clinico: Cavallina & Fuck Machine!",
+      "title": "Legato alla Cavallina Sotto la Macchina",
+      "phases": [
+        "Oggi **{V}** non ti fa nemmeno salire sul lettino normale: ti guida in una sala laterale dove ti aspetta una **cavallina imbottita a quattro zampe** con una **Fuck Machine clinica** già montata dietro e una coppa graduata di raccolta in vetro sotto il telaio!",
+        "Bloccato ai polsi e alle caviglie in posizione esposta, senti l'olio tiepido colare tra le natiche prima che il pistone parta a velocità lenta e implacabile. Se **Sera** è sveglia, si materializza davanti al tuo viso tenendoti il mento con gli artigli per guardare ogni tua espressione.",
+        "**{V}** aumenta la corsa della macchina su ritmo medio-alto applicando contemporaneamente le **pompe a vuoto** sul petto e sull'inguine: ogni spinta ti strappa gemiti rochi mentre la macchina ti porta sul filo del culmine senza darti tregua.",
+        "Dopo venti minuti che sembrano eterni, il motore rallenta fino a fermarsi. Ti ritrovi fradicio di sudore, svuotato e con il corpo completamente elastico mentre **{V}** raccoglie il campione in fiala e ti paga generosamente il test clinico."
+      ],
+      "effects": {
+        "oro": 72,
+        "libido": 52,
+        "hp": 15,
+        "subArea": "anale",
+        "subXp": 60,
+        "elasticAnal": 18
+      }
+    },
+    {
+      "id": "sub_vis_enema_estim",
+      "anat": "any",
+      "who": "vespera",
+      "tag": "Enema Alchemico & Contenimento",
+      "title": "Purificazione Clinica & Pressione Profonda",
+      "phases": [
+        "**{V}** ti fa spogliare fino all'ultimo capo e ti fissa pancia in giù con i fianchi sollevati su un cuscino rigido: «Oggi protocollo completo di pulizia e sensibilità. Nessuna protesta.»",
+        "L'ugello freddo scivola in profondità e un liquido tiepido carico di erbe afrodisiache inizia a riempirti lentamente il ventre, creando una pienezza calda e vertiginosa che ti fa tremare le cosce.",
+        "**{V}** inserisce subito un **plug pesante di contenimento** per impedirti di rilasciare e ti lascia sospes{o/a} sulle cinghie per dieci minuti lunghissimi, stuzzicandoti i capezzoli mentre ti contorci nel Subspace.",
+        "Solo dopo il rilascio finale e una doccia calda clinica **{V}** ti asciuga con fredda cura, restituendoti igiene al 100%, vigore fisico e il compenso della seduta."
+      ],
+      "effects": {
+        "oro": 50,
+        "libido": 34,
+        "hp": 26,
+        "igiene": 100,
+        "subArea": "bondage",
+        "subXp": 45
+      }
+    }
+  ],
+  "reactions": [
+    {
+      "id": "rx_resist",
+      "lbl": "😣 Stringi i denti e resisti in silenzio",
+      "lib": 4,
+      "ds": 1,
+      "note": "Tieni gli occhi serrati tentando di mantenere il controllo, ma ogni tuo tremito tradisce quanto il corpo stia reagendo."
+    },
+    {
+      "id": "rx_beg",
+      "lbl": "🥺 Implora con voce rotta di rallentare",
+      "lib": 10,
+      "ds": -2,
+      "note": "La tua supplica spezzata strappa solo un sorriso crudele a chi regge gli strumenti: il ritmo diventa ancora più insistente."
+    },
+    {
+      "id": "rx_subspace",
+      "lbl": "🔥 Abbandonati completamente al Subspace",
+      "lib": 16,
+      "ds": -4,
+      "note": "Lasci andare ogni resistenza e ti sciogli nel calore liquido del Subspace, accogliendo ogni sensazione con gemiti lunghi e arresi."
+    }
+  ]
+}
